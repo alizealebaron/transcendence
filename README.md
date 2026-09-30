@@ -28,3 +28,16 @@
 **Commencé le :** 28/09/2026
 
 **Rendu le :** Non rendu.
+
+## Ressources
+
+### Outils de gestion de projet
+
+- [Google drive](https://drive.google.com/)
+- [Excalidraw](https://excalidraw.com/)
+- [Github](https://github.com/alizealebaron/transcendence)
+
+### Documentation
+
+- [Documentation de React](https://react.dev/)
+- [Documentation de Tailwind](https://tailwindcss.com/)
