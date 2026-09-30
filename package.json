@@ -1,0 +1,24 @@
+{
+  "name": "transcendence",
+  "version": "1.0.0",
+  "description": "Surprise !",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alizealebaron/transcendence.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/alizealebaron/transcendence/issues"
+  },
+  "homepage": "https://github.com/alizealebaron/transcendence#readme",
+  "dependencies": {
+    "fastify": "^5.12.5"
+  }
+}
