@@ -10,7 +10,7 @@
 /*                                                                           */
 /* ************************************************************************* */
 
-
+CREATE DATABASE IF NOT EXISTS showdown;
 
 CREATE TABLE pokemon(
    pkm_id SMALLINT,
