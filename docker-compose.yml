@@ -20,10 +20,22 @@ services:
       - PMA_ARBITRARY=1
       # PHP My Admin Arbitrary : allow to connect to any other server's DB.
 
-  node:
-    image: node:jod-trixie
+  front:
+    #image: node:jod-trixie
+    build: ./frontend
     restart: always
     ports: 
       - 3000:3000
-    environment:
+    environment:  
       - NODE_ENV=development
+    volumes:
+      - ./frontend:/home/node/app
+      #- node_modules:/home/node/app/node_modules
+
+  # back:
+  #   image: node:jod-trixie-slim
+  #   restart: always
+  #   ports: 
+  #     - 3000:3000
+  #   environment:
+  #     - NODE_ENV=development
