@@ -1,13 +1,55 @@
+/* *********************************************************************** */
+/*                                                                         */
+/*                                                     :::      ::::::::   */
+/* index.js                                          :+:      :+:    :+:   */
+/*                                                 +:+ +:+         +:+     */
+/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/*                                             +#+#+#+#+#+   +#+           */
+/* Created: 2026/10/01 17:15:04 by alebaron        #+#    #+#              */
+/* Updated: 2026/10/01 17:25:42 by alebaron        ###   ########.fr       */
+/*                                                                         */
+/* *********************************************************************** */
+
+/* +---------------------------------------------------------------------+ */
+/* |                                Import                               | */
+/* +---------------------------------------------------------------------+ */
+
 import React from 'react';
-import ReactDOM from 'react-dom/client';
+import ReactDOM from "react-dom/client";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import './index.css';
 import reportWebVitals from './reportWebVitals';
 import HomeView from './views/HomeView';
+import TestView from './views/TestView';
+import ErrorView from './views/ErrorView';
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(
+/* +---------------------------------------------------------------------+ */
+/* |                                Routes                               | */
+/* +---------------------------------------------------------------------+ */
+
+// Définition des routes
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <HomeView />,
+  },
+  {
+    path: "/test",
+    element: <TestView />,
+  },
+  {
+    path: "*", // Route pour gérer les pages 404 (introuvables)
+    element: <ErrorView />,
+  },
+]);
+
+/* +---------------------------------------------------------------------+ */
+/* |                          Gestion des pages                          | */
+/* +---------------------------------------------------------------------+ */
+
+ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <HomeView />
+    <RouterProvider router={router} />
   </React.StrictMode>
 );
 

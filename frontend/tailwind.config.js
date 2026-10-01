@@ -17,7 +17,8 @@ module.exports = {
       },
       fontFamily: {
         stormgust: ["stormgust", "sans-serif"],
-        zt_nature: ["zt_nature", "sans-serif"]
+        zt_nature: ["zt_nature", "sans-serif"],
+        helpme: ["helpme", "sans-serif"]
       },
     },
   },
