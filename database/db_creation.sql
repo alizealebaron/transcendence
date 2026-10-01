@@ -81,7 +81,7 @@ CREATE TABLE user_showdown(
    user_role VARCHAR(10) ,
    user_win SMALLINT,
    user_loose SMALLINT,
-   user_elo TINYINT,
+   user_elo SMALLINT,
    user_language VARCHAR(25) ,
    user_avatar VARCHAR(50) ,
    PRIMARY KEY(user_id),
@@ -196,7 +196,7 @@ CREATE TABLE link_user_bat(
    FOREIGN KEY(bat_id) REFERENCES battle(bat_id)
 );
 
-CREATE TABLE link_att_mod(
+CREATE TABLE link_atk_mod(
    atk_id INT,
    pkm_mod_id INT,
    PRIMARY KEY(atk_id, pkm_mod_id),
