@@ -3,10 +3,15 @@
 # More rules will be needed to delete databases properly and init everything
 # the right way.
 
-run:	
+run:
 		docker compose stop
 		docker compose up -d
 
-clean:	
-		docker compose down
-		docker compose rm
+re:
+		docker compose stop
+		docker compose down --rmi local
+		docker compose up -d
+
+clean:
+		docker compose down --rmi local -v
+		docker system prune

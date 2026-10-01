@@ -1,14 +1,10 @@
-FROM node:jod-trixie-slim
+FROM node:slim
 
 WORKDIR /app
-COPY . .
 
+COPY package*.json ./
 RUN npm install
 
-COPY --chown=node:node . .
-
-EXPOSE 3000
-
-ENV NODE_ENV=development PORT=3000
+# COPY --chown=node:node . .
 
 CMD ["node", "src/server.js"]
