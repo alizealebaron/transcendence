@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/01 17:15:04 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/01 17:25:42 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/02 17:07:18 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -16,12 +16,16 @@
 
 import React from 'react';
 import ReactDOM from "react-dom/client";
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import './index.css';
 import reportWebVitals from './reportWebVitals';
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+
+import './translations';
+
+import './index.css';
 import HomeView from './views/HomeView';
 import TestView from './views/TestView';
 import ErrorView from './views/ErrorView';
+
 
 /* +---------------------------------------------------------------------+ */
 /* |                                Routes                               | */
