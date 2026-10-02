@@ -1,0 +1,204 @@
+datasource db {
+  provider  = "mysql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+  output = "../generated/prisma"
+}
+
+// +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+// |                                 Tables                                  |
+// +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+model pokemon {
+  pkm_id            Int         @id
+  pkm_name          String      @db.VarChar(15)
+  pkm_height        Int         @db.SmallInt
+  pkm_weight        Int         @db.SmallInt
+  pkm_pv            Int         @db.SmallInt
+  pkm_atk           Int         @db.SmallInt
+  pkm_def           Int         @db.SmallInt
+  pkm_spatk         Int         @db.SmallInt
+  pkm_spdef         Int         @db.SmallInt
+  pkm_spd           Int         @db.SmallInt
+  types         link_pkm_type[]
+  abilities     link_pkm_abi[]
+  attacks       link_atk_pkm[]
+  modifications pokemon_modification[]
+}
+
+model pokemon_ability {      
+  abi_id          Int         @id @default(autoincrement())
+  abi_name        String      @db.VarChar(20)
+  abi_description String      @db.VarChar(100)
+  pokemons    link_pkm_abi[]
+}
+
+model pokemon_type {
+  type_id        Int          @id @default(autoincrement())
+  type_name      String       @db.VarChar(20)
+  pokemons  link_pkm_type[]
+  attacks   pokemon_attack[]
+}
+
+model pokemon_attack {
+  atk_id            Int         @id @default(autoincrement())
+  atk_name          String      @db.VarChar(50)
+  atk_category      String      @db.VarChar(20)
+  atk_pp            Int         @db.TinyInt
+  atk_precision     Int         @db.TinyInt
+  atk_description   String      @db.VarChar(100)
+  atk_effect        String      @db.VarChar(50)
+  atk_effect_prob   Int         @db.TinyInt
+  type_id       Int
+  type          pokemon_type    @relation(fields: [type_id], references: [type_id])
+  pokemons      link_atk_pkm[]
+  modifications link_atk_mod[]
+}
+
+model pokemon_modification {
+  pkm_mod_id    Int             @id @default(autoincrement())
+  pkm_gender    String          @db.VarChar(10)
+  pkm_ev_pv     Int             @db.TinyInt
+  pkm_ev_atk    Int             @db.TinyInt
+  pkm_ev_def    Int             @db.TinyInt
+  pkm_ev_spatk  Int             @db.TinyInt
+  pkm_ev_spdef  Int             @db.TinyInt
+  pkm_ev_spd    Int             @db.TinyInt
+  team_id       Int
+  nat_id        Int
+  obj_id        Int
+  pkm_id        Int             @db.SmallInt
+  team          team            @relation(fields: [team_id], references: [team_id])
+  nature        pokemon_nature  @relation(fields: [nat_id], references: [nat_id])
+  object        pokemon_object  @relation(fields: [obj_id], references: [obj_id])
+  pkm           pokemon         @relation(fields: [pkm_id], references: [pkm_id])
+  attacks       link_atk_mod[]
+}
+
+model pokemon_object {
+  obj_id          Int                   @id @default(autoincrement())
+  obj_name        String                @db.VarChar(50)
+  obj_description String                @db.VarChar(50)
+  modifications pokemon_modification[]
+}
+
+model pokemon_nature {
+  nat_id    Int                         @id @default(autoincrement())
+  nat_name  String                      @db.VarChar(50)
+  nat_up    String                      @db.VarChar(50)
+  nat_down  String                      @db.VarChar(50)
+  modifications pokemon_modification[]
+}
+
+model team {
+  team_id       Int                     @id @default(autoincrement())
+  team_name     String                  @db.VarChar(50)
+  user_id       Int
+  user          user_showdown           @relation(fields: [user_id], references: [user_id])
+  modifications pokemon_modification[]
+}
+
+model user_showdown {
+  user_id         Int                 @id @default(autoincrement())
+  user_name       String              @unique @db.VarChar(30)
+  user_email      String              @unique @db.VarChar(50)
+  user_password   String              @db.VarChar(255)
+  user_role       Role                @default(USER)
+  user_win        Int                 @db.SmallInt
+  user_loose       Int                 @db.SmallInt
+  user_elo        Int                 @db.SmallInt
+  user_language   Language            @default(ENGLISH)
+  user_avatar     String              @db.VarChar(50)
+  teams           team[]
+  friends_added   link_user_friends[] @relation("UserFriendSource")
+  friends_target  link_user_friends[] @relation("UserFriendTarget")
+  battles_started link_user_bat[]     @relation("UserBattleSource")
+  battles_target  link_user_bat[]     @relation("UserBattleTarget")
+}
+
+
+model battle {
+  bat_id    Int             @id @default(autoincrement())
+  bat_date  DateTime
+  users     link_user_bat[]
+}
+
+// +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+// |                                  Links                                  |
+// +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+model link_pkm_abi {
+  pkm_id    Int             @db.SmallInt
+  abi_id    Int             @db.SmallInt
+  is_hidden Boolean         @default(false)
+  pkm       pokemon         @relation(fields: [pkm_id], references: [pkm_id])
+  abi       pokemon_ability @relation(fields: [abi_id], references: [abi_id])
+
+  @@id([pkm_id, abi_id])
+}
+
+model link_pkm_type {
+  pkm_id  Int           @db.SmallInt
+  type_id Int
+  pkm     pokemon       @relation(fields: [pkm_id], references: [pkm_id])
+  type    pokemon_type  @relation(fields: [type_id], references: [type_id])
+
+  @@id([pkm_id, type_id])
+}
+
+model link_atk_pkm {
+  pkm_id  Int             @db.SmallInt
+  atk_id  Int
+  pkm     pokemon         @relation(fields: [pkm_id], references: [pkm_id])
+  atk     pokemon_attack  @relation(fields: [atk_id], references: [atk_id])
+
+  @@id([pkm_id, atk_id])
+}
+
+model link_atk_mod {
+  atk_id      Int
+  pkm_mod_id  Int
+  atk         pokemon_attack        @relation(fields: [atk_id], references: [atk_id])
+  pkm_mod     pokemon_modification  @relation(fields: [pkm_mod_id], references: [pkm_mod_id])
+
+  @@id([atk_id, pkm_mod_id])
+}
+
+model link_user_friends {
+  user_id   Int
+  user_id_1 Int
+  statut    String        @db.VarChar(50)
+  user      user_showdown @relation("UserFriendSource", fields: [user_id], references: [user_id])
+  user_1    user_showdown @relation("UserFriendTarget", fields: [user_id_1], references: [user_id])
+
+  @@id([user_id, user_id_1])
+}
+
+model link_user_bat {
+  user_id   Int
+  user_id_1 Int
+  bat_id    Int
+  user      user_showdown @relation("UserBattleSource", fields: [user_id], references: [user_id])
+  users_1   user_showdown @relation("UserBattleTarget", fields: [user_id_1], references: [user_id])
+  battle    battle        @relation(fields: [bat_id], references: [bat_id])
+
+  @@id([user_id, user_id_1, bat_id])
+}
+
+// +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+// |                                  Enums                                  |
+// +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+
+enum Role { 
+  USER
+  ADMIN
+} 
+
+enum Language { 
+  FRENCH
+  ENGLISH
+  GERMAN
+  SPANISH
+}
