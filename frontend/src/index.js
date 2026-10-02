@@ -1,13 +1,59 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.css';
-import reportWebVitals from './reportWebVitals';
-import HomeView from './views/HomeView';
+/* *********************************************************************** */
+/*                                                                         */
+/*                                                     :::      ::::::::   */
+/* index.js                                          :+:      :+:    :+:   */
+/*                                                 +:+ +:+         +:+     */
+/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/*                                             +#+#+#+#+#+   +#+           */
+/* Created: 2026/10/01 17:15:04 by alebaron        #+#    #+#              */
+/* Updated: 2026/10/02 17:07:18 by alebaron        ###   ########.fr       */
+/*                                                                         */
+/* *********************************************************************** */
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(
+/* +---------------------------------------------------------------------+ */
+/* |                                Import                               | */
+/* +---------------------------------------------------------------------+ */
+
+import React from 'react';
+import ReactDOM from "react-dom/client";
+import reportWebVitals from './reportWebVitals';
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
+
+import './translations';
+
+import './index.css';
+import HomeView from './views/HomeView';
+import TestView from './views/TestView';
+import ErrorView from './views/ErrorView';
+
+
+/* +---------------------------------------------------------------------+ */
+/* |                                Routes                               | */
+/* +---------------------------------------------------------------------+ */
+
+// Définition des routes
+const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <HomeView />,
+  },
+  {
+    path: "/test",
+    element: <TestView />,
+  },
+  {
+    path: "*", // Route pour gérer les pages 404 (introuvables)
+    element: <ErrorView />,
+  },
+]);
+
+/* +---------------------------------------------------------------------+ */
+/* |                          Gestion des pages                          | */
+/* +---------------------------------------------------------------------+ */
+
+ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
-    <HomeView />
+    <RouterProvider router={router} />
   </React.StrictMode>
 );
 
