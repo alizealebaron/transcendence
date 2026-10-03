@@ -1,18 +1,17 @@
 import Fastify from 'fastify'
-import config from './config.js'
+import health from './routes/health.js'
 
-const server = Fastify({ logger: true })
+// Création d'une instance de serveur Fastify avec le logger,
+// afin d'afficher en console les requêtes reçues et les erreurs.
+function buildServer() {
+    const server = Fastify({logger: true})
 
-server.get('/health', async () => {
-    const response = { status: 'ok' }
-    return response
-})
+    // Enregistrement des routes de l'API.
+    // La route health est accessible via GET /api/health.
+    server.register(health, {prefix: "/api/health"})
 
-const port = config.port
-
-try {
-    await server.listen({ port: port, host: '0.0.0.0' })
-} catch (error) {
-    server.log.error(error)
-    process.exit(1)
+    return server
 }
+
+// Rend la fonction buildServer importable facilement.
+export default buildServer

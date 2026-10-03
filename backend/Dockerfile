@@ -13,4 +13,5 @@ RUN DATABASE_URL="mysql://user:pass@localhost:3306/placeholder" npx prisma --con
 
 # COPY --chown=node:node . .
 
-CMD ["node", "src/server.js"]
+# CMD ["node", "src/server.js"]
+CMD ["node", "src/index.js"]
