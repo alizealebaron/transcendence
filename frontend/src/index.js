@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/01 17:15:04 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/02 17:07:18 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/03 09:17:00 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -25,6 +25,7 @@ import './index.css';
 import HomeView from './views/HomeView';
 import TestView from './views/TestView';
 import ErrorView from './views/ErrorView';
+import PrivacyView from './views/PrivacyPolice';
 
 
 /* +---------------------------------------------------------------------+ */
@@ -36,6 +37,10 @@ const router = createBrowserRouter([
   {
     path: "/",
     element: <HomeView />,
+  },
+  {
+    path: "/privacypolice",
+    element: <PrivacyView />,
   },
   {
     path: "/test",
