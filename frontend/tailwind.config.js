@@ -1,0 +1,46 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: [
+    "./src/**/*.{js,jsx,ts,tsx}"
+  ],
+  theme: {
+    extend: {
+      colors: {
+        'blue1': '#000E24',
+        'blue2': '#001C4A',
+        'blue3': '#00296B',
+        'blue4': '#003F88',
+        'blue5': '#00509D',
+        'whit1': '#F0F5FA',
+        'yell1': '#FFD500',
+        'yell2': '#FDC500',
+        'yell3': '#EDA600',
+      },
+      fontFamily: {
+        stormgust: ["stormgust", "sans-serif"],
+        zt_nature: ["zt_nature", "sans-serif"],
+        helpme: ["helpme", "sans-serif"]
+      },
+      keyframes: {
+        'fade-in':  { from: { opacity: 0 }, to: { opacity: 1 } },
+        'fade-out': { from: { opacity: 1 }, to: { opacity: 0 } },
+        'modal-in': {
+          from: { opacity: 0, transform: 'translateY(-1rem) scale(0.95)' },
+          to:   { opacity: 1, transform: 'translateY(0) scale(1)' },
+        },
+        'modal-out': {
+          from: { opacity: 1, transform: 'translateY(0) scale(1)' },
+          to:   { opacity: 0, transform: 'translateY(-1rem) scale(0.95)' },
+        },
+      },
+      animation: {
+        'fade-in':   'fade-in 0.2s ease-out both',
+        'fade-out':  'fade-out 0.2s ease-in both',
+        'modal-in':  'modal-in 0.25s ease-out both',
+        'modal-out': 'modal-out 0.2s ease-in both',
+      },
+    },
+  },
+  plugins: [],
+}
+
