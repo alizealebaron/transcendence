@@ -1,7 +1,6 @@
 .env
 data/
 node_modules/
-Test*
 test*
 generated/
 .vscode/
