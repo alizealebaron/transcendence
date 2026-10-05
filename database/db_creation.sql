@@ -48,7 +48,8 @@ DROP TABLE IF EXISTS pokemon;
 
 CREATE TABLE pokemon(
    pkm_id SMALLINT,
-   pkm_name VARCHAR(15) ,
+   pkm_num SMALLINT,
+   pkm_name VARCHAR(40) ,
    pkm_height SMALLINT,
    pkm_weight SMALLINT,
    pkm_pv SMALLINT,
@@ -68,15 +69,15 @@ CREATE TABLE pokemon_type(
 
 CREATE TABLE pokemon_ability(
    abi_id INT AUTO_INCREMENT,
-   abi_name VARCHAR(20) ,
-   abi_description VARCHAR(100) ,
+   abi_name VARCHAR(20),
+   abi_description VARCHAR(100),
    PRIMARY KEY(abi_id)
 );
 
 CREATE TABLE user_showdown(
    user_id INT AUTO_INCREMENT,
    user_name VARCHAR(30) ,
-   user_email VARCHAR(50) ,
+   user_email VARCHAR(100) ,
    user_password VARCHAR(255) ,
    user_role VARCHAR(10) ,
    user_win SMALLINT,
