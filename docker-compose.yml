@@ -4,6 +4,8 @@ services:
   db:
     image: mariadb
     restart: always
+    ports:
+      - 3306:3306
     environment:
       MARIADB_ROOT_PASSWORD: example
     volumes:
@@ -37,8 +39,10 @@ services:
     restart: always
     ports: 
       - 3001:3000
+    env_file:
+      - backend/.env
     environment:
-      - NODE_ENV=development
+      - domain_name=db
     volumes:
       - ./backend/src:/app/src
       - /app/node_modules

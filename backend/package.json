@@ -2,23 +2,39 @@
   "name": "transcendence",
   "version": "1.0.0",
   "description": "Surprise !",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "keywords": [],
+  "homepage": "https://github.com/alizealebaron/transcendence#readme",
+  "bugs": {
+    "url": "https://github.com/alizealebaron/transcendence/issues"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/alizealebaron/transcendence.git"
   },
-  "keywords": [],
-  "author": "",
   "license": "ISC",
+  "author": "",
   "type": "module",
-  "bugs": {
-    "url": "https://github.com/alizealebaron/transcendence/issues"
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "db:generate": "prisma --config ORM/prisma.config.ts generate"
   },
-  "homepage": "https://github.com/alizealebaron/transcendence#readme",
   "dependencies": {
+    "@prisma/adapter-mariadb": "^7.10.0",
+    "@prisma/client": "^7.10.0",
+    "bcryptjs": "^3.0.3",
     "fastify": "^5.12.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.4",
+    "dotenv": "^18.0.5",
+    "prisma": "^7.10.0",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "prisma@7.10.0": true,
+    "@prisma/engines@7.10.0": true
   }
 }
