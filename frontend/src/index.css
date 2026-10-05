@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/01 10:28:31 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/01 16:23:40 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/01 17:38:05 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -26,6 +26,11 @@
 @font-face {
   font-family: 'zt_nature';
   src: url('./assets/font/zt_nature/ZTNature-Medium.ttf') format('Truetype');
+}
+
+@font-face {
+  font-family: 'helpme';
+  src: url('./assets/font/help_me/HelpMe.ttf') format('Truetype');
 }
 
 body {

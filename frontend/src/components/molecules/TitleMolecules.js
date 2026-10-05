@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/01 11:28:16 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/01 16:11:47 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/02 13:59:10 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -14,6 +14,7 @@
 /* |                            Importations                             | */
 /* +---------------------------------------------------------------------+ */
 
+import './molecules.css';
 import React from 'react';
 import SiteLogo from '../atoms/SiteLogo';
 import Title from '../atoms/Title';
