@@ -21,15 +21,16 @@ USE showdown;
 /* |                       Destructions des tables                         | */
 /* +-----------------------------------------------------------------------+ */
 
--- === Tables de liaison et tables dépendantes en premier === --
+-- === Tables de liaison en premier === --
+DROP TABLE IF EXISTS link_atk_mod;
 DROP TABLE IF EXISTS link_user_bat;
-DROP TABLE IF EXISTS link_atk_pokemon;
-DROP TABLE IF EXISTS link_pokemon_team;
+DROP TABLE IF EXISTS link_atk_pkm;
 DROP TABLE IF EXISTS link_user_friends;
-DROP TABLE IF EXISTS link_pokemon_abi;
-DROP TABLE IF EXISTS link_pokemon_type;
+DROP TABLE IF EXISTS link_pkm_abi;
+DROP TABLE IF EXISTS link_pkm_type;
 
--- === Tables référencées par les précédentes === --
+-- === Tables dépendantes === --
+DROP TABLE IF EXISTS pokemon_modification;
 DROP TABLE IF EXISTS team;
 DROP TABLE IF EXISTS pokemon_attack;
 
@@ -70,12 +71,13 @@ CREATE TABLE pokemon_type(
 CREATE TABLE pokemon_ability(
    abi_id INT AUTO_INCREMENT,
    abi_name VARCHAR(20),
-   abi_description VARCHAR(100),
+   abi_description VARCHAR(300),
    PRIMARY KEY(abi_id)
 );
 
 CREATE TABLE user_showdown(
    user_id INT AUTO_INCREMENT,
+   user_token VARCHAR(100),
    user_name VARCHAR(30) ,
    user_email VARCHAR(100) ,
    user_password VARCHAR(255) ,
@@ -96,9 +98,9 @@ CREATE TABLE pokemon_attack(
    atk_categorie VARCHAR(20) ,
    atk_pp TINYINT,
    atk_precision TINYINT,
-   atk_description VARCHAR(100) ,
-   atk_effect VARCHAR(50) ,
+   atk_description VARCHAR(300),
    atk_effect_prob TINYINT,
+   atk_priority TINYINT,
    type_id INT NOT NULL,
    PRIMARY KEY(atk_id),
    FOREIGN KEY(type_id) REFERENCES pokemon_type(type_id)

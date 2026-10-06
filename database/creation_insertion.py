@@ -6,7 +6,7 @@
 #  By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/10/03 17:28:57 by alebaron        #+#    #+#               #
-#  Updated: 2026/10/05 16:54:38 by alebaron        ###   ########.fr        #
+#  Updated: 2026/10/06 19:38:26 by alebaron        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -46,6 +46,7 @@ LST_POKEMON = [
     992, 1007, 1008, 1019,
 ]
 
+DICT_TYPE = dict()
 
 # +-----------------------------------------------------------------------+ #
 # |                          Méthodes de l'API                            | #
@@ -93,6 +94,8 @@ def sauver_cache(cache: dict):
 Récupération des types des pokémons (Eau, Plante, Feu, ...)
 """
 def get_types(file: TextIOWrapper, session: requests.Session, cache: dict):
+
+    print("Getting Pokemon Types...")
  
     file.write("-- === Table des types === --\n\n")
  
@@ -101,6 +104,7 @@ def get_types(file: TextIOWrapper, session: requests.Session, cache: dict):
  
     for i, pkm_type in enumerate(data["results"], start=1):
         nom = pkm_type["name"]
+        DICT_TYPE[pkm_type["name"]] = i
         file.write(f"INSERT INTO pokemon_type VALUES ({i}, \"{nom}\");\n")
  
     file.write("\n")
@@ -109,6 +113,8 @@ def get_types(file: TextIOWrapper, session: requests.Session, cache: dict):
 Récupération des natures des pokemons
 """
 def get_natures(file: TextIOWrapper, session: requests.Session, cache: dict):
+
+    print("Getting Pokemon Natures...")
 
     file.write("-- === Table des natures === --\n\n")
 
@@ -135,6 +141,8 @@ Récupération des ability des pokemons
 """
 def get_ability(file: TextIOWrapper, session: requests.Session, cache: dict):
 
+    print("Getting Pokemon Ability...")
+
     file.write("-- === Table des abilités === --\n\n")
 
     # La liste ne donne que le nom et l'url de chaque abilités (On doit appeler d'autres trucs)
@@ -143,22 +151,29 @@ def get_ability(file: TextIOWrapper, session: requests.Session, cache: dict):
     lignes = []
     for ability in liste["results"]:
 
-        # Le détail contient les stats modifiées
+        # Le détail contient les descriptions
         d = api_get(session, cache, f"ability/{ability['name']}")
 
-        # Les abilitys neutres (hardy, docile, ...) n'ont ni bonus ni malus
-        up = f"'{d['increased_stat']['name']}'" if d["increased_stat"] else "NULL"
-        down = f"'{d['decreased_stat']['name']}'" if d["decreased_stat"] else "NULL"
+        # print(d['effect_entries'])
 
-        lignes.append(f"({d['id']}, '{d['name']}', {up}, {down})")
+        if ((len(d['effect_entries']) - 1)) <= 0:
+            desc = ""
+        else:
+            desc = (d['effect_entries'][(len(d['effect_entries']) - 1)]['short_effect'])
 
-    file.write("INSERT INTO pokemon_ability (nat_id, nat_name, nat_up, nat_down) VALUES\n")
+
+        # Ligne d'exemple {abi_id, abi_name, abi_description}
+        lignes.append(f"({d['id']}, '{d['name']}', \"{desc}\")")
+
+    file.write("INSERT INTO pokemon_ability (abi_id, abi_name, abi_description) VALUES\n")
     file.write(",\n".join(lignes) + ";\n\n")
 
 """
 Récupération des pokémons depuis la pokeapi et la liste en constante
 """
 def get_pokemons(file: TextIOWrapper, session: requests.Session, cache: dict):
+
+    print("Getting Pokemon...")
  
     # Initilisation de la partie du document avec les pokémons
     file.write("-- === Table des pokemons === --\n\n")
@@ -186,6 +201,141 @@ def get_pokemons(file: TextIOWrapper, session: requests.Session, cache: dict):
     )
     file.write(",\n".join(lignes) + ";\n\n")
 
+"""
+Récupération des attaques de pokémons depuis la pokeapi
+"""
+def get_attack(file: TextIOWrapper, session: requests.Session, cache: dict):
+
+    print("Getting Attack...")
+     
+    # Initilisation de la partie du document avec les attaques de pokémons
+    file.write("-- === Table des attaques === --\n\n")
+
+    # La liste ne donne que le nom et l'url de chaque abilités (On doit appeler d'autres trucs)
+    liste = api_get(session, cache, "move?limit=1000")
+    
+    lignes = []
+    for attack in liste["results"]:
+    
+        # Le détail contient les descriptions
+        d = api_get(session, cache, f"move/{attack['name']}")
+
+        # Récupération des données importantes
+        categorie = d["damage_class"]["name"]
+
+        # Vérification de la présence des données et envoie de null ou vide si données absentes
+        if ((len(d['effect_entries']) - 1)) <= 0:
+            desc = ""
+        else:
+            desc = (d['effect_entries'][(len(d['effect_entries']) - 1)]['short_effect'])
+
+        if (d['accuracy'] == None):
+            acc = "NULL"
+        else:
+            acc = d['accuracy']
+
+        if (d['effect_chance'] == None):
+            eff_c = "NULL"
+        else:
+            eff_c = d['effect_chance']
+
+        if (d['pp'] == None):
+            pp = "NULL"
+        else:
+            pp = d['pp']
+
+        # Récupération de l'id du type
+        type_id = DICT_TYPE[d['type']['name']]
+        
+        # Ligne d'exemple {atk_id, atk_name, atk_categorie, atk_pp, atk_precision, atk_description, atk_effect_prob, atk_priority, type_id}
+        lignes.append(f"({d['id']}, '{d['name']}', '{categorie}', {pp}, {acc}, \"{desc}\" , {eff_c}, {d['priority']}, {type_id})")
+
+    file.write("INSERT INTO pokemon_attack (atk_id, atk_name, atk_categorie, atk_pp, atk_precision, atk_description, atk_effect_prob, atk_priority, type_id) VALUES\n")
+    file.write(",\n".join(lignes) + ";\n\n")
+
+"""
+Récupération des attaques de pokémons depuis la pokeapi
+"""
+def get_pokemon_type(file: TextIOWrapper, session: requests.Session, cache: dict):
+
+    print("Getting pokemons types...")
+         
+    # Initilisation de la partie du document avec les attaques de pokémons
+    file.write("-- === Table des types de pokémons === --\n\n")
+
+    lignes = []
+    
+    # La liste des pok
+    for entree in LST_POKEMON:
+     
+        d = api_get(session, cache, f"pokemon/{entree}")
+
+        for types in d["types"]:
+            
+            pkm_type = DICT_TYPE[types["type"]["name"]]
+        
+            # Exemple: (pkm_id, type_id)
+            lignes.append(f"({d['id']}, {pkm_type})")
+
+    file.write("INSERT INTO link_pkm_type (pkm_id, type_id) VALUES\n")
+    file.write(",\n".join(lignes) + ";\n\n")
+
+"""
+Récupération des talents de pokémons depuis la pokeapi
+"""
+def get_pokemon_ability(file: TextIOWrapper, session: requests.Session, cache: dict):
+
+    print("Getting pokemons ability...")
+         
+    # Initilisation de la partie du document avec les attaques de pokémons
+    file.write("-- === Table des talents de pokémons === --\n\n")
+
+    lignes = []
+
+    # La liste des pok
+    for entree in LST_POKEMON:
+     
+        d = api_get(session, cache, f"pokemon/{entree}")
+
+        for abilitie in d["abilities"]:
+
+            abi_name = abilitie["ability"]["name"]
+            d_abi = api_get(session, cache, f"ability/{abi_name}")
+        
+            # Exemple: (pkm_id, abi_id, is_hidden)
+            lignes.append(f"({d['id']}, {d_abi['id']}, {abilitie['is_hidden']})")
+
+    file.write("INSERT INTO link_pkm_abi (pkm_id, abi_id, is_hidden) VALUES\n")
+    file.write(",\n".join(lignes) + ";\n\n")
+
+"""
+Récupération des attacks de pokémons depuis la pokeapi
+"""
+def get_pokemon_attacks(file: TextIOWrapper, session: requests.Session, cache: dict):
+
+    print("Getting pokemons attacks...")
+         
+    # Initilisation de la partie du document avec les attaques de pokémons
+    file.write("-- === Table des attaques de pokémons === --\n\n")
+
+    lignes = []
+
+    # La liste des pokemons 
+    for entree in LST_POKEMON:
+     
+        d = api_get(session, cache, f"pokemon/{entree}")
+
+        for move in d["moves"]:
+
+            move_name = move["move"]["name"]
+            d_move = api_get(session, cache, f"move/{move_name}")
+        
+            # Exemple: (pkm_id, atk_id)
+            lignes.append(f"({d['id']}, {d_move['id']})")
+
+    file.write("INSERT INTO link_atk_pkm (pkm_id, atk_id) VALUES\n")
+    file.write(",\n".join(lignes) + ";\n\n")
+
 # +-----------------------------------------------------------------------+ #
 # |                          Création de la DB                            | #
 # +-----------------------------------------------------------------------+ #
@@ -198,7 +348,13 @@ if __name__ == "__main__":
         with requests.Session() as session, open(INSERT_FILE, "w", encoding="utf-8") as f:
             get_types(f, session, cache)
             get_natures(f, session, cache)
+            get_ability(f, session, cache)
             get_pokemons(f, session, cache)
+            get_attack(f, session, cache)
+
+            get_pokemon_type(f, session, cache)
+            get_pokemon_ability(f, session, cache)
+            get_pokemon_attacks(f, session, cache)
  
         print(f"[\033[32mSUCCESS\033[0m]\033[1mᕙ( •̀ ᗜ •́ )ᕗ\033[0m Completed parsing ! Check {INSERT_FILE} !")
 
