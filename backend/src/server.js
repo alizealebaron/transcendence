@@ -1,6 +1,7 @@
 import Fastify from 'fastify'
 import fastifyWebSocket from "@fastify/websocket"
 import config from './config.js'
+// import prisma from "../lib/prisma.js"
 
 const server = Fastify({ logger: true })
 
@@ -34,11 +35,28 @@ function broadcast(message, sender = null) {
     });
 }
 
+// // Register every new message in the DB
+// async function register_msg(content, room, user, date) {
+//     try {
+//         const message = await prisma.messages.create({
+//                             data: {
+//                                 room_id: room,
+//                                 user_id: user,
+//                                 content: content,
+//                                 msg_date: date,
+//                             },
+//                         });
+//         console.log("Created user:", message);
+//     } catch (error) {
+//         console.error('Error inserting data in DB:', error);
+//     }
+// }
+
 server.register(async function (server) {
     server.get('/chat', {websocket: true}, (socket, req) => {
         const clientIP = req.socket.remoteAddress;
         console.log('Client connected from ${clientIP');
-        var username = "user"
+        socket.username = "user"
 
         // Add to connection pool
         connections.add(socket);
@@ -60,19 +78,15 @@ server.register(async function (server) {
                 }
 
                 else if (packet.type === 'CHAT_MESSAGE') {
-                    socket.send(`You: ${packet.data}`);
-                
+                    const d = new Date();
+                    let day = `${d.getHours() + d.getTimezoneOffset()}:${d.getMinutes()}`
+                    // register_msg(packet.date, 0, 0, d)
+                    
+                    socket.send(`${day} - You: ${packet.data}`);
+                    
                     // Send to other users
                     broadcast(`${socket.username || 'user'}: ${packet.data}`, socket);
                 }
-            } catch (error) {
-                console.error(`Error processing message:`, error);
-            }
-        });
-
-        socket.on('username', new_name => {
-            try {
-                username = new_name
             } catch (error) {
                 console.error(`Error processing message:`, error);
             }
@@ -88,7 +102,7 @@ server.register(async function (server) {
             console.log(`Client ${clientIP} disconnected - Code: ${code}`);
             console.log(`Remaining connections: ${connections.size} total users.`);
         
-            broadcast(`${clientIP} left. ${connections.size} total users.`);
+            broadcast(`${socket.username} left. ${connections.size} total users.`);
         })
     })
 })

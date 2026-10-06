@@ -203,3 +203,31 @@ CREATE TABLE link_atk_mod(
    FOREIGN KEY(atk_id) REFERENCES pokemon_attack(atk_id),
    FOREIGN KEY(pkm_mod_id) REFERENCES pokemon_modification(pkm_mod_id)
 );
+
+/* CHAT TABLES */
+
+CREATE TABLE chat_room(
+   room_id INT AUTO_INCREMENT,
+   room_status VARCHAR(10),
+   PRIMARY KEY(room_id)
+);
+
+CREATE TABLE room_participants(
+   room_participants_id INT,
+   room_id INT,
+   room_role VARCHAR(10),
+   PRIMARY KEY(room_participants_id, room_id),
+   FOREIGN KEY(room_participants_id) REFERENCES user_showdown(user_id),
+   FOREIGN KEY(room_id) REFERENCES chat_room(room_id)
+);
+
+CREATE TABLE messages(
+   msg_id INT AUTO_INCREMENT,
+   room_id INT,
+   user_id INT,
+   content VARCHAR(2000),
+   created_at DATE,
+   FOREIGN KEY(room_id) REFERENCES chat_room(room_id),
+   FOREIGN KEY(user_id) REFERENCES user_showdown(user_id),
+   PRIMARY KEY(msg_id)
+)
