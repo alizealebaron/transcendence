@@ -18,7 +18,7 @@ import fastifyWebSocket from "@fastify/websocket"
 
 // Création d'une instance de serveur Fastify avec le logger,
 // afin d'afficher en console les requêtes reçues et les erreurs.
-function buildServer() {
+async function buildServer() {
     const server = Fastify({logger: true})
 
     // Enregistrement des routes de l'API.
@@ -38,15 +38,27 @@ function buildServer() {
     // ================================================
     //           WebSocket for real time chat
     // ================================================
-    server.register(fastifyWebSocket)
+    await server.register(fastifyWebSocket)
 
-    // TEMPORAIRE: Stock des connexions acutelles
+    // TEMPORAIRE: Stock des connexions actuelles
     const connections = new Set();
 
-    server.register(async function (server) {
+    function broadcast(message, sender = null) {
+        connections.forEach(connection => {
+            if (connection !== sender && connection.readyState === connection.OPEN) {
+                try {
+                    connection.send(message);
+                } catch (error) {
+                    console.error('Broadcast error:', error);
+                }
+            }
+        });
+    }
+
+    await server.register(async function (server) {
         server.get('/chat', {websocket: true}, (socket, req) => {
             const clientIP = req.socket.remoteAddress;
-            console.log('Client connected from ${clientIP');
+            console.log(`Client connected from ${clientIP}`);
             socket.username = "user"
 
             // Add to connection pool
@@ -61,19 +73,19 @@ function buildServer() {
 
             // listener, les packet doivent etre envoyes sous JSON de cette forme:
             // { type: 'TYPE_NAME', data: content, data2: other_content, ...}
-            socket.on('message', message => {
+            socket.on('message', async (message) => {
                 try {
                     const packet = JSON.parse(message.toString());
 
                     if (packet.type === 'SET_USERNAME') {
                         socket.username = packet.data;
-                        fastify.log.info(`Le client a defini son pseudo: ${socket.username}`)
+                        console.log(`Le client a defini son pseudo: ${socket.username}`)
                     }
 
                     else if (packet.type === 'CHAT_MESSAGE') {
                         const d = new Date();
                         let day = `${d.getHours() + d.getTimezoneOffset()}:${d.getMinutes()}`
-                        register_msg(packet.date, 0, 0, d)
+                        // await register_msg(packet.data, 0, 0, d)
                         
                         socket.send(`${day} - You: ${packet.data}`);
                         
@@ -85,10 +97,12 @@ function buildServer() {
                 }
             });
 
+            // listener des erreurs du WebSocket
             socket.on('error', (error) => {
                 console.error(`WebSocket error for ${clientIP}:`, error);
             });
 
+            // A la fermeture de la page on previent que le user a deco
             socket.on('close', (code, reason) => {
                 server.log.info('Client deconnecte')
                 connections.delete(socket);

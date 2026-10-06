@@ -13,7 +13,7 @@
 import config from "./config.js"
 import buildServer from "./server.js"
 
-const server = buildServer()
+const server = await buildServer()
 const port = config.port
 
 // Tentative de lancement du serveur sur le port de config. Si une erreur
