@@ -6,21 +6,17 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/05 09:26:01 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/05 14:52:51 by rruiz           ###   ########.fr       */
+/* Updated: 2026/10/06 10:42:15 by shadox          ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
 import prisma from "../lib/prisma.js"
 import bcrypt from "bcryptjs"
 import { Language, Role } from "../../ORM/generated/prisma/index.js"
+import result from "../utils/return_result.js"
 
 // Retrieve the list of available languages ​​from Prisma.
 const languages = Object.values(Language)
-
-// Utility to standardize response formats (success or error).
-function result(ok, code, status) {
-    return {"ok": ok, "code": code, "status": status}
-}
 
 // Checks if a value is a non-empty string.
 function is_filled_string(value) {
@@ -87,9 +83,6 @@ async function registerUser(name, email, password, language, avatar) {
 
 // Checks password strength against several security rules.
 async function password_validation(password) {
-    if (!password) {
-        return result(false, 400, "Invalid password, it must not be empty.")
-    }
     var lowerCaseLetters = /[a-z]/g;
     if (!password.match(lowerCaseLetters)) {
         return result(false, 400, "Invalid password, must contain at least 1 lowercase letter.")
@@ -110,9 +103,6 @@ async function password_validation(password) {
 
 // Validates the email address format.
 async function email_validation(email) {
-    if (!email) {
-        return result(false, 400, "Invalid Email, it must not be empty.")
-    }
     if (email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/) == null) {
         return result(false, 400, "Invalid Email.")
     }
@@ -122,10 +112,12 @@ async function email_validation(email) {
 // Fastify route to handle the registration POST request.
 export default async function register(server) {
     server.post('/', async (request, reply) => {
+        // Extracts the name, email, password, language and avatar from the request body.
         const {name, email, password, language, avatar} = request.body ?? {}
 
         const created = await registerUser(name, email, password, language, avatar)
 
+        // Sends the HTTP response to the client.
         return reply.code(created.code).send({isError: !created.ok, code: created.code, status: created.status})
     })
 }

@@ -13,6 +13,7 @@
 import Fastify from 'fastify'
 import health from './routes/health.js'
 import register from './routes/register.js'
+import login from './routes/login.js'
 
 // Création d'une instance de serveur Fastify avec le logger,
 // afin d'afficher en console les requêtes reçues et les erreurs.
@@ -24,6 +25,8 @@ function buildServer() {
     server.register(health, {prefix: "/api/health"})
     // La route register est accessible via POST /api/register.
     server.register(register, {prefix: "/api/register"})
+    // La route login est accessible via POST /api/login.
+    server.register(login, {prefix: "/api/login"})
 
     return server
 }
