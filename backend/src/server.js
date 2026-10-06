@@ -13,6 +13,8 @@
 import Fastify from 'fastify'
 import health from './routes/health.js'
 import register from './routes/register.js'
+import register_msg from './routes/chat.js'
+import fastifyWebSocket from "@fastify/websocket"
 
 // Création d'une instance de serveur Fastify avec le logger,
 // afin d'afficher en console les requêtes reçues et les erreurs.
@@ -24,6 +26,80 @@ function buildServer() {
     server.register(health, {prefix: "/api/health"})
     // La route register est accessible via POST /api/register.
     server.register(register, {prefix: "/api/register"})
+
+    // Permet d'associer public/index.html a la racine /
+    server.register(import('@fastify/static'), {
+        root: new URL('public', import.meta.url).pathname
+    });
+    server.get('/', async (request, reply) => {
+        return reply.sendFile('index.html');
+    });
+
+    // ================================================
+    //           WebSocket for real time chat
+    // ================================================
+    server.register(fastifyWebSocket)
+
+    // TEMPORAIRE: Stock des connexions acutelles
+    const connections = new Set();
+
+    server.register(async function (server) {
+        server.get('/chat', {websocket: true}, (socket, req) => {
+            const clientIP = req.socket.remoteAddress;
+            console.log('Client connected from ${clientIP');
+            socket.username = "user"
+
+            // Add to connection pool
+            connections.add(socket);
+            console.log(`Total connections: ${connections.size}`);
+
+            // Welcome message with connection count
+            socket.send(`Welcome! ${connections.size} clients connected.`);
+
+            // Notify other clients
+            broadcast(`New user joined. ${connections.size} total users.`, socket);
+
+            // listener, les packet doivent etre envoyes sous JSON de cette forme:
+            // { type: 'TYPE_NAME', data: content, data2: other_content, ...}
+            socket.on('message', message => {
+                try {
+                    const packet = JSON.parse(message.toString());
+
+                    if (packet.type === 'SET_USERNAME') {
+                        socket.username = packet.data;
+                        fastify.log.info(`Le client a defini son pseudo: ${socket.username}`)
+                    }
+
+                    else if (packet.type === 'CHAT_MESSAGE') {
+                        const d = new Date();
+                        let day = `${d.getHours() + d.getTimezoneOffset()}:${d.getMinutes()}`
+                        register_msg(packet.date, 0, 0, d)
+                        
+                        socket.send(`${day} - You: ${packet.data}`);
+                        
+                        // Send to other users
+                        broadcast(`${socket.username || 'user'}: ${packet.data}`, socket);
+                    }
+                } catch (error) {
+                    console.error(`Error processing message:`, error);
+                }
+            });
+
+            socket.on('error', (error) => {
+                console.error(`WebSocket error for ${clientIP}:`, error);
+            });
+
+            socket.on('close', (code, reason) => {
+                server.log.info('Client deconnecte')
+                connections.delete(socket);
+                console.log(`Client ${clientIP} disconnected - Code: ${code}`);
+                console.log(`Remaining connections: ${connections.size} total users.`);
+            
+                broadcast(`${socket.username} left. ${connections.size} total users.`);
+            })
+        })
+    })
+    // ================================================
 
     return server
 }

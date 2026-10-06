@@ -1,6 +1,11 @@
 .env
 data/
 node_modules/
+<<<<<<< HEAD
 test*
 generated/
 .vscode/
+=======
+Test*
+test*
+>>>>>>> tcolson
