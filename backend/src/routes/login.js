@@ -41,6 +41,7 @@ async function loginUser(name, password) {
             user_name: name,
         },
         select: {
+            user_id: true,
             user_name: true,
             user_password: true,
         },
@@ -57,7 +58,44 @@ async function loginUser(name, password) {
         return result(false, 401, "Invalid Password.")
     }
 
-    return result(true, 200, "Connected as "+valid_user.user_name+". Welcome in showdown!")
+    // Generate a token that no other user already holds, then store it.
+    const token = await tokenGeneration()
+    if (token == null) {
+        return result(false, 500, "Could not generate a session token.")
+    }
+
+    try {
+        await prisma.user_showdown.update({
+            where: { user_id: valid_user.user_id },
+            data: { user_token: token },
+        })
+    } catch (e) {
+        return result(false, 500, e.message || "Token registration failed.")
+    }
+
+    const logged = result(true, 200, "Connected as "+valid_user.user_name+". Welcome in showdown!")
+    logged.token = token
+    return logged
+}
+
+// Generates a random token and checks that no user already uses it.
+// Returns null if no free token could be found.
+async function tokenGeneration() {
+    const maxLoop = 20
+    let token = randomUUID()
+    let count = 0
+    while (count < maxLoop) {
+        const used = await prisma.user_showdown.findFirst({
+            where: { user_token: token },
+            select: { user_id: true },
+        })
+        if (used == null) {
+            return token
+        }
+        token = randomUUID()
+        count++
+    }
+    return null
 }
 
 // Fastify route to handle login POST request.
@@ -68,7 +106,12 @@ export default async function login(server) {
 
         const logged = await loginUser(name, password)
 
+        const response = {isError: !logged.ok, code: logged.code, status: logged.status}
+        if (logged.ok == true && logged.token != null) {
+            response.token = logged.token
+        }
+
         // Sends the HTTP response to the client.
-        return reply.code(logged.code).send({isError: !logged.ok, code: logged.code, status: logged.status})
+        return reply.code(logged.code).send(response)
     })
 }

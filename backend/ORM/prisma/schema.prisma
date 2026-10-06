@@ -12,17 +12,17 @@ generator client {
 // +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 
 model pokemon {
-  pkm_id            Int         @id
-  pkm_num           Int         @db.SmallInt
-  pkm_name          String      @db.VarChar(40)
-  pkm_height        Int         @db.SmallInt
-  pkm_weight        Int         @db.SmallInt
-  pkm_pv            Int         @db.SmallInt
-  pkm_atk           Int         @db.SmallInt
-  pkm_def           Int         @db.SmallInt
-  pkm_spatk         Int         @db.SmallInt
-  pkm_spdef         Int         @db.SmallInt
-  pkm_spd           Int         @db.SmallInt
+  pkm_id        Int                     @id
+  pkm_num       Int                     @db.SmallInt
+  pkm_name      String                  @db.VarChar(40)
+  pkm_height    Int                     @db.SmallInt
+  pkm_weight    Int                     @db.SmallInt
+  pkm_pv        Int                     @db.SmallInt
+  pkm_atk       Int                     @db.SmallInt
+  pkm_def       Int                     @db.SmallInt
+  pkm_spatk     Int                     @db.SmallInt
+  pkm_spdef     Int                     @db.SmallInt
+  pkm_spd       Int                     @db.SmallInt
   types         link_pkm_type[]
   abilities     link_pkm_abi[]
   attacks       link_atk_pkm[]
@@ -30,32 +30,32 @@ model pokemon {
 }
 
 model pokemon_ability {      
-  abi_id          Int         @id @default(autoincrement())
-  abi_name        String      @db.VarChar(20)
-  abi_description String      @db.VarChar(100)
-  pokemons    link_pkm_abi[]
+  abi_id          Int             @id @default(autoincrement())
+  abi_name        String          @db.VarChar(20)
+  abi_description String          @db.VarChar(300)
+  pokemons        link_pkm_abi[]
 }
 
 model pokemon_type {
-  type_id        Int          @id @default(autoincrement())
-  type_name      String       @db.VarChar(20)
+  type_id   Int               @id @default(autoincrement())
+  type_name String            @db.VarChar(20)
   pokemons  link_pkm_type[]
   attacks   pokemon_attack[]
 }
 
 model pokemon_attack {
-  atk_id            Int         @id @default(autoincrement())
-  atk_name          String      @db.VarChar(50)
-  atk_category      String      @db.VarChar(20)
-  atk_pp            Int         @db.TinyInt
-  atk_precision     Int         @db.TinyInt
-  atk_description   String      @db.VarChar(100)
-  atk_effect        String      @db.VarChar(50)
-  atk_effect_prob   Int         @db.TinyInt
-  type_id       Int
-  type          pokemon_type    @relation(fields: [type_id], references: [type_id])
-  pokemons      link_atk_pkm[]
-  modifications link_atk_mod[]
+  atk_id          Int             @id @default(autoincrement())
+  atk_name        String          @db.VarChar(50)
+  atk_category    String          @db.VarChar(20)
+  atk_pp          Int             @db.TinyInt
+  atk_precision   Int             @db.TinyInt
+  atk_description String          @db.VarChar(100)
+  atk_effect      String          @db.VarChar(50)
+  atk_effect_prob Int             @db.TinyInt
+  type_id         Int
+  type            pokemon_type    @relation(fields: [type_id], references: [type_id])
+  pokemons        link_atk_pkm[]
+  modifications   link_atk_mod[]
 }
 
 model pokemon_modification {
@@ -79,17 +79,17 @@ model pokemon_modification {
 }
 
 model pokemon_object {
-  obj_id          Int                   @id @default(autoincrement())
-  obj_name        String                @db.VarChar(50)
-  obj_description String                @db.VarChar(50)
-  modifications pokemon_modification[]
+  obj_id          Int                     @id @default(autoincrement())
+  obj_name        String                  @db.VarChar(50)
+  obj_description String                  @db.VarChar(50)
+  modifications   pokemon_modification[]
 }
 
 model pokemon_nature {
-  nat_id    Int                         @id @default(autoincrement())
-  nat_name  String                      @db.VarChar(50)
-  nat_up    String                      @db.VarChar(50)
-  nat_down  String                      @db.VarChar(50)
+  nat_id        Int                         @id @default(autoincrement())
+  nat_name      String                      @db.VarChar(50)
+  nat_up        String                      @db.VarChar(50)
+  nat_down      String                      @db.VarChar(50)
   modifications pokemon_modification[]
 }
 
@@ -108,10 +108,11 @@ model user_showdown {
   user_password   String              @db.VarChar(255)
   user_role       Role                @default(USER)
   user_win        Int                 @db.SmallInt
-  user_loose       Int                 @db.SmallInt
+  user_loose      Int                 @db.SmallInt
   user_elo        Int                 @db.SmallInt
   user_language   Language            @default(ENGLISH)
   user_avatar     String              @db.VarChar(50)
+  user_token      String?             @unique @db.VarChar(100)
   teams           team[]
   friends_added   link_user_friends[] @relation("UserFriendSource")
   friends_target  link_user_friends[] @relation("UserFriendTarget")
