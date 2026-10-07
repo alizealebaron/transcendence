@@ -13,6 +13,7 @@
 import prisma from "../lib/prisma.js"
 import bcrypt from "bcryptjs"
 import result from "../utils/return_result.js"
+import {randomUUID} from "node:crypto"
 
 // Checks if a value is a non-empty string.
 function is_filled_string(value) {
