@@ -6,11 +6,11 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/06 08:11:57 by shadox          #+#    #+#              */
-/* Updated: 2026/10/06 10:27:46 by shadox          ###   ########.fr       */
+/* Updated: 2026/10/07 07:53:55 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
-// Utility to standardize response formats (success or error).
+// Utilitaire pour uniformiser les formats de réponse.
 function result(ok, code, status) {
     return {"ok": ok, "code": code, "status": status}
 }

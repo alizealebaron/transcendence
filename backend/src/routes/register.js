@@ -15,10 +15,10 @@ import bcrypt from "bcryptjs"
 import { Language, Role } from "../../ORM/generated/prisma/index.js"
 import result from "../utils/return_result.js"
 
-// Retrieve the list of available languages ​​from Prisma.
+// Récupère la liste des langues disponibles depuis Prisma.
 const languages = Object.values(Language)
 
-// Checks if a value is a non-empty string.
+// Vérifie qu'une valeur est une chaîne non vide.
 function is_filled_string(value) {
     if (typeof value === "string" && value.length > 0) {
         return true
@@ -26,7 +26,7 @@ function is_filled_string(value) {
     return false
 }
 
-// Ensures that all mandatory fields are present.
+// Vérifie que tous les champs obligatoires sont présents.
 function check_fields(name, email, password, avatar) {
     if (!is_filled_string(name))      return result(false, 400, "Invalid field: name is required.")
     if (!is_filled_string(email))     return result(false, 400, "Invalid field: email is required.")
@@ -50,13 +50,13 @@ async function registerUser(name, email, password, language, avatar) {
     if (passwordCheck.ok == false) {
         return result(false, passwordCheck.code, passwordCheck.status)
     }
-    // Password hashing.
+    // Hachage du mot de passe.
     password = await bcrypt.hash(password, 10)
 
     const userLanguage = languages.includes(language) ? language : Language.ENGLISH
 
     try {
-        // Create the user in the database using Prisma.
+        // Création de l'utilisateur en base via Prisma.
         const user_showdown = await prisma.user_showdown.create({
             data: {
                 user_name: name,
@@ -81,7 +81,7 @@ async function registerUser(name, email, password, language, avatar) {
     }
 }
 
-// Checks password strength against several security rules.
+// Vérifie la robustesse du mot de passe selon plusieurs règles de sécurité.
 async function password_validation(password) {
     var lowerCaseLetters = /[a-z]/g;
     if (!password.match(lowerCaseLetters)) {
@@ -101,7 +101,7 @@ async function password_validation(password) {
     return result(true, 200, "Valid Password.")
 }
 
-// Validates the email address format.
+// Valide le format de l'adresse e-mail.
 async function email_validation(email) {
     if (email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/) == null) {
         return result(false, 400, "Invalid Email.")
@@ -109,15 +109,15 @@ async function email_validation(email) {
     return result(true, 200, "Valid Email.")
 }
 
-// Fastify route to handle the registration POST request.
+// Route Fastify pour gérer la requête POST d'inscription.
 export default async function register(server) {
     server.post('/', async (request, reply) => {
-        // Extracts the name, email, password, language and avatar from the request body.
+        // Extrait le nom, l'e-mail, le mot de passe, la langue et l'avatar du corps de la requête.
         const {name, email, password, language, avatar} = request.body ?? {}
 
         const created = await registerUser(name, email, password, language, avatar)
 
-        // Sends the HTTP response to the client.
+        // Envoie la réponse HTTP au client.
         return reply.code(created.code).send({isError: !created.ok, code: created.code, status: created.status})
     })
 }

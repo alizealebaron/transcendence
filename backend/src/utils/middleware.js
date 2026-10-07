@@ -13,9 +13,9 @@
 import prisma from "../lib/prisma.js" 
 
 async function middleware(request, reply) {
-    // Retrieving the "Authorization" header from the request.
+    // Récupération du header "Authorization" de la requête.
     const header = request.headers.authorization
-    // Error if the header is not a string or empty.
+    // Erreur si le header n'est pas une chaîne de caractères ou est vide.
     if (typeof header != "string") {
         const response = {isError: true, code: 401, status: "Missing Authorization header."}
         return reply.code(response.code).send(response)
@@ -24,7 +24,7 @@ async function middleware(request, reply) {
     const headerParts = header.split(" ")
     const value = headerParts[0]
     const token = headerParts[1]
-    // Verification of the expected format: exactly two elements are required—the prefix "Bearer" and a non-empty token.
+    // Vérification du format attendu : exactement deux éléments sont requis, le préfixe "Bearer" et un token non vide.
     if (headerParts.length !== 2 || value !== "Bearer" || token.length == 0) {
         const response = {isError: true, code: 401, status: "Invalid Authorization header, expected: Bearer <token>."}
         return reply.code(response.code).send(response)
@@ -32,8 +32,8 @@ async function middleware(request, reply) {
 
     let user = null
     try {
-        // Retrieve the user associated with this token using Prisma.
-        // The 'select' attribute allows retrieving only the strictly necessary fields.
+        // Récupère l'utilisateur associé à ce token via Prisma.
+        // L'attribut 'select' permet de ne récupérer que les champs strictement nécessaires.
         user = await prisma.user_showdown.findFirst({
             where: {user_token: token},
             select: {user_id: true, user_name: true}
@@ -43,7 +43,7 @@ async function middleware(request, reply) {
         return reply.code(response.code).send(response)
     }
 
-    // If the request succeeded but no user matches this token, access is denied.
+    // Si la requête a réussi mais qu'aucun utilisateur ne correspond à ce token, l'accès est refusé.
     if (user == null) {
         const response = {isError: true, code: 401, status: "Invalid token."}
         return reply.code(response.code).send(response)

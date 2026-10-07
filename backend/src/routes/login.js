@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/06 08:01:25 by shadox          #+#    #+#              */
-/* Updated: 2026/10/06 10:38:40 by shadox          ###   ########.fr       */
+/* Updated: 2026/10/07 07:53:12 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -15,7 +15,7 @@ import bcrypt from "bcryptjs"
 import result from "../utils/return_result.js"
 import {randomUUID} from "node:crypto"
 
-// Checks if a value is a non-empty string.
+// Vérifie qu'une valeur est une chaîne non vide.
 function is_filled_string(value) {
     if (typeof value === "string" && value.length > 0) {
         return true
@@ -23,7 +23,7 @@ function is_filled_string(value) {
     return false
 }
 
-// Ensures that all mandatory fields are present.
+// Vérifie que tous les champs obligatoires sont présents.
 function check_fields(name, password) {
     if (!is_filled_string(name))     return result(false, 400, "Invalid field: name is required.")
     if (!is_filled_string(password)) return result(false, 400, "Invalid field: password is required.")
@@ -36,7 +36,7 @@ async function loginUser(name, password) {
         return invalid
     }
 
-    // Search for the user in the database using Prisma.
+    // Recherche de l'utilisateur en base via Prisma.
     const valid_user = await prisma.user_showdown.findFirst({
         where: {
             user_name: name,
@@ -48,18 +48,18 @@ async function loginUser(name, password) {
         },
     });
 
-    // If the user is not found, return an error.
+    // Si l'utilisateur est introuvable, renvoie une erreur.
     if (valid_user == null) {
         return result(false, 401, "Invalid Username.")
     }
 
-    // // Compare the password with the stored hash using bcrypt.
+    // Compare le mot de passe avec le hash stocké via bcrypt.
     const valid_pswd = valid_user.user_password;
     if (await bcrypt.compare(password, valid_pswd) == false) {
         return result(false, 401, "Invalid Password.")
     }
 
-    // Generate a token that no other user already holds, then store it.
+    // Génère un token que aucun autre utilisateur ne détient déjà, puis le stocke.
     const token = await tokenGeneration()
     if (token == null) {
         return result(false, 500, "Could not generate a session token.")
@@ -79,8 +79,8 @@ async function loginUser(name, password) {
     return logged
 }
 
-// Generates a random token and checks that no user already uses it.
-// Returns null if no free token could be found.
+// Génère un token aléatoire et vérifie qu'aucun utilisateur l'utilise déjà.
+// Retourne null si aucun token libre n'a pu être trouvé.
 async function tokenGeneration() {
     const maxLoop = 20
     let token = randomUUID()
@@ -99,10 +99,9 @@ async function tokenGeneration() {
     return null
 }
 
-// Fastify route to handle login POST request.
 export default async function login(server) {
     server.post('/', async (request, reply) => {
-        // Extracts the name and password from the request body.
+        // Extrait le nom et le mot de passe du corps de la requête.
         const {name, password} = request.body ?? {}
 
         const logged = await loginUser(name, password)
@@ -112,7 +111,7 @@ export default async function login(server) {
             response.token = logged.token
         }
 
-        // Sends the HTTP response to the client.
+        // Envoie la réponse HTTP au client.
         return reply.code(logged.code).send(response)
     })
 }

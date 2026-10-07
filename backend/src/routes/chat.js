@@ -1,6 +1,6 @@
 import prisma from "../lib/prisma.js"
 
-// Register every new message in the DB
+// Enregistre chaque nouveau message.
 async function register_msg(content, room, user, date) {
     try {
         const message = await prisma.messages.create({

@@ -31,11 +31,16 @@ function buildServer() {
     // La route login est accessible via POST /api/login.
     server.register(login, {prefix: "/api/login"})
 
+    // Ajoute un champ 'user' à chaque requête, initialisé à null.
     server.decorateRequest('user', null)
     server.register(protectedRoutes)
 
+    // Routes protégées : chaque requête passe d'abord par le middleware
+    // d'authentification, qui remplit request.user si le token est valide.
     async function protectedRoutes(server) {
+        // Vérifie le token avant chaque requête de ce groupe de routes.
         server.addHook('onRequest', middleware)
+        // La route logout est accessible via POST /api/logout.
         server.register(logout, {prefix: "/api/logout"})
     }
 
