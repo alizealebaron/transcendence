@@ -213,12 +213,12 @@ CREATE TABLE chat_room(
 );
 
 CREATE TABLE room_participants(
-   room_participants_id INT,
    room_id INT,
+   user_id INT,
    room_role VARCHAR(10),
-   PRIMARY KEY(room_participants_id, room_id),
-   FOREIGN KEY(room_participants_id) REFERENCES user_showdown(user_id),
-   FOREIGN KEY(room_id) REFERENCES chat_room(room_id)
+   PRIMARY KEY(room_id, user_id),
+   FOREIGN KEY(room_id) REFERENCES chat_room(room_id),
+   FOREIGN KEY(user_id) REFERENCES user_showdown(user_id)
 );
 
 CREATE TABLE messages(
@@ -226,7 +226,7 @@ CREATE TABLE messages(
    room_id INT,
    user_id INT,
    content VARCHAR(2000),
-   created_at DATE,
+   created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
    FOREIGN KEY(room_id) REFERENCES chat_room(room_id),
    FOREIGN KEY(user_id) REFERENCES user_showdown(user_id),
    PRIMARY KEY(msg_id)

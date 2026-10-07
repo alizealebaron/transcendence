@@ -126,6 +126,27 @@ model battle {
   users     link_user_bat[]
 }
 
+model chat_room {
+  room_id       Int      @id @default(autoincrement())
+  room_status   String   @db.VarChar(10)
+}
+
+model room_participants {
+  room_id              Int      
+  user_id              Int      
+  room_role            String   @db.VarChar(10)
+  
+  @@id([room_id, user_id])
+}
+
+model messages {
+  msg_id        Int       @id @default(autoincrement())
+  room_id       Int       
+  user_id       Int       
+  content       String    @db.VarChar(2000)
+  created_at    DateTime  @default(now()) @db.DateTime(0)
+}
+
 // +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 // |                                  Links                                  |
 // +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
