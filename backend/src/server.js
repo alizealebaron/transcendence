@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/05 09:25:44 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/05 09:25:49 by rruiz           ###   ########.fr       */
+/* Updated: 2026/10/07 07:36:04 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -16,6 +16,7 @@ import register from './routes/register.js'
 import login from './routes/login.js'
 import middleware from './utils/middleware.js'
 import test from './routes/test.js'
+import logout from './routes/logout.js'
 
 // Création d'une instance de serveur Fastify avec le logger,
 // afin d'afficher en console les requêtes reçues et les erreurs.
@@ -35,7 +36,7 @@ function buildServer() {
 
     async function protectedRoutes(server) {
         server.addHook('onRequest', middleware)
-        server.register(test, {prefix: "/api/test"})
+        server.register(logout, {prefix: "/api/logout"})
     }
 
     return server

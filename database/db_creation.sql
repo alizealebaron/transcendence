@@ -76,7 +76,7 @@ CREATE TABLE pokemon_ability(
 CREATE TABLE user_showdown(
    user_id INT AUTO_INCREMENT,
    user_name VARCHAR(30) ,
-   user_email VARCHAR(50) ,
+   user_email VARCHAR(100) ,
    user_password VARCHAR(255) ,
    user_role VARCHAR(10) ,
    user_win SMALLINT,
@@ -87,7 +87,8 @@ CREATE TABLE user_showdown(
    user_token VARCHAR(100) ,
    PRIMARY KEY(user_id),
    UNIQUE(user_name),
-   UNIQUE(user_email)
+   UNIQUE(user_email),
+   UNIQUE(user_token)
 );
 
 CREATE TABLE pokemon_attack(
