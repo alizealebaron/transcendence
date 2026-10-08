@@ -17,10 +17,12 @@ import login from './routes/login.js'
 import middleware from './utils/middleware.js'
 import test from './routes/test.js'
 import logout from './routes/logout.js'
+import fastifyWebSocket from "@fastify/websocket"
+import websocket from "./routes/websocket.js" 
 
 // Création d'une instance de serveur Fastify avec le logger,
 // afin d'afficher en console les requêtes reçues et les erreurs.
-function buildServer() {
+async function buildServer() {
     const server = Fastify({logger: true})
 
     // Enregistrement des routes de l'API.
@@ -43,6 +45,12 @@ function buildServer() {
         // La route logout est accessible via POST /api/logout.
         server.register(logout, {prefix: "/api/logout"})
     }
+
+    // ================================================
+    //           WebSocket for real time chat
+    // ================================================
+    await server.register(fastifyWebSocket)
+    await server.register(websocket)
 
     return server
 }

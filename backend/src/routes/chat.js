@@ -1,6 +1,6 @@
 import prisma from "../lib/prisma.js"
 
-// Enregistre chaque nouveau message.
+// Register every new chat message in the DB
 async function register_msg(content, room, user, date) {
     try {
         const message = await prisma.messages.create({
@@ -8,7 +8,7 @@ async function register_msg(content, room, user, date) {
                                 room_id: room,
                                 user_id: user,
                                 content: content,
-                                msg_date: date,
+                                created_at: date,
                             },
                         });
         console.log("Created user:", message);
