@@ -23,7 +23,6 @@ import './translations';
 
 import './index.css';
 import HomeView from './views/HomeView';
-import TestView from './views/TestView';
 import ErrorView from './views/ErrorView';
 import PrivacyView from './views/PrivacyPolice';
 
