@@ -43,10 +43,6 @@ const router = createBrowserRouter([
     element: <PrivacyView />,
   },
   {
-    path: "/test",
-    element: <TestView />,
-  },
-  {
     path: "*", // Route pour gérer les pages 404 (introuvables)
     element: <ErrorView />,
   },
