@@ -14,17 +14,17 @@ import config from "../config.js"
 import { PrismaMariaDb } from "@prisma/adapter-mariadb"
 import { PrismaClient } from "../../ORM/generated/prisma/index.js"
 
-// Creates and returns an instance of prisma client connected to MariaDB.
+// Crée et retourne une instance du client Prisma connectée à MariaDB.
 export function createPrismaClient() {
     const adapter = new PrismaMariaDb(config.db)
 
     return new PrismaClient({adapter})
 }
 
-// Main prisma instance.
+// Instance principale de prisma.
 const prisma = createPrismaClient()
 
-// Cleanly closes the database connection.
+// Ferme proprement la connexion à la base de données.
 export async function disconnectPrisma() {
     await prisma.$disconnect()
 }

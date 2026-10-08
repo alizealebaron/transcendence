@@ -87,9 +87,11 @@ CREATE TABLE user_showdown(
    user_elo SMALLINT,
    user_language VARCHAR(25) ,
    user_avatar VARCHAR(50) ,
+   user_token VARCHAR(100) ,
    PRIMARY KEY(user_id),
    UNIQUE(user_name),
-   UNIQUE(user_email)
+   UNIQUE(user_email),
+   UNIQUE(user_token)
 );
 
 CREATE TABLE pokemon_attack(

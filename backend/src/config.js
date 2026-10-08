@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/03 16:07:04 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/05 11:23:19 by rruiz           ###   ########.fr       */
+/* Updated: 2026/10/07 07:54:06 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -15,7 +15,7 @@
 const mandatoryKeys = ["DATABASE_URL", "db_user", "db_password", "db_name"]
 const missingKeys = []
 
-// Check des clés obligatoires du .env.
+// Vérification des clés obligatoires du .env.
 for (const key of mandatoryKeys) {
     if (!process.env[key] || process.env[key] == ''){
         missingKeys.push(key)

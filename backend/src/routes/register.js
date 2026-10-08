@@ -6,23 +6,19 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/05 09:26:01 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/05 14:52:51 by rruiz           ###   ########.fr       */
+/* Updated: 2026/10/06 10:42:15 by shadox          ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
 import prisma from "../lib/prisma.js"
 import bcrypt from "bcryptjs"
 import { Language, Role } from "../../ORM/generated/prisma/index.js"
+import result from "../utils/return_result.js"
 
-// Retrieve the list of available languages ​​from Prisma.
+// Récupère la liste des langues disponibles depuis Prisma.
 const languages = Object.values(Language)
 
-// Utility to standardize response formats (success or error).
-function result(ok, code, status) {
-    return {"ok": ok, "code": code, "status": status}
-}
-
-// Checks if a value is a non-empty string.
+// Vérifie qu'une valeur est une chaîne non vide.
 function is_filled_string(value) {
     if (typeof value === "string" && value.length > 0) {
         return true
@@ -30,7 +26,7 @@ function is_filled_string(value) {
     return false
 }
 
-// Ensures that all mandatory fields are present.
+// Vérifie que tous les champs obligatoires sont présents.
 function check_fields(name, email, password, avatar) {
     if (!is_filled_string(name))      return result(false, 400, "Invalid field: name is required.")
     if (!is_filled_string(email))     return result(false, 400, "Invalid field: email is required.")
@@ -54,13 +50,13 @@ async function registerUser(name, email, password, language, avatar) {
     if (passwordCheck.ok == false) {
         return result(false, passwordCheck.code, passwordCheck.status)
     }
-    // Password hashing.
+    // Hachage du mot de passe.
     password = await bcrypt.hash(password, 10)
 
     const userLanguage = languages.includes(language) ? language : Language.ENGLISH
 
     try {
-        // Create the user in the database using Prisma.
+        // Création de l'utilisateur en base via Prisma.
         const user_showdown = await prisma.user_showdown.create({
             data: {
                 user_name: name,
@@ -85,11 +81,8 @@ async function registerUser(name, email, password, language, avatar) {
     }
 }
 
-// Checks password strength against several security rules.
+// Vérifie la robustesse du mot de passe selon plusieurs règles de sécurité.
 async function password_validation(password) {
-    if (!password) {
-        return result(false, 400, "Invalid password, it must not be empty.")
-    }
     var lowerCaseLetters = /[a-z]/g;
     if (!password.match(lowerCaseLetters)) {
         return result(false, 400, "Invalid password, must contain at least 1 lowercase letter.")
@@ -108,24 +101,23 @@ async function password_validation(password) {
     return result(true, 200, "Valid Password.")
 }
 
-// Validates the email address format.
+// Valide le format de l'adresse e-mail.
 async function email_validation(email) {
-    if (!email) {
-        return result(false, 400, "Invalid Email, it must not be empty.")
-    }
     if (email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/) == null) {
         return result(false, 400, "Invalid Email.")
     }
     return result(true, 200, "Valid Email.")
 }
 
-// Fastify route to handle the registration POST request.
+// Route Fastify pour gérer la requête POST d'inscription.
 export default async function register(server) {
     server.post('/', async (request, reply) => {
+        // Extrait le nom, l'e-mail, le mot de passe, la langue et l'avatar du corps de la requête.
         const {name, email, password, language, avatar} = request.body ?? {}
 
         const created = await registerUser(name, email, password, language, avatar)
 
+        // Envoie la réponse HTTP au client.
         return reply.code(created.code).send({isError: !created.ok, code: created.code, status: created.status})
     })
 }
