@@ -4,3 +4,5 @@ node_modules/
 test*
 generated/
 .vscode/
+database/cache
+roster.txt

@@ -255,7 +255,7 @@ export default function PrivacyView() {
         <li>By email: contact@ft_showdown.42.com</li>
         </ul>
         </article>
-      </main>
+      </main> 
       <Footer />
     </>
   );
