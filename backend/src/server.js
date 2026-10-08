@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/05 09:25:44 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/08 17:13:44 by rruiz           ###   ########.fr       */
+/* Updated: 2026/10/08 22:00:05 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -16,7 +16,6 @@ import register from './routes/register.js'
 import login from './routes/login.js'
 import get_profile from './routes/profile.js'
 import middleware from './utils/middleware.js'
-import test from './routes/test.js'
 import logout from './routes/logout.js'
 import fastifyWebSocket from "@fastify/websocket"
 import websocket from "./routes/websocket.js"
