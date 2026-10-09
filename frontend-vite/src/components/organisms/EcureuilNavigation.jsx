@@ -21,6 +21,11 @@ import Navigation from '../molecules/Navigation';
 /* |                             Organisme                               | */
 /* +---------------------------------------------------------------------+ */
 
+// Alebaron notes.
+// En fait y'a d'autres fonctions qui permettent de le faire en vite donc c'est ok.
+// https://vite.dev/guide/features
+// Maintenant ça marche :D
+
 // Ancourti notes.
 // Okay, so basically this shows a random background.
 
@@ -48,9 +53,13 @@ import Navigation from '../molecules/Navigation';
 //     "../../assets/background/shorum.jpg"
 // ];
 
+const images = import.meta.glob(
+  "../../assets/background/*.{png,jpg,jpeg,webp}",
+  { eager: true, query: "?url", import: "default" }
+);
 
-
-import imgUrl from "../../assets/background/gardevoir.jpg";
+const imageList = Object.values(images);
+const imgUrl = imageList[Math.floor(Math.random() * imageList.length)];
 
 const wallpapers = [
     imgUrl

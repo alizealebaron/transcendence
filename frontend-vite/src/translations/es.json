@@ -24,5 +24,68 @@
     "credit": "Créditos",
     "policy": "Política de privacidad",
     "terms": "Términos del servicio"
+  },
+  "privacy": {
+    "title": "Política de privacidad",
+    "updated": "Última actualización: 9 de octubre de 2026",
+    "intro": "Este aviso explica qué información trata Ft_showdown cuando utiliza el servicio, con qué finalidad y cómo presentar una solicitud relacionada con la privacidad. Refleja las funciones y el código que actualmente forman parte del proyecto.",
+    "sections": [
+      {
+        "title": "Información tratada",
+        "paragraphs": [
+          "Al crear una cuenta, el servicio trata un nombre de usuario, una dirección de correo electrónico, una contraseña (almacenada como hash bcrypt), el idioma elegido y el identificador del avatar. La base de datos de la cuenta también contiene un token de sesión cuando se inicia sesión.",
+          "Las funciones de juego pueden asociar una cuenta con equipos, su configuración, resultados de partidas y estadísticas. También se pueden almacenar mensajes del chat, su autor, la sala y la fecha y hora. Los registros del servidor y de conexión pueden incluir datos técnicos de las solicitudes y una dirección IP."
+        ]
+      },
+      {
+        "title": "Uso de la información",
+        "paragraphs": [
+          "La información de la cuenta se utiliza para crear y autenticar cuentas, gestionar sesiones, ofrecer funciones de juego y permitir la comunicación entre usuarios. Los registros técnicos se utilizan para operar, proteger y resolver problemas del servicio.",
+          "El proyecto no configura actualmente herramientas de analítica ni de marketing, y no solicita números de teléfono ni envía SMS."
+        ]
+      },
+      {
+        "title": "Almacenamiento y conservación",
+        "paragraphs": [
+          "Los datos de cuenta, juego y chat se almacenan en la base de datos del servicio. Las contraseñas se convierten en hashes antes de almacenarse; esto no significa que el resto de la información almacenada esté cifrada.",
+          "El proyecto no establece un plazo automático de conservación ni ofrece una función de eliminación de cuentas de autoservicio. Los datos solo deberían conservarse durante el tiempo necesario para los fines anteriores y para cumplir las obligaciones aplicables. Puede ponerse en contacto con nosotros para solicitar acceso, rectificación o eliminación; pueden aplicarse verificaciones de identidad y obligaciones legales de conservación."
+        ]
+      },
+      {
+        "title": "Almacenamiento del navegador y cookies",
+        "paragraphs": [
+          "La función de idioma puede guardar el idioma seleccionado en el almacenamiento local del navegador. El código frontend revisado para este aviso no configura cookies publicitarias ni de analítica. Su navegador y la infraestructura de alojamiento pueden tratar datos técnicos necesarios para prestar el servicio."
+        ]
+      },
+      {
+        "title": "Comunicación y transferencias",
+        "paragraphs": [
+          "La información está disponible para los componentes del servicio y los proveedores de infraestructura necesarios para operar la aplicación. El código del proyecto revisado no describe la venta de información personal ni su comunicación para el marketing de terceros.",
+          "La infraestructura puede estar ubicada en otro país. Las garantías aplicables dependen de los proveedores de alojamiento y despliegue que se utilicen realmente."
+        ]
+      },
+      {
+        "title": "Sus opciones y derechos",
+        "paragraphs": [
+          "Según la legislación aplicable, puede tener derecho a acceder, rectificar, suprimir, limitar u oponerse al tratamiento de su información personal, obtener una copia y presentar una reclamación ante una autoridad de protección de datos. Póngase en contacto con nosotros para presentar una solicitud."
+        ]
+      },
+      {
+        "title": "Menores",
+        "paragraphs": [
+          "El servicio no está diseñado para recopilar información de menores. Si cree que un menor nos ha proporcionado información personal, póngase en contacto con nosotros para que podamos revisar la solicitud."
+        ]
+      },
+      {
+        "title": "Cambios y contacto",
+        "paragraphs": [
+          "Podemos actualizar este aviso cuando cambien el servicio o sus prácticas de datos. La fecha indicada arriba corresponde a la última actualización declarada."
+        ],
+        "bullets": [
+          "Solicitudes de privacidad: contact@ft_showdown.42.com"
+        ]
+      }
+    ],
+    "contact": "Para cualquier pregunta o solicitud sobre privacidad, póngase en contacto con nosotros en la dirección indicada."
   }
 }

@@ -19,9 +19,9 @@ import ReactDOM from "react-dom/client";
 import reportWebVitals from './reportWebVitals';
 import { createBrowserRouter, RouterProvider } from "react-router";
 
+import './index.css';
 import './translations';
 
-import './index.css';
 import HomeView from './views/HomeView';
 import ErrorView from './views/ErrorView';
 import PrivacyView from './views/PrivacyPolice';

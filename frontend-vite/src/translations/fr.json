@@ -24,5 +24,68 @@
     "credit": "Crédits",
     "policy": "Politique de confidentialité",
     "terms": "CGU"
+  },
+  "privacy": {
+    "title": "Politique de confidentialité",
+    "updated": "Dernière mise à jour : 9 octobre 2026",
+    "intro": "Cette notice explique quelles informations Ft_showdown traite lorsque vous utilisez le service, pourquoi elles sont utilisées et comment exercer une demande relative à vos données. Elle reflète les fonctionnalités et le code actuellement présents dans le projet.",
+    "sections": [
+      {
+        "title": "Informations traitées",
+        "paragraphs": [
+          "Lors de la création d'un compte, le service traite un nom d'utilisateur, une adresse e-mail, un mot de passe (stocké sous forme de hachage bcrypt), la langue choisie et l'identifiant de l'avatar. La base de données du compte contient également un jeton de session lors de la connexion.",
+          "Les fonctionnalités de jeu peuvent associer un compte à des équipes, à leur configuration, aux résultats des matchs et à des statistiques. Les messages de chat, leur auteur, leur salon et leur horodatage peuvent également être enregistrés. Les journaux du serveur et des connexions peuvent contenir des informations techniques sur les requêtes ainsi qu'une adresse IP."
+        ]
+      },
+      {
+        "title": "Utilisation des informations",
+        "paragraphs": [
+          "Les informations du compte servent à créer et authentifier les comptes, gérer les sessions, fournir les fonctionnalités de jeu et permettre la communication entre utilisateurs. Les journaux techniques servent au fonctionnement, à la sécurité et au diagnostic du service.",
+          "Le projet ne configure actuellement aucun outil d'analyse d'audience ou de marketing et ne demande pas de numéro de téléphone ni n'envoie de SMS."
+        ]
+      },
+      {
+        "title": "Stockage et conservation",
+        "paragraphs": [
+          "Les données de compte, de jeu et de chat sont stockées dans la base de données du service. Les mots de passe sont hachés avant stockage; cela ne signifie pas que toutes les autres informations stockées sont chiffrées.",
+          "Le projet ne définit pas de durée automatique de conservation ni de fonction de suppression de compte en libre-service. Les données ne devraient être conservées que pendant la durée nécessaire aux finalités ci-dessus et au respect des obligations applicables. Vous pouvez nous contacter pour demander l'accès, la rectification ou l'effacement de vos données; une vérification d'identité et des obligations légales de conservation peuvent s'appliquer."
+        ]
+      },
+      {
+        "title": "Stockage du navigateur et cookies",
+        "paragraphs": [
+          "La fonctionnalité de langue peut enregistrer la langue choisie dans le stockage local de votre navigateur. Le code frontend examiné pour cette notice ne configure pas de cookies publicitaires ou d'analyse d'audience. Votre navigateur et l'infrastructure d'hébergement peuvent traiter des données techniques nécessaires à la fourniture du service."
+        ]
+      },
+      {
+        "title": "Partage et transferts",
+        "paragraphs": [
+          "Les informations sont accessibles aux composants du service et aux prestataires d'infrastructure nécessaires au fonctionnement de l'application. Le code du projet examiné ne décrit ni vente de données personnelles ni partage à des fins de marketing par des tiers.",
+          "L'infrastructure peut se trouver dans un autre pays. Les garanties applicables dépendent des prestataires d'hébergement et de déploiement effectivement utilisés."
+        ]
+      },
+      {
+        "title": "Vos choix et vos droits",
+        "paragraphs": [
+          "Selon la législation qui vous est applicable, vous pouvez disposer de droits d'accès, de rectification, d'effacement, de limitation, d'opposition ou de portabilité de vos informations personnelles, ainsi que du droit d'introduire une réclamation auprès d'une autorité de protection des données. Contactez-nous pour exercer une demande."
+        ]
+      },
+      {
+        "title": "Enfants",
+        "paragraphs": [
+          "Le service n'est pas conçu pour collecter des informations concernant des enfants. Si vous pensez qu'un enfant nous a communiqué des informations personnelles, contactez-nous afin que la demande puisse être examinée."
+        ]
+      },
+      {
+        "title": "Modifications et contact",
+        "paragraphs": [
+          "Nous pouvons modifier cette notice lorsque le service ou ses pratiques en matière de données évoluent. La date ci-dessus indique la dernière mise à jour déclarée."
+        ],
+        "bullets": [
+          "Demandes relatives à la confidentialité : contact@ft_showdown.42.com"
+        ]
+      }
+    ],
+    "contact": "Pour toute question ou demande relative à la confidentialité, contactez-nous à l'adresse ci-dessus."
   }
 }

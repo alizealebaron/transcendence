@@ -24,5 +24,68 @@
     "credit": "Credits",
     "policy": "Privacy Policy",
     "terms": "Terms of service"
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "updated": "Last updated: October 9, 2026",
+    "intro": "This notice explains what information Ft_showdown processes when you use the service, why it is used, and how to make a privacy request. It reflects the features and code currently present in the project.",
+    "sections": [
+      {
+        "title": "Information processed",
+        "paragraphs": [
+          "When an account is created, the service processes a username, email address, password (stored as a bcrypt hash), selected language, and avatar identifier. The account database also contains a session token when a user signs in.",
+          "The game features can associate an account with teams, team settings, match results, and statistics. Chat messages, their author, room, and timestamp can also be stored. Server and connection logs may include technical request details and an IP address."
+        ]
+      },
+      {
+        "title": "How information is used",
+        "paragraphs": [
+          "Account information is used to create and authenticate accounts, maintain sessions, provide game features, and support communication between users. Technical logs are used to operate, secure, and troubleshoot the service.",
+          "The project does not currently configure analytics or marketing tools, and it does not request phone numbers or send SMS messages."
+        ]
+      },
+      {
+        "title": "Storage and retention",
+        "paragraphs": [
+          "Account, game, and chat data are stored in the service database. Passwords are hashed before storage; this does not mean that all other stored information is encrypted.",
+          "The project does not define an automatic retention period or self-service account deletion. Data should be kept only as long as needed for the purposes above and applicable obligations. You can contact us to request access, correction, or deletion; requests may be subject to identity checks and legal retention requirements."
+        ]
+      },
+      {
+        "title": "Browser storage and cookies",
+        "paragraphs": [
+          "The language feature may save your selected language in your browser's local storage. The frontend code reviewed for this notice does not configure advertising or analytics cookies. Your browser and hosting infrastructure may process technical data as part of delivering the service."
+        ]
+      },
+      {
+        "title": "Sharing and transfers",
+        "paragraphs": [
+          "Information is available to the service components and infrastructure providers needed to run the application. We do not describe any sale of personal information or sharing for third-party marketing in the project code reviewed.",
+          "Infrastructure may be located in a different country. Applicable safeguards depend on the hosting and deployment providers actually used."
+        ]
+      },
+      {
+        "title": "Your choices and rights",
+        "paragraphs": [
+          "Depending on the law that applies to you, you may have rights to access, correct, erase, restrict, object to, or obtain a copy of your personal information, and to complain to a data protection authority. Contact us to make a request."
+        ]
+      },
+      {
+        "title": "Children",
+        "paragraphs": [
+          "The service is not designed to collect information from children. If you believe a child has provided personal information, contact us so that the request can be reviewed."
+        ]
+      },
+      {
+        "title": "Changes and contact",
+        "paragraphs": [
+          "We may update this notice when the service or its data practices change. The date above indicates the latest stated update."
+        ],
+        "bullets": [
+          "Privacy requests: contact@ft_showdown.42.com"
+        ]
+      }
+    ],
+    "contact": "For privacy questions or requests, contact the address above."
   }
 }

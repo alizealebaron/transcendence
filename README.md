@@ -41,3 +41,4 @@
 
 - [Documentation de React](https://react.dev/)
 - [Documentation de Tailwind](https://tailwindcss.com/)
+- [Documentation de Vite](https://vite.dev/guide/)

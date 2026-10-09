@@ -24,5 +24,68 @@
     "credit": "Mitwirkende",
     "policy": "Datenschutzerklärung",
     "terms": "Nutzungsbedingungen"
+  },
+  "privacy": {
+    "title": "Datenschutzerklärung",
+    "updated": "Zuletzt aktualisiert: 9. Oktober 2026",
+    "intro": "Diese Erklärung beschreibt, welche Informationen Ft_showdown bei der Nutzung des Dienstes verarbeitet, zu welchen Zwecken dies geschieht und wie Sie eine Datenschutzanfrage stellen können. Sie berücksichtigt die derzeit im Projekt vorhandenen Funktionen und den dazugehörigen Code.",
+    "sections": [
+      {
+        "title": "Verarbeitete Informationen",
+        "paragraphs": [
+          "Bei der Erstellung eines Kontos verarbeitet der Dienst einen Benutzernamen, eine E-Mail-Adresse, ein Passwort (gespeichert als bcrypt-Hash), die ausgewählte Sprache und eine Avatar-Kennung. Bei einer Anmeldung enthält die Kontodatenbank außerdem ein Sitzungstoken.",
+          "Spielfunktionen können einem Konto Teams, Teameinstellungen, Spielergebnisse und Statistiken zuordnen. Chatnachrichten, ihr Verfasser, der Chatraum sowie Zeitstempel können ebenfalls gespeichert werden. Server- und Verbindungsprotokolle können technische Anfragedaten und eine IP-Adresse enthalten."
+        ]
+      },
+      {
+        "title": "Verwendung der Informationen",
+        "paragraphs": [
+          "Kontoinformationen werden verwendet, um Konten anzulegen und zu authentifizieren, Sitzungen zu verwalten, Spielfunktionen bereitzustellen und die Kommunikation zwischen Nutzern zu ermöglichen. Technische Protokolle dienen dem Betrieb, der Sicherheit und der Fehlerbehebung des Dienstes.",
+          "Im Projekt sind derzeit weder Analyse- noch Marketingtools konfiguriert. Es werden keine Telefonnummern abgefragt und keine SMS versendet."
+        ]
+      },
+      {
+        "title": "Speicherung und Aufbewahrung",
+        "paragraphs": [
+          "Konto-, Spiel- und Chatdaten werden in der Datenbank des Dienstes gespeichert. Passwörter werden vor der Speicherung gehasht; das bedeutet nicht, dass alle anderen gespeicherten Informationen verschlüsselt sind.",
+          "Im Projekt ist weder eine automatische Aufbewahrungsfrist noch eine Funktion zur selbstständigen Kontolöschung festgelegt. Daten sollten nur so lange gespeichert werden, wie es für die genannten Zwecke und geltende Pflichten erforderlich ist. Sie können Auskunft, Berichtigung oder Löschung anfragen; dabei können eine Identitätsprüfung und gesetzliche Aufbewahrungspflichten gelten."
+        ]
+      },
+      {
+        "title": "Browserspeicher und Cookies",
+        "paragraphs": [
+          "Die Sprachfunktion kann die ausgewählte Sprache im lokalen Speicher Ihres Browsers ablegen. Der für diese Erklärung geprüfte Frontend-Code konfiguriert keine Werbe- oder Analyse-Cookies. Ihr Browser und die Hosting-Infrastruktur können technische Daten verarbeiten, die zur Bereitstellung des Dienstes erforderlich sind."
+        ]
+      },
+      {
+        "title": "Weitergabe und Übermittlungen",
+        "paragraphs": [
+          "Informationen sind für die Dienstkomponenten und Infrastrukturanbieter zugänglich, die für den Betrieb der Anwendung benötigt werden. Im geprüften Projektcode ist weder ein Verkauf personenbezogener Informationen noch eine Weitergabe für das Marketing Dritter beschrieben.",
+          "Die Infrastruktur kann sich in einem anderen Land befinden. Welche Schutzmaßnahmen gelten, hängt von den tatsächlich eingesetzten Hosting- und Deployment-Anbietern ab."
+        ]
+      },
+      {
+        "title": "Ihre Wahlmöglichkeiten und Rechte",
+        "paragraphs": [
+          "Je nach anwendbarem Recht können Sie das Recht haben, auf Ihre personenbezogenen Informationen zuzugreifen, sie zu berichtigen oder löschen zu lassen, ihre Verarbeitung einzuschränken oder ihr zu widersprechen, eine Kopie zu erhalten und sich bei einer Datenschutzaufsichtsbehörde zu beschweren. Bitte kontaktieren Sie uns, um eine Anfrage zu stellen."
+        ]
+      },
+      {
+        "title": "Kinder",
+        "paragraphs": [
+          "Der Dienst ist nicht darauf ausgelegt, Informationen von Kindern zu erfassen. Wenn Sie glauben, dass ein Kind uns personenbezogene Informationen übermittelt hat, kontaktieren Sie uns bitte, damit wir die Anfrage prüfen können."
+        ]
+      },
+      {
+        "title": "Änderungen und Kontakt",
+        "paragraphs": [
+          "Wir können diese Erklärung aktualisieren, wenn sich der Dienst oder seine Datenverarbeitung ändert. Das oben angegebene Datum bezeichnet die letzte erklärte Aktualisierung."
+        ],
+        "bullets": [
+          "Datenschutzanfragen: contact@ft_showdown.42.com"
+        ]
+      }
+    ],
+    "contact": "Bei Fragen oder Anliegen zum Datenschutz kontaktieren Sie uns bitte unter der oben genannten Adresse."
   }
 }
