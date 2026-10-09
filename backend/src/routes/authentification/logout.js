@@ -6,11 +6,11 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/07 06:51:03 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/07 07:52:46 by rruiz           ###   ########.fr       */
+/* Updated: 2026/10/08 15:49:15 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
-import prisma from "../lib/prisma.js"
+import prisma from "../../lib/prisma.js"
 
 export default async function logout(server) {
     server.post('/', async (request, reply) => {
