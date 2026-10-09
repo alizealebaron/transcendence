@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/06 08:01:25 by shadox          #+#    #+#              */
-/* Updated: 2026/10/09 14:24:08 by rruiz           ###   ########.fr       */
+/* Updated: 2026/10/09 14:35:21 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -14,7 +14,7 @@ import prisma from "../../lib/prisma.js"
 import bcrypt from "bcryptjs"
 import result from "../../utils/return_result.js"
 import {randomUUID} from "node:crypto"
-import isFilledString from "../../utils/validators.js"
+import {isFilledString} from "../../utils/validators.js"
 
 // Vérifie que tous les champs obligatoires sont présents.
 function check_fields(name, password) {

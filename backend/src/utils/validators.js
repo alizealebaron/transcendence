@@ -6,11 +6,11 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/09 14:21:57 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/09 14:30:56 by rruiz           ###   ########.fr       */
+/* Updated: 2026/10/09 14:36:10 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
-import result from "./return_result"
+import result from "./return_result.js"
 
 // Vérifie qu'une valeur est une chaîne non vide.
 export async function isFilledString(value) {
