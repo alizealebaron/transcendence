@@ -46,18 +46,18 @@ services:
       - ./frontend-vite/public:/app/public
       - /app/node_modules
 
-  # back:
-  #   build: ./backend
-  #   restart: always
-  #   #ports: 
-  #   #  - 3000:3000
-  #   env_file:
-  #     - backend/.env
-  #   # environment:
-  #   #   - domain_name=db
-  #   volumes:
-  #     - ./backend/src:/app/src
-  #     - /app/node_modules
+  back:
+    build: ./backend
+    restart: always
+    ports: 
+     - 3001:3000
+    env_file:
+      - backend/.env
+    environment:
+      - domain_name=db
+    volumes:
+      - ./backend/src:/app/src
+      - /app/node_modules
 
   # reverse:
   #   restart: always
