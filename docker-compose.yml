@@ -21,48 +21,37 @@ services:
     environment:
       - PMA_ARBITRARY=1
       # PHP My Admin Arbitrary : allow to connect to any other server's DB.
-
-  # front:
-  #   build: ./frontend
-  #   restart: always
-  #   ports: 
-  #    - 3000:3000
-  #   # environment:  
-  #   #   - NODE_ENV=development
-  #   volumes:
-  #     - ./frontend/src:/app/src
-  #     - ./frontend/public:/app/public
-  #     - /app/node_modules
   
   front_vite:
     build: ./frontend-vite
     restart: always
-    ports: 
-     - 3000:3000
-    # environment:  
-    #   - NODE_ENV=development
+    # ports: 
+    #  - 3000:3000
+    environment: 
+      - __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=ft_showdown.42.local
     volumes:
-      - ./frontend-vite/src:/app/src
-      - ./frontend-vite/public:/app/public
+      # - ./frontend-vite/src:/app/src
+      # - ./frontend-vite/public:/app/public
+      - ./frontend-vite:/app
       - /app/node_modules
 
-  # back:
-  #   build: ./backend
-  #   restart: always
-  #   #ports: 
-  #   #  - 3000:3000
-  #   env_file:
-  #     - backend/.env
-  #   # environment:
-  #   #   - domain_name=db
-  #   volumes:
-  #     - ./backend/src:/app/src
-  #     - /app/node_modules
+  back:
+    build: ./backend
+    restart: always
+    #ports: 
+    #  - 3000:3000
+    env_file:
+      - backend/.env
+    # environment:
+    #   - domain_name=db
+    volumes:
+      - ./backend/src:/app/src
+      - /app/node_modules
 
-  # reverse:
-  #   restart: always
-  #   image: nginx:alpine
-  #   ports: 
-  #   - 80:80
-  #   volumes:
-  #     - ./reverse/:/etc/nginx/conf.d/
+  reverse:
+    restart: always
+    image: nginx:alpine
+    ports: 
+    - 80:80
+    volumes:
+      - ./reverse/:/etc/nginx/conf.d/
