@@ -1,0 +1,55 @@
+/* *********************************************************************** */
+/*                                                                         */
+/*                                                     :::      ::::::::   */
+/* index.css                                         :+:      :+:    :+:   */
+/*                                                 +:+ +:+         +:+     */
+/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/*                                             +#+#+#+#+#+   +#+           */
+/* Created: 2026/10/01 10:28:31 by alebaron        #+#    #+#              */
+/* Updated: 2026/10/01 17:38:05 by alebaron        ###   ########.fr       */
+/*                                                                         */
+/* *********************************************************************** */
+
+/* +---------------------------------------------------------------------+ */
+/* |                                Import                               | */
+/* +---------------------------------------------------------------------+ */
+
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+
+/* 
+@theme
+{
+  --blue1: #000E24;
+  --blue2: #001C4A;
+  --blue3: #00296B;
+  --blue4: #003F88;
+  --blue5: #00509D;
+  --whit1: #F0F5FA;
+  --yell1: #FFD500;
+  --yell2: #FDC500;
+  --yell3: #EDA600;
+} */
+
+@font-face {
+  font-family: 'stormgust';
+  src: url('./assets/font/storm_gust/storm_gust.ttf') format('Truetype');
+}
+
+@font-face {
+  font-family: 'zt_nature';
+  src: url('./assets/font/zt_nature/ZTNature-Medium.ttf') format('Truetype');
+}
+
+@font-face {
+  font-family: 'helpme';
+  src: url('./assets/font/help_me/HelpMe.ttf') format('Truetype');
+}
+
+body {
+  margin: 0;
+  font-family: 'zt_nature', sans-serif;
+  letter-spacing: 1px;
+}
+

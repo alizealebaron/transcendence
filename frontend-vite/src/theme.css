@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+/* @theme
+{
+    --blue1: #000E24;
+    --blue2: #001C4A;
+    --blue3: #00296B;
+    --blue4: #003F88;
+    --blue5: #00509D;
+    --whit1: #F0F5FA;
+    --yell1: #FFD500;
+    --yell2: #FDC500;
+    --yell3: #EDA600;
+} */
