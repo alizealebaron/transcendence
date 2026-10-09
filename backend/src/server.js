@@ -15,7 +15,6 @@ import health from './routes/health.js'
 import register from './routes/register.js'
 import login from './routes/login.js'
 import middleware from './utils/middleware.js'
-import test from './routes/test.js'
 import logout from './routes/logout.js'
 import fastifyWebSocket from "@fastify/websocket"
 import websocket from "./routes/websocket.js" 
