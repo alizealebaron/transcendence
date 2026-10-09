@@ -1,0 +1,28 @@
+{
+  "common": { "close": "Close" },
+  "header": { "login": "Log in", "register": "Sign in" },
+  "navigation": {
+    "leaderboard": "Leaderboard",
+    "searchUser": "Search Player",
+    "spectate": "Spectate",
+    "teambuilder": "Teambuilder"
+  },
+  "auth": {
+    "loginTitle": "Log in !",
+    "registerTitle": "Sign in !",
+    "pseudo": "Username",
+    "email": "Mail",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "notRegistered": "Not registered ? ",
+    "alreadyRegistered": "Already registered ? ",
+    "btnLogin": "Login",
+    "btnSignin": "Sign in"
+  },
+  "footer": {
+    "disclaimer": "Ft_showdown© No rights reserved",
+    "credit": "Credits",
+    "policy": "Privacy Policy",
+    "terms": "Terms of service"
+  }
+}
