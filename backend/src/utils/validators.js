@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/09 14:21:57 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/09 14:36:10 by rruiz           ###   ########.fr       */
+/* Updated: 2026/10/09 14:46:51 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -46,4 +46,12 @@ export async function emailValidation(email) {
         return result(false, 400, "Invalid Email.")
     }
     return result(true, 200, "Valid Email.")
+}
+
+export async function nameValidation(name) {
+    if (name.length > 30) {
+        return result(false, 400, "Invalid name, must be at most 30 characters.")
+    }
+
+    return result(true, 200, "Valid Name.")
 }
