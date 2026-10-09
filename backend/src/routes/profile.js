@@ -15,7 +15,7 @@ import prisma from "../lib/prisma.js"
 
 // Renvoie le profil d'un utilisateur. L'email est aussi renvoyer si l'utilisateurr consulte son propre profil.
 async function getProfile(userId, requesterId) {
-    if (!Number.IsInteger(userId)) {
+    if (!Number.isInteger(userId)) {
         return result(false, 400, "Id must be a number.")
     }
 
@@ -50,7 +50,7 @@ async function getProfile(userId, requesterId) {
     }
 
     const foundUser = result(true, 200, "User found.")
-    foundUser.user = user
+    foundUser.profile = user
     return foundUser
 }
 
@@ -63,7 +63,7 @@ export default async function getUser(server) {
 
         const response = {isError: !profile.ok, code: profile.code, status: profile.status}
         if (profile.ok == true) {
-            response.profile = profile.profile
+            response.profile = profile.user
         }
 
         return reply.code(profile.code).send(response)
@@ -78,7 +78,7 @@ export default async function getUser(server) {
 
         const response = {isError: !profile.ok, code: profile.code, status: profile.status}
         if (profile.ok == true) {
-            response.profile = profile.profile
+            response.profile = profile.user
         }
 
         return reply.code(profile.code).send(response)
