@@ -1,17 +1,17 @@
 /* *********************************************************************** */
 /*                                                                         */
 /*                                                     :::      ::::::::   */
-/* profile.js                                        :+:      :+:    :+:   */
+/* get.js                                            :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/08 13:31:59 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/08 17:42:04 by rruiz           ###   ########.fr       */
+/* Updated: 2026/10/09 13:24:37 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
-import result from "../utils/return_result.js"
-import prisma from "../lib/prisma.js"
+import result from "../../utils/return_result.js"
+import prisma from "../../lib/prisma.js"
 
 // Renvoie le profil d'un utilisateur. L'email est aussi renvoyer si l'utilisateurr consulte son propre profil.
 async function getProfile(userId, requesterId) {
@@ -63,13 +63,13 @@ export default async function getUser(server) {
 
         const response = {isError: !profile.ok, code: profile.code, status: profile.status}
         if (profile.ok == true) {
-            response.profile = profile.user
+            response.profile = profile.profile
         }
 
         return reply.code(profile.code).send(response)
     })
 
-    // GET /api/profile/:id : le profil d'un autre joueur.
+    // GET /api/profile/<id> : le profil d'un autre joueur.
     server.get('/:id', async (request, reply) => {
         const requesterId = request.user.user_id
         const wantedId = Number(request.params.id)
@@ -78,14 +78,9 @@ export default async function getUser(server) {
 
         const response = {isError: !profile.ok, code: profile.code, status: profile.status}
         if (profile.ok == true) {
-            response.profile = profile.user
+            response.profile = profile.profile
         }
 
         return reply.code(profile.code).send(response)
     })
 }
-
-
-// 468985ef-f9cd-420b-8f6a-2613234db29e
-
-// curl -X GET http://localhost:3001/api/profile -H "Content-Type: application/json" -H "Authorization: Bearer 468985ef-f9cd-420b-8f6a-2613234db29e"

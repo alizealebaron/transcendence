@@ -1,0 +1,47 @@
+/* *********************************************************************** */
+/*                                                                         */
+/*                                                     :::      ::::::::   */
+/* validators.js                                     :+:      :+:    :+:   */
+/*                                                 +:+ +:+         +:+     */
+/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/*                                             +#+#+#+#+#+   +#+           */
+/* Created: 2026/10/09 14:21:57 by rruiz           #+#    #+#              */
+/* Updated: 2026/10/09 14:27:37 by rruiz           ###   ########.fr       */
+/*                                                                         */
+/* *********************************************************************** */
+
+// Vérifie qu'une valeur est une chaîne non vide.
+export async function isFilledString(value) {
+    if (typeof value === "string" && value.length > 0) {
+        return true
+    }
+    return false
+}
+
+// Vérifie la robustesse du mot de passe selon plusieurs règles de sécurité.
+export async function passwordValidation(password) {
+    var lowerCaseLetters = /[a-z]/g;
+    if (!password.match(lowerCaseLetters)) {
+        return result(false, 400, "Invalid password, must contain at least 1 lowercase letter.")
+    }
+    var upperCaseLetters = /[A-Z]/g;
+    if (!password.match(upperCaseLetters)) {
+        return result(false, 400, "Invalid password, must contain at least 1 uppercase let.")
+    }
+    var numbers = /[0-9]/g;
+    if (!password.match(numbers)) {
+        return result(false, 400, "Invalid password, must contain at least 1 number.")
+    }
+    if (!(password.length >= 8)) {
+        return result(false, 400, "Invalid password, password is too short, must be at least 8 characters.")
+    }
+    return result(true, 200, "Valid Password.")
+}
+
+// Valide le format de l'adresse e-mail.
+export async function emailValidation(email) {
+    if (email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/) == null) {
+        return result(false, 400, "Invalid Email.")
+    }
+    return result(true, 200, "Valid Email.")
+}

@@ -6,27 +6,20 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/06 08:01:25 by shadox          #+#    #+#              */
-/* Updated: 2026/10/08 17:36:27 by rruiz           ###   ########.fr       */
+/* Updated: 2026/10/09 14:24:08 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
-import prisma from "../lib/prisma.js"
+import prisma from "../../lib/prisma.js"
 import bcrypt from "bcryptjs"
-import result from "../utils/return_result.js"
+import result from "../../utils/return_result.js"
 import {randomUUID} from "node:crypto"
-
-// Vérifie qu'une valeur est une chaîne non vide.
-function is_filled_string(value) {
-    if (typeof value === "string" && value.length > 0) {
-        return true
-    }
-    return false
-}
+import isFilledString from "../../utils/validators.js"
 
 // Vérifie que tous les champs obligatoires sont présents.
 function check_fields(name, password) {
-    if (!is_filled_string(name))     return result(false, 400, "Invalid field: name is required.")
-    if (!is_filled_string(password)) return result(false, 400, "Invalid field: password is required.")
+    if (!isFilledString(name))     return result(false, 400, "Invalid field: name is required.")
+    if (!isFilledString(password)) return result(false, 400, "Invalid field: password is required.")
     return null
 }
 

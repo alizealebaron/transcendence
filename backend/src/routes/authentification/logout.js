@@ -10,7 +10,7 @@
 /*                                                                         */
 /* *********************************************************************** */
 
-import prisma from "../lib/prisma.js"
+import prisma from "../../lib/prisma.js"
 
 export default async function logout(server) {
     server.post('/', async (request, reply) => {
