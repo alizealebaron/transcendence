@@ -28,7 +28,7 @@ services:
     # ports: 
     #  - 3000:3000
     environment: 
-      - __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=ft_showdown.42.local
+      - __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=ft_showdown.42.localhost
     volumes:
       # - ./frontend-vite/src:/app/src
       # - ./frontend-vite/public:/app/public
@@ -53,5 +53,7 @@ services:
     image: nginx:alpine
     ports: 
     - 80:80
+    - 443:443
     volumes:
-      - ./reverse/:/etc/nginx/conf.d/
+      - ./reverse/:/etc/nginx/conf.d/:ro
+      - ./certs/:/etc/nginx/ssl/:ro
