@@ -1,0 +1,67 @@
+/* *********************************************************************** */
+/*                                                                         */
+/*                                                     :::      ::::::::   */
+/* EcureuilNavigation.js                             :+:      :+:    :+:   */
+/*                                                 +:+ +:+         +:+     */
+/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/*                                             +#+#+#+#+#+   +#+           */
+/* Created: 2026/10/01 13:30:45 by alebaron        #+#    #+#              */
+/* Updated: 2026/10/01 16:48:52 by alebaron        ###   ########.fr       */
+/*                                                                         */
+/* *********************************************************************** */
+
+
+/* +---------------------------------------------------------------------+ */
+/* |                            Importations                             | */
+/* +---------------------------------------------------------------------+ */
+
+import React from 'react';
+import Navigation from '../molecules/Navigation';
+/* +---------------------------------------------------------------------+ */
+/* |                             Organisme                               | */
+/* +---------------------------------------------------------------------+ */
+
+// Ancourti notes.
+// Okay, so basically this shows a random background.
+
+// Best source I could find to explain this.
+// This kind of makes an array of backgrounds.
+// https://webpack.js.org/guides/dependency-management/#requirecontext
+// 
+// Unfortunately, this method is incompatible with React and Vite,
+// Which explains why we get : "Uncaught ReferenceError: require is not defined".
+
+// const backgroundFiles = require.context(
+//     '../../assets/background',
+//     false,
+//     /\.(jpe?g|png|webp)$/i
+// );
+
+// const wallpapers = backgroundFiles.keys().map(backgroundFiles);
+
+
+// This is the simplest workaround I came with.
+// Simply declare and fill a small array manually : 
+// const wallpapers = [
+//     "../../assets/background/gardevoir.jpg",
+//     "../../assets/background/reshiram.jpg",
+//     "../../assets/background/shorum.jpg"
+// ];
+
+
+
+import imgUrl from "../../assets/background/gardevoir.jpg";
+
+const wallpapers = [
+    imgUrl
+];
+
+// From here, there is no change.
+const EcureuilNavigation = () => (
+    <div className="flex items-center justify-center min-h-[89vh] bg-cover bg-center bg-no-repeat"
+         style={{ backgroundImage: `url(${wallpapers[Math.floor(Math.random() * wallpapers.length)]})` }}>
+        <Navigation/>
+    </div>
+);
+ 
+export default EcureuilNavigation;

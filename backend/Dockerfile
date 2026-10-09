@@ -1,4 +1,4 @@
-FROM node:slim
+FROM node:alpine
 
 WORKDIR /app
 
@@ -12,6 +12,8 @@ RUN npm install
 RUN DATABASE_URL="mysql://user:pass@localhost:3306/placeholder" npx prisma --config ORM/prisma.config.ts generate
 
 # COPY --chown=node:node . .
+
+EXPOSE 3000
 
 # CMD ["node", "src/server.js"]
 CMD ["node", "src/index.js"]
