@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/03 10:13:27 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/03 10:13:27 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/12 14:10:06 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -35,7 +35,7 @@
 .privacy-content h1 {
   margin: 0 0 0.75rem;
   font-size: 2.25rem;
-  font-family: 'helpme', sans-serif;
+  font-family: 'stormgust', sans-serif;
   text-align: center;
 }
 
