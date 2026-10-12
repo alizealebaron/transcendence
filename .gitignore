@@ -6,3 +6,4 @@ generated/
 .vscode/
 database/cache
 roster.txt
+certs

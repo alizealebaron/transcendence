@@ -45,6 +45,10 @@ const router = createBrowserRouter([
     path: "*", // Route pour gérer les pages 404 (introuvables)
     element: <ErrorView />,
   },
+  {
+    path: "/debug", //debug route for test purposes
+    element: <HomeView />,
+  },
 ]);
 
 /* +---------------------------------------------------------------------+ */
