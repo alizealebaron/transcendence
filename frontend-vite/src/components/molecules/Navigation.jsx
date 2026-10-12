@@ -27,10 +27,10 @@ const Navigation = () => {
     const { t } = useTranslation();
     return (
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
-            <LinkButton label={t('navigation.leaderboard')} class_css="big-btn btn-blue"/>
-            <LinkButton label={t('navigation.searchUser')}  class_css="big-btn btn-blue"/>
+            <LinkButton label={t('navigation.leaderboard')} class_css="big-btn btn-blue" onclick={() => window.location.href='/debug'}/>
+            <LinkButton label={t('navigation.searchUser')}  class_css="big-btn btn-blue" />
             <LinkButton label={t('navigation.spectate')} class_css="big-btn btn-blue"/>
-            <LinkButton label={t('navigation.teambuilder')} class_css="big-btn btn-blue"/>
+            <LinkButton label={t('navigation.teambuilder')} class_css="big-btn btn-blue" onclick={() => window.location.href='/teambuild'}/>
         </div>
     );
 };

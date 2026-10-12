@@ -25,6 +25,7 @@ import './index.css';
 import HomeView from './views/HomeView';
 import ErrorView from './views/ErrorView';
 import PrivacyView from './views/PrivacyPolice';
+import Leaderboard from './views/Leaderboard';
 
 
 /* +---------------------------------------------------------------------+ */
@@ -42,12 +43,12 @@ const router = createBrowserRouter([
     element: <PrivacyView />,
   },
   {
-    path: "*", // Route pour gérer les pages 404 (introuvables)
-    element: <ErrorView />,
+    path: "/debug", //debug route for test purposes
+    element: <Leaderboard />,
   },
   {
-    path: "/debug", //debug route for test purposes
-    element: <HomeView />,
+    path: "*", // Route pour gérer les pages 404 (introuvables)
+    element: <ErrorView />,
   },
 ]);
 
