@@ -6,19 +6,20 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/05 09:25:44 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/07 07:36:04 by rruiz           ###   ########.fr       */
+/* Updated: 2026/10/09 13:13:44 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
 import Fastify from 'fastify'
 import health from './routes/health.js'
-import register from './routes/register.js'
-import login from './routes/login.js'
+import register from './routes/authentification/register.js'
+import login from './routes/authentification/login.js'
+import get_profile from './routes/profile/get.js'
+import patch_profile from './routes/profile/patch.js'
 import middleware from './utils/middleware.js'
-import test from './routes/test.js'
-import logout from './routes/logout.js'
+import logout from './routes/authentification/logout.js'
 import fastifyWebSocket from "@fastify/websocket"
-import websocket from "./routes/websocket.js" 
+import websocket from "./routes/websocket.js"
 
 // Création d'une instance de serveur Fastify avec le logger,
 // afin d'afficher en console les requêtes reçues et les erreurs.
@@ -44,6 +45,10 @@ async function buildServer() {
         server.addHook('onRequest', middleware)
         // La route logout est accessible via POST /api/logout.
         server.register(logout, {prefix: "/api/logout"})
+        // GET /api/profile et GET /api/profile/<id> pour obtenir les infos.
+        server.register(get_profile, {prefix: "/api/profile"})
+        // PATCH /api/profile pour modifier son propre profil.
+        server.register(patch_profile, {prefix: "/api/profile"})
     }
 
     // ================================================
