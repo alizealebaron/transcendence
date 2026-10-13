@@ -25,6 +25,7 @@ import './translations';
 import HomeView from './views/HomeView';
 import ErrorView from './views/ErrorView';
 import PrivacyView from './views/PrivacyPolice';
+import DebugView from './views/DebugView';
 
 
 /* +---------------------------------------------------------------------+ */
@@ -40,6 +41,10 @@ const router = createBrowserRouter([
   {
     path: "/privacypolice",
     element: <PrivacyView />,
+  },
+  {
+    path: "/debug",
+    element: <DebugView />,
   },
   {
     path: "*", // Route pour gérer les pages 404 (introuvables)

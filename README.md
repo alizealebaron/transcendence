@@ -37,8 +37,17 @@
 - [Excalidraw](https://excalidraw.com/)
 - [Github](https://github.com/alizealebaron/transcendence)
 
-### Documentation
+
+### Frontend
+
+#### Documentation
 
 - [Documentation de React](https://react.dev/)
 - [Documentation de Tailwind](https://tailwindcss.com/)
 - [Documentation de Vite](https://vite.dev/guide/)
+- [Documentation d'Axios](https://axios.rest/pages/getting-started/first-steps)
+- [Documentation Tanstack](https://tanstack.com/query/latest)
+
+#### Blog
+
+- [The Definitive Guide to Make API Calls in React](https://medium.com/@wolfflucas/the-definitive-guide-to-make-api-calls-in-react-4c4da98f4d1c)
