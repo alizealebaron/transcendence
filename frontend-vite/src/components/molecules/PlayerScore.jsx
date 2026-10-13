@@ -6,7 +6,7 @@
 /*   By: tcolson <tcolson@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 14:15:59 by tcolson           #+#    #+#             */
-/*   Updated: 2026/10/12 15:21:01 by tcolson          ###   ########.fr       */
+/*   Updated: 2026/10/13 12:45:54 by tcolson          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,9 +25,9 @@ import Image from '../atoms/Image';
 
 const PlayerScore = ({user}) => {
     return (
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
-            <Image img={user.user_avatar}/>
-            <Text text={user.user_name} class_css="big-btn btn-blue"/>
+        <div className="flex w-full max-w-md gap-5 items-center justify-center">
+            <Image class_css="w-10" img={user.user_avatar}/>
+            <Text text={user.user_name} class_css="w-full"/>
             <Text text={user.user_elo}/>
         </div>
     );

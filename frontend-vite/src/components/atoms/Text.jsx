@@ -6,7 +6,7 @@
 /*   By: tcolson <tcolson@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 13:37:28 by tcolson           #+#    #+#             */
-/*   Updated: 2026/10/12 13:39:04 by tcolson          ###   ########.fr       */
+/*   Updated: 2026/10/13 13:37:21 by tcolson          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ import './atoms.css';
 /* +---------------------------------------------------------------------+ */
 
 const Text = ({text, class_css}) => {
-  return <p className={class_css}>${text}</p>;
+  return <p className={class_css}>{text}</p>;
 };
 
 export default Text;
