@@ -231,5 +231,4 @@ enum FriendStatut {
   NON_FRIEND
   PENDING
   INVITE_RECEIVED
-  BLOCKED
 }
