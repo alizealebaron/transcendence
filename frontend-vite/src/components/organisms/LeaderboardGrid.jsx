@@ -6,7 +6,7 @@
 /*   By: tcolson <tcolson@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 14:29:27 by tcolson           #+#    #+#             */
-/*   Updated: 2026/10/13 14:20:51 by tcolson          ###   ########.fr       */
+/*   Updated: 2026/10/13 14:50:16 by tcolson          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,11 +37,14 @@ function user(avatar, name, elo) {
 }
 const shadox = new user(MoonBall, "Shadox", 2999);
 const gerard = new user(MoonBall, "Gerard5017", 1300);
-const ancourti = new user(MoonBall, "Ancourti", 500);
+const flareon = new user(MoonBall, "Flaeron", 1120);
+const sahovo = new user(MoonBall, "Sahovo", 233);
+const ancourti = new user(MoonBall, "Ancourti", 180);
+const tcolson = new user(MoonBall, "Tcolson", 122);
 
 
 const users = [
-    shadox, gerard, ancourti
+    shadox, gerard, flareon, sahovo, ancourti, tcolson
 ];
 
 const LeaderboardGrid = () => {
@@ -49,8 +52,8 @@ const LeaderboardGrid = () => {
     return (
     <div className="flex items-center justify-center min-h-[89vh] bg-cover bg-center bg-no-repeat"
          style={{ backgroundImage: `url(${wallpapers[Math.floor(Math.random() * wallpapers.length)]})` }}>
-        <div className="flex flex-col gap-6 justify-center items-center w-full max-w-md">
-            <Subtitle class_css="font-stormgust text-4xl text-blue1 hidden sm:block" text={t('navigation.leaderboard')}/>
+        <div className="flex flex-col gap-6 justify-center items-center w-full max-w-md px-5 py-5">
+            <Subtitle class_css="font-stormgust text-6xl md:text-7xl text-blue1 block" text={t('navigation.leaderboard')}/>
             <ol list-decimal list-inside className="flex flex-col items-center max-w-md cont-blue gap-3 divide-y divide-yell1">
             {
                 users.map((user, index) => {

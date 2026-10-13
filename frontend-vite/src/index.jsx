@@ -43,7 +43,11 @@ const router = createBrowserRouter([
     element: <PrivacyView />,
   },
   {
-    path: "/debug", //debug route for test purposes
+    path: "/leaderboard",
+    element: <Leaderboard />,
+  },
+  {
+    path: "/debug", // debug route for test purposes
     element: <Leaderboard />,
   },
   {
