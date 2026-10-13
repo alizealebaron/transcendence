@@ -54,6 +54,8 @@ async function buildServer() {
         server.register(get_profile, {prefix: "/api/profile"})
         // PATCH /api/profile pour modifier son propre profil.
         server.register(patch_profile, {prefix: "/api/profile"})
+        // POST /api/friends/requests/sent/<name> pour envoyer une demande d'ami.
+        server.register(patch_profile, {prefix: "/api/friends/requests/sent"})
     }
 
     // ================================================
