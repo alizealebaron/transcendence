@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/05 09:25:44 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/09 13:13:44 by rruiz           ###   ########.fr       */
+/* Updated: 2026/10/13 11:17:29 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -14,10 +14,13 @@ import Fastify from 'fastify'
 import health from './routes/health.js'
 import register from './routes/authentification/register.js'
 import login from './routes/authentification/login.js'
+import getAllUsers from './routes/users.js'
+
+import middleware from './utils/middleware.js'
 import get_profile from './routes/profile/get.js'
 import patch_profile from './routes/profile/patch.js'
-import middleware from './utils/middleware.js'
 import logout from './routes/authentification/logout.js'
+
 import fastifyWebSocket from "@fastify/websocket"
 import websocket from "./routes/websocket.js"
 
@@ -33,6 +36,8 @@ async function buildServer() {
     server.register(register, {prefix: "/api/register"})
     // La route login est accessible via POST /api/login.
     server.register(login, {prefix: "/api/login"})
+    //  Route de test pour le front qui renvoie tous les users.
+    server.register(getAllUsers, {prefix: "/api/users"})
 
     // Ajoute un champ 'user' à chaque requête, initialisé à null.
     server.decorateRequest('user', null)
