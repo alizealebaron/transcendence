@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/09/30 17:34:05 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/12 14:12:20 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/02 16:37:48 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -34,7 +34,7 @@
 /* |                                Input                                | */
 /* +---------------------------------------------------------------------+ */
 
-.input { @apply border-2 rounded w-60 text-sm border-black text-whit1}
+.input { @apply border-2 rounded w-60 text-sm border-black text-blue2}
 .input-yellow { @apply border-yell3 }
 
 /* +---------------------------------------------------------------------+ */

@@ -1,12 +1,12 @@
 /* *********************************************************************** */
 /*                                                                         */
 /*                                                     :::      ::::::::   */
-/* AuthModal.jsx                                     :+:      :+:    :+:   */
+/* AuthModal.js                                      :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/02 15:34:34 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/12 14:06:33 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/02 17:39:43 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -53,10 +53,10 @@ const AuthModal = ({ mode, onClose, onSwitch }) => {
             <h2 className="mb-4 text-center text-xl">{title}</h2>
 
             <form onSubmit={handleSubmit} className="flex flex-col items-center gap-3">
-                <LabelInput name="pseudo" txt_label={t('auth.pseudo')} type="text" class_css="lbl-input" css_input="input-yellow"/>
                 {!isLogin && (
-                <LabelInput name="email" txt_label={t('auth.email')} type="email" class_css="lbl-input" css_input="input-yellow"/>
+                    <LabelInput name="pseudo" txt_label={t('auth.pseudo')} type="text" class_css="lbl-input" css_input="input-yellow"/>
                 )}
+                <LabelInput name="email" txt_label={t('auth.email')} type="email" class_css="lbl-input" css_input="input-yellow"/>
                 <LabelInput name="mdp" txt_label={t('auth.password')} type="password" class_css="lbl-input" css_input="input-yellow"/>
                 {!isLogin && (
                     <LabelInput name="mdp1" txt_label={t('auth.confirmPassword')} type="password" class_css="lbl-input" css_input="input-yellow"/>

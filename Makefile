@@ -1,24 +1,7 @@
-# ************************************************************************* #
-#                                                                           #
-#                                                      :::      ::::::::    #
-#  Makefile                                          :+:      :+:    :+:    #
-#                                                  +:+ +:+         +:+      #
-#  By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+         #
-#                                              +#+#+#+#+#+   +#+            #
-#  Created: 2026/10/12 11:05:53 by ancourti        #+#    #+#               #
-#  Updated: 2026/10/12 11:08:45 by alebaron        ###   ########.fr        #
-#                                                                           #
-# ************************************************************************* #
-
 # A baby baby Makefile.
 
 # More rules will be needed to delete databases properly and init everything
 # the right way.
-
-# Note d'alebaron: Sans ça, ça fonctionne pas sur Ubuntu parceque make utilise pas /bin/bash par défaut mais dash ? Ou un truc du genre.
-#                  Et donc ça ne supporte pas les <( ... ), ça marche sur Arch parcequ'il pointe directement vers le /bin/bash. 
-SHELL := /bin/bash
-
 
 run:
 		docker compose stop
