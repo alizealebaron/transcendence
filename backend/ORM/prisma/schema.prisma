@@ -192,7 +192,7 @@ model link_atk_mod {
 model link_user_friends {
   user_id   Int
   user_id_1 Int
-  statut    String        @db.VarChar(50)
+  statut    FriendStatut  @default(NON_FRIEND)
   user      user_showdown @relation("UserFriendSource", fields: [user_id], references: [user_id])
   user_1    user_showdown @relation("UserFriendTarget", fields: [user_id_1], references: [user_id])
 
@@ -224,4 +224,12 @@ enum Language {
   ENGLISH
   GERMAN
   SPANISH
+}
+
+enum FriendStatut {
+  FRIEND
+  NON_FRIEND
+  PENDING
+  INVITE_RECEIVED
+  BLOCKED
 }
