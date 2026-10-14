@@ -74,7 +74,7 @@ async function registerUser(name, email, password, language, avatar) {
     }
 }
 
-// Vérifie que le nom et l'email ne sont pas déjà pris en base.
+// Vérifie que le nom et l'email ne sont pas déjà pris.
 async function checkAlreadyExist(name, email) {
     try {
         const nameTaken = await prisma.user_showdown.findUnique({
