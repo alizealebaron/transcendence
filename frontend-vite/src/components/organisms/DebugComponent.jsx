@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/12 11:24:30 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/13 11:21:50 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/13 14:29:05 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -15,21 +15,23 @@
 /* +---------------------------------------------------------------------+ */
 
 import React from 'react';
-import Navigation from '../molecules/Navigation';
-
-import {
-    useGetUsers,
-} from "../../hooks/user_hooks";
+import { useHealth } from "../../hooks/useHealth";
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
 /* +---------------------------------------------------------------------+ */
 
 const DebugComponent = () => {
+  const { data, error, loading, refetch } = useHealth();
 
-    const { items, refreshItems } = useGetUsers();
+  if (loading) return <p>Chargement…</p>;
+  if (error) return <p>Erreur {error.status} : {error.message}</p>;
 
-    <div>{items}</div>
+  return (
+    <div>
+      <pre>{JSON.stringify(data, null, 2)}</pre>
+    </div>
+  );
 };
- 
+
 export default DebugComponent;
