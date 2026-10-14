@@ -34,6 +34,11 @@ async function registerUser(name, email, password, language, avatar) {
         return invalid
     }
 
+    const taken = await checkAlreadyExist(name, email)
+    if (taken != null) {
+        return taken
+    }
+
     const emailCheck = await emailValidation(email)
     if (emailCheck.ok == false) {
         return result(emailCheck.ok, emailCheck.code, emailCheck.status)
@@ -64,14 +69,33 @@ async function registerUser(name, email, password, language, avatar) {
             },
         })
         return result(true, 201, "Created user: "+user_showdown.user_name)
-    }   catch (e) {
-        if (e?.code === 'P2002') {
-            return result(false, 409, "E-mail or Username already exist.")
-        }
-        else {
-            return result(false, 500, e.message || "An unexpected error occurred.")
-        }
+    } catch (e) {
+        return result(false, 500, e.message || "An unexpected error occurred.")
     }
+}
+
+// Vérifie que le nom et l'email ne sont pas déjà pris en base.
+async function checkAlreadyExist(name, email) {
+    try {
+        const nameTaken = await prisma.user_showdown.findUnique({
+            where: {user_name: name},
+            select: {user_id: true},
+        })
+        if (nameTaken != null) {
+            return result(false, 409, "Name is already used.")
+        }
+
+        const emailTaken = await prisma.user_showdown.findUnique({
+            where: {user_email: email},
+            select: {user_id: true},
+        })
+        if (emailTaken != null) {
+            return result(false, 409, "Email is already used.")
+        }
+    } catch (e) {
+        return result(false, 500, e.message || "Availability check failed.")
+    }
+    return null
 }
 
 // Route Fastify pour gérer la requête POST d'inscription.
