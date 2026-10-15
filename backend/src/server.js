@@ -22,6 +22,7 @@ import patchProfile from './routes/profile/patch.js'
 import putProfile from './routes/profile/put.js'
 
 import sendRequest from './routes/friends/send_request.js'
+import getFriendRequests from './routes/friends/list_request.js'
 
 import logout from './routes/authentification/logout.js'
 
@@ -62,6 +63,8 @@ async function buildServer() {
         server.register(putProfile, {prefix: "/api/profile"})
         // POST /api/friends/requests/sent/<name> pour envoyer une demande d'ami.
         server.register(sendRequest, {prefix: "/api/friends/requests/sent"})
+        // POST /api/friends/requests/list pour lister les demandes d'ami.
+        server.register(getFriendRequests, {prefix: "/api/friends/requests/list"})
     }
 
     // ================================================
