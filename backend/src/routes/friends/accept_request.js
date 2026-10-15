@@ -49,7 +49,7 @@ async function acceptFriendRequest(requesterId, friendId) {
 
     if (requesterRelationState === FriendStatut.INVITE_RECEIVED) {
         try {
-            await beFriend(requesterId, friendId, FriendStatut.PENDING, FriendStatut.INVITE_RECEIVED)
+            await beFriend(requesterId, friendId)
         } catch (e) {
             return result(false, 500, e.message || "The friendship failed.")
         }
