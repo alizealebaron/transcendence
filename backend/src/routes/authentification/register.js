@@ -52,7 +52,7 @@ async function registerUser(name, email, password, language, avatar) {
 
     const userLanguage = languages.includes(language) ? language : Language.ENGLISH
     
-    const userAvatar = isFilledString(avatar) ? avatar : "placeholder.png"
+    const userAvatar = await isFilledString(avatar) ? avatar : "placeholder.png"
 
     try {
         // Création de l'utilisateur en base via Prisma.
