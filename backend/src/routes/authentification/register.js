@@ -20,18 +20,22 @@ import {isFilledString, passwordValidation, emailValidation} from "../../utils/v
 const languages = Object.values(Language)
 
 // Vérifie que tous les champs obligatoires sont présents.
-function check_fields(name, email, password, avatar) {
+function check_fields(name, email, password) {
     if (!isFilledString(name))      return result(false, 400, "Invalid field: name is required.")
     if (!isFilledString(email))     return result(false, 400, "Invalid field: email is required.")
     if (!isFilledString(password))  return result(false, 400, "Invalid field: password is required.")
-    if (!isFilledString(avatar))    return result(false, 400, "Invalid field: avatar is required.")
     return null
 }
 
 async function registerUser(name, email, password, language, avatar) {
-    const invalid = check_fields(name, email, password, avatar)
+    const invalid = check_fields(name, email, password)
     if (invalid != null) {
         return invalid
+    }
+
+    const taken = await checkAlreadyExist(name, email)
+    if (taken != null) {
+        return taken
     }
 
     const emailCheck = await emailValidation(email)
@@ -47,6 +51,8 @@ async function registerUser(name, email, password, language, avatar) {
     password = await bcrypt.hash(password, 10)
 
     const userLanguage = languages.includes(language) ? language : Language.ENGLISH
+    
+    const userAvatar = isFilledString(avatar) ? avatar : "placeholder.png"
 
     try {
         // Création de l'utilisateur en base via Prisma.
@@ -60,18 +66,37 @@ async function registerUser(name, email, password, language, avatar) {
                 user_loose: 0,
                 user_elo: 1000,
                 user_language: userLanguage,
-                user_avatar: avatar,
+                user_avatar: userAvatar,
             },
         })
         return result(true, 201, "Created user: "+user_showdown.user_name)
-    }   catch (e) {
-        if (e?.code === 'P2002') {
-            return result(false, 409, "E-mail or Username already exist.")
-        }
-        else {
-            return result(false, 500, e.message || "An unexpected error occurred.")
-        }
+    } catch (e) {
+        return result(false, 500, e.message || "An unexpected error occurred.")
     }
+}
+
+// Vérifie que le nom et l'email ne sont pas déjà pris.
+async function checkAlreadyExist(name, email) {
+    try {
+        const nameTaken = await prisma.user_showdown.findUnique({
+            where: {user_name: name},
+            select: {user_id: true},
+        })
+        if (nameTaken != null) {
+            return result(false, 409, "Name is already used.")
+        }
+
+        const emailTaken = await prisma.user_showdown.findUnique({
+            where: {user_email: email},
+            select: {user_id: true},
+        })
+        if (emailTaken != null) {
+            return result(false, 409, "Email is already used.")
+        }
+    } catch (e) {
+        return result(false, 500, e.message || "Availability check failed.")
+    }
+    return null
 }
 
 // Route Fastify pour gérer la requête POST d'inscription.

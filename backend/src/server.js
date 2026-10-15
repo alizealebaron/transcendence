@@ -17,8 +17,12 @@ import login from './routes/authentification/login.js'
 import getAllUsers from './routes/users.js'
 
 import middleware from './utils/middleware.js'
-import get_profile from './routes/profile/get.js'
-import patch_profile from './routes/profile/patch.js'
+import getProfile from './routes/profile/get.js'
+import patchProfile from './routes/profile/patch.js'
+import putProfile from './routes/profile/put.js'
+
+import sendRequest from './routes/friends/send_request.js'
+
 import logout from './routes/authentification/logout.js'
 
 import fastifyWebSocket from "@fastify/websocket"
@@ -51,9 +55,13 @@ async function buildServer() {
         // La route logout est accessible via POST /api/logout.
         server.register(logout, {prefix: "/api/logout"})
         // GET /api/profile et GET /api/profile/<id> pour obtenir les infos.
-        server.register(get_profile, {prefix: "/api/profile"})
+        server.register(getProfile, {prefix: "/api/profile"})
         // PATCH /api/profile pour modifier son propre profil.
-        server.register(patch_profile, {prefix: "/api/profile"})
+        server.register(patchProfile, {prefix: "/api/profile"})
+        // PUT /api/profile pour modifier son propre profil.
+        server.register(putProfile, {prefix: "/api/profile"})
+        // POST /api/friends/requests/sent/<name> pour envoyer une demande d'ami.
+        server.register(sendRequest, {prefix: "/api/friends/requests/sent"})
     }
 
     // ================================================
