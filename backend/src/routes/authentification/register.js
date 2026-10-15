@@ -20,16 +20,15 @@ import {isFilledString, passwordValidation, emailValidation} from "../../utils/v
 const languages = Object.values(Language)
 
 // Vérifie que tous les champs obligatoires sont présents.
-function check_fields(name, email, password, avatar) {
+function check_fields(name, email, password) {
     if (!isFilledString(name))      return result(false, 400, "Invalid field: name is required.")
     if (!isFilledString(email))     return result(false, 400, "Invalid field: email is required.")
     if (!isFilledString(password))  return result(false, 400, "Invalid field: password is required.")
-    if (!isFilledString(avatar))    return result(false, 400, "Invalid field: avatar is required.")
     return null
 }
 
 async function registerUser(name, email, password, language, avatar) {
-    const invalid = check_fields(name, email, password, avatar)
+    const invalid = check_fields(name, email, password)
     if (invalid != null) {
         return invalid
     }
@@ -52,6 +51,8 @@ async function registerUser(name, email, password, language, avatar) {
     password = await bcrypt.hash(password, 10)
 
     const userLanguage = languages.includes(language) ? language : Language.ENGLISH
+    
+    const userAvatar = isFilledString(avatar) ? avatar : "placeholder.png"
 
     try {
         // Création de l'utilisateur en base via Prisma.
@@ -65,7 +66,7 @@ async function registerUser(name, email, password, language, avatar) {
                 user_loose: 0,
                 user_elo: 1000,
                 user_language: userLanguage,
-                user_avatar: avatar,
+                user_avatar: userAvatar,
             },
         })
         return result(true, 201, "Created user: "+user_showdown.user_name)
