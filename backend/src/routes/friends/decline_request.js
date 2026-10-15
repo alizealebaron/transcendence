@@ -34,20 +34,24 @@ async function declineFriendRequest(requesterId, friendId) {
         return result(false, 404, "User not found.")
     }
 
-    // Si on essaye de s'auto ajouter en ami (victime).
+    // Si on essaye de s'auto pas avoir en ami (bizarre).
     if (requesterId == friendId) {
         return result(false, 400, "You cannot add yourself as a friend.")
     }
 
+    // Récupération de l'etat de la relation entre les 2 users.
     const {requesterRelationState} = await getFriendRelation(requesterId, friendId)
+    // Si l'etat de la relation nous plait pas, on fait une erreur.
     if (requesterRelationState === null || requesterRelationState === FriendStatut.NON_FRIEND || requesterRelationState === FriendStatut.PENDING) {
         return result(false, 409, "There are no pending friend requests.")
     }
 
+    // Si ils sont amis, une erreur.
     if (requesterRelationState === FriendStatut.FRIEND) {
         return result(false, 409, "You are friends with this person.")
     }
 
+    // Si il a une demande d'ami reçu.
     if (requesterRelationState === FriendStatut.INVITE_RECEIVED) {
         try {
             await notBeFriend(requesterId, friendId)
@@ -61,8 +65,13 @@ async function declineFriendRequest(requesterId, friendId) {
     return result(false, 500, "Unexpected friend state error.")
 }
 
+// Fonction pour enlever la relation entre les 2 users.
 async function notBeFriend(requesterId, friendId) {
+    // prisma.$transaction permet d'exécuter plusieurs requêtes en une seule fois,
+    // si une requête échoue, elles echouent toutes.
     await prisma.$transaction([
+        // prisma.upsert permet de mettre à jour un objet s'il existe déjà, ou de le créer s'il n'existe pas
+        // en une seule opération.
         prisma.link_user_friends.upsert({
             where:  {
                 user_id_user_id_1: {
