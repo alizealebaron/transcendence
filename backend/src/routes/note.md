@@ -71,7 +71,12 @@ curl -k -w "\n" -X PATCH https://ft_showdown.42.localhost/api/profile -H "Conten
 
 ### SENT
 ```
-curl -k -w "\n" -X POST https://ft_showdown.42.localhost/api/friends/requests/sent/<name> -H "Authorization: Bearer <token>"
+curl -k -w "\n" -X POST https://ft_showdown.42.localhost/api/friends/requests/sent/<id> -H "Authorization: Bearer <token>"
+```
+
+### LIST
+```
+curl -k -w "\n" -X GET https://ft_showdown.42.localhost/api/friends/requests/list -H "Authorization: Bearer <token>"
 ```
 
 ### ACCEPT

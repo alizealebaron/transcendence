@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/05 09:25:44 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/13 11:17:29 by rruiz           ###   ########.fr       */
+/* Updated: 2026/10/15 17:03:50 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -23,6 +23,7 @@ import putProfile from './routes/profile/put.js'
 
 import sendRequest from './routes/friends/send_request.js'
 import getFriendRequests from './routes/friends/list_request.js'
+import acceptRequest from './routes/friends/accept_request.js'
 
 import logout from './routes/authentification/logout.js'
 
@@ -38,11 +39,11 @@ async function buildServer() {
     // La route health est accessible via GET /api/health.
     server.register(health, {prefix: "/api/health"})
     // La route register est accessible via POST /api/register.
-    server.register(register, {prefix: "/api/register"})
+    server.register(register, {prefix: "/api/user/create"})
     // La route login est accessible via POST /api/login.
-    server.register(login, {prefix: "/api/login"})
+    server.register(login, {prefix: "/api/user/login"})
     //  Route de test pour le front qui renvoie tous les users.
-    server.register(getAllUsers, {prefix: "/api/users"})
+    server.register(getAllUsers, {prefix: "/api/user/users"})
 
     // Ajoute un champ 'user' à chaque requête, initialisé à null.
     server.decorateRequest('user', null)
@@ -54,17 +55,19 @@ async function buildServer() {
         // Vérifie le token avant chaque requête de ce groupe de routes.
         server.addHook('onRequest', middleware)
         // La route logout est accessible via POST /api/logout.
-        server.register(logout, {prefix: "/api/logout"})
+        server.register(logout, {prefix: "/api/user/logout"})
         // GET /api/profile et GET /api/profile/<id> pour obtenir les infos.
-        server.register(getProfile, {prefix: "/api/profile"})
+        server.register(getProfile, {prefix: "/api/user/get"})
         // PATCH /api/profile pour modifier son propre profil.
-        server.register(patchProfile, {prefix: "/api/profile"})
+        server.register(patchProfile, {prefix: "/api/user/patch"})
         // PUT /api/profile pour modifier son propre profil.
-        server.register(putProfile, {prefix: "/api/profile"})
-        // POST /api/friends/requests/sent/<name> pour envoyer une demande d'ami.
-        server.register(sendRequest, {prefix: "/api/friends/requests/sent"})
-        // POST /api/friends/requests/list pour lister les demandes d'ami.
+        server.register(putProfile, {prefix: "/api/user/put"})
+        // POST /api/friends/requests/sent/<id> pour envoyer une demande d'ami.
+        server.register(sendRequest, {prefix: "/api/friends/requests/create"})
+        // GET /api/friends/requests/list pour lister les demandes d'ami.
         server.register(getFriendRequests, {prefix: "/api/friends/requests/list"})
+        // POST /api/friends/requests/accept/<id> pour accepter une demande d'ami.
+        server.register(acceptRequest, {prefix: "/api/friends/requests/accept"})
     }
 
     // ================================================

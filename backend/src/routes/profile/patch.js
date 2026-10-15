@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/09 12:49:00 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/09 14:51:13 by rruiz           ###   ########.fr       */
+/* Updated: 2026/10/15 15:50:48 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -26,7 +26,7 @@ async function buildChanges(body) {
             return result(false, 400, "Invalid field, name must be non-empty.")
         }
 
-        const nameCheck = await nameValidation(body.name)
+        const nameCheck = nameValidation(body.name)
         if (!nameCheck.ok) {
             return nameCheck
         }
@@ -41,7 +41,7 @@ async function buildChanges(body) {
             return result(false, 400, "Invalid field, email must be non-empty.")
         }
 
-        const emailCheck = await emailValidation(body.email)
+        const emailCheck = emailValidation(body.email)
         if (!emailCheck.ok) {
             return emailCheck
         }
@@ -56,7 +56,7 @@ async function buildChanges(body) {
             return result(false, 400, "Invalid field, password must be non-empty.")
         }
 
-        const passwordCheck = await passwordValidation(body.password)
+        const passwordCheck = passwordValidation(body.password)
         if (!passwordCheck.ok) {
             return passwordCheck
         }
