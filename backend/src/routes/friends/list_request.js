@@ -30,6 +30,7 @@ async function getRequests(userId) {
     return response
 }
 
+// Recupere toutes les demandes d'ami ou le userId est le premier id de la relation.
 async function prismaRequests(userId) {
     const pendingRequestList = await prisma.link_user_friends.findMany({
         where: {
@@ -45,7 +46,7 @@ async function prismaRequests(userId) {
 }
 
 export default async function getFriendRequests(server) {
-    server.post('/', async (request, reply) => {
+    server.get('/', async (request, reply) => {
         const userId = request.user.user_id
 
         const friendRequests = await getRequests(userId)

@@ -63,7 +63,7 @@ async function buildServer() {
         server.register(putProfile, {prefix: "/api/profile"})
         // POST /api/friends/requests/sent/<name> pour envoyer une demande d'ami.
         server.register(sendRequest, {prefix: "/api/friends/requests/sent"})
-        // POST /api/friends/requests/list pour lister les demandes d'ami.
+        // GET /api/friends/requests/list pour lister les demandes d'ami.
         server.register(getFriendRequests, {prefix: "/api/friends/requests/list"})
     }
 
