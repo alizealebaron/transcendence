@@ -56,12 +56,18 @@ backend/src/routes/profile/put.js
     E-mail or Username already exist.
     Profile update failed.
 
-Invalid password, must contain at least 1 lowercase letter.
-Invalid password, must contain at least 1 uppercase let.
-Invalid password, must contain at least 1 number.
-Invalid password, password is too short, must be at least 8 characters.
-Valid Password.
-Invalid Email.
-Valid Email.
-Invalid name, must be at most 30 characters.
-Valid Name.
+backend/src/utils/validators.js
+    Invalid password, must contain at least 1 lowercase letter.
+    Invalid password, must contain at least 1 uppercase let.
+    Invalid password, must contain at least 1 number.
+    Invalid password, password is too short, must be at least 8 characters.
+    Valid Password.
+    Invalid Email.
+    Valid Email.
+    Invalid name, must be at most 30 characters.
+    Valid Name.
+
+backend/src/routes/friends/list_requests.js
+    User lookup failed.
+    User not found.
+    Friend requests found.
