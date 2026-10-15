@@ -24,6 +24,7 @@ import putProfile from './routes/profile/put.js'
 import sendRequest from './routes/friends/send_request.js'
 import getFriendRequests from './routes/friends/list_request.js'
 import acceptRequest from './routes/friends/accept_request.js'
+import declineRequest from './routes/friends/decline_request.js'
 
 import logout from './routes/authentification/logout.js'
 
@@ -68,6 +69,8 @@ async function buildServer() {
         server.register(getFriendRequests, {prefix: "/api/friends/requests/list"})
         // POST /api/friends/requests/accept/<id> pour accepter une demande d'ami.
         server.register(acceptRequest, {prefix: "/api/friends/requests/accept"})
+        // POST /api/friends/requests/decline/<id> pour decliner une demande d'ami.
+        server.register(declineRequest, {prefix: "/api/friends/requests/decline"})
     }
 
     // ================================================
