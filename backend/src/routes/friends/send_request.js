@@ -15,17 +15,20 @@ import result from "../../utils/return_result.js"
 import {FriendStatut} from "../../../ORM/generated/prisma/index.js"
 
 // Permet d'envoyer une demande d'ami en vérifiant tout (aled) et en renvoyant des erreurs si besoin.
-async function sendFriendRequest(requesterId, friendName) {
-    // Retrouver l'ami par rapport à son nom et si il y a une erreur, pas crash.
-    let friendId = null
+async function sendFriendRequest(requesterId, friendId) {
+    if (!Number.isInteger(friendId)) {
+        return result(false, 400, "Id must be a number.")
+    }
+
+    // Si l'ami n'existe pas.
+    let exist
     try {
-        friendId = await getIdByName(friendName)
+        exist = await isValidId(friendId)
     } catch (e) {
         return result(false, 500, e.message || "User lookup failed.")
     }
 
-    // Si l'ami n'existe pas.
-    if (friendId === null) {
+    if (!exist) {
         return result(false, 404, "User not found.")
     }
 
@@ -123,22 +126,19 @@ async function setRelation(requesterId, friendId, requesterStatut, friendStatut)
     ])
 }
 
-// Retourne l'Id du user en utilisant son nom pour le retrouver.
-async function getIdByName(name) {
+// Vérifie si l'id du friend existe bien.
+async function isValidId(Id) {
     const userId = await prisma.user_showdown.findUnique({
         where: {
-            user_name: name
-        },
-        select: {
-            user_id: true
+            user_id: Id
         }
     })
 
     if (userId === null){
-        return null
+        return false
     }
 
-    return userId.user_id
+    return true
 }
 
 // Retourne l'etat de la relationentre 2 users.
@@ -159,11 +159,11 @@ async function getFriendRelation(requesterId, friendId) {
 }
 
 export default async function sendRequest(server) {
-    server.post('/:name', async (request, reply) => {
+    server.post('/:id', async (request, reply) => {
         const requesterId = request.user.user_id
-        const friendName = request.params.name
+        const friendId = Number(request.params.id)
 
-        const friendRequest = await sendFriendRequest(requesterId, friendName)
+        const friendRequest = await sendFriendRequest(requesterId, friendId)
 
         const response = {isError: !friendRequest.ok, code: friendRequest.code, status: friendRequest.status}
 
