@@ -17,7 +17,21 @@
     "notRegistered": "¿No estás registrado? ",
     "alreadyRegistered": "¿Ya estás registrado? ",
     "btnLogin": "Iniciar sesión",
-    "btnSignin": "Registrarse"
+    "btnSignin": "Registrarse",
+	"errors": {
+		"name_already_exists": "Este nombre de usuario ya está en uso.",
+		"email_already_exists": "Este correo electrónico ya está en uso.",
+		"big_name": "Nombre de usuario no válido, debe tener como máximo 30 caracteres.",
+		"password": {
+			"lowercase": "Contraseña no válida, debe contener al menos 1 letra minúscula.",
+			"uppercase": "Contraseña no válida, debe contener al menos 1 letra mayúscula.",
+			"number": "Contraseña no válida, debe contener al menos 1 número.",
+			"too_short": "Contraseña no válida, la contraseña es demasiado corta, debe tener al menos 8 caracteres.",
+			"mismatch": "La contraseña de confirmación no coincide."
+		},
+		"connexion_issues": "No se puede conectar a la base de datos",
+		"default": "Error inesperado"
+	}
   },
   "footer": {
     "disclaimer": "Ft_showdown© Todos los derechos reservados",

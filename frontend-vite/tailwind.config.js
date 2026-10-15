@@ -20,6 +20,7 @@ module.exports = {
         'yell1': '#FFD500',
         'yell2': '#FDC500',
         'yell3': '#EDA600',
+		'error': '#970C23',
       },
       fontFamily: {
         stormgust: ["stormgust", "sans-serif"],

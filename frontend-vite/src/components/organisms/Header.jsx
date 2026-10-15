@@ -31,8 +31,8 @@ const Header = () => {
 
     return (
         <>
-            <header className="flex justify-between items-center px-2 py-3 bg-blue1">
-                <a href="/"><TitleMolecules class_css="flex items-center gap-3"/></a>
+            <header className="flex justify-between items-center px-3 py-5 bg-blue1">
+                <a href="/"><TitleMolecules class_css="flex items-center gap-5"/></a>
                 <LanguageSwitcher />
                 <LoginButton
                     class_css="flex items-center gap-3"

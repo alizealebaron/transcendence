@@ -17,7 +17,21 @@
     "notRegistered": "Awukabhalisi ? ",
     "alreadyRegistered": "Usubhalisile ? ",
     "btnLogin": "Ngena",
-    "btnSignin": "Bhalisa"
+    "btnSignin": "Bhalisa",
+	"errors": {
+		"name_already_exists": "Leli gama lomsebenzisi selisetshenzisiwe.",
+		"email_already_exists": "I-imeli le isisetshenzisiwe.",
+		"big_name": "Igama lomsebenzisi elingavumelekile, kumele libe nezinhlamvu ezingeqile kungamashumi amabili nanye (30).",
+		"password": {
+			"lowercase": "Iphasiwedi engavumelekile, kumele ibe nohlamvu oluncane okungenani olu-1.",
+			"uppercase": "Iphasiwedi engavumelekile, kumele ibe nohlamvu olukhulu okungenani olu-1.",
+			"number": "Iphasiwedi engavumelekile, kumele ibe nenombolo okungenani e-1.",
+			"too_short": "Iphasiwedi engavumelekile, iphasiwedi ifushane kakhulu, kumele ibe nezinhlamvu okungenani ezi-8.",
+			"mismatch": "Iphasiwedi yokuqinisekisa ayifani."
+		},
+		"connexion_issues": "Kwehlulekile ukuxhumana nesizindalwazi (Database)",
+		"default": "Iphutha elingalindelekile"
+	}
   },
   "footer": {
     "disclaimer": "Ft_showdown© Akukho malungelo agodliwe",

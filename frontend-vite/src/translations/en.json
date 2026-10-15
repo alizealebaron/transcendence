@@ -17,7 +17,21 @@
     "notRegistered": "Not registered ? ",
     "alreadyRegistered": "Already registered ? ",
     "btnLogin": "Login",
-    "btnSignin": "Sign in"
+    "btnSignin": "Sign in",
+	"errors": {
+		"name_already_exists": "This username is already used.",
+		"email_already_exists": "This email is already used.",
+		"big_name": "Invalid username, must be at most 30 characters.",
+		"password": {
+			"lowercase": "Invalid password, must contain at least 1 lowercase letter.",
+			"uppercase": "Invalid password, must contain at least 1 uppercase letter.",
+			"number": "Invalid password, must contain at least 1 number.",
+			"too_short": "Invalid password, password is too short, must be at least 8 characters.",
+			"mismatch": "Confirmation password doesn't match."
+		},
+		"connexion_issues": "Can't connect to the Database",
+		"default": "Unexepected Error"
+	}
   },
   "footer": {
     "disclaimer": "Ft_showdown© No rights reserved",

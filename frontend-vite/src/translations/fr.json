@@ -17,7 +17,21 @@
     "notRegistered": "Pas encore inscrit ? ",
     "alreadyRegistered": "Déjà inscrit ? ",
     "btnLogin": "Connexion",
-    "btnSignin": "Inscription"
+    "btnSignin": "Inscription",
+	"errors": {
+		"name_already_exists": "Ce nom d'utilisateur est déjà utilisé.",
+		"email_already_exists": "Cet e-mail est déjà utilisé.",
+		"big_name": "Nom d'utilisateur invalide, il doit faire 30 caractères maximum.",
+		"password": {
+			"lowercase": "Mot de passe invalide, il doit contenir au moins 1 lettre minuscule.",
+			"uppercase": "Mot de passe invalide, il doit contenir au moins 1 lettre majuscule.",
+			"number": "Mot de passe invalide, il doit contenir au moins 1 chiffre.",
+			"too_short": "Mot de passe invalide, le mot de passe est trop court, il doit faire au moins 8 caractères.",
+			"mismatch": "Le mot de passe de confirmation ne correspond pas."
+		},
+		"connexion_issues": "Impossible de se connecter à la base de données",
+		"default": "Erreur inattendue"
+	}
   },
   "footer": {
     "disclaimer": "Ft_showdown© Aucun droit réservé",

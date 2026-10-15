@@ -34,7 +34,7 @@ const LanguageSwitcher = () => {
             <option value="en">English</option>
             <option value="de">Deutsch</option>
             <option value="es">Español</option>
-            <option value="zu">Zoulou</option>
+            <option value="zu">IsiZulu</option>
         </select>
     );
 };

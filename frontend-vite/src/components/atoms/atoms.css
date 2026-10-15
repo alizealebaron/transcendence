@@ -17,8 +17,6 @@
 @import "tailwindcss";
 @reference "../../theme.css";
 
-
-
 /* +---------------------------------------------------------------------+ */
 /* |                               Buttons                               | */
 /* +---------------------------------------------------------------------+ */
@@ -36,6 +34,7 @@
 
 .input { @apply border-2 rounded w-60 text-sm border-black text-whit1}
 .input-yellow { @apply border-yell3 }
+.input-error { @apply border-error }
 
 /* +---------------------------------------------------------------------+ */
 /* |                                Label                                | */
