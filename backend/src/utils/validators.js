@@ -11,6 +11,7 @@
 /* *********************************************************************** */
 
 import result from "./return_result.js"
+import prisma from "../lib/prisma.js"
 
 // Vérifie qu'une valeur est une chaîne non vide.
 export function isFilledString(value) {
@@ -54,4 +55,19 @@ export function nameValidation(name) {
     }
 
     return result(true, 200, "Valid Name.")
+}
+
+// Vérifie si l'id existe bien et est valide.
+export async function isValidId(Id) {
+    const userId = await prisma.user_showdown.findUnique({
+        where: {
+            user_id: Id
+        }
+    })
+
+    if (userId === null){
+        return false
+    }
+
+    return true
 }

@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/05 09:25:44 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/15 15:09:52 by rruiz           ###   ########.fr       */
+/* Updated: 2026/10/15 17:03:50 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -23,6 +23,7 @@ import putProfile from './routes/profile/put.js'
 
 import sendRequest from './routes/friends/send_request.js'
 import getFriendRequests from './routes/friends/list_request.js'
+import acceptRequest from './routes/friends/accept_request.js'
 
 import logout from './routes/authentification/logout.js'
 
@@ -61,10 +62,12 @@ async function buildServer() {
         server.register(patchProfile, {prefix: "/api/user/patch"})
         // PUT /api/profile pour modifier son propre profil.
         server.register(putProfile, {prefix: "/api/user/put"})
-        // POST /api/friends/requests/sent/<name> pour envoyer une demande d'ami.
-        server.register(sendRequest, {prefix: "/api/friends/requests/sent"})
+        // POST /api/friends/requests/sent/<id> pour envoyer une demande d'ami.
+        server.register(sendRequest, {prefix: "/api/friends/requests/create"})
         // GET /api/friends/requests/list pour lister les demandes d'ami.
         server.register(getFriendRequests, {prefix: "/api/friends/requests/list"})
+        // POST /api/friends/requests/accept/<id> pour accepter une demande d'ami.
+        server.register(acceptRequest, {prefix: "/api/friends/requests/accept"})
     }
 
     // ================================================
