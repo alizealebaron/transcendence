@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/12 12:46:32 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/16 10:18:51 by rruiz           ###   ########.fr       */
+/* Updated: 2026/10/16 11:29:41 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -14,7 +14,7 @@ import result from "../../../utils/return_result.js"
 import getFriendRelation from "../../../utils/get_relation.js"
 import { FriendStatut } from "../../../../ORM/generated/prisma/index.js"
 import prisma from "../../../lib/prisma.js"
-import idCheck from "../../../utils/idCheck.js"
+import idCheck from "../../../utils/id_check.js"
 
 async function declineFriendRequest(requesterId, friendId) {
     // Check si le friend id est valid.
