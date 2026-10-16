@@ -6,11 +6,12 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/05 09:25:44 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/15 17:03:50 by rruiz           ###   ########.fr       */
+/* Updated: 2026/10/16 12:17:48 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
-import Fastify from 'fastify'
+import Fastify, { fastify } from 'fastify'
+import fastifyCookie from '@fastify/cookie'
 import health from './routes/health.js'
 import register from './routes/authentification/register.js'
 import login from './routes/authentification/login.js'
@@ -21,19 +22,25 @@ import getProfile from './routes/profile/get.js'
 import patchProfile from './routes/profile/patch.js'
 import putProfile from './routes/profile/put.js'
 
-import sendRequest from './routes/friends/send_request.js'
-import getFriendRequests from './routes/friends/list_request.js'
-import acceptRequest from './routes/friends/accept_request.js'
+import sendRequest from './routes/friends/requests/send.js'
+import getFriendRequests from './routes/friends/requests/list.js'
+import acceptRequest from './routes/friends/requests/accept.js'
+import declineRequest from './routes/friends/requests/decline.js'
 
 import logout from './routes/authentification/logout.js'
 
 import fastifyWebSocket from "@fastify/websocket"
 import websocket from "./routes/websocket.js"
+import deleteFriend from './routes/friends/delete.js'
 
 // Création d'une instance de serveur Fastify avec le logger,
 // afin d'afficher en console les requêtes reçues et les erreurs.
 async function buildServer() {
     const server = Fastify({logger: true})
+
+    // Enregistrement le plugin @fastify/cookie pour avoir dans le request un .cookies et 
+    // permet a reply d'avoir .setCookie() et un .clearCookie().
+    await server.register(fastifyCookie)
 
     // Enregistrement des routes de l'API.
     // La route health est accessible via GET /api/health.
@@ -68,6 +75,10 @@ async function buildServer() {
         server.register(getFriendRequests, {prefix: "/api/friends/requests/list"})
         // POST /api/friends/requests/accept/<id> pour accepter une demande d'ami.
         server.register(acceptRequest, {prefix: "/api/friends/requests/accept"})
+        // POST /api/friends/requests/decline/<id> pour decliner une demande d'ami.
+        server.register(declineRequest, {prefix: "/api/friends/requests/decline"})
+        // POST /api/friends/delete/<id> pour supprimer un ami.
+        server.register(deleteFriend, {prefix: "/api/friends/delete"})
     }
 
     // ================================================
