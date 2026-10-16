@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/05 09:25:44 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/16 09:25:48 by rruiz           ###   ########.fr       */
+/* Updated: 2026/10/16 12:17:48 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -30,6 +30,7 @@ import logout from './routes/authentification/logout.js'
 
 import fastifyWebSocket from "@fastify/websocket"
 import websocket from "./routes/websocket.js"
+import deleteFriend from './routes/friends/delete.js'
 
 // Création d'une instance de serveur Fastify avec le logger,
 // afin d'afficher en console les requêtes reçues et les erreurs.
@@ -71,6 +72,8 @@ async function buildServer() {
         server.register(acceptRequest, {prefix: "/api/friends/requests/accept"})
         // POST /api/friends/requests/decline/<id> pour decliner une demande d'ami.
         server.register(declineRequest, {prefix: "/api/friends/requests/decline"})
+        // POST /api/friends/delete/<id> pour supprimer un ami.
+        server.register(deleteFriend, {prefix: "/api/friends/delete"})
     }
 
     // ================================================
