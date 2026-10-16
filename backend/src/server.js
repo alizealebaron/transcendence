@@ -12,26 +12,31 @@
 
 import Fastify, { fastify } from 'fastify'
 import fastifyCookie from '@fastify/cookie'
+
 import health from './routes/health.js'
+
 import register from './routes/authentification/register.js'
 import login from './routes/authentification/login.js'
+import logout from './routes/authentification/logout.js'
+
 import getAllUsers from './routes/users.js'
 
-import middleware from './utils/middleware.js'
 import getProfile from './routes/profile/get.js'
 import patchProfile from './routes/profile/patch.js'
 import putProfile from './routes/profile/put.js'
 
 import sendRequest from './routes/friends/requests/send.js'
-import getFriendRequests from './routes/friends/requests/list.js'
 import acceptRequest from './routes/friends/requests/accept.js'
 import declineRequest from './routes/friends/requests/decline.js'
+import getFriendRequests from './routes/friends/requests/list.js'
 
-import logout from './routes/authentification/logout.js'
+import deleteFriend from './routes/friends/delete.js'
+import getUserFriends from './routes/friends/list.js'
+
+import middleware from './utils/middleware.js'
 
 import fastifyWebSocket from "@fastify/websocket"
 import websocket from "./routes/websocket.js"
-import deleteFriend from './routes/friends/delete.js'
 
 // Création d'une instance de serveur Fastify avec le logger,
 // afin d'afficher en console les requêtes reçues et les erreurs.
@@ -63,22 +68,27 @@ async function buildServer() {
         server.addHook('onRequest', middleware)
         // La route logout est accessible via POST /api/logout.
         server.register(logout, {prefix: "/api/user/logout"})
+
         // GET /api/profile et GET /api/profile/<id> pour obtenir les infos.
         server.register(getProfile, {prefix: "/api/user/get"})
         // PATCH /api/profile pour modifier son propre profil.
         server.register(patchProfile, {prefix: "/api/user/patch"})
         // PUT /api/profile pour modifier son propre profil.
         server.register(putProfile, {prefix: "/api/user/put"})
+
         // POST /api/friends/requests/sent/<id> pour envoyer une demande d'ami.
         server.register(sendRequest, {prefix: "/api/friends/requests/create"})
-        // GET /api/friends/requests/list pour lister les demandes d'ami.
-        server.register(getFriendRequests, {prefix: "/api/friends/requests/list"})
         // POST /api/friends/requests/accept/<id> pour accepter une demande d'ami.
         server.register(acceptRequest, {prefix: "/api/friends/requests/accept"})
         // POST /api/friends/requests/decline/<id> pour decliner une demande d'ami.
         server.register(declineRequest, {prefix: "/api/friends/requests/decline"})
+        // GET /api/friends/requests/list pour lister les demandes d'ami.
+        server.register(getFriendRequests, {prefix: "/api/friends/requests/list"})
+        
         // POST /api/friends/delete/<id> pour supprimer un ami.
         server.register(deleteFriend, {prefix: "/api/friends/delete"})
+        // POST /api/friends/list pour avoir sa liste d'ami.
+        server.register(getUserFriends, {prefix: "/api/friends/list"})
     }
 
     // ================================================
