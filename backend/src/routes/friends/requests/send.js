@@ -1,20 +1,20 @@
 /* *********************************************************************** */
 /*                                                                         */
 /*                                                     :::      ::::::::   */
-/* send_request.js                                   :+:      :+:    :+:   */
+/* send.js                                           :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/12 11:30:12 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/15 16:47:40 by rruiz           ###   ########.fr       */
+/* Updated: 2026/10/16 09:17:28 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
-import prisma from "../../lib/prisma.js"
-import result from "../../utils/return_result.js"
-import {FriendStatut} from "../../../ORM/generated/prisma/index.js"
-import {isValidId} from "../../utils/validators.js"
-import getFriendRelation from "../../utils/get_relation.js"
+import prisma from "../../../lib/prisma.js"
+import result from "../../../utils/return_result.js"
+import {FriendStatut} from "../../../../ORM/generated/prisma/index.js"
+import {isValidId} from "../../../utils/validators.js"
+import getFriendRelation from "../../../utils/get_relation.js"
 
 // Permet d'envoyer une demande d'ami en vérifiant tout (aled) et en renvoyant des erreurs si besoin.
 async function sendFriendRequest(requesterId, friendId) {

@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/05 09:25:44 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/15 17:03:50 by rruiz           ###   ########.fr       */
+/* Updated: 2026/10/16 09:25:48 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -21,10 +21,10 @@ import getProfile from './routes/profile/get.js'
 import patchProfile from './routes/profile/patch.js'
 import putProfile from './routes/profile/put.js'
 
-import sendRequest from './routes/friends/send_request.js'
-import getFriendRequests from './routes/friends/list_request.js'
-import acceptRequest from './routes/friends/accept_request.js'
-import declineRequest from './routes/friends/decline_request.js'
+import sendRequest from './routes/friends/requests/send.js'
+import getFriendRequests from './routes/friends/requests/list.js'
+import acceptRequest from './routes/friends/requests/accept.js'
+import declineRequest from './routes/friends/requests/decline.js'
 
 import logout from './routes/authentification/logout.js'
 

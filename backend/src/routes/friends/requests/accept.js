@@ -1,20 +1,20 @@
 /* *********************************************************************** */
 /*                                                                         */
 /*                                                     :::      ::::::::   */
-/* accept_request.js                                 :+:      :+:    :+:   */
+/* accept.js                                         :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/12 11:30:06 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/15 17:07:25 by rruiz           ###   ########.fr       */
+/* Updated: 2026/10/16 09:18:47 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
-import result from "../../utils/return_result.js"
-import {isValidId} from "../../utils/validators.js"
-import getFriendRelation from "../../utils/get_relation.js"
-import { FriendStatut } from "../../../ORM/generated/prisma/index.js"
-import prisma from "../../lib/prisma.js"
+import result from "../../../utils/return_result.js"
+import {isValidId} from "../../../utils/validators.js"
+import getFriendRelation from "../../../utils/get_relation.js"
+import { FriendStatut } from "../../../../ORM/generated/prisma/index.js"
+import prisma from "../../../lib/prisma.js"
 
 async function acceptFriendRequest(requesterId, friendId) {
     // Verification de si friendId est bien un int.

@@ -1,18 +1,18 @@
 /* *********************************************************************** */
 /*                                                                         */
 /*                                                     :::      ::::::::   */
-/* list_request.js                                   :+:      :+:    :+:   */
+/* list.js                                           :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/15 11:20:05 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/15 15:23:01 by rruiz           ###   ########.fr       */
+/* Updated: 2026/10/16 09:17:36 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
-import { FriendStatut } from "../../../ORM/generated/prisma/index.js"
-import prisma from "../../lib/prisma.js"
-import result from "../../utils/return_result.js"
+import { FriendStatut } from "../../../../ORM/generated/prisma/index.js"
+import prisma from "../../../lib/prisma.js"
+import result from "../../../utils/return_result.js"
 
 async function getRequests(userId) {
     let requestsList
