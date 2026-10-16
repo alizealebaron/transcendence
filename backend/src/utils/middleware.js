@@ -12,31 +12,24 @@
 
 import prisma from "../lib/prisma.js" 
 
-async function middleware(request, reply) {
-    // Récupération du header "Authorization" de la requête.
-    const header = request.headers.authorization
-    // Erreur si le header n'est pas une chaîne de caractères ou est vide.
-    if (typeof header != "string") {
-        const response = {isError: true, code: 401, status: "Missing Authorization header."}
-        return reply.code(response.code).send(response)
-    }
-
-    const headerParts = header.split(" ")
-    const value = headerParts[0]
-    const token = headerParts[1]
-    // Vérification du format attendu : exactement deux éléments sont requis, le préfixe "Bearer" et un token non vide.
-    if (headerParts.length !== 2 || value !== "Bearer" || token.length == 0) {
-        const response = {isError: true, code: 401, status: "Invalid Authorization header, expected: Bearer <token>."}
+export default async function middleware(request, reply) {
+    // Lit le cookie, si pas valide renvoie une erreur.
+    const token = request.cookies.session_token
+    if (typeof token != "string" || token.length === 0) {
+        const response = {isError: true, code: 401, status: "Missing session cookie."}
         return reply.code(response.code).send(response)
     }
 
     let user = null
     try {
-        // Récupère l'utilisateur associé à ce token via Prisma.
-        // L'attribut 'select' permet de ne récupérer que les champs strictement nécessaires.
         user = await prisma.user_showdown.findFirst({
-            where: {user_token: token},
-            select: {user_id: true, user_name: true}
+            where: {
+                user_token: token
+            },
+            select: {
+                user_id: true,
+                user_name: true
+            }
         })
     } catch (e) {
         const response = {isError: true, code: 500, status: e.message || "Token verification failed."}
@@ -51,5 +44,3 @@ async function middleware(request, reply) {
 
     request.user = user
 }
-
-export default middleware

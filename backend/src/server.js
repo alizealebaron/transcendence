@@ -10,7 +10,8 @@
 /*                                                                         */
 /* *********************************************************************** */
 
-import Fastify from 'fastify'
+import Fastify, { fastify } from 'fastify'
+import fastifyCookie from '@fastify/cookie'
 import health from './routes/health.js'
 import register from './routes/authentification/register.js'
 import login from './routes/authentification/login.js'
@@ -36,6 +37,10 @@ import deleteFriend from './routes/friends/delete.js'
 // afin d'afficher en console les requêtes reçues et les erreurs.
 async function buildServer() {
     const server = Fastify({logger: true})
+
+    // Enregistrement le plugin @fastify/cookie pour avoir dans le request un .cookies et 
+    // permet a reply d'avoir .setCookie() et un .clearCookie().
+    await server.register(fastifyCookie)
 
     // Enregistrement des routes de l'API.
     // La route health est accessible via GET /api/health.
