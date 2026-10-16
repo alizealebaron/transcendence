@@ -54,6 +54,14 @@ export const useGetUser = (id) =>
 
 export const useGetMe = () =>
 	useQuery({
-		queryKey: userKeys.all,
-		queryFn: ({ signal }) => userService.getMe(signal)
-});
+		queryKey: userKeys.me(),
+		queryFn: async ({ signal }) => {
+			const response = await userService.getMe(signal);
+			return {
+				user_id: response.profile.user_id,
+				user_name: response.profile.user_name,
+				user_avatar: response.profile.user_avatar,
+				user_role: response.profile.user_role,
+			};
+		},
+	});

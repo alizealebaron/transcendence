@@ -1,12 +1,12 @@
 /* *********************************************************************** */
 /*                                                                         */
 /*                                                     :::      ::::::::   */
-/* Header.js                                         :+:      :+:    :+:   */
+/* Header.jsx                                        :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/01 13:02:26 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/02 17:28:39 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/16 13:24:42 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -31,7 +31,7 @@ const Header = () => {
 
     return (
         <>
-            <header className="flex justify-between items-center px-3 py-5 bg-blue1">
+            <header className="flex justify-between items-center px-3 py-4 bg-blue1">
                 <a href="/"><TitleMolecules class_css="flex items-center gap-5"/></a>
                 <LanguageSwitcher />
                 <LoginButton

@@ -43,7 +43,8 @@ async function request(method, endpoint, { body, params, signal } = {})
 	const response = await fetch(`${BASE_URL}/${endpoint}${query}`, {
 		method,
 		headers: body !== undefined ? { "Content-Type": "application/json" } : {},
-		credentials: "include", // A revoir ? Si on utilises des cookies de session
+		// Le navigateur envoie automatiquement le cookie HttpOnly à l'API.
+		credentials: "include",
 		body: body !== undefined ? JSON.stringify(body) : undefined,
 		signal,
 	});

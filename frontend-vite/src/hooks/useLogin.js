@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/15 15:53:34 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/15 15:58:14 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/16 12:05:00 by alebaron       ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -14,9 +14,9 @@
 /* |                            Importations                             | */
 /* +---------------------------------------------------------------------+ */
 
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import * as loginService from "../services/loginService";
-import { loginKeys } from "./queryKeys";
+import { userKeys } from "./queryKeys";
 
 /* +---------------------------------------------------------------------+ */
 /* |                               Hooks                                 | */
@@ -25,8 +25,13 @@ import { loginKeys } from "./queryKeys";
 /* === POST === */
 
 export const useLogin = () => {
-
 	const queryClient = useQueryClient();
-	return useMutation({mutationFn: (data) => loginService.postLogin(data)});
+
+	return useMutation({
+		mutationFn: (data) => loginService.postLogin(data),
+		onSuccess: (response) => {
+			queryClient.setQueryData(userKeys.me(), response.user);
+		},
+	});
 
 };

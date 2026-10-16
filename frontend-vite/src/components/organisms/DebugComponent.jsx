@@ -15,6 +15,7 @@
 /* +---------------------------------------------------------------------+ */
 
 import React from 'react';
+import { useHealth } from '../../hooks/useHealth';
 import { useGetMe } from '../../hooks/useUser';
 
 /* +---------------------------------------------------------------------+ */
@@ -23,11 +24,26 @@ import { useGetMe } from '../../hooks/useUser';
 
 const DebugComponent = () => {
 
-	const { user, isAuthenticated, isLoading } = useGetMe();
+	const { data, error, loading, refetch } = useGetMe();
 
-	if (isLoading) return null;
+	if (loading) return <p>Chargement…</p>;
+	if (error) return <p>Erreur {error.status} : {error.message}</p>;
 
-	return isAuthenticated ? <p>Connecté : {user.name}</p> : <p>Non connecté</p>;
+	return (<div><pre>{JSON.stringify(data, null, 2)}</pre></div>);
 };
+
+// === Composants de debug par défaut, à pas supprimé, me sert à me souvenir de certaines choses === //
+// Si vous plaît merci de passer votre chemin Ô noble voyageur, il n'y a rien à voir, simplement du debug 
+// une certaine folie naissante, mais je crois que c'est parceque je commence un peu à vriller avec ce projet.
+
+// const DebugComponent = () => {
+
+// 	const { data, error, loading, refetch } = useHealth();
+
+// 	if (loading) return <p>Chargement…</p>;
+// 	if (error) return <p>Erreur {error.status} : {error.message}</p>;
+
+// 	return (<div><pre>{JSON.stringify(data, null, 2)}</pre></div>);
+// };
 
 export default DebugComponent;

@@ -16,6 +16,7 @@ export const healthKeys = {
 
 export const userKeys = {
 	all: ["users"],
+	me: () => [...userKeys.all, "me"],
 	lists: () => [...userKeys.all, "list"],
 	detail: (id) => [...userKeys.all, "detail", id],
 };
