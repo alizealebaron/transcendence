@@ -6,32 +6,22 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/12 11:30:12 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/16 09:17:28 by rruiz           ###   ########.fr       */
+/* Updated: 2026/10/16 10:27:37 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
 import prisma from "../../../lib/prisma.js"
 import result from "../../../utils/return_result.js"
 import {FriendStatut} from "../../../../ORM/generated/prisma/index.js"
-import {isValidId} from "../../../utils/validators.js"
 import getFriendRelation from "../../../utils/get_relation.js"
+import idCheck from "../../../utils/idCheck.js"
 
 // Permet d'envoyer une demande d'ami en vérifiant tout (aled) et en renvoyant des erreurs si besoin.
 async function sendFriendRequest(requesterId, friendId) {
-    if (!Number.isInteger(friendId)) {
-        return result(false, 400, "Id must be a integer.")
-    }
-
-    // Si l'ami n'existe pas.
-    let exist
-    try {
-        exist = await isValidId(friendId)
-    } catch (e) {
-        return result(false, 500, e.message || "User lookup failed.")
-    }
-
-    if (!exist) {
-        return result(false, 404, "User not found.")
+    // Check si le friend id est valid.
+    const idValid = await idCheck(friendId)
+    if (!idValid.ok) {
+        return idValid
     }
 
     // Si on essaye de s'auto ajouter en ami (victime).
