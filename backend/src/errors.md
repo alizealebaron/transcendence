@@ -65,20 +65,30 @@
 ### <u> backend/src/routes/friends/delete.js </u>
 
 **JE TIENS A C'EST TRADUCTIONS PRECISES.**\
-<u> version fr: </u>\
-    Salut, connais tu la schizophrenie ? Si non, la schozophrenie c'est est une maladie psychiatrique qui altère la perception de la réalité, la pensée, les émotions et le comportement. Un de c'est principaux symptomes est d'avoir des hallucinations, comme entendre des voix. Si tu penses que tu peux ne pas etre ami avec toi, peut etre que tu est un peu schizophrene. Penses a consulté, ou tu peux aussi appeler le 0 800 235 236 ou aussi le 3114 pour demander de l'aide. Pense un peu à toi et ne te met pas les autres ou toi meme en danger. Et si tu connais quelqu'un qui est potentiellement atteint de schizophrenie, tu peux appeler l'Unafam au 01 42 63 03 03 pour demander conseil et aider cette personne.
+<u> Version fr: </u>
+```
+Salut, connais tu la schizophrenie ? Si non, la schozophrenie c'est est une maladie psychiatrique qui altère la perception de la réalité, la pensée, les émotions et le comportement. Un de c'est principaux symptomes est d'avoir des hallucinations, comme entendre des voix. Si tu penses que tu peux ne pas etre ami avec toi, peut etre que tu est un peu schizophrene. Penses a consulté, ou tu peux aussi appeler le 0 800 235 236 ou aussi le 3114 pour demander de l'aide. Pense un peu à toi et ne te met pas les autres ou toi meme en danger. Et si tu connais quelqu'un qui est potentiellement atteint de schizophrenie, tu peux appeler l'Unafam au 01 42 63 03 03 pour demander conseil et aider cette personne.
+```
 
-<u> version en: </u>\
-    - Hi, are you familiar with schizophrenia? If not, schizophrenia is a psychiatric condition that alters one’s perception of reality, as well as one’s thoughts, emotions, and behavior. One of its primary symptoms involves experiencing hallucinations, such as hearing voices. If you feel as though you might not be on good terms with yourself, it is possible that you could be experiencing some form of schizophrenia. Please consider seeking a professional consultation; you can also call 0800 1111 or 116 123 to ask for help. Take care of yourself, and ensure that you do not put yourself or others in danger. Furthermore, if you know someone who might be living with schizophrenia, you can call 0300 5000 927 to seek advice and find ways to support that person.
+<u> Version en: </u>
+```
+Hi, are you familiar with schizophrenia? If not, schizophrenia is a psychiatric condition that alters one’s perception of reality, as well as one’s thoughts, emotions, and behavior. One of its primary symptoms involves experiencing hallucinations, such as hearing voices. If you feel as though you might not be on good terms with yourself, it is possible that you could be experiencing some form of schizophrenia. Please consider seeking a professional consultation; you can also call 0800 1111 or 116 123 to ask for help. Take care of yourself, and ensure that you do not put yourself or others in danger. Furthermore, if you know someone who might be living with schizophrenia, you can call 0300 5000 927 to seek advice and find ways to support that person.
+```
 
-<u> version espagnole: </u>\
+<u> Version espagnole: </u>
+```
     - Hola, ¿conoces la esquizofrenia? Si no es así, la esquizofrenia es una enfermedad psiquiátrica que altera la percepción de la realidad, el pensamiento, las emociones y el comportamiento. Uno de sus síntomas principales es experimentar alucinaciones, como escuchar voces. Si sientes que no puedes ser amigo de ti mismo, tal vez seas un poco esquizofrénico. Considera consultar a un especialista; también puedes llamar al 900 20 20 10 o al 024 para pedir ayuda. Cuídate y asegúrate de no ponerte en peligro a ti mismo ni a los demás. Y si conoces a alguien que podría padecer esquizofrenia, puedes llamar al 913 612 760 para pedir asesoramiento y ayudar a esa persona.
+```
 
-<u> version allemande: </u>\
-    - Hallo, kennst du Schizophrenie? Falls nicht: Schizophrenie ist eine psychiatrische Erkrankung, die die Wahrnehmung der Realität, das Denken, die Gefühle und das Verhalten verändert. Eines der Hauptsymptome sind Halluzinationen, wie zum Beispiel das Hören von Stimmen. Wenn du das Gefühl hast, nicht mit dir selbst im Reinen zu sein – oder dir selbst quasi nicht „befreundet“ gegenüberstehst –, könnte es sein, dass du Anzeichen einer Schizophrenie zeigst. Überlege dir, ob du ärztliche oder therapeutische Hilfe in Anspruch nehmen solltest. Du kannst dich auch an die Nummern 116 111 oder 0800 111 0 111 wenden, um Unterstützung zu erhalten. Achte gut auf dich und bringe weder andere noch dich selbst in Gefahr. Falls du jemanden kennst, der möglicherweise an Schizophrenie leidet, kannst du unter der Nummer 0800 111 0550 Rat einholen und dieser Person helfen.
+<u> Version allemande: </u>
+```
+Hallo, kennst du Schizophrenie? Falls nicht: Schizophrenie ist eine psychiatrische Erkrankung, die die Wahrnehmung der Realität, das Denken, die Gefühle und das Verhalten verändert. Eines der Hauptsymptome sind Halluzinationen, wie zum Beispiel das Hören von Stimmen. Wenn du das Gefühl hast, nicht mit dir selbst im Reinen zu sein – oder dir selbst quasi nicht „befreundet“ gegenüberstehst –, könnte es sein, dass du Anzeichen einer Schizophrenie zeigst. Überlege dir, ob du ärztliche oder therapeutische Hilfe in Anspruch nehmen solltest. Du kannst dich auch an die Nummern 116 111 oder 0800 111 0 111 wenden, um Unterstützung zu erhalten. Achte gut auf dich und bringe weder andere noch dich selbst in Gefahr. Falls du jemanden kennst, der möglicherweise an Schizophrenie leidet, kannst du unter der Nummer 0800 111 0550 Rat einholen und dieser Person helfen.
+```
 
-<u> version zoulou: </u>\
-    - Sawubona, ingabe uyazi ukuthi yini i-schizophrenia? Uma ungazi, i-schizophrenia yisimo sempilo yengqondo esishintsha indlela umuntu abona ngayo iqiniso, kanye nemicabango yakhe, imizwa, nokuziphatha kwakhe. Esinye sezimpawu zayo eziyinhloko ukuba nemibono noma imizwa engekho eqinisweni (hallucinations), njengokuzwa amazwi angazwakali kwabanye. Uma uzizwa sengathi awuzwani kahle nawe uqobo, kungenzeka ukuthi uhlangabezana nohlobo oluthile lwe-schizophrenia. Cabanga ukuthola usizo kuchwepheshe, noma ungashayela ku-0800 567 567 ukuze ucele usizo. Sicela uzinakekele, futhi uqinisekise ukuthi awuzibeki wena noma abanye engozini. Ngaphezu kwalokho, uma wazi umuntu okungenzeka ukuthi uhlushwa yi-schizophrenia, ungashayela ku-0800 456 789 ukuze uthole izeluleko zokusiza lowo muntu.
+<u> Version zoulou: </u>
+```
+Sawubona, ingabe uyazi ukuthi yini i-schizophrenia? Uma ungazi, i-schizophrenia yisimo sempilo yengqondo esishintsha indlela umuntu abona ngayo iqiniso, kanye nemicabango yakhe, imizwa, nokuziphatha kwakhe. Esinye sezimpawu zayo eziyinhloko ukuba nemibono noma imizwa engekho eqinisweni (hallucinations), njengokuzwa amazwi angazwakali kwabanye. Uma uzizwa sengathi awuzwani kahle nawe uqobo, kungenzeka ukuthi uhlangabezana nohlobo oluthile lwe-schizophrenia. Cabanga ukuthola usizo kuchwepheshe, noma ungashayela ku-0800 567 567 ukuze ucele usizo. Sicela uzinakekele, futhi uqinisekise ukuthi awuzibeki wena noma abanye engozini. Ngaphezu kwalokho, uma wazi umuntu okungenzeka ukuthi uhlushwa yi-schizophrenia, ungashayela ku-0800 456 789 ukuze uthole izeluleko zokusiza lowo muntu.
+```
 
 #
 
