@@ -100,10 +100,20 @@ export default async function login(server) {
         const logged = await loginUser(name, password)
 
         const response = {isError: !logged.ok, code: logged.code, status: logged.status}
-        if (logged.ok == true && logged.token != null) {
-            response.token = logged.token
-        }
 
+        if (logged.ok && logged.token != null) {
+            // Creer le cookie et ajoute un header 'Set-Cookie' (je crois).
+            // Le navigateur devrait normalement le stocker et le renvoyer à chaque requête.
+            // arg 1: le nom du cookie.
+            // arg 2: la valeur du token.
+            reply.setCookie('session_token', logged.token, {
+                path: '/',
+                httpOnly: true,
+                secure: true,
+                sameSite: 'lax',
+                maxAge: 60 * 60 * 24 * 7
+            })
+        }
         // Envoie la réponse HTTP au client.
         return reply.code(logged.code).send(response)
     })

@@ -29,6 +29,9 @@ export default async function logout(server) {
             return reply.code(response.code).send(response)
         }
 
+        // Supprime le cookie en envoyant un header spécifique au navigateur qui l'écrase alors. 
+        reply.clearCookie('session_token', {path: '/'})
+
         // Envoie la réponse HTTP de déconnexion.
         const response = {isError: false, code: 200, status: "See you soon."}
         return reply.code(response.code).send(response)
