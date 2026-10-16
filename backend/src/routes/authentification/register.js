@@ -38,12 +38,12 @@ async function registerUser(name, email, password, language, avatar) {
         return taken
     }
 
-    const emailCheck = await emailValidation(email)
+    const emailCheck = emailValidation(email)
     if (emailCheck.ok == false) {
         return result(emailCheck.ok, emailCheck.code, emailCheck.status)
     }
 
-    const passwordCheck = await passwordValidation(password)
+    const passwordCheck = passwordValidation(password)
     if (passwordCheck.ok == false) {
         return result(false, passwordCheck.code, passwordCheck.status)
     }
@@ -52,7 +52,7 @@ async function registerUser(name, email, password, language, avatar) {
 
     const userLanguage = languages.includes(language) ? language : Language.ENGLISH
     
-    const userAvatar = await isFilledString(avatar) ? avatar : "placeholder.png"
+    const userAvatar = isFilledString(avatar) ? avatar : "placeholder.png"
 
     try {
         // Création de l'utilisateur en base via Prisma.

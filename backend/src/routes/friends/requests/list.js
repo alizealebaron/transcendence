@@ -1,17 +1,18 @@
 /* *********************************************************************** */
 /*                                                                         */
 /*                                                     :::      ::::::::   */
-/* list_request.js                                   :+:      :+:    :+:   */
+/* list.js                                           :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/15 11:20:05 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/15 11:36:34 by rruiz           ###   ########.fr       */
+/* Updated: 2026/10/16 09:17:36 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
-import prisma from "../../lib/prisma.js"
-import result from "../../utils/return_result.js"
+import { FriendStatut } from "../../../../ORM/generated/prisma/index.js"
+import prisma from "../../../lib/prisma.js"
+import result from "../../../utils/return_result.js"
 
 async function getRequests(userId) {
     let requestsList
@@ -30,10 +31,23 @@ async function getRequests(userId) {
     return response
 }
 
+// Recupere toutes les demandes d'ami ou le userId est le premier id de la relation.
 async function prismaRequests(userId) {
     const pendingRequestList = await prisma.link_user_friends.findMany({
         where: {
-            user_id: userId
+            user_id: userId,
+            statut: {
+                in: [FriendStatut.PENDING, FriendStatut.INVITE_RECEIVED]
+            }
+        },
+        select: {
+            user_1: {
+                select: {
+                    user_name: true,
+                    user_avatar: true
+                }
+            },
+            statut: true
         }
     })
 
@@ -45,7 +59,7 @@ async function prismaRequests(userId) {
 }
 
 export default async function getFriendRequests(server) {
-    server.post('/', async (request, reply) => {
+    server.get('/', async (request, reply) => {
         const userId = request.user.user_id
 
         const friendRequests = await getRequests(userId)

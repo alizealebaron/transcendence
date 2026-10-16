@@ -1,23 +1,25 @@
 /* *********************************************************************** */
 /*                                                                         */
 /*                                                     :::      ::::::::   */
-/* send_request.js                                   :+:      :+:    :+:   */
+/* send.js                                           :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/12 11:30:12 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/13 14:02:13 by rruiz           ###   ########.fr       */
+/* Updated: 2026/10/16 09:17:28 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
-import prisma from "../../lib/prisma.js"
-import result from "../../utils/return_result.js"
-import {FriendStatut} from "../../../ORM/generated/prisma/index.js"
+import prisma from "../../../lib/prisma.js"
+import result from "../../../utils/return_result.js"
+import {FriendStatut} from "../../../../ORM/generated/prisma/index.js"
+import {isValidId} from "../../../utils/validators.js"
+import getFriendRelation from "../../../utils/get_relation.js"
 
 // Permet d'envoyer une demande d'ami en vérifiant tout (aled) et en renvoyant des erreurs si besoin.
 async function sendFriendRequest(requesterId, friendId) {
     if (!Number.isInteger(friendId)) {
-        return result(false, 400, "Id must be a number.")
+        return result(false, 400, "Id must be a integer.")
     }
 
     // Si l'ami n'existe pas.
@@ -124,38 +126,6 @@ async function setRelation(requesterId, friendId, requesterStatut, friendStatut)
             }
         })
     ])
-}
-
-// Vérifie si l'id du friend existe bien.
-async function isValidId(Id) {
-    const userId = await prisma.user_showdown.findUnique({
-        where: {
-            user_id: Id
-        }
-    })
-
-    if (userId === null){
-        return false
-    }
-
-    return true
-}
-
-// Retourne l'etat de la relationentre 2 users.
-async function getFriendRelation(requesterId, friendId) {
-    const requesterRelation = await prisma.link_user_friends.findFirst({
-        where: {
-            user_id: requesterId,
-            user_id_1: friendId
-        },
-        select: {
-            statut: true
-        }
-    })
-
-    return {
-        requesterRelationState: requesterRelation?.statut ?? FriendStatut.NON_FRIEND
-    }
 }
 
 export default async function sendRequest(server) {

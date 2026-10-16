@@ -6,14 +6,15 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/09 14:21:57 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/09 14:46:51 by rruiz           ###   ########.fr       */
+/* Updated: 2026/10/15 15:47:07 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
 import result from "./return_result.js"
+import prisma from "../lib/prisma.js"
 
 // Vérifie qu'une valeur est une chaîne non vide.
-export async function isFilledString(value) {
+export function isFilledString(value) {
     if (typeof value === "string" && value.length > 0) {
         return true
     }
@@ -21,7 +22,7 @@ export async function isFilledString(value) {
 }
 
 // Vérifie la robustesse du mot de passe selon plusieurs règles de sécurité.
-export async function passwordValidation(password) {
+export function passwordValidation(password) {
     var lowerCaseLetters = /[a-z]/g;
     if (!password.match(lowerCaseLetters)) {
         return result(false, 400, "Invalid password, must contain at least 1 lowercase letter.")
@@ -41,17 +42,32 @@ export async function passwordValidation(password) {
 }
 
 // Valide le format de l'adresse e-mail.
-export async function emailValidation(email) {
+export function emailValidation(email) {
     if (email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/) == null) {
         return result(false, 400, "Invalid Email.")
     }
     return result(true, 200, "Valid Email.")
 }
 
-export async function nameValidation(name) {
+export function nameValidation(name) {
     if (name.length > 30) {
         return result(false, 400, "Invalid name, must be at most 30 characters.")
     }
 
     return result(true, 200, "Valid Name.")
+}
+
+// Vérifie si l'id existe bien et est valide.
+export async function isValidId(Id) {
+    const userId = await prisma.user_showdown.findUnique({
+        where: {
+            user_id: Id
+        }
+    })
+
+    if (userId === null){
+        return false
+    }
+
+    return true
 }

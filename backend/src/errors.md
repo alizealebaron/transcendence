@@ -18,7 +18,8 @@ backend/src/routes/authentification/register.js
     Availability check failed.
 
 backend/src/routes/friends/send_request.js
-    Invalid friendId.
+    Id must be a integer.
+    User lookup failed.
     User not found.
     You cannot send a friend request to yourself.
     Friend relation lookup failed.
@@ -71,3 +72,14 @@ backend/src/routes/friends/list_requests.js
     User lookup failed.
     User not found.
     Friend requests found.
+
+backend/src/routes/friends/accept_requests.js
+    Id must be a integer.
+    User lookup failed.
+    User not found.
+    You cannot add yourself as a friend.
+    There are no pending friend requests.
+    You are already friends with this person.
+    The friendship failed.
+    Congratulations, you are friends.
+    Unexpected friend state error.
