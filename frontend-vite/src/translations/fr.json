@@ -29,6 +29,7 @@
 			"too_short": "Mot de passe invalide, le mot de passe est trop court, il doit faire au moins 8 caractères.",
 			"mismatch": "Le mot de passe de confirmation ne correspond pas."
 		},
+		"invalid_connexion": "Pseudo ou mot de passe invalide.",
 		"connexion_issues": "Impossible de se connecter à la base de données",
 		"default": "Erreur inattendue"
 	}

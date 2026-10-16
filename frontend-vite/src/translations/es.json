@@ -29,6 +29,7 @@
 			"too_short": "Contraseña no válida, la contraseña es demasiado corta, debe tener al menos 8 caracteres.",
 			"mismatch": "La contraseña de confirmación no coincide."
 		},
+		"invalid_connexion": "Nombre de usuario o contraseña no válidos.",
 		"connexion_issues": "No se puede conectar a la base de datos",
 		"default": "Error inesperado"
 	}

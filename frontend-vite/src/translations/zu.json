@@ -29,6 +29,7 @@
 			"too_short": "Iphasiwedi engavumelekile, iphasiwedi ifushane kakhulu, kumele ibe nezinhlamvu okungenani ezi-8.",
 			"mismatch": "Iphasiwedi yokuqinisekisa ayifani."
 		},
+		"invalid_connexion": "Igama lomsebenzisi noma iphasiwedi akulungile..",
 		"connexion_issues": "Kwehlulekile ukuxhumana nesizindalwazi (Database)",
 		"default": "Iphutha elingalindelekile"
 	}

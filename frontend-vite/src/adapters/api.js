@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/13 10:12:07 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/14 10:56:49 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/15 17:18:22 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -43,7 +43,7 @@ async function request(method, endpoint, { body, params, signal } = {})
 	const response = await fetch(`${BASE_URL}/${endpoint}${query}`, {
 		method,
 		headers: body !== undefined ? { "Content-Type": "application/json" } : {},
-		// credentials: "include", // A revoir ? Si on utilises des cookies de session
+		credentials: "include", // A revoir ? Si on utilises des cookies de session
 		body: body !== undefined ? JSON.stringify(body) : undefined,
 		signal,
 	});

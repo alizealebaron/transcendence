@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/14 15:20:00 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/14 15:24:47 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/15 17:36:27 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -37,15 +37,23 @@ export const useCreateUser = () => {
 	});
 };
 
-// export const useUsers = () =>
-//   useQuery({
-//     queryKey: userKeys.lists(),
-//     queryFn: ({ signal }) => userService.getUsers(signal),
-//   });
+/* === GET === */
 
-// export const useUser = (id) =>
-//   useQuery({
-//     queryKey: userKeys.detail(id),
-//     queryFn: ({ signal }) => userService.getUser(id, signal),
-//     enabled: !!id,
-//   });
+export const useGetUsers = () =>
+	useQuery({
+		queryKey: userKeys.lists(),
+		queryFn: ({ signal }) => userService.getUsers(signal),
+});
+
+export const useGetUser = (id) =>
+	useQuery({
+		queryKey: userKeys.detail(id),
+		queryFn: ({ signal }) => userService.getUser(id, signal),
+		enabled: !!id,
+});
+
+export const useGetMe = () =>
+	useQuery({
+		queryKey: userKeys.all,
+		queryFn: ({ signal }) => userService.getMe(signal)
+});

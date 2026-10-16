@@ -29,6 +29,7 @@
 			"too_short": "Ungültiges Passwort, das Passwort ist zu kurz, es muss mindestens 8 Zeichen lang sein.",
 			"mismatch": "Das Bestätigungspasswort stimmt nicht überein."
 		},
+		"invalid_connexion": "Ungültiger Benutzername oder ungültiges Passwort.",
 		"connexion_issues": "Verbindung zur Datenbank nicht möglich",
 		"default": "Unerwarteter Fehler"
 	}

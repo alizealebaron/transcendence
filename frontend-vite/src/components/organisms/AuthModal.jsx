@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/02 15:34:34 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/14 18:07:46 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/16 13:17:28 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -24,6 +24,7 @@ import './organims.css';
 import { useTranslation } from 'react-i18next';
 
 import { useCreateUser } from "../../hooks/useUser";
+import { useLogin } from "../../hooks/useLogin";
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
@@ -37,25 +38,30 @@ import { useCreateUser } from "../../hooks/useUser";
 
 const AuthModal = ({ mode, onClose, onSwitch }) => {
 
+	// Récupération de la table de traduction
     const { t } = useTranslation();
-	const { mutate, error, isPending, reset } = useCreateUser();
 
-	// const register = useCreateUser();
-	// const login = useLogin();
-	// const { mutate, error, isPending, reset } = isLogin ? login : register;
-
+	// Initialisation des hooks vers l'API
+	const register = useCreateUser();
+	const login = useLogin();
+	
 	const [formError, setFormError] = useState(null);
 
+	// Changement de méthode / textes selon si on se connecte ou s'inscrit
+    const isLogin = mode === 'login';
+    const title = isLogin ? t('auth.loginTitle') : t('auth.registerTitle');
+	const { mutate, error, isPending, reset } = isLogin ? login : register;
+	
 	// Efface les erreurs quand on ouvre, ferme ou change de mode
 	useEffect(() => {
 		reset();
 		setFormError(null);
 	}, [mode, reset]);
 
-    if (!mode) return null;
-
-    const isLogin = mode === 'login';
-    const title = isLogin ? t('auth.loginTitle') : t('auth.registerTitle');
+	// Return si jamais on a aucun mode.
+	// Le return doit se faire après la déclaration des hooks !!!
+	// https://www.reddit.com/r/reactjs/comments/xnh3t5/how_to_troubleshoot_rendered_more_hooks_than/
+	if (!mode) return null;
 
 	// Traduire l'erreur
 	const getApiErrorMessage = (err) => {
@@ -69,10 +75,12 @@ const AuthModal = ({ mode, onClose, onSwitch }) => {
 			case "Invalid password, must contain at least 1 uppercase let.": return t("auth.errors.password.uppercase");
 			case "Invalid password, must contain at least 1 number.": return t("auth.errors.password.number");
 			case "Invalid password, password is too short, must be at least 8 characters.": return t("auth.errors.password.too_short");
+			case "Invalid Username.": return t("auth.errors.invalid_connexion");
+			case "Invalid Password.": return t("auth.errors.invalid_connexion");
 			case undefined: return t("auth.errors.connexion_issues"); // backend injoignable
 			default: return t("auth.errors.default");
 		}
-	};
+	};	
 
 	const errorMessage = formError ?? getApiErrorMessage(error);
 
@@ -97,17 +105,25 @@ const AuthModal = ({ mode, onClose, onSwitch }) => {
 
 			mutate(
 				{
-				name: form_data.name,
-				email: form_data.email,
-				password: form_data.password,
+					name: form_data.name,
+					email: form_data.email,
+					password: form_data.password,
 				},
 				{ onSuccess: onClose }
 			);
 		}
-		// else 
-		// {
-		// 	continue;
-		// }
+		else 
+		{
+			mutate(
+				{
+					name: form_data.name,
+					password: form_data.password,
+				},
+				{ 
+					onSuccess: onClose
+				}
+			);
+		}
     };
 
     return (
