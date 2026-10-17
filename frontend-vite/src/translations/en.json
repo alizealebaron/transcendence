@@ -5,7 +5,10 @@
     "leaderboard": "Leaderboard",
     "searchUser": "Search Player",
     "spectate": "Spectate",
-    "teambuilder": "Teambuilder"
+    "teambuilder": "Teambuilder",
+	"profil": "Profil",
+	"settings": "Settings",
+	"logout": "Log out"
   },
   "auth": {
     "loginTitle": "Log in !",

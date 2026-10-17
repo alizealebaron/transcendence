@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/01 13:03:42 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/01 13:03:43 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/17 16:11:44 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -15,8 +15,60 @@
 /* +---------------------------------------------------------------------+ */
 
 @import "tailwindcss";
+@reference "../../theme.css";
 
 /* +---------------------------------------------------------------------+ */
-/* |                             Label Input                             | */
+/* |                             Burger N                             | */
 /* +---------------------------------------------------------------------+ */
 
+.burger-navigation-panel {
+	transform-origin: top center;
+	animation: burger-navigation-enter 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.burger-navigation-panel a {
+	animation: burger-navigation-link-enter 240ms ease-out both;
+}
+
+.burger-navigation-panel a:nth-child(1) { animation-delay: 40ms; }
+.burger-navigation-panel a:nth-child(2) { animation-delay: 80ms; }
+.burger-navigation-panel a:nth-child(3) { animation-delay: 120ms; }
+.burger-navigation-panel a:nth-child(4) { animation-delay: 160ms; }
+.burger-navigation-panel a:nth-child(5) { animation-delay: 200ms; }
+
+@keyframes burger-navigation-enter {
+	from {
+		opacity: 0;
+		transform: translateY(-0.75rem) scaleY(0.96);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0) scaleY(1);
+	}
+}
+
+@keyframes burger-navigation-link-enter {
+	from {
+		opacity: 0;
+		transform: translateY(-0.35rem);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.burger-navigation-panel,
+	.burger-navigation-panel a {
+		animation: none;
+	}
+}
+
+.link_nav {
+	@apply w-40 p-2 rounded bg-transparent transition-colors duration-300 ease-in-out;
+}
+
+.link_nav:hover {
+	@apply bg-blue0;
+}

@@ -18,19 +18,28 @@ import './molecules.css';
 import React from 'react';
 import LinkButton from '../atoms/LinkButton';
 import { useTranslation } from 'react-i18next';
+import { useSession } from '../../hooks/useSession';
 
 /* +---------------------------------------------------------------------+ */
 /* |                              Molecule                               | */
 /* +---------------------------------------------------------------------+ */
 
 const Navigation = () => {
+
+	// Récupération de si l'utilisateur est connecté ou non, une seule fois
+	const { user, isAuthenticated } = useSession();
+
+	// Changement du style selon si on est connecté ou non
+	let class_css = isAuthenticated ? "md:grid-cols-4" : "md:grid-cols-3";
+	class_css = "grid grid-cols-1 gap-10 " + class_css
+
     const { t } = useTranslation();
     return (
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
-            <LinkButton label={t('navigation.leaderboard')} class_css="big-btn btn-blue"/>
+        <div className={class_css}>
             <LinkButton label={t('navigation.searchUser')}  class_css="big-btn btn-blue"/>
-            <LinkButton label={t('navigation.spectate')} class_css="big-btn btn-blue"/>
             <LinkButton label={t('navigation.teambuilder')} class_css="big-btn btn-blue"/>
+			{isAuthenticated && (<LinkButton label={t('navigation.spectate')} class_css="big-btn btn-blue"/>)}
+            <LinkButton label={t('navigation.leaderboard')} class_css="big-btn btn-blue"/>
         </div>
     );
 };

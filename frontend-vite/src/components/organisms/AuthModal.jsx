@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/02 15:34:34 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/16 13:17:28 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/17 16:57:28 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -120,7 +120,10 @@ const AuthModal = ({ mode, onClose, onSwitch }) => {
 					password: form_data.password,
 				},
 				{ 
-					onSuccess: onClose
+					onSuccess: () => {
+						window.location.reload();
+						onClose();
+					}
 				}
 			);
 		}

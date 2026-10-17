@@ -5,7 +5,10 @@
     "leaderboard": "Ibhodi labahamba phambili",
     "searchUser": "Sesha umdlali",
     "spectate": "Buka",
-    "teambuilder": "Umakhi weqembu"
+    "teambuilder": "Umakhi weqembu",
+	"profil": "Iphrofayela",
+	"settings": "Izilungiselelo",
+	"logout": "Phuma"
   },
   "auth": {
     "loginTitle": "Ngena !",

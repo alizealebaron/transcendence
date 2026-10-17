@@ -5,7 +5,10 @@
     "leaderboard": "Bestenliste",
     "searchUser": "Spieler suchen",
     "spectate": "Zuschauen",
-    "teambuilder": "Team-Builder"
+    "teambuilder": "Team-Builder",
+	"profil": "Profil",
+	"settings": "Einstellungen",
+	"logout": "Abmelden"
   },
   "auth": {
     "loginTitle": "Anmelden!",

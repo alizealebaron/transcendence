@@ -5,7 +5,10 @@
     "leaderboard": "Clasificación",
     "searchUser": "Buscar jugador",
     "spectate": "Espectar",
-    "teambuilder": "Creador de equipos"
+    "teambuilder": "Creador de equipos",
+	"profil": "Perfil",
+	"settings": "Configuración",
+	"logout": "Cerrar sesión"
   },
   "auth": {
     "loginTitle": "¡Iniciar sesión!",
