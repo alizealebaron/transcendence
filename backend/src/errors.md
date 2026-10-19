@@ -126,6 +126,18 @@ Sawubona, ingabe uyazi ukuthi yini i-schizophrenia? Uma ungazi, i-schizophrenia 
     - E-mail or Username already exist.
     - Profile update failed.
 
+### <u> backend/src/routes/profile/avatar.js </u>
+    - Unsupported file type.
+    - Avatar changed.
+    - Request must be multipart/form-data.
+    - No file uploaded.
+    - File read.
+    - Avatar save failed.
+    - Avatar saved.
+    - User not found.
+    - Avatar update failed.
+    - Avatar updated.
+
 #
 
 # backend/src/utils
