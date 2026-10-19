@@ -20,6 +20,7 @@
     "db:generate": "prisma --config ORM/prisma.config.ts generate"
   },
   "dependencies": {
+    "@fastify/cookie": "^11.1.3",
     "@fastify/static": "^10.1.5",
     "@fastify/websocket": "^11.3.3",
     "@prisma/adapter-mariadb": "^7.10.0",

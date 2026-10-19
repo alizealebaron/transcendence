@@ -1,0 +1,109 @@
+{
+  "common": { "close": "Vala" },
+  "header": { "login": "Ngena", "register": "Bhalisa" },
+  "navigation": {
+    "leaderboard": "Ibhodi labahamba phambili",
+    "searchUser": "Sesha umdlali",
+    "spectate": "Buka",
+    "teambuilder": "Umakhi weqembu",
+	"profil": "Iphrofayela",
+	"settings": "Izilungiselelo",
+	"logout": "Phuma"
+  },
+  "auth": {
+    "loginTitle": "Ngena !",
+    "registerTitle": "Bhalisa !",
+    "pseudo": "Igama lomsebenzisi",
+    "email": "I-imeyili",
+    "password": "Iphasiwedi",
+    "confirmPassword": "Qinisekisa iphasiwedi",
+    "notRegistered": "Awukabhalisi ? ",
+    "alreadyRegistered": "Usubhalisile ? ",
+    "btnLogin": "Ngena",
+    "btnSignin": "Bhalisa",
+	"errors": {
+		"name_already_exists": "Leli gama lomsebenzisi selisetshenzisiwe.",
+		"email_already_exists": "I-imeli le isisetshenzisiwe.",
+		"big_name": "Igama lomsebenzisi elingavumelekile, kumele libe nezinhlamvu ezingeqile kungamashumi amabili nanye (30).",
+		"password": {
+			"lowercase": "Iphasiwedi engavumelekile, kumele ibe nohlamvu oluncane okungenani olu-1.",
+			"uppercase": "Iphasiwedi engavumelekile, kumele ibe nohlamvu olukhulu okungenani olu-1.",
+			"number": "Iphasiwedi engavumelekile, kumele ibe nenombolo okungenani e-1.",
+			"too_short": "Iphasiwedi engavumelekile, iphasiwedi ifushane kakhulu, kumele ibe nezinhlamvu okungenani ezi-8.",
+			"mismatch": "Iphasiwedi yokuqinisekisa ayifani."
+		},
+		"invalid_connexion": "Igama lomsebenzisi noma iphasiwedi akulungile..",
+		"connexion_issues": "Kwehlulekile ukuxhumana nesizindalwazi (Database)",
+		"default": "Iphutha elingalindelekile"
+	}
+  },
+  "footer": {
+    "disclaimer": "Ft_showdown© Akukho malungelo agodliwe",
+    "credit": "Amakhredithi",
+    "policy": "Inqubomgomo yobumfihlo",
+    "terms": "Imigomo yesevisi"
+  },
+  "privacy": {
+    "title": "Inqubomgomo yobumfihlo",
+    "updated": "Kubuyekezwe kokugcina: 9 Okthoba 2026",
+    "intro": "Lesi saziso sichaza ukuthi ulwazi luni olucutshungulwa yi-Ft_showdown uma usebenzisa isevisi, kungani lusetshenziswa, nokuthi ungenza kanjani isicelo mayelana nobumfihlo. Sibonisa izici nekhodi ezikhona okwamanje kuphrojekthi.",
+    "sections": [
+      {
+        "title": "Ulwazi olucutshungulwayo",
+        "paragraphs": [
+          "Uma kwakhiwa i-akhawunti, isevisi icubungula igama lomsebenzisi, ikheli le-imeyili, iphasiwedi (egcinwe njenge-hash ye-bcrypt), ulimi olukhethiwe, nesihlonzi sesithombe sephrofayela (avatar). Isizindalwazi se-akhawunti siphinde siqukathe ithokheni yeseshini uma umsebenzisi engena.",
+          "Izici zomdlalo zingahlanganisa i-akhawunti namaqembu, izilungiselelo zeqembu, imiphumela yemidlalo, nezibalo. Imilayezo yengxoxo, umbhali wayo, ikamelo, nesikhathi nakho kungagcinwa. Amarekhodi esevisi nawokuxhumana angase afake imininingwane yezobuchwepheshe yezicelo nekheli le-IP."
+        ]
+      },
+      {
+        "title": "Indlela ulwazi olusetshenziswa ngayo",
+        "paragraphs": [
+          "Ulwazi lwe-akhawunti lusetshenziselwa ukudala nokuqinisekisa ama-akhawunti, ukugcina amaseshini, ukunikeza izici zomdlalo, nokweseka ukuxhumana phakathi kwabasebenzisi. Amarekhodi ezobuchwepheshe asetshenziselwa ukusebenzisa, ukuvikela, nokuxazulula izinkinga zesevisi.",
+          "Iphrojekthi okwamanje ayilungisi amathuluzi okuhlaziya noma okumaketha, futhi ayicele izinombolo zocingo noma ithumele ama-SMS."
+        ]
+      },
+      {
+        "title": "Ukugcinwa nokuhlala kwedatha",
+        "paragraphs": [
+          "Idatha ye-akhawunti, yomdlalo, neyengxoxo igcinwa kusizindalwazi sesevisi. Amaphasiwedi aba ne-hash ngaphambi kokugcinwa; lokhu akusho ukuthi lonke olunye ulwazi olugciniwe lubethelwe.",
+          "Iphrojekthi ayichazi isikhathi esizenzakalelayo sokugcina idatha noma ukuzisusela i-akhawunti ngokwakho. Idatha kufanele igcinwe kuphela isikhathi esidingekayo ezinjongweni ezingenhla nasezibophweni ezisebenzayo. Ungasithinta ukuze ucele ukufinyelela, ukulungiswa, noma ukususwa; izicelo zingase zixhomekeke ekuqinisekisweni kobunikazi nasezidingweni zomthetho zokugcina."
+        ]
+      },
+      {
+        "title": "Isitoreji sesiphequluli namakhukhi",
+        "paragraphs": [
+          "Isici solimi singagcina ulimi olukhethile kusitoreji sasendaweni (local storage) sesiphequluli sakho. Ikhodi ye-frontend ebuyekeziwe kulesi saziso ayilungisi amakhukhi okukhangisa noma okuhlaziya. Isiphequluli sakho nengqalasizinda yokusingatha kungacubungula idatha yezobuchwepheshe njengengxenye yokulethwa kwesevisi."
+        ]
+      },
+      {
+        "title": "Ukwabelana nokudluliselwa",
+        "paragraphs": [
+          "Ulwazi luyatholakala ezingxenyeni zesevisi nakubahlinzeki bengqalasizinda abadingekayo ukuze uhlelo lusebenze. Asichazi ukuthengiswa kolwazi lomuntu siqu noma ukwabelana ngalo ngezinjongo zokumaketha zabantu besithathu ekhodini yephrojekthi ebuyekeziwe.",
+          "Ingqalasizinda ingase ibe kwelinye izwe. Izivikelo ezisebenzayo zixhomekeke kubahlinzeki bokusingatha nokuthunyelwa abasetshenziswa ngempela."
+        ]
+      },
+      {
+        "title": "Ukukhetha kwakho namalungelo akho",
+        "paragraphs": [
+          "Kuye ngomthetho osebenza kuwe, ungaba namalungelo okufinyelela, ukulungisa, ukususa, ukukhawulela, ukuphikisa, noma ukuthola ikhophi yolwazi lwakho lomuntu siqu, nokufaka isikhalo ku-ogoriti yokuvikela idatha. Sithinte ukuze wenze isicelo."
+        ]
+      },
+      {
+        "title": "Izingane",
+        "paragraphs": [
+          "Isevisi ayiklanyelwe ukuqoqa ulwazi ezinganeni. Uma ukholelwa ukuthi ingane inikeze ulwazi lomuntu siqu, sithinte ukuze isicelo sibuyekezwe."
+        ]
+      },
+      {
+        "title": "Izinguquko nokuxhumana",
+        "paragraphs": [
+          "Singabuyekeza lesi saziso uma isevisi noma izinqubo zayo zedathaziguquka. Usuku olungenhla lukhombisa ukubuyekezwa kokugcina okushiwo."
+        ],
+        "bullets": [
+          "Izicelo zobumfihlo: contact@ft_showdown.42.com"
+        ]
+      }
+    ],
+    "contact": "Ngemibuzo noma izicelo zobumfihlo, thintana nekheli elingenhla."
+  }
+}

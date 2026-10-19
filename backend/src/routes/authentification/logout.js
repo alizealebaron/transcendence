@@ -6,11 +6,11 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/07 06:51:03 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/07 07:52:46 by rruiz           ###   ########.fr       */
+/* Updated: 2026/10/08 15:49:15 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
-import prisma from "../lib/prisma.js"
+import prisma from "../../lib/prisma.js"
 
 export default async function logout(server) {
     server.post('/', async (request, reply) => {
@@ -28,6 +28,9 @@ export default async function logout(server) {
             const response = {isError: true, code: 500, status: e.message || "Token deletion failed."}
             return reply.code(response.code).send(response)
         }
+
+        // Supprime le cookie en envoyant un header spécifique au navigateur qui l'écrase alors. 
+        reply.clearCookie('session_token', {path: '/'})
 
         // Envoie la réponse HTTP de déconnexion.
         const response = {isError: false, code: 200, status: "See you soon."}

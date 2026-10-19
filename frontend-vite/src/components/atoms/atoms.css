@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/09/30 17:34:05 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/02 16:37:48 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/17 16:09:14 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -16,8 +16,6 @@
 
 @import "tailwindcss";
 @reference "../../theme.css";
-
-
 
 /* +---------------------------------------------------------------------+ */
 /* |                               Buttons                               | */
@@ -30,12 +28,16 @@
 .btn-blue { @apply bg-blue3 text-white; }
 .btn-blue:hover { @apply bg-blue2; }
 
+.btn-red { @apply bg-error text-white; }
+.btn-red:hover { @apply bg-error1; }
+
 /* +---------------------------------------------------------------------+ */
 /* |                                Input                                | */
 /* +---------------------------------------------------------------------+ */
 
-.input { @apply border-2 rounded w-60 text-sm border-black text-blue2}
+.input { @apply border-2 rounded w-60 text-sm border-black text-whit1}
 .input-yellow { @apply border-yell3 }
+.input-error { @apply border-error }
 
 /* +---------------------------------------------------------------------+ */
 /* |                                Label                                | */
