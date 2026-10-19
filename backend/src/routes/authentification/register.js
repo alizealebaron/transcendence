@@ -27,7 +27,7 @@ function check_fields(name, email, password) {
     return null
 }
 
-async function registerUser(name, email, password, language, avatar) {
+async function registerUser(name, email, password, language) {
     const invalid = check_fields(name, email, password)
     if (invalid != null) {
         return invalid
@@ -52,7 +52,7 @@ async function registerUser(name, email, password, language, avatar) {
 
     const userLanguage = languages.includes(language) ? language : Language.ENGLISH
     
-    const userAvatar = isFilledString(avatar) ? avatar : "placeholder.png"
+    const userAvatar = "placeholder.png"
 
     try {
         // Création de l'utilisateur en base via Prisma.
@@ -103,9 +103,9 @@ async function checkAlreadyExist(name, email) {
 export default async function register(server) {
     server.post('/', async (request, reply) => {
         // Extrait le nom, l'e-mail, le mot de passe, la langue et l'avatar du corps de la requête.
-        const {name, email, password, language, avatar} = request.body ?? {}
+        const {name, email, password, language} = request.body ?? {}
 
-        const created = await registerUser(name, email, password, language, avatar)
+        const created = await registerUser(name, email, password, language)
 
         // Envoie la réponse HTTP au client.
         return reply.code(created.code).send({isError: !created.ok, code: created.code, status: created.status})

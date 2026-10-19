@@ -90,6 +90,11 @@ Hallo, kennst du Schizophrenie? Falls nicht: Schizophrenie ist eine psychiatrisc
 Sawubona, ingabe uyazi ukuthi yini i-schizophrenia? Uma ungazi, i-schizophrenia yisimo sempilo yengqondo esishintsha indlela umuntu abona ngayo iqiniso, kanye nemicabango yakhe, imizwa, nokuziphatha kwakhe. Esinye sezimpawu zayo eziyinhloko ukuba nemibono noma imizwa engekho eqinisweni (hallucinations), njengokuzwa amazwi angazwakali kwabanye. Uma uzizwa sengathi awuzwani kahle nawe uqobo, kungenzeka ukuthi uhlangabezana nohlobo oluthile lwe-schizophrenia. Cabanga ukuthola usizo kuchwepheshe, noma ungashayela ku-0800 567 567 ukuze ucele usizo. Sicela uzinakekele, futhi uqinisekise ukuthi awuzibeki wena noma abanye engozini. Ngaphezu kwalokho, uma wazi umuntu okungenzeka ukuthi uhlushwa yi-schizophrenia, ungashayela ku-0800 456 789 ukuze uthole izeluleko zokusiza lowo muntu.
 ```
 
+### <u> backend/src/routes/friends/list.js </u>
+    - User lookup failed.
+    - User not found.
+    - Friend list found.
+
 #
 
 ## backend/src/routes/profile
@@ -154,3 +159,12 @@ Sawubona, ingabe uyazi ukuthi yini i-schizophrenia? Uma ungazi, i-schizophrenia 
     - Valid Email.
     - Invalid name, must be at most 30 characters.
     - Valid Name.
+
+
+### <u> backend/src/utils/avatars.js </u>
+    - Nothing to delete.
+    - Avatar remove failed.
+    - Avatar removed.
+
+#
+

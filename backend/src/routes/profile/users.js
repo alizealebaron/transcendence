@@ -10,11 +10,20 @@
 /*                                                                         */
 /* *********************************************************************** */
 
-import prisma from "../lib/prisma.js"
-import result from "../utils/return_result.js"
+import prisma from "../../lib/prisma.js"
+import result from "../../utils/return_result.js"
 
 async function getUsers() {
-    const users = await prisma.user_showdown.findMany()
+    const users = await prisma.user_showdown.findMany({
+        select: {
+            user_avatar: true,
+            user_name: true,
+            user_win: true,
+            user_loose: true,
+            user_elo: true,
+            user_avatar: true
+        }
+    })
 
     const response = result(true, 200, "Voilà les data des users.")
     response.users = users

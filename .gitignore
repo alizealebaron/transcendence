@@ -8,3 +8,5 @@ database/cache
 roster.txt
 certs/
 cookie.txt
+avatars/*
+!avatars/placeholder.png
