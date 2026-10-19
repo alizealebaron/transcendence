@@ -14,7 +14,7 @@
 /* |                            Importations                             | */
 /* +---------------------------------------------------------------------+ */
 
-import './organims.css';
+import './organism.css';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import LinkButton from '../atoms/LinkButton';
