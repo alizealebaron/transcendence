@@ -21,6 +21,7 @@ import fr from './fr.json';
 import en from './en.json';
 import es from './es.json';
 import de from './de.json';
+import zu from './zu.json';
 
 /* +---------------------------------------------------------------------+ */
 /* |                               Language                              | */
@@ -33,9 +34,10 @@ i18n.use(LanguageDetector).use(initReactI18next).init(
       en: { translation: en },
       es: { translation: es },
       de: { translation: de },
+      zu: { translation: zu },
     },
     fallbackLng: 'fr',  // langue utilisée par défaut
-    supportedLngs: ['fr', 'en', 'de', 'es'],
+    supportedLngs: ['fr', 'en', 'de', 'es', 'zu'],
     interpolation: { escapeValue: false },
 });
 

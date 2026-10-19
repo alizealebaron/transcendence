@@ -1,12 +1,12 @@
 /* *********************************************************************** */
 /*                                                                         */
 /*                                                     :::      ::::::::   */
-/* LinkButton.js                                     :+:      :+:    :+:   */
+/* LinkButton.jsx                                    :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/09/30 16:23:29 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/02 15:36:47 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/17 14:47:23 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -21,7 +21,7 @@ import './atoms.css';
 /* |                               Atoms                                 | */
 /* +---------------------------------------------------------------------+ */
 
-const ButtonAtom = ({label, onclick, class_css, type = 'button', ariaLabel}) => {
+const LinkButton = ({label, onclick, class_css, type = 'button', ariaLabel}) => {
 	return (
 		<button type={type} onClick={onclick} className={class_css} aria-label={ariaLabel}>
 			{label}
@@ -29,4 +29,4 @@ const ButtonAtom = ({label, onclick, class_css, type = 'button', ariaLabel}) => 
 	);
 };
 
-export default ButtonAtom;
+export default LinkButton;

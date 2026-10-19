@@ -71,7 +71,7 @@ const Modal = ({ isOpen, onClose, title, children }) => {
                     label="✕"
                     ariaLabel="Fermer"
                     onclick={onClose}
-                    class_css="absolute top-2 right-3 text-xl"
+                    class_css="absolute top-1 right-2 text-xl"
                 />
                 {children}
             </div>

@@ -11,6 +11,7 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        'blue0': '#000712',
         'blue1': '#000E24',
         'blue2': '#001C4A',
         'blue3': '#00296B',
@@ -20,6 +21,8 @@ module.exports = {
         'yell1': '#FFD500',
         'yell2': '#FDC500',
         'yell3': '#EDA600',
+		'error': '#AA0E28',
+		'error1':'#970C23',
       },
       fontFamily: {
         stormgust: ["stormgust", "sans-serif"],

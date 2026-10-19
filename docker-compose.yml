@@ -42,8 +42,8 @@ services:
     #  - 3000:3000
     env_file:
       - backend/.env
-    # environment:
-    #   - domain_name=db
+    environment:
+      - domain_name=db
     volumes:
       - ./backend/src:/app/src
       - /app/node_modules

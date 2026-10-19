@@ -17,8 +17,6 @@
 @import "tailwindcss";
 @config "../tailwind.config.js";
 
-
-/* 
 @theme
 {
   --blue1: #000E24;
@@ -30,7 +28,7 @@
   --yell1: #FFD500;
   --yell2: #FDC500;
   --yell3: #EDA600;
-} */
+} 
 
 @font-face {
   font-family: 'stormgust';
