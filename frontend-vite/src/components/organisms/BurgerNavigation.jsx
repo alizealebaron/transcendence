@@ -57,8 +57,8 @@ const BurgerNavigation = ({ mode, onClose }) => {
 	return (
 		<div className="fixed top-20 right-0">
 			<div className="burger-navigation-panel justify-items-center bg-blue1 grid grid-cols-1 gap-8 z-10 w-screen md:w-xs text-center text-whit1 p-8">
-				<a className="link_nav" href="/teambuilder">{t('navigation.teambuilder')}</a>
 				<a className="link_nav" href="/teambuilder">{t('navigation.profil')}</a>
+				<a className="link_nav" href="/teambuilder">{t('navigation.teambuilder')}</a>
 				<a className="link_nav" href="/teambuilder">{t('navigation.leaderboard')}</a>
 				<a className="link_nav" href="/teambuilder">{t('navigation.settings')}</a>
 				<LinkButton label={t('navigation.logout')} onclick={handleLogout} class_css="btn btn-red w-40"/>
