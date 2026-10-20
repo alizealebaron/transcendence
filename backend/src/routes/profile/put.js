@@ -89,7 +89,7 @@ async function buildChanges(userId, body) {
     changes.user_language = user.user_language
     changes.user_avatar = user.user_avatar
     changes.user_token = user.user_token
-    
+
     const built = result(true, 200, "Valid changes.")
     built.changes = changes
     return built
@@ -117,7 +117,14 @@ async function putProfile(userId, body) {
             where: {
                 user_id: userId
             },
-            data: builtChanges.changes
+            data: builtChanges.changes,
+            select: {
+                user_id: true,
+                user_name: true,
+                user_email:true,
+                user_avatar: true,
+                user_language:true
+            }
         })
 
         const updatedProfile = result(true, 200, "Profile updated.")

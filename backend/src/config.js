@@ -10,6 +10,9 @@
 /*                                                                         */
 /* *********************************************************************** */
 
+import {join, dirname} from 'node:path'
+import {fileURLToPath} from 'node:url'
+
 // DATABASE_URL sert aux migrations Prisma, les autres à l'adaptateur MariaDB
 // pour joindre la base.
 const mandatoryKeys = ["DATABASE_URL", "db_user", "db_password", "db_name"]
@@ -46,8 +49,12 @@ const db = {
     connectionLimit: 5
 }
 
+// Création du dossier de stackage des avatars.
+const avatarsDir = join(dirname(fileURLToPath(import.meta.url)), 'public', 'avatars')
+
 // Création d'un objet config.
-const config = {nodeEnv, port, db}
+const config = {nodeEnv, port, db, avatarsDir}
+
 
 // db est figé à part, car Object.freeze est bizarre.
 Object.freeze(db)
