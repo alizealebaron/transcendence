@@ -19,7 +19,7 @@ import Modal from '../molecules/Modal';
 import LabelInput from '../molecules/LabelInput';
 import LinkButton from '../atoms/LinkButton';
 
-import './organism.css';
+import './organisms.css';
 
 import { useTranslation } from 'react-i18next';
 
