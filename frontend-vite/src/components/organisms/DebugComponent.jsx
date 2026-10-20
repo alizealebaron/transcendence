@@ -15,8 +15,9 @@
 /* +---------------------------------------------------------------------+ */
 
 import React from 'react';
+import PlayerCard from '../molecules/PlayerCard';
 import { useHealth } from '../../hooks/useHealth';
-import { useGetUser } from '../../hooks/useUser';
+import { useGetUsers } from '../../hooks/useUser';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
@@ -24,12 +25,15 @@ import { useGetUser } from '../../hooks/useUser';
 
 const DebugComponent = () => {
 
-	const { data, error, loading, refetch } = useGetUser(2);
+	const { data, error, loading, refetch } = useGetUsers();
 
 	if (loading) return <p>Chargement…</p>;
 	if (error) return <p>Erreur {error.status} : {error.message}</p>;
 
-	return (<div><pre>{JSON.stringify(data, null, 2)}</pre></div>);
+	return (<div>
+			<PlayerCard user={data?.users.shift()}/>
+			{/* <pre>{JSON.stringify(data, null, 2)}</pre> */}
+		</div>);
 };
 
 // === Composants de debug par défaut, à pas supprimé, me sert à me souvenir de certaines choses === //
