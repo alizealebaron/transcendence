@@ -47,16 +47,16 @@ export function getFileExtension(buffer) {
 }
 
 // Supprime un avatar.
-export async function removeAvatar(filename) {
-    if (filename === 'placeholder.png') {
+export async function removeAvatar(fileName) {
+    if (fileName === 'placeholder.png') {
         return result(true, 200, "Nothing to delete.")
     }
 
-    try {
-        const path = getAvatarsPath(filename)
-    } catch (e) {
-        return result(false, 100, "")
+    if (fileName === null || fileName === undefined) {
+        return result(true, 200, "Nothing to delete.")
     }
+
+    const path = getAvatarsPath(fileName)
 
     try {
         await unlink(path)
@@ -70,6 +70,6 @@ export async function removeAvatar(filename) {
     return result(true, 200, "Avatar removed.")
 }
 
-export function getAvatarsPath(filename) {
-    return join(config.avatarsDir, basename(filename))
+export function getAvatarsPath(fileName) {
+    return join(config.avatarsDir, basename(fileName))
 }
