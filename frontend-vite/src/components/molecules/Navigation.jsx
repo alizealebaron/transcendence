@@ -37,9 +37,9 @@ const Navigation = () => {
     return (
         <div className={class_css}>
             <LinkButton label={t('navigation.searchUser')}  class_css="big-btn btn-blue"/>
-            <LinkButton label={t('navigation.teambuilder')} class_css="big-btn btn-blue"/>
+            <LinkButton label={t('navigation.teambuilder')} class_css="big-btn btn-blue" onclick={() => window.location.href='/teambuild'}/>
 			{isAuthenticated && (<LinkButton label={t('navigation.spectate')} class_css="big-btn btn-blue"/>)}
-            <LinkButton label={t('navigation.leaderboard')} class_css="big-btn btn-blue"/>
+            <LinkButton label={t('navigation.leaderboard')} class_css="big-btn btn-blue" onclick={() => window.location.href='/leaderboard'}/>
         </div>
     );
 };
