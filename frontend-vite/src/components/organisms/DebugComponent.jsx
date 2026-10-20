@@ -16,7 +16,7 @@
 
 import React from 'react';
 import { useHealth } from '../../hooks/useHealth';
-import { useGetMe } from '../../hooks/useUser';
+import { useGetUser } from '../../hooks/useUser';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
@@ -24,7 +24,7 @@ import { useGetMe } from '../../hooks/useUser';
 
 const DebugComponent = () => {
 
-	const { data, error, loading, refetch } = useGetMe();
+	const { data, error, loading, refetch } = useGetUser(2);
 
 	if (loading) return <p>Chargement…</p>;
 	if (error) return <p>Erreur {error.status} : {error.message}</p>;

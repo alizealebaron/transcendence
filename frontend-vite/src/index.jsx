@@ -29,6 +29,7 @@ import HomeView from './views/HomeView';
 import ErrorView from './views/ErrorView';
 import PrivacyView from './views/PrivacyPolice';
 import DebugView from './views/DebugView';
+import LeaderboardView from './views/Leaderboard';
 
 // Liaison avec l'API
 import { QueryClient, QueryClientProvider, QueryCache, MutationCache } from "@tanstack/react-query";
@@ -47,6 +48,10 @@ const router = createBrowserRouter([
 	{
 		path: "/privacypolicy",
 		element: <PrivacyView />,
+	},
+	{
+		path: "/leaderboard",
+		element: <LeaderboardView />,
 	},
 	{
 		path: "/debug",
