@@ -29,7 +29,7 @@ const Footer = () => {
             <a href='https://www.youtube.com/watch?v=dQw4w9WgXcQ' className="text-xs sm:text-sm">{t('footer.disclaimer')}</a>
             <div className="flex flex-col text-xs sm:text-sm sm:flex-row items-center gap-2 sm:gap-10 underline">
                 <a href='/credits'>{t('footer.credit')}</a>
-                <a href='/privacypolice'>{t('footer.policy')}</a>
+                <a href='/privacypolicy'>{t('footer.policy')}</a>
                 <a href='/termsofservice'>{t('footer.terms')}</a>
             </div>
         </footer>

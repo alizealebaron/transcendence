@@ -1,12 +1,12 @@
 /* *********************************************************************** */
 /*                                                                         */
 /*                                                     :::      ::::::::   */
-/* Header.js                                         :+:      :+:    :+:   */
+/* Header.jsx                                        :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/01 13:02:26 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/02 17:28:39 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/17 17:28:29 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -19,6 +19,9 @@ import LoginButton from '../molecules/LoginButton';
 import TitleMolecules from '../molecules/TitleMolecules';
 import LanguageSwitcher from '../molecules/LanguageSwitcher';
 import AuthModal from './AuthModal';
+import BurgerNavigation from './BurgerNavigation';
+import { useSession } from '../../hooks/useSession';
+import BurgerMenu from '../atoms/BurgerMenu';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
@@ -29,17 +32,31 @@ const Header = () => {
     const [authMode, setAuthMode] = useState(null);
     const closeModal = useCallback(() => setAuthMode(null), []);
 
+	// Gestion du HAMBURGER (Spécialité allemande exportée au états unis dans les années 1950 à peu près miam miam)
+	const [isHamburgerOpen, setisHamburgerOpen] = useState(false);
+    const closeHamburger = useCallback(() => setisHamburgerOpen(false), []);
+
+	// Récupération des informations de la session (les cookies, décidément l'html ça donne faim entre ça et les HAMBURGERS)
+	const { isAuthenticated, isLoading } = useSession();
+
     return (
         <>
-            <header className="flex justify-between items-center px-2 py-3 bg-blue1">
-                <a href="/"><TitleMolecules class_css="flex items-center gap-3"/></a>
+            <header className="sticky top-0 flex justify-between items-center px-3 py-4 bg-blue1">
+                <a href="/"><TitleMolecules class_css="flex items-center gap-5"/></a>
                 <LanguageSwitcher />
-                <LoginButton
-                    class_css="flex items-center gap-3"
-                    onLogin={() => setAuthMode('login')}
-                    onRegister={() => setAuthMode('register')}
-                />
+
+				{!isLoading && (isAuthenticated ? (
+                    <BurgerMenu class_css="flex items-center" color="#F0F5FA" isOpen={isHamburgerOpen} setIsOpen={setisHamburgerOpen}/>
+                ) : (
+                    <LoginButton
+						class_css="flex items-center gap-3"
+						onLogin={() => setAuthMode('login')}
+						onRegister={() => setAuthMode('register')}
+					/>
+                ))}
+
             </header>
+			<BurgerNavigation mode={isHamburgerOpen} onClose={closeHamburger}></BurgerNavigation>
             <AuthModal mode={authMode} onClose={closeModal} onSwitch={setAuthMode}/>
         </>
     );

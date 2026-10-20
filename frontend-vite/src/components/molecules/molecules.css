@@ -15,11 +15,11 @@
 /* +---------------------------------------------------------------------+ */
 
 @import "tailwindcss";
+@reference "../../theme.css";
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Label Input                             | */
 /* +---------------------------------------------------------------------+ */
 
-.lbl-input {
-    @apply grid grid-cols-1;
-}
+.lbl-input { @apply grid grid-cols-1; }
+.lbl-input-error { @apply grid grid-cols-1 text-error; }

@@ -14,18 +14,26 @@
 /* |                                Import                               | */
 /* +---------------------------------------------------------------------+ */
 
+// Importation de trucs react
 import React from 'react';
 import ReactDOM from "react-dom/client";
 import reportWebVitals from './reportWebVitals';
 import { createBrowserRouter, RouterProvider } from "react-router";
 
+// Fichiers annexes importants
+import './index.css';
 import './translations';
 
-import './index.css';
+// Pages de l'application
 import HomeView from './views/HomeView';
 import ErrorView from './views/ErrorView';
 import PrivacyView from './views/PrivacyPolice';
+import DebugView from './views/DebugView';
+import LeaderboardView from './views/Leaderboard';
 
+// Liaison avec l'API
+import { QueryClient, QueryClientProvider, QueryCache, MutationCache } from "@tanstack/react-query";
+import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 
 /* +---------------------------------------------------------------------+ */
 /* |                                Routes                               | */
@@ -33,28 +41,68 @@ import PrivacyView from './views/PrivacyPolice';
 
 // Définition des routes
 const router = createBrowserRouter([
-  {
-    path: "/",
-    element: <HomeView />,
-  },
-  {
-    path: "/privacypolice",
-    element: <PrivacyView />,
-  },
-  {
-    path: "*", // Route pour gérer les pages 404 (introuvables)
-    element: <ErrorView />,
-  },
+	{
+		path: "/",
+		element: <HomeView />,
+	},
+	{
+		path: "/privacypolicy",
+		element: <PrivacyView />,
+	},
+	{
+		path: "/leaderboard",
+		element: <LeaderboardView />,
+	},
+	{
+		path: "/debug",
+		element: <DebugView />,
+	},
+	{
+		path: "*", // Route pour gérer les pages 404 (introuvables)
+		element: <ErrorView />,
+	},
 ]);
+
+/* +---------------------------------------------------------------------+ */
+/* |                     Création des trucs de l'API                     | */
+/* +---------------------------------------------------------------------+ */
+
+const handleGlobalError = (error) => {
+	if (error.status === 401) {
+		// Session expirée : TODO: Rediriger vers login ? 
+		console.warn("Non authentifié");
+	}
+};
+
+// Configuration un peu par défaut, peut-être à revoir ?
+const queryClient = new QueryClient(
+{
+	// Cache d'erreurs pour les query et mutations
+	queryCache: new QueryCache({ onError: handleGlobalError }),
+	mutationCache: new MutationCache({ onError: handleGlobalError }),
+
+	// Options par défaut
+	defaultOptions: {
+		queries: {
+		staleTime: 30_000, // Données considérées fraîches 30 s (P'tet à changer ?)
+		retry: (failureCount, error) =>
+			// Inutile de réessayer une erreur client (400, 401, 404...), maximum 2 tentatives.
+			!(error.status >= 400 && error.status < 500) && failureCount < 2,
+		},
+	},
+});
 
 /* +---------------------------------------------------------------------+ */
 /* |                          Gestion des pages                          | */
 /* +---------------------------------------------------------------------+ */
 
 ReactDOM.createRoot(document.getElementById("root")).render(
-  <React.StrictMode>
-    <RouterProvider router={router} />
-  </React.StrictMode>
+	<React.StrictMode>
+		<QueryClientProvider client={queryClient}>
+			<RouterProvider router={router} />
+			<ReactQueryDevtools initialIsOpen={false} />
+		</QueryClientProvider>
+	</React.StrictMode>
 );
 
 // If you want to start measuring performance in your app, pass a function
