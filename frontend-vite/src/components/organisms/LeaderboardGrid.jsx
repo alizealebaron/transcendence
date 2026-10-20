@@ -20,13 +20,13 @@ import Subtitle from '../atoms/Subtitle';
 import { useTranslation } from 'react-i18next';
 import { useGetUser } from "../../hooks/useUser";
 import { useGetUsers } from "../../hooks/useUser";
+
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
 /* +---------------------------------------------------------------------+ */
 
 import imgUrl from "../../assets/background/n.png";
 import MoonBall from '../../assets/icones/Moon_Ball.png';
-
 
 const wallpapers = [
     imgUrl

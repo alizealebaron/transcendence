@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/12 11:24:30 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/15 17:39:10 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/20 17:27:02 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -15,22 +15,26 @@
 /* +---------------------------------------------------------------------+ */
 
 import React from 'react';
-import { useHealth } from '../../hooks/useHealth';
-import { useGetMe, useGetUsers } from '../../hooks/useUser';
-
+import SelectTeam from '../molecules/SelectTeam';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
 /* +---------------------------------------------------------------------+ */
 
+import imgUrl from "../../assets/background/reshiram.jpg";
+import LinkButton from '../atoms/LinkButton';
+
 const DebugComponent = () => {
 
-	const { data, error, loading, refetch } = useGetUsers();
-
-	if (loading) return <p>Chargement…</p>;
-	if (error) return <p>Erreur {error.status} : {error.message}</p>;
-
-	return (<div><pre>{JSON.stringify(data, null, 2)}</pre></div>);
+	return (
+		<div className="grid grid-cols-1 items-center justify-center min-h-[89vh] bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `url(${imgUrl})` }}>
+			<div className="w-1/4 bg-whit1 p-2 rounded grid col-1 gap-3">
+				<p className="text-center"> Select a Team :</p>
+				<SelectTeam/>
+				<LinkButton label="Lancez le combat !" class_css="btn btn-red"/>
+			</div>
+		</div>
+	);
 };
 
 // === Composants de debug par défaut, à pas supprimé, me sert à me souvenir de certaines choses === //

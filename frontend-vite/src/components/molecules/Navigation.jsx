@@ -1,12 +1,12 @@
 /* *********************************************************************** */
 /*                                                                         */
 /*                                                     :::      ::::::::   */
-/* Navigation.js                                     :+:      :+:    :+:   */
+/* Navigation.jsx                                    :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/01 13:33:05 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/02 17:32:04 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/20 18:01:17 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -31,7 +31,7 @@ const Navigation = () => {
 
 	// Changement du style selon si on est connecté ou non
 	let class_css = isAuthenticated ? "md:grid-cols-4" : "md:grid-cols-3";
-	class_css = "grid grid-cols-1 gap-10 " + class_css
+	class_css = "grid grid-cols-1 gap-10 max-h-15 " + class_css
 
     const { t } = useTranslation();
     return (

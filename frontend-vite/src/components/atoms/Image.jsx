@@ -21,11 +21,9 @@ import './atoms.css';
 /* |                               Atoms                                 | */
 /* +---------------------------------------------------------------------+ */
 
-import MoonBall from '../../assets/icones/Moon_Ball.png';
-
 // alt est a changer, ajout d'un parametre ?
-const SiteLogo = ({class_css, img}) => {
-  return <img src={img} alt="image" className={class_css}/>;
+const Image = ({class_css, img, alt}) => {
+  return <img src={img} alt={alt} className={class_css}/>;
 };
  
-export default SiteLogo;
+export default Image;
