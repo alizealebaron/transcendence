@@ -50,6 +50,10 @@ export function emailValidation(email) {
 }
 
 export function nameValidation(name) {
+    const regex = /^[a-zA-Z0-9_-]+$/
+    if (!regex.test(name)) {
+        return result(false, 400, "Invalid name, name must contain only letters, numbers, underscores, and hyphens.")
+    }
     if (name.length > 30) {
         return result(false, 400, "Invalid name, must be at most 30 characters.")
     }

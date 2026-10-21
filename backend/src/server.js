@@ -41,6 +41,7 @@ import {getAvatarsDir} from './utils/avatar.js'
 import fastifyWebSocket from "@fastify/websocket"
 import websocket from "./routes/websocket.js"
 import changeAvatarUser from './routes/profile/avatar.js'
+import deleteUser from './routes/profile/delete.js'
 
 // Création d'une instance de serveur Fastify avec le logger,
 // afin d'afficher en console les requêtes reçues et les erreurs.
@@ -74,8 +75,10 @@ async function buildServer() {
     async function protectedRoutes(server) {
         // Vérifie le token avant chaque requête de ce groupe de routes.
         server.addHook('onRequest', middleware)
-        // La route logout est accessible via POST /api/logout.
+        // La route logout est accessible via POST /api/user/logout.
         server.register(logout, {prefix: "/api/user/logout"})
+        // La route delete est accessible via POST /api/user/delete
+        server.register(deleteUser, {prefix: "/api/user/delete"})
 
         // GET /api/profile et GET /api/profile/<id> pour obtenir les infos.
         server.register(getProfile, {prefix: "/api/user/get"})
