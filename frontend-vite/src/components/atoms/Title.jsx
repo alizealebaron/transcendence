@@ -21,8 +21,8 @@ import './atoms.css';
 /* |                               Atoms                                 | */
 /* +---------------------------------------------------------------------+ */
 
-const Title = ({class_css, text}) => {
-  return <h1 className={class_css}>Ft_ Shutdown</h1>;
+const Title = ({class_css}) => {
+  return <h1 className={class_css}>Ft_ showdown</h1>;
 };
 
 export default Title;
