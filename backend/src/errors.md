@@ -138,8 +138,13 @@ Sawubona, ingabe uyazi ukuthi yini i-schizophrenia? Uma ungazi, i-schizophrenia 
     - Avatar update failed.
     - Avatar updated.
 
-#
+### <u> backend/src/routes/profile/delete.js </u>
+    - User deletion failed.
+    - User has been deleted.
+    - Unexpected error while deleting the user.
 
+
+#
 # backend/src/utils
 
 ### <u> backend/src/utils/get_relation.js </u>

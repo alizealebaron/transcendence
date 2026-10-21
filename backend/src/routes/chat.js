@@ -11,7 +11,7 @@ async function register_msg(content, room, user, date) {
                                 created_at: date,
                             },
                         });
-        console.log("Created message:", message);
+        console.log("Created user:", message);
     } catch (error) {
         console.error('Error inserting data in DB:', error);
     }
