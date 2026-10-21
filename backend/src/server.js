@@ -104,6 +104,15 @@ async function buildServer() {
     // ================================================
     //           WebSocket for real time chat
     // ================================================
+    
+    // Permet d'associer public/index.html a la racine /
+    server.register(import('@fastify/static'), {
+        root: new URL('public', import.meta.url).pathname
+    });
+    server.get('/', async (request, reply) => {
+        return reply.sendFile('index.html');
+    });
+    
     await server.register(fastifyWebSocket)
     await server.register(websocket)
 

@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/01 17:15:04 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/21 11:15:11 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/21 13:46:24 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -28,6 +28,7 @@ import './translations';
 import HomeView from './views/HomeView';
 import ErrorView from './views/ErrorView';
 import PrivacyView from './views/PrivacyPolice';
+import Leaderboard from './views/Leaderboard';
 import DebugView from './views/DebugView';
 import ProfilView from './views/ProfilView';
 import LeaderboardView from './views/Leaderboard';

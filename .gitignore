@@ -10,3 +10,4 @@ test*
 cookie.txt
 backend/src/public/avatars/*
 !backend/src/public/avatars/placeholder.png
+cookie.txt

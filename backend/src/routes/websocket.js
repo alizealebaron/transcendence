@@ -82,14 +82,47 @@ function broadcast(message, sender = null) {
 }
 
 
+async function get_send_historic(socket, room_id) {
+    // Get chat historic from room_id
+    let messages;
+
+    try {
+        messages = await prisma.messages.findMany({
+            where: { room_id: room_id },
+            orderBy: { created_at: 'asc' },
+            include: { user: { select: { user_name: true } } },
+        });
+        console.log(`historic: room_id=${room_id}, ${messages.length} messages`)
+    } catch (error) {
+        console.error('Error getting chat historic:', error);
+        return null
+    }
+
+    // Send msg one by one to client Web Socket
+    try {
+        for (const message of messages) {
+            const day = message.created_at.toLocaleTimeString('fr-FR', {
+                hour: '2-digit',
+                minute: '2-digit',
+                timeZone: 'Europe/Paris',
+            });
+            socket.send(`${day} - ${message.user.user_name}: ${message.content}`);
+        };
+    } catch (error) {
+        console.error('Error sending chat historic to socket:', error);
+        return null
+    }
+}
+
+
 async function websocket(server) {
 
-    // const room_id = await get_or_create_general_room();
-    // const user_id = await get_or_create_test_user();
+    const room_id = await get_or_create_general_room();
+    const user_id = await get_or_create_test_user();
     console.log(Object.keys(prisma).filter(k => !k.startsWith('$') && !k.startsWith('_')))
     server.get('/chat', {websocket: true}, async (socket, req) => {
         socket.room_id = room_id;
-        socket.user_id = user_id
+        socket.user_id = user_id;
 
         const clientIP = req.socket.remoteAddress;
         console.log(`Client connected from ${clientIP}`);
@@ -104,6 +137,10 @@ async function websocket(server) {
 
         // Notify other clients
         broadcast(`New user joined. ${connections.size} total users.`, socket);
+
+        // Message historic
+        await get_send_historic(socket, socket.room_id);
+
 
         // listener, les packet doivent etre envoyes sous JSON de cette forme:
         // { type: 'TYPE_NAME', data: content, data2: other_content, ...}
