@@ -100,7 +100,7 @@ Sawubona, ingabe uyazi ukuthi yini i-schizophrenia? Uma ungazi, i-schizophrenia 
 ## backend/src/routes/profile
 
 ### <u> backend/src/routes/profile/get.js </u>
-    - Id must be a number.
+    - Invalid user id.
     - Profile retrieval failed.
     - User not found.
     - User found.
