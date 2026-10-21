@@ -19,7 +19,7 @@
     <button onclick="sendMessage()">Send</button>
 
     <script>
-        const ws = new WebSocket('ws://127.0.0.1:3001/chat');
+        const ws = new WebSocket('wss://ft_showdown.42.localhost/api/chat');
         const messages = document.getElementById('messages');
 
         ws.onmessage = function(event) {

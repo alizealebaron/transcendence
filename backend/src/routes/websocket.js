@@ -2,7 +2,7 @@ import prisma from "../lib/prisma.js"
 import register_msg from './chat.js'
 
 // TEMPORAIRE stock des connexions actuelles
-const connections = new Set();
+const connections = new Map();
 
 // Renvoie l'id de la room general et la creer si elle n'existe pas
 async function get_or_create_general_room() {
@@ -38,36 +38,6 @@ async function create_room() {
     }
 }
 
-
-// TEMPORAIRE renvoie le user_id du user par defaut ou le creer pour les tests
-async function get_or_create_test_user() {
-    try {
-        let user = await prisma.user_showdown.findFirst({
-            where: { user_name: "user" },
-        });
-        if (!user) {
-            user = await prisma.user_showdown.create({
-                data: {
-                    user_name: "user",
-                    user_email: "user@test.local",
-                    user_password: "test",
-                    user_role: "USER",
-                    user_win: 0,
-                    user_loose: 0,
-                    user_elo: 100,
-                    user_language: "FRENCH",
-                    user_avatar: "default.png",
-                },
-            });
-        }
-        return user.user_id;
-    } catch (error) {
-        console.error('Error getting test user:', error);
-        return null;
-    }
-}
-
-
 // Communication avec tous les user connectes
 function broadcast(message, sender = null) {
     connections.forEach(connection => {
@@ -83,17 +53,19 @@ function broadcast(message, sender = null) {
 
 
 async function websocket(server) {
+    const room_id = await get_or_create_general_room();
 
-    // const room_id = await get_or_create_general_room();
-    // const user_id = await get_or_create_test_user();
     console.log(Object.keys(prisma).filter(k => !k.startsWith('$') && !k.startsWith('_')))
-    server.get('/chat', {websocket: true}, async (socket, req) => {
+    server.get('/', {websocket: true}, async (socket, req) => {
+        const user_id = req.user.user_id
+        const user_name = req.user.user_name
+
         socket.room_id = room_id;
         socket.user_id = user_id
+        socket.username =user_name
 
         const clientIP = req.socket.remoteAddress;
         console.log(`Client connected from ${clientIP}`);
-        socket.username = "user"
 
         // Add to connection pool
         connections.add(socket);
@@ -111,12 +83,7 @@ async function websocket(server) {
             try {
                 const packet = JSON.parse(message.toString());
 
-                if (packet.type === 'SET_USERNAME') {
-                    socket.username = packet.data;
-                    console.log(`Le client a defini son pseudo: ${socket.username}`)
-                }
-
-                else if (packet.type === 'CHAT_MESSAGE') {
+                if (packet.type === 'CHAT_MESSAGE') {
                     const d = new Date();
                     let day = `${ d.getHours() + 2}:${d.getMinutes()}`
                     await register_msg(packet.data, socket.room_id, socket.user_id, d)
