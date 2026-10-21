@@ -6,7 +6,7 @@
 /*   By: tcolson <tcolson@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 14:29:27 by tcolson           #+#    #+#             */
-/*   Updated: 2026/10/20 15:26:16 by tcolson          ###   ########.fr       */
+/*   Updated: 2026/10/21 11:31:28 by tcolson          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,6 @@ import { useGetUsers } from "../../hooks/useUser";
 /* +---------------------------------------------------------------------+ */
 
 import bg from "../../assets/background/n.png";
-import MoonBall from '../../assets/icones/Moon_Ball.png';
 
 const LeaderboardGrid = () => {
 

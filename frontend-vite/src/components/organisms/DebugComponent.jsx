@@ -31,7 +31,7 @@ const DebugComponent = () => {
 	if (error) return <p>Erreur {error.status} : {error.message}</p>;
 
 	return (<div>
-			<PlayerCard user={data?.users.shift()}/>
+			<PlayerCard user={data?.users[2]} place='1'/>
 			{/* <pre>{JSON.stringify(data, null, 2)}</pre> */}
 		</div>);
 };
