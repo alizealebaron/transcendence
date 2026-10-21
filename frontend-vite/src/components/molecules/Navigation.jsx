@@ -31,15 +31,15 @@ const Navigation = () => {
 
 	// Changement du style selon si on est connecté ou non
 	let class_css = isAuthenticated ? "md:grid-cols-4" : "md:grid-cols-3";
-	class_css = "grid grid-cols-1 gap-10 max-h-15 " + class_css
+	class_css = "grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 md:gap-6 " + class_css
 
     const { t } = useTranslation();
     return (
         <div className={class_css}>
-            <LinkButton label={t('navigation.searchUser')}  class_css="big-btn btn-blue"/>
-            <LinkButton label={t('navigation.teambuilder')} class_css="big-btn btn-blue" onclick={() => window.location.href='/teambuild'}/>
-			{isAuthenticated && (<LinkButton label={t('navigation.spectate')} class_css="big-btn btn-blue"/>)}
-            <LinkButton label={t('navigation.leaderboard')} class_css="big-btn btn-blue" onclick={() => window.location.href='/leaderboard'}/>
+            <LinkButton label={t('navigation.searchUser')}  class_css="big-btn btn-blue w-full"/>
+            <LinkButton label={t('navigation.teambuilder')} class_css="big-btn btn-blue w-full" onclick={() => window.location.href='/teambuild'}/>
+			{isAuthenticated && (<LinkButton label={t('navigation.spectate')} class_css="big-btn btn-blue w-full"/>)}
+            <LinkButton label={t('navigation.leaderboard')} class_css="big-btn btn-blue w-full" onclick={() => window.location.href='/leaderboard'}/>
         </div>
     );
 };

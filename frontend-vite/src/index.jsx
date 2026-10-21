@@ -1,12 +1,12 @@
 /* *********************************************************************** */
 /*                                                                         */
 /*                                                     :::      ::::::::   */
-/* index.js                                          :+:      :+:    :+:   */
+/* index.jsx                                         :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/01 17:15:04 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/03 09:17:00 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/21 11:15:11 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -29,6 +29,7 @@ import HomeView from './views/HomeView';
 import ErrorView from './views/ErrorView';
 import PrivacyView from './views/PrivacyPolice';
 import DebugView from './views/DebugView';
+import ProfilView from './views/ProfilView';
 import LeaderboardView from './views/Leaderboard';
 
 // Liaison avec l'API
@@ -56,6 +57,10 @@ const router = createBrowserRouter([
 	{
 		path: "/debug",
 		element: <DebugView />,
+	},
+	{
+		path: "/profil/*",
+		element: <ProfilView />,
 	},
 	{
 		path: "*", // Route pour gérer les pages 404 (introuvables)

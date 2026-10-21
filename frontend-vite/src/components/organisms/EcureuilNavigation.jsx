@@ -76,7 +76,7 @@ const EcureuilNavigation = () => {
 	
     return (
 	
-		<div className="grid grid-cols-1 items-center p-10 min-h-[89vh] bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `url(${wallpapers[Math.floor(Math.random() * wallpapers.length)]})` }}>
+		<div className="grid grid-cols-1 content-center items-center gap-15 px-4 py-8 min-h-[79vh] md:min-h-[87vh] bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `url(${wallpapers[Math.floor(Math.random() * wallpapers.length)]})` }}>
 			{!isLoading && isAuthenticated && (<StartBattle />)}
 			<Navigation />
 		</div>

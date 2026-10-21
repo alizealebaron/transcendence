@@ -28,8 +28,8 @@ const StartBattle = () => {
 	const { t } = useTranslation();
 
 	return (
-		<div className="w-full md:w-2/4 lg:w-1/4 bg-whit1 p-2 rounded grid col-1 gap-5 m-auto">
-			<p className="text-center"> Select a Team :</p>
+		<div className="w-full md:w-2/4 lg:w-1/4 bg-blue2 text-whit1 p-2 rounded grid col-1 gap-5 m-auto">
+			<p className="text-center">Select a Team</p>
 			<SelectTeam />
 			<LinkButton label="Lancez le combat !" class_css="btn btn-red"/>
 		</div>
