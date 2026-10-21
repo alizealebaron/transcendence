@@ -49,8 +49,11 @@ curl -k -b cookie.txt -w "\n" -X GET https://ft_showdown.42.localhost/api/user/g
 
 #### Profil d'un autre joueur
 ```
-curl -k -b cookie.txt -w "\n" -X GET https://ft_showdown.42.localhost/api/profile/<id profile>
+curl -k -b cookie.txt -w "\n" -X GET https://ft_showdown.42.localhost/api/user/get/<id/username>
 ```
+
+Le paramètre accepte un **id** (7) ou un **username** (test). \
+Un username numérique reste un username : "007" cherche le nom "007", pas l'id 7. \
 
 #### GET tous les users
 ```
