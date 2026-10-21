@@ -6,4 +6,7 @@ generated/
 database/cache
 roster.txt
 certs/
+test*
 cookie.txt
+backend/src/public/avatars/*
+!backend/src/public/avatars/placeholder.png
