@@ -12,7 +12,7 @@
 
 const connections = new Map()
 
-export function addSocker(userId, socket) {
+export function addSocket(userId, socket) {
     let userSet = connections.get(userId)
 
     let wasOffline = false
@@ -45,22 +45,46 @@ export function removeSocket(userId, socket) {
     return false
 }
 
-export function getSockets() {
-    
+export function getSockets(userId) {
+    const userSet = connections.get(userId)
+
+    if (userSet === undefined) {
+        return []
+    }
+
+    const sockets = Array.from(userSet)
+    return sockets
 }
 
-export function isOnline() {
-    
+export function isOnline(userId) {
+    const userSet = connections.get(userId)
+    if (userSet === undefined || userSet.size === 0) {
+        return false
+    }
+    return true
 }
 
 export function getOnlineUsers() {
-    
+    let onlineUser = []
+    for (const [key, value] of connections) {
+        if (value.size !== 0) {
+            onlineUser.push(key)
+        }
+    }
+
+    return onlineUser
 }
 
 export function getConnectionCount() {
-    
+    let connectionCount = 0
+
+    for (const [key, value] of connections) {
+        connectionCount += value.size
+    }
+
+    return connectionCount
 }
 
 export function getUserCount() {
-    
+    return connections.size
 }

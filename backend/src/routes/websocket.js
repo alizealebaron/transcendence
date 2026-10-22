@@ -1,8 +1,6 @@
 import prisma from "../lib/prisma.js"
 import register_msg from './chat.js'
-
-// TEMPORAIRE stock des connexions actuelles
-const connections = new Map();
+import { addSocket, removeSocket, getSockets, isOnline, getOnlineUsers, getConnectionCount } from "../utils/connections.js";
 
 // Renvoie l'id de la room general et la creer si elle n'existe pas
 async function get_or_create_general_room() {
@@ -40,42 +38,47 @@ async function create_room() {
 
 // Communication avec tous les user connectes
 function broadcast(message, sender = null) {
-    connections.forEach(connection => {
-        if (connection !== sender && connection.readyState === connection.OPEN) {
-            try {
-                connection.send(message);
-            } catch (error) {
-                console.error('Broadcast error:', error);
+    const onlineUsers = getOnlineUsers();
+    for (const userId of onlineUsers) {
+        const sockets = getSockets(userId);
+        for (const s of sockets) {
+            if (s !== sender && s.readyState === s.OPEN) {
+                try {
+                    s.send(message);
+                } catch (error) {
+                    console.error('Broadcast error:', error);
+                }
             }
         }
-    });
+    }
 }
-
 
 async function websocket(server) {
     const room_id = await get_or_create_general_room();
 
     console.log(Object.keys(prisma).filter(k => !k.startsWith('$') && !k.startsWith('_')))
     server.get('/', {websocket: true}, async (socket, req) => {
-        const user_id = req.user.user_id
-        const user_name = req.user.user_name
+        const userId = req.user.user_id;
+        const userName = req.user.user_name;
 
         socket.room_id = room_id;
-        socket.user_id = user_id
-        socket.username =user_name
+        socket.user_id = userId;
+        socket.username = userName;
 
         const clientIP = req.socket.remoteAddress;
         console.log(`Client connected from ${clientIP}`);
 
         // Add to connection pool
-        connections.add(socket);
-        console.log(`Total connections: ${connections.size}`);
+        const connected = addSocket(userId, socket);
+        console.log(`Total connections: ${getConnectionCount()}`);
 
         // Welcome message with connection count
-        socket.send(`Welcome! ${connections.size} clients connected.`);
+        socket.send(`Welcome! ${getConnectionCount()} clients connected.`);
 
         // Notify other clients
-        broadcast(`New user joined. ${connections.size} total users.`, socket);
+        if (connected) {
+            broadcast(`New user joined. ${getConnectionCount()} total users.`, socket);
+        }
 
         // listener, les packet doivent etre envoyes sous JSON de cette forme:
         // { type: 'TYPE_NAME', data: content, data2: other_content, ...}
@@ -105,12 +108,15 @@ async function websocket(server) {
 
         // A la fermeture de la page on previent que le user a deco
         socket.on('close', (code, reason) => {
-            server.log.info('Client deconnecte')
-            connections.delete(socket);
-            console.log(`Client ${clientIP} disconnected - Code: ${code}`);
-            console.log(`Remaining connections: ${connections.size} total users.`);
-        
-            broadcast(`${socket.username} left. ${connections.size} total users.`);
+            const disconnected = removeSocket(socket);
+            if (disconnected) {
+                server.log.info('Client deconnecte')
+
+                console.log(`Client ${clientIP} disconnected - Code: ${code}`);
+                console.log(`Remaining connections: ${getConnectionCount()} total users.`);
+                
+                broadcast(`${socket.username} left. ${getConnectionCount()} total users.`);
+            }
         })
     })
 }
