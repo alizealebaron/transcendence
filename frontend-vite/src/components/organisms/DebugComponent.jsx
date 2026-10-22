@@ -30,8 +30,18 @@ const DebugComponent = () => {
 	if (loading) return <p>Chargement…</p>;
 	if (error) return <p>Erreur {error.status} : {error.message}</p>;
 
-	return (<div>
-			<PlayerCard user={data?.users[2]} place='1'/>
+	return (
+		
+		<div className='flex justify-center items-center -space-x-10 md:-space-x-72 p-8'>
+			<div className='translate-y-10'>
+				<PlayerCard user={data?.users[2]} place='2'/>
+			</div>
+			<div className='z-10'>
+				<PlayerCard user={data?.users[2]} place='1'/>
+			</div>
+			<div className='translate-y-20'>
+				<PlayerCard user={data?.users[2]} place='3'/>
+			</div>
 			{/* <pre>{JSON.stringify(data, null, 2)}</pre> */}
 		</div>);
 };

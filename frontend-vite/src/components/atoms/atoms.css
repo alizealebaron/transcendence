@@ -50,11 +50,19 @@
 /* +---------------------------------------------------------------------+ */
 
 .cont-blue { @apply text-2xl py-2 px-4 bg-blue3 text-white border-2 rounded border-yell3; }
+.cont-gold { @apply text-2xl py-2 px-4 bg-gradient-to-r from-amber-200 via-amber-100 to-amber-200 border-2 rounded border-yell3; }
+.cont-silver { @apply text-2xl py-2 px-4 bg-gradient-to-r from-slate-300 via-slate-100 to-slate-300 border-2 rounded border-slate-300; }
+.cont-bronze { @apply text-2xl py-2 px-4 bg-gradient-to-r from-orange-800 via-orange-300 to-orange-800 border-2 rounded border-orange-500; }
 
 /* +---------------------------------------------------------------------+ */
 /* |                               Gradient                              | */
 /* +---------------------------------------------------------------------+ */
 
 .gold-grad {@apply from-amber-400 via-amber-500 to-amber-600}
-.silver-grad {@apply from-slate-100 via-slate-400 to-slate-500}
-.bronze-grad {@apply from-amber-300 via-amber-700 to-amber-900}
+.light-gold-grad {@apply from-amber-300 via-amber-400 to-amber-500}
+
+.silver-grad {@apply from-slate-300 to-slate-400}
+.light-silver-grad {@apply from-slate-100 via-slate-400 to-slate-500}
+
+.bronze-grad {@apply from-orange-400 to-orange-800}
+.light-bronze-grad {@apply from-orange-200 to-orange-400}
