@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/01 13:02:26 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/17 17:28:29 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/22 16:28:56 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -22,6 +22,7 @@ import AuthModal from './AuthModal';
 import BurgerNavigation from './BurgerNavigation';
 import { useSession } from '../../hooks/useSession';
 import BurgerMenu from '../atoms/BurgerMenu';
+import BorderedAvatar from '../molecules/BorderedAvatar';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
@@ -37,7 +38,7 @@ const Header = () => {
     const closeHamburger = useCallback(() => setisHamburgerOpen(false), []);
 
 	// Récupération des informations de la session (les cookies, décidément l'html ça donne faim entre ça et les HAMBURGERS)
-	const { isAuthenticated, isLoading } = useSession();
+	const { user, isAuthenticated, isLoading } = useSession();
 
     return (
         <>
@@ -46,7 +47,17 @@ const Header = () => {
                 <LanguageSwitcher />
 
 				{!isLoading && (isAuthenticated ? (
-                    <BurgerMenu class_css="flex items-center" color="#F0F5FA" isOpen={isHamburgerOpen} setIsOpen={setisHamburgerOpen}/>
+                    // <BurgerMenu class_css="flex items-center" color="#F0F5FA" isOpen={isHamburgerOpen} setIsOpen={setisHamburgerOpen}/>
+					<button
+						type="button"
+						aria-label="Open navigation menu"
+						aria-expanded={isHamburgerOpen}
+						onClick={() => setisHamburgerOpen((open) => !open)}>
+						<BorderedAvatar
+							user={user}
+							class_css="border-avatar border-avatar-yell aspect-square w-12"
+						/>
+					</button>
                 ) : (
                     <LoginButton
 						class_css="flex items-center gap-3"
