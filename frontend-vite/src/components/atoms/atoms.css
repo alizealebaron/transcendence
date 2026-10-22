@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/09/30 17:34:05 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/17 16:09:14 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/22 13:22:19 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -30,6 +30,9 @@
 
 .btn-red { @apply bg-error text-white; }
 .btn-red:hover { @apply bg-error1; }
+
+.btn-yell { @apply bg-yell3 text-blue1; }
+.btn-yell:hover { @apply bg-yell3; }
 
 /* +---------------------------------------------------------------------+ */
 /* |                                Input                                | */
@@ -58,3 +61,32 @@
 .gold-grad {@apply from-amber-400 via-amber-500 to-amber-600}
 .silver-grad {@apply from-slate-100 via-slate-400 to-slate-500}
 .bronze-grad {@apply from-amber-300 via-amber-700 to-amber-900}
+
+/* +---------------------------------------------------------------------+ */
+/* |                               Subtitle                              | */
+/* +---------------------------------------------------------------------+ */
+
+.profil-subtitle {
+	@apply text-center mt-4 font-stormgust text-4xl
+}
+
+
+/* +---------------------------------------------------------------------+ */
+/* |                                 Text                                | */
+/* +---------------------------------------------------------------------+ */
+
+.text-stat {
+	@apply text-center font-bold
+}
+
+.atoms-text-yell {
+	@apply text-yell3
+}
+
+.atoms-text-red {
+	@apply text-error1
+}
+
+.atoms-text-blue {
+	@apply text-blue-400
+}

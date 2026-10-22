@@ -22,7 +22,7 @@ import './atoms.css';
 /* +---------------------------------------------------------------------+ */
 
 const Text = ({text, class_css}) => {
-  return <p className={class_css}>{text}</p>;
+	return <p className={class_css}>{text}</p>;
 };
 
 export default Text;

@@ -8,7 +8,8 @@
     "teambuilder": "Team-Builder",
 	"profil": "Profil",
 	"settings": "Einstellungen",
-	"logout": "Abmelden"
+	"logout": "Abmelden",
+	"friend": "Freunde"
   },
   "auth": {
     "loginTitle": "Anmelden!",
@@ -42,6 +43,12 @@
     "credit": "Mitwirkende",
     "policy": "Datenschutzerklärung",
     "terms": "Nutzungsbedingungen"
+  },
+  "profil": {
+	"win": "Sieg",
+	"loose": "Niederlages",
+	"winrate": "Gewinngrates",
+	"addfriend": "Als Freund hinzufügen"
   },
   "privacy": {
     "title": "Datenschutzerklärung",

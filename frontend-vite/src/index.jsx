@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/01 17:15:04 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/21 11:15:11 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/22 14:23:11 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -59,7 +59,7 @@ const router = createBrowserRouter([
 		element: <DebugView />,
 	},
 	{
-		path: "/profil/*",
+		path: "/profile/*",
 		element: <ProfilView />,
 	},
 	{

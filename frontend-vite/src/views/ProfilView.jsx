@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/21 11:14:05 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/21 17:41:39 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/22 16:02:00 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -31,18 +31,23 @@ import { useGetUser } from '../hooks/useUser';
 export default function ProfilView() {
 
 	const location = useLocation();
-	const name = location.pathname.split("/profil/")[1];
+	const name = location.pathname.split("/profile/")[1];
 	const { data, error, isLoading, refetch } = useGetUser(name);
 
-	if (isLoading) return <p>Chargement…</p>;
-	if (error) return <p>Erreur {error.status} : {error.message}</p>;
-
-	const user = data.profile;
+	let user = null;
+	if (!error && !isLoading)
+	{
+		user = data.profile;
+	}
 
 	return (
 		<>
 			<Header />
-			<UserProfil user={user}/>
+			<div className="py-8 px-3 min-h-[79vh] md:min-h-[87vh]">
+				{isLoading && (<p className='text-center'>Chargement…</p>)}
+				{error && (<p className='text-center'>Erreur {error.status} : {error.message}</p>)}
+				{!error && !isLoading && (<UserProfil user={user}/>)}
+			</div>
 			<Footer />
 		</>
 	);

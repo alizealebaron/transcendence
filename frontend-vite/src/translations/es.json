@@ -8,7 +8,8 @@
     "teambuilder": "Creador de equipos",
 	"profil": "Perfil",
 	"settings": "Configuración",
-	"logout": "Cerrar sesión"
+	"logout": "Cerrar sesión",
+	"friend": "Amigos"
   },
   "auth": {
     "loginTitle": "¡Iniciar sesión!",
@@ -42,6 +43,12 @@
     "credit": "Créditos",
     "policy": "Política de privacidad",
     "terms": "Términos del servicio"
+  },
+  "profil": {
+	"win": "Victorias",
+	"loose": "Derrotas",
+	"winrate": "Porcentaje de victorias",
+	"addfriend": "Añadir como amigo"
   },
   "privacy": {
     "title": "Política de privacidad",

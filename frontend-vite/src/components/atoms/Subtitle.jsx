@@ -22,7 +22,7 @@ import './atoms.css';
 /* +---------------------------------------------------------------------+ */
 
 const Subtitle = ({class_css, text}) => {
-  return <h1 className={class_css}>{text}</h1>;
+  return <h2 className={class_css}>{text}</h2>;
 };
 
 export default Subtitle;
