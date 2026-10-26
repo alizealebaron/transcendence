@@ -6,7 +6,7 @@
 /*   By: tcolson <tcolson@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 14:19:14 by tcolson           #+#    #+#             */
-/*   Updated: 2026/10/22 15:39:01 by tcolson          ###   ########.fr       */
+/*   Updated: 2026/10/26 15:05:02 by tcolson          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,70 +19,76 @@ import React from 'react';
 import Text from '../atoms/Text';
 import Avatar from '../atoms/Avatar';
 import Image from '../atoms/Image';
-import Trophy from '../../assets/icones/trophy.png';
+import Gold from '../../assets/icones/gold.png';
+import Silver from '../../assets/icones/silver.png';
+import Bronze from '../../assets/icones/bronze.png';
 
 /* +---------------------------------------------------------------------+ */
 /* |                              Molecule                               | */
 /* +---------------------------------------------------------------------+ */
 
 const PlayerCard = ({user, place}) => {
-    let cont, grad, light_grad, backlight
+    let cont, grad, light_grad, backlight, trophy
     if (place === '1') {
         cont = "cont-gold"
         grad = "gold-grad"
         light_grad = "light-gold-grad"
         backlight = "bg-[#FADA5B]"
+        trophy = Gold;
     } else if (place === '2') {
         cont = "cont-silver"
         grad = "silver-grad"
         light_grad = "light-silver-grad"
         backlight = "bg-[#EBEAEA]"
+        trophy = Silver;
     } else if (place === '3') {
         cont = "cont-bronze"
         grad = "bronze-grad"
         light_grad = "light-bronze-grad"
         backlight = "bg-[#F58336]"
+        trophy = Bronze;
     } else {
         cont = "cont-blue"
         grad = "blue-grad"
         light_grad = "light-blue-grad"
         backlight = "bg-[#FADA5B]"
+        trophy = None;
     }
 
     return (
-        <div className='grid z-70 max-w-xl grid-cols-1 grid-rows-1 justify-items-center p-8'>
+        <div className='grid h-full w-25 md:w-42 shrink-0 grid-cols-1 grid-rows-[auto_1fr] justify-items-center'>
             {/* trophy + avatar header */}
-            <div className="grid min-h[400px] w-full max-w-xl grid-cols-1 grid-rows-1 items-center p-8 translate-y-8">
+            <div className="grid shrink-0 w-full grid-cols-1 grid-rows-1 items-center translate-y-16 md:translate-y-21">
                 {/* trophy */}
-                <div className="col-start-1 row-start-1 w-3/4 -translate-x-2 place-self-center-left z-0">
-                    <Image img={Trophy}/>
+                <div className="col-start-1 min-h-[200px] min-w-[200px] md:min-h-[300px] md:min-w-[300px] row-start-1 place-self-center z-0 -translate-y-10 md:-translate-y-12">
+                    <Image img={trophy}/>
                 </div>
 
                 {/* avatar */}
-                <div className="col-start-1 row-start-1 w-2/5 h-1/10 place-self-center z-10 shadow-2xl">
-                    <div className={`rounded-full bg-linear-to-br ${grad} p-[5px] md:p-[6px] shadow-xl`}>
+                <div className="col-start-1 row-start-1 min-w-[100px] min-h-[100px] md:min-w-[160px] md:min-h-[160px] w-2/5 h-1/10 place-self-center z-10">
+                    <div className={`rounded-full bg-linear-to-br ${grad} p-[5px] md:p-[6px] shadow-2xl`}>
                         <Avatar class_css="rounded-full" user_avatar={user?.user_avatar}/>
                     </div>
                 </div>
 
                 {/* place */}
-                <div className="col-start-1 row-start-1 md:translate-y-13/10 translate-y-17/10 z-20 place-self-center">
-                    <Text text={place} class_css={`text-[30px] md:text-[70px] bg-linear-to-br ${grad} bg-clip-text text-transparent`}/>
+                <div className="col-start-1 row-start-1 md:translate-y-5/10 translate-y-5/10 z-20 place-self-center">
+                    <Text text={place} class_css={`text-[45px] md:text-[70px] bg-linear-to-br ${grad} bg-clip-text text-transparent`}/>
                 </div>
             </div>
 
             {/* data card */}
-            <div className={`flex flex-col w-2/5 h-6/5 justify-between items-center ${cont}`}>
-                <div className='flex flex-col items-center justify-center'>
-                    <Text text={user?.user_name} class_css={`text-[25px] md:text-[30px] bg-linear-to-br ${grad} bg-clip-text text-transparent underline`}/>
+            <div className={`flex flex-col min-w-[100px] md:min-w-[180px] w-2/5 h-full justify-between items-center ${cont}`}>
+                <div className='flex flex-col justify-center items-center h-[90px] md:h-[100px] shrink-0 justify-end'>
+                    <Text text={user?.user_name} class_css={`truncate max-w-full text-[25px] md:text-[30px] bg-linear-to-br ${grad} bg-clip-text text-transparent underline`}/>
                     <Text text={user?.user_elo} class_css={`text-[30px] md:text-[40px] bg-linear-to-br ${grad} bg-clip-text text-transparent`}/>
                 </div>
-                <div className='flex flex-col gap-3 justify-center items-center'>
+                <div className='flex flex-col gap-3 items-center h-[90px] md:h-[140px] shrink-0 justify-end'>
                     <div className={`${backlight} rounded pl-2 pr-2 md:pl-5 md:pr-5 shadow-xl`}>
-                        <Text text={"Wins: " + user?.user_win} class_css={`text-[14px] md:text-[25px] bg-linear-to-br ${grad} bg-clip-text text-transparent`}/>
+                        <Text text={"Wins: " + user?.user_win} class_css={`text-[14px] md:text-[25px] bg-linear-to-br ${grad} bg-clip-text text-transparent text-center`}/>
                     </div>
                     <div className={`${backlight} rounded pl-2 pr-2 md:pl-5 md:pr-5 shadow-xl`}>
-                        <Text text={"Loses: " + user?.user_loose} class_css={`text-[14px] md:text-[25px] bg-linear-to-br ${grad} bg-clip-text text-transparent`}/>
+                        <Text text={"Loses: " + user?.user_loose} class_css={`text-[14px] md:text-[25px] bg-linear-to-br ${grad} bg-clip-text text-transparent text-center`}/>
                     </div>
                 </div>
             </div>

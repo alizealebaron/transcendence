@@ -6,7 +6,7 @@
 /*   By: tcolson <tcolson@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 14:29:27 by tcolson           #+#    #+#             */
-/*   Updated: 2026/10/21 11:31:28 by tcolson          ###   ########.fr       */
+/*   Updated: 2026/10/26 15:16:15 by tcolson          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,8 @@
 import React from 'react';
 import PlayerScore from '../molecules/PlayerScore';
 import Subtitle from '../atoms/Subtitle';
+import Podium from './Podium';
 import { useTranslation } from 'react-i18next';
-import { useGetUser } from "../../hooks/useUser";
 import { useGetUsers } from "../../hooks/useUser";
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
@@ -36,10 +36,8 @@ const LeaderboardGrid = () => {
     
     if (loading) return <p>Chargement en cours...</p>;
     if (error) return <p>Erreur {error.status} : {error.message}</p>;
-    
-    var users = data?.users;
 
-    users?.sort(function(a, b) {
+    data?.users.sort(function(a, b) {
         var keyA = a.user_elo,
             keyB = b.user_elo;
 
@@ -50,15 +48,21 @@ const LeaderboardGrid = () => {
 
     return (
     <div className="flex items-center justify-center min-h-[89vh] bg-cover bg-center bg-no-repeat"
-         style={{ backgroundImage: `url(${bg})` }}>
-        <div className="flex flex-col gap-6 justify-center items-center w-full max-w-md px-5 py-5">
-            <Subtitle class_css="font-stormgust text-6xl md:text-7xl text-blue1 block" text={t('navigation.leaderboard')}/>
-            <ol list-decimal list-inside className="flex flex-col items-center max-w-md cont-blue gap-3 divide-y divide-yell1 w-100">
+        style={{ backgroundImage: `url(${bg})` }}>
+        <div className="flex flex-col justify-center items-center w-full p-5">
+            <Subtitle class_css="font-stormgust text-6xl md:text-7xl text-blue1 block translate-y-8" text={t('navigation.leaderboard')}/>
+            <Podium user1={data?.users[0]} user2={data?.users[1]} user3={data?.users[2]}/>
+            <ol list-decimal list-inside className="flex flex-col items-center max-w-md cont-blue gap-3 divide-y divide-yell1 w-full">
             {
-                users?.map((user, index) => {
+                data?.users.map((user, index) => {
+                    if (index === 0) {
+                        return <li key={user.user_name} className="big-btn btn-blue flex gap-3 w-full borderBottom-2" onClick={() => window.location.href='/profile'}>
+                            <PlayerScore user={user} place={index + 1}/>
+                        </li>
+                    }
+
                     return <li key={user.user_name} className="big-btn btn-blue flex gap-3 w-full borderBottom-2" onClick={() => window.location.href='/profile'}>
-                            <span className="text-2xl py-2">{index + 1}.</span>
-                            <PlayerScore user={user}/>
+                            <PlayerScore user={user} place={index + 1}/>
                         </li>
                 })
             }

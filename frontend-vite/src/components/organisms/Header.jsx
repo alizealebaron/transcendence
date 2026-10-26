@@ -41,7 +41,7 @@ const Header = () => {
 
     return (
         <>
-            <header className="sticky top-0 flex justify-between items-center px-3 py-4 bg-blue1">
+            <header className="sticky top-0 z-50 flex justify-between items-center px-3 py-4 bg-blue1">
                 <a href="/"><TitleMolecules class_css="flex items-center gap-5"/></a>
                 <LanguageSwitcher />
 

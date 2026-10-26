@@ -32,7 +32,7 @@ const DebugComponent = () => {
 
 	return (
 		
-		<div className='flex justify-center items-center -space-x-10 md:-space-x-72 p-8'>
+		<div className='flex flex-row justify-center items-start gap-1 w-full overflow-x-clip'>
 			<div className='translate-y-10'>
 				<PlayerCard user={data?.users[2]} place='2'/>
 			</div>
