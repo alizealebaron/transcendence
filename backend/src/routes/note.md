@@ -1,6 +1,6 @@
 commande curl pour tester les routes et infos pratique.
 
-Certaines routes sont protégées et il faut le header "-H Authorization: Bearer <token>" avec le token obtenu lors du login.
+Certaines routes sont protégées : l'authentification se fait avec le cookie `session_token` obtenu lors du login (pas de header `Authorization`). Avec curl, utiliser `-b cookie.txt`.
 
 
 # HEALTH
@@ -119,4 +119,10 @@ curl -k -b cookie.txt -w "\n" -X GET https://ft_showdown.42.localhost/api/friend
 ### DELETE AMITIÉ
 ```
 curl -k -b cookie.txt -w "\n" -X POST https://ft_showdown.42.localhost/api/friends/delete/<id>
+```
+
+# WEBSOCKET
+
+```
+npx wscat -c wss://ft_showdown.42.localhost/api/chat -H "Cookie: session_token=<token cookie>" --no-check
 ```

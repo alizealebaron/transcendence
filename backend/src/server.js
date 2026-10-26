@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/05 09:25:44 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/19 17:16:30 by rruiz           ###   ########.fr       */
+/* Updated: 2026/10/26 23:08:11 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -69,10 +69,12 @@ async function buildServer() {
     // GET /api/user/get et GET /api/user/get/<id|username> pour obtenir les infos.
     server.register(getProfile, {prefix: "/api/user/get"})
 
-    // await server.register(fastifyWebSocket)
-
+    
     // Ajoute un champ 'user' à chaque requête, initialisé à null.
     server.decorateRequest('user', null)
+
+    await server.register(fastifyWebSocket)
+
     server.register(protectedRoutes)
 
     // Routes protégées : chaque requête passe d'abord par le middleware
@@ -106,8 +108,8 @@ async function buildServer() {
         // POST /api/friends/list pour avoir sa liste d'ami.
         server.register(getUserFriends, {prefix: "/api/friends/list"})
 
-        // // GET /api/chat pour le chat en temps réel.
-        // server.register(websocket, {prefix: '/api/chat'})
+        // GET /api/chat pour le chat en temps réel.
+        server.register(websocket, {prefix: '/api/chat'})
     }
 
     return server
