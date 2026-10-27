@@ -6,7 +6,7 @@
 /*   By: tcolson <tcolson@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/26 12:52:03 by tcolson           #+#    #+#             */
-/*   Updated: 2026/10/26 14:41:56 by tcolson          ###   ########.fr       */
+/*   Updated: 2026/10/27 11:57:32 by tcolson          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,10 +26,10 @@ const Podium = ({user1, user2, user3}) => {
 	return (
 		<div className='relative isolate z-0 w-full'>
             <div className='flex flex-row justify-center items-end gap-1 w-full overflow-x-clip min-h-[100px] pb-5'>
-                <div className='h-[415px] md:h-[575px] flex'>
+                <div className='h-[415px] md:h-[580px] flex'>
                     <PlayerCard user={user2} place='2'/>
                 </div>
-                <div className='h-[430px] md:h-[590px] flex z-10'>
+                <div className='h-[430px] md:h-[600px] flex z-10'>
                     <PlayerCard user={user1} place='1'/>
                 </div>
                 <div className='h-[400px] md:h-[560px] flex'>
