@@ -6,7 +6,7 @@
 /*   By: tcolson <tcolson@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 14:19:14 by tcolson           #+#    #+#             */
-/*   Updated: 2026/10/27 11:56:52 by tcolson          ###   ########.fr       */
+/*   Updated: 2026/10/27 13:57:00 by tcolson          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ const PlayerCard = ({user, place}) => {
                 </div>
 
                 {/* avatar */}
-                <div className="col-start-1 row-start-1 min-w-[100px] min-h-[100px] md:min-w-[160px] md:min-h-[160px] w-2/5 h-1/10 place-self-center z-10">
+                <div className="col-start-1 row-start-1 min-w-[100px] min-h-[100px] md:min-w-[160px] md:min-h-[160px] w-2/5 h-1/10 place-self-center cursor-pointer z-10" onClick={() => window.location.href=`/profil/${user?.user_name}`} >
                     <div className={`rounded-full bg-linear-to-br ${grad} p-[5px] md:p-[6px] shadow-2xl`}>
                         <Avatar class_css="rounded-full" user_avatar={user?.user_avatar}/>
                     </div>
@@ -80,7 +80,9 @@ const PlayerCard = ({user, place}) => {
             {/* data card */}
             <div className={`flex flex-col min-w-[100px] md:min-w-[180px] w-2/5 h-full justify-between items-center ${cont}`}>
                 <div className='flex flex-col justify-center items-center h-[90px] md:h-[100px] shrink-0 justify-end z-20'>
-                    <Text text={user?.user_name} class_css={`truncate max-w-full text-[25px] md:text-[30px] bg-linear-to-br ${grad} bg-clip-text text-transparent underline`}/>
+                    <div onClick={() => window.location.href=`/profil/${user?.user_name}`}>
+                        <Text text={user?.user_name} class_css={`truncate max-w-full text-[25px] md:text-[30px] bg-linear-to-br ${grad} bg-clip-text text-transparent underline cursor-pointer`}/>
+                    </div>
                     <Text text={user?.user_elo} class_css={`text-[30px] md:text-[40px] bg-linear-to-br ${grad} bg-clip-text text-transparent`}/>
                 </div>
                 <div className='flex flex-col gap-3 items-center h-[90px] md:h-[140px] shrink-0 justify-end'>

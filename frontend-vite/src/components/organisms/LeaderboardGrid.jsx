@@ -6,7 +6,7 @@
 /*   By: tcolson <tcolson@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 14:29:27 by tcolson           #+#    #+#             */
-/*   Updated: 2026/10/27 11:55:33 by tcolson          ###   ########.fr       */
+/*   Updated: 2026/10/27 13:58:02 by tcolson          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,13 +55,7 @@ const LeaderboardGrid = () => {
             <ol list-decimal list-inside className="flex flex-col items-center max-w-md cont-blue gap-3 divide-y divide-yell1 w-full">
             {
                 data?.users.map((user, index) => {
-                    if (index === 0) {
-                        return <li key={user.user_name} className="big-btn btn-blue flex gap-3 w-full borderBottom-2" onClick={() => window.location.href='/profile'}>
-                            <PlayerScore user={user} place={index + 1}/>
-                        </li>
-                    }
-
-                    return <li key={user.user_name} className="big-btn btn-blue flex gap-3 w-full borderBottom-2" onClick={() => window.location.href='/profile'}>
+                    return <li key={user.user_name} className="big-btn btn-blue flex gap-3 w-full borderBottom-2 cursor-pointer" onClick={() => window.location.href=`/profil/${user?.user_name}`}>
                             <PlayerScore user={user} place={index + 1}/>
                         </li>
                 })

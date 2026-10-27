@@ -6,7 +6,7 @@
 /*   By: tcolson <tcolson@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 14:15:59 by tcolson           #+#    #+#             */
-/*   Updated: 2026/10/26 15:29:36 by tcolson          ###   ########.fr       */
+/*   Updated: 2026/10/27 12:25:22 by tcolson          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ const PlayerScore = ({user, place}) => {
             <Text text={user.user_name} class_css="w-full"/>
             <Text text={user.user_elo}/>
         </div>
-    );
+        );
     }
 };
  
