@@ -42,7 +42,7 @@ const UserProfil = ({user}) => {
 	return (
 		<>
 			<BorderedAvatar user={user} class_css={"border-avatar border-avatar-yell aspect-square w-40 m-auto"}/>
-			<Subtitle text={user.user_name} class_css={"profil-subtitle m-3"}/>
+			<Subtitle text={user.user_name} class_css={"profil-subtitle subtitle m-3"}/>
 
 			{/* Affichage du bouton d'amitié si les conditions sont requises*/}
 			{ print_add_friend && (

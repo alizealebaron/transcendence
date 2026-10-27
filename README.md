@@ -55,9 +55,14 @@
 - [Authentifier avec des cookie sur React](https://grafikart.fr/tutoriels/react-auth-cookie-2151)
 - [Secure Role-Based Access Control in React with HTTP-Only Cookies and Express](https://sragu2000.medium.com/secure-role-based-access-control-in-react-with-http-only-cookies-and-express-2c3e55660a57#c276)
 
+#### Vidéo
+
+- [Make a Search Bar with React (with API Calls)](https://www.youtube.com/watch?v=sWVgMcz8Q44)
+
 #### Inspiration UI
 
 - [Pokémon Showdown](https://play.pokemonshowdown.com/)
+- [Holopocket](https://holopocket.fr/)
 - [Pokelike](https://pokelike.xyz/)
 - [Pokechill](https://play-pokechill.github.io/)
 - [Pokedoku](https://pokedoku.com/)

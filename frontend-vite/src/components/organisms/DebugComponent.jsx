@@ -14,25 +14,17 @@
 /* |                            Importations                             | */
 /* +---------------------------------------------------------------------+ */
 
-import React from 'react';
-import SelectTeam from '../molecules/SelectTeam';
+import React, { useState } from 'react';
+import SearchBar from '../molecules/SearchBar';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
 /* +---------------------------------------------------------------------+ */
 
-import imgUrl from "../../assets/background/reshiram.jpg";
-import LinkButton from '../atoms/LinkButton';
-
 const DebugComponent = () => {
-
 	return (
-		<div className="grid grid-cols-1 items-center justify-center min-h-[89vh] bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `url(${imgUrl})` }}>
-			<div className="w-1/4 bg-whit1 p-2 rounded grid col-1 gap-3">
-				<p className="text-center"> Select a Team :</p>
-				<SelectTeam/>
-				<LinkButton label="Lancez le combat !" class_css="btn btn-red"/>
-			</div>
+		<div className="min-h-[79vh] md:min-h-[88vh] p-5">
+			<SearchBar placeholder="Chercher votre ami :D" class_css="search-bar search-bar-yell"/>
 		</div>
 	);
 };

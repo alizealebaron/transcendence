@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/17 12:44:01 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/22 16:27:29 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/27 18:06:44 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -36,13 +36,13 @@ const BurgerNavigation = ({ mode, onClose }) => {
 	// Récupération de si l'utilisateur est connecté ou non, une seule fois (oui je copie colle ce commentaire à chaque fois aussi)
 	const { user, isAuthenticated } = useSession();
 
-	// On déclare le hooks maintenant sinon je crois c'est illégale
+	// On déclare le hooks maintenant sinon je crois c'est illégale <- c'est surtout illégal d'écrire illégal avec un e
 	const { mutate } = useLogout();
 
 	// Fonction qui sert à se déconnecter
 	function handleLogout()
 	{
-		if (isAuthenticated) 
+		if (isAuthenticated)
 		{
 			onClose();
 			mutate();

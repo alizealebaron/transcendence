@@ -28,7 +28,7 @@ export default function DebugView() {
   return (
     <>
       <Header />
-      <DebugComponent />
+      <DebugComponent/>
       <Footer />
     </>
   );

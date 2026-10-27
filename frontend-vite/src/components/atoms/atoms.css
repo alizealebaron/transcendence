@@ -42,6 +42,9 @@
 .input-yellow { @apply border-yell3 }
 .input-error { @apply border-error }
 
+.input-search { @apply w-full border-none }
+.input-search:focus { @apply outline-none }
+
 /* +---------------------------------------------------------------------+ */
 /* |                                Label                                | */
 /* +---------------------------------------------------------------------+ */
@@ -66,10 +69,13 @@
 /* |                               Subtitle                              | */
 /* +---------------------------------------------------------------------+ */
 
-.profil-subtitle {
-	@apply text-center mt-4 font-stormgust text-4xl
+.subtitle {
+	@apply text-center font-stormgust text-4xl
 }
 
+.profil-subtitle {
+	@apply mt-4
+}
 
 /* +---------------------------------------------------------------------+ */
 /* |                                 Text                                | */

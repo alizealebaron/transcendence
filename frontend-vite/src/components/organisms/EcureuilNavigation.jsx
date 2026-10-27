@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/01 13:30:45 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/20 18:00:25 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/22 18:01:30 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -76,7 +76,7 @@ const EcureuilNavigation = () => {
 	
     return (
 	
-		<div className="grid grid-cols-1 content-center items-center gap-15 px-4 py-8 min-h-[79vh] md:min-h-[87vh] bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `url(${wallpapers[Math.floor(Math.random() * wallpapers.length)]})` }}>
+		<div className="grid grid-cols-1 content-center items-center gap-15 px-4 py-8 min-h-[79vh] md:min-h-[88vh] bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `url(${wallpapers[Math.floor(Math.random() * wallpapers.length)]})` }}>
 			{!isLoading && isAuthenticated && (<StartBattle />)}
 			<Navigation />
 		</div>

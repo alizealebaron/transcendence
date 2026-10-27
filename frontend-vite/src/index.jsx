@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/01 17:15:04 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/22 14:23:11 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/27 18:07:39 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -31,6 +31,7 @@ import PrivacyView from './views/PrivacyPolice';
 import DebugView from './views/DebugView';
 import ProfilView from './views/ProfilView';
 import LeaderboardView from './views/Leaderboard';
+import FriendView from './views/FriendView';
 
 // Liaison avec l'API
 import { QueryClient, QueryClientProvider, QueryCache, MutationCache } from "@tanstack/react-query";
@@ -59,8 +60,12 @@ const router = createBrowserRouter([
 		element: <DebugView />,
 	},
 	{
-		path: "/profile/*",
+		path: "/profil/*",
 		element: <ProfilView />,
+	},
+	{
+		path: "/friends",
+		element: <FriendView />,
 	},
 	{
 		path: "*", // Route pour gérer les pages 404 (introuvables)
