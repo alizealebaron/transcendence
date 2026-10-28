@@ -6,11 +6,7 @@
 /*   By: tcolson <tcolson@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 14:29:27 by tcolson           #+#    #+#             */
-<<<<<<< HEAD
-/*   Updated: 2026/10/27 13:58:02 by tcolson          ###   ########.fr       */
-=======
-/*   Updated: 2026/10/20 12:27:12 by tcolson          ###   ########.fr       */
->>>>>>> origin/dev
+/*   Updated: 2026/10/28 10:55:51 by tcolson          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +59,6 @@ const LeaderboardGrid = () => {
     
     if (loading) return <p>Chargement en cours...</p>;
     if (error) return <p>Erreur {error.status} : {error.message}</p>;
-<<<<<<< HEAD
 
     data?.users.sort(function(a, b) {
         var keyA = a.user_elo,
@@ -73,10 +68,6 @@ const LeaderboardGrid = () => {
         if (keyA > keyB) return -1;
         return 0;
     });
-=======
-    
-    // const users = [data.profile]
->>>>>>> origin/dev
 
     return (
     <div className="flex items-center justify-center min-h-[89vh] bg-cover bg-center bg-no-repeat"
@@ -87,14 +78,8 @@ const LeaderboardGrid = () => {
             <ol list-decimal list-inside className="flex flex-col items-center max-w-md cont-blue gap-3 divide-y divide-yell1 w-full">
             {
                 data?.users.map((user, index) => {
-<<<<<<< HEAD
                     return <li key={user.user_name} className="big-btn btn-blue flex gap-3 w-full borderBottom-2 cursor-pointer" onClick={() => window.location.href=`/profil/${user?.user_name}`}>
                             <PlayerScore user={user} place={index + 1}/>
-=======
-                    return <li key={user.user_name} className="big-btn btn-blue flex gap-3 w-full borderBottom-2" onClick={() => window.location.href='/profile'}>
-                            <span className="text-2xl py-2">{index + 1}.</span>
-                            <PlayerScore user={user}/>
->>>>>>> origin/dev
                         </li>
                 })
             }
