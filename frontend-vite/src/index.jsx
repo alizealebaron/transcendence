@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/01 17:15:04 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/27 18:07:39 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/28 10:48:27 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -37,40 +37,33 @@ import FriendView from './views/FriendView';
 import { QueryClient, QueryClientProvider, QueryCache, MutationCache } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 
+// Protection des routes
+import ProtectedRoute from './components/ProtectedRoute';
+
 /* +---------------------------------------------------------------------+ */
 /* |                                Routes                               | */
 /* +---------------------------------------------------------------------+ */
 
 // Définition des routes
 const router = createBrowserRouter([
+
+	// Route accessible pour tout le monde ! Yepee :D
+	{ path: "/", element: <HomeView /> },
+	{ path: "/privacypolicy", element: <PrivacyView /> },
+	{ path: "/leaderboard", element: <LeaderboardView /> },
+	{ path: "/debug", element: <DebugView /> },
+	{ path: "/profil/*", element: <ProfilView /> },
+
+	// Routes protégées : le parent n'a pas de path, il sert juste de garde
 	{
-		path: "/",
-		element: <HomeView />,
+		element: <ProtectedRoute />,
+		children: [
+			{ path: "/friends", element: <FriendView /> },
+		],
 	},
-	{
-		path: "/privacypolicy",
-		element: <PrivacyView />,
-	},
-	{
-		path: "/leaderboard",
-		element: <LeaderboardView />,
-	},
-	{
-		path: "/debug",
-		element: <DebugView />,
-	},
-	{
-		path: "/profil/*",
-		element: <ProfilView />,
-	},
-	{
-		path: "/friends",
-		element: <FriendView />,
-	},
-	{
-		path: "*", // Route pour gérer les pages 404 (introuvables)
-		element: <ErrorView />,
-	},
+
+	// Route par défaut pour les erreurs 404
+	{ path: "*", element: <ErrorView /> },
 ]);
 
 /* +---------------------------------------------------------------------+ */
