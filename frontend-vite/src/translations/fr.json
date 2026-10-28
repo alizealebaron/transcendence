@@ -8,7 +8,8 @@
     "teambuilder": "Créateur d'équipe",
 	"profil": "Profile",
 	"settings": "Paramètres",
-	"logout": "Déconnexion"
+	"logout": "Déconnexion",
+	"friend": "Amis"
   },
   "auth": {
     "loginTitle": "Connectez-vous !",
@@ -42,6 +43,12 @@
     "credit": "Crédits",
     "policy": "Politique de confidentialité",
     "terms": "CGU"
+  },
+  "profil": {
+	"win": "Victoires",
+	"loose": "Défaites",
+	"winrate": "Taux de victoire",
+	"addfriend": "Ajouter en ami"
   },
   "privacy": {
     "title": "Politique de confidentialité",

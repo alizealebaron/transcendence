@@ -8,7 +8,8 @@
     "teambuilder": "Umakhi weqembu",
 	"profil": "Iphrofayela",
 	"settings": "Izilungiselelo",
-	"logout": "Phuma"
+	"logout": "Phuma",
+	"friend": "Abangane"
   },
   "auth": {
     "loginTitle": "Ngena !",
@@ -42,6 +43,12 @@
     "credit": "Amakhredithi",
     "policy": "Inqubomgomo yobumfihlo",
     "terms": "Imigomo yesevisi"
+  },
+  "profil": {
+	"win": "Ukunqoba",
+	"loose": "Ukuhlulwa",
+	"winrate": "Izinga lokunqoba",
+	"addfriend": "Engeza njengomngane"
   },
   "privacy": {
     "title": "Inqubomgomo yobumfihlo",

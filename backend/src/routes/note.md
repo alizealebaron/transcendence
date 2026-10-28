@@ -11,7 +11,7 @@ curl -k -w "\n" -X GET https://ft_showdown.42.localhost/api/health
 
 # REGISTER
 ```
-curl -k -w "\n" -X POST https://ft_showdown.42.localhost/api/user/create -H "Content-Type: application/json" -d '{"name": "test", "email": "test@t.fr", "password": "Test1234", "language": "FRENCH", "avatar": "test.png"}'
+curl -k -w "\n" -X POST https://ft_showdown.42.localhost/api/user/create -H "Content-Type: application/json" -d '{"name": "test", "email": "test@t.fr", "password": "Test1234", "language": "FRENCH"}'
 ```
 
 <u>Champs obligatoires</u>: name, email, password et avatar. \
@@ -32,6 +32,12 @@ curl -k -b cookie.txt -c cookie.txt -w "\n" -X POST https://ft_showdown.42.local
 ```
 Le flag -b permet d'envoyer le cookie sauvegarder dans cookie.txt sans le modifier.
 
+
+# DELETE
+```
+curl -k -b cookie.txt -w "\n" -X DELETE https://ft_showdown.42.localhost/api/user/delete
+```
+
 # PROFILE
 
 ### GET
@@ -43,7 +49,20 @@ curl -k -b cookie.txt -w "\n" -X GET https://ft_showdown.42.localhost/api/user/g
 
 #### Profil d'un autre joueur
 ```
-curl -k -b cookie.txt -w "\n" -X GET https://ft_showdown.42.localhost/api/profile/<id profile>
+curl -k -b cookie.txt -w "\n" -X GET https://ft_showdown.42.localhost/api/user/get/<id/username>
+```
+
+Le paramètre accepte un **id** (7) ou un **username** (test). \
+Un username numérique reste un username : "007" cherche le nom "007", pas l'id 7. \
+
+#### GET tous les users
+```
+curl -k -c cookie.txt -w "\n" -X GET https://ft_showdown.42.localhost/api/user/list
+```
+
+#### GET tous les users
+```
+curl -k -c cookie.txt -w "\n" -X GET https://ft_showdown.42.localhost/api/user/list
 ```
 
 #### Modifier son avatar

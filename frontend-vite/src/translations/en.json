@@ -8,7 +8,8 @@
     "teambuilder": "Teambuilder",
 	"profil": "Profil",
 	"settings": "Settings",
-	"logout": "Log out"
+	"logout": "Log out",
+	"friend": "Friends"
   },
   "auth": {
     "loginTitle": "Log in !",
@@ -42,6 +43,17 @@
     "credit": "Credits",
     "policy": "Privacy Policy",
     "terms": "Terms of service"
+  },
+  "profil": {
+	"win": "Wins",
+	"loose": "Loses",
+	"winrate": "Winrate",
+	"addfriend": "Add as a friend"
+  },
+  "friends": {
+	"search_text": "Search for a friend",
+	"search_placeholder": "Username...",
+	"no_result": "No results."
   },
   "privacy": {
     "title": "Privacy policy",

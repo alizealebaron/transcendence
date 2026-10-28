@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/01 13:30:45 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/13 10:17:09 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/22 18:01:30 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -17,6 +17,8 @@
 
 import React from 'react';
 import Navigation from '../molecules/Navigation';
+import { useSession } from '../../hooks/useSession';
+import StartBattle from './StartBattle';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
@@ -67,11 +69,18 @@ const wallpapers = [
 ];
 
 // From here, there is no change.
-const EcureuilNavigation = () => (
-    <div className="flex items-center justify-center min-h-[89vh] bg-cover bg-center bg-no-repeat"
-         style={{ backgroundImage: `url(${wallpapers[Math.floor(Math.random() * wallpapers.length)]})` }}>
-        <Navigation/>
-    </div>
-);
+const EcureuilNavigation = () => {
+
+	// Récupération des informations de la session (les cookies, décidément l'html ça donne faim entre ça et les HAMBURGERS)
+	const { isAuthenticated, isLoading } = useSession();
+	
+    return (
+	
+		<div className="grid grid-cols-1 content-center items-center gap-15 px-4 py-8 min-h-[79vh] md:min-h-[88vh] bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `url(${wallpapers[Math.floor(Math.random() * wallpapers.length)]})` }}>
+			{!isLoading && isAuthenticated && (<StartBattle />)}
+			<Navigation />
+		</div>
+	);
+};
  
 export default EcureuilNavigation;

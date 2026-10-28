@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/02 15:34:34 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/17 16:57:28 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/21 11:20:43 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -19,7 +19,7 @@ import Modal from '../molecules/Modal';
 import LabelInput from '../molecules/LabelInput';
 import LinkButton from '../atoms/LinkButton';
 
-import './organims.css';
+import './organisms.css';
 
 import { useTranslation } from 'react-i18next';
 
@@ -66,7 +66,7 @@ const AuthModal = ({ mode, onClose, onSwitch }) => {
 	// Traduire l'erreur
 	const getApiErrorMessage = (err) => {
 		if (!err) return null;
-		switch (err.data.status)
+		switch (err.data?.status)
 		{
 			case "Name is already used.": return t("auth.errors.name_already_exists");
 			case "Email is already used.": return t("auth.errors.email_already_exists");
@@ -103,13 +103,29 @@ const AuthModal = ({ mode, onClose, onSwitch }) => {
 				return;
 			}
 
-			mutate(
+			register.mutate(
 				{
 					name: form_data.name,
 					email: form_data.email,
 					password: form_data.password,
 				},
-				{ onSuccess: onClose }
+				{
+					onSuccess: () => {
+						login.mutate(
+							{
+								name: form_data.name,
+								password: form_data.password,
+							},
+							{
+								onSuccess: () => {
+									window.location.reload();
+									onClose();
+								},
+								onError: (err) => setFormError(getApiErrorMessage(err)),
+							}
+						);
+					},
+				}
 			);
 		}
 		else 
