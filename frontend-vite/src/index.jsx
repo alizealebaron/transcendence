@@ -32,6 +32,7 @@ import DebugView from './views/DebugView';
 import ProfilView from './views/ProfilView';
 import LeaderboardView from './views/Leaderboard';
 import FriendView from './views/FriendView';
+import BattleView from './views/BattleView';
 
 // Liaison avec l'API
 import { QueryClient, QueryClientProvider, QueryCache, MutationCache } from "@tanstack/react-query";
@@ -59,6 +60,7 @@ const router = createBrowserRouter([
 		element: <ProtectedRoute />,
 		children: [
 			{ path: "/friends", element: <FriendView /> },
+			{ path: "/battle", element: <BattleView /> },
 		],
 	},
 

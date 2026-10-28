@@ -6,7 +6,7 @@
 /*   By: tcolson <tcolson@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 14:29:27 by tcolson           #+#    #+#             */
-/*   Updated: 2026/10/28 11:03:15 by tcolson          ###   ########.fr       */
+/*   Updated: 2026/10/28 11:14:30 by tcolson          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ const LeaderboardGrid = () => {
     <div className="flex items-center justify-center min-h-[89vh] bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: `url(${bg})` }}>
         <div className="flex flex-col justify-center items-center w-full p-5">
-            <Subtitle class_css="font-stormgust bg-blue1 border-2 border-yell3 rounded py-2 px-4 text-6xl md:text-7xl text-whit1 block translate-y-5" text={t('navigation.leaderboard')}/>
+            <Subtitle class_css="font-stormgust bg-blue1 border-2 border-yell3 rounded py-2 px-4 text-6xl md:text-7xl text-whit1 block translate-y-5 text-center" text={t('navigation.leaderboard')}/>
             <Podium user1={data?.users[0]} user2={data?.users[1]} user3={data?.users[2]}/>
             <ol list-decimal list-inside className="flex flex-col items-center max-w-md cont-blue gap-3 divide-y divide-yell1 w-full">
             {
