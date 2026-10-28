@@ -6,7 +6,7 @@
 /*   By: tcolson <tcolson@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 14:29:27 by tcolson           #+#    #+#             */
-/*   Updated: 2026/10/28 10:55:51 by tcolson          ###   ########.fr       */
+/*   Updated: 2026/10/28 11:03:15 by tcolson          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,29 +25,8 @@ import { useGetUsers } from "../../hooks/useUser";
 /* |                             Organisme                               | */
 /* +---------------------------------------------------------------------+ */
 
-import imgUrl from "../../assets/background/n.png";
+import bg from "../../assets/background/n.png";
 import MoonBall from '../../assets/icones/Moon_Ball.png';
-
-const wallpapers = [
-    imgUrl
-];
-
-// function user(avatar, name, elo) {
-//     this.user_avatar = avatar;
-//     this.user_name = name;
-//     this.user_elo = elo;
-// }
-// const shadox = new user(MoonBall, "Shadox", 2999);
-// const gerard = new user(MoonBall, "Gerard5017", 1300);
-// const flareon = new user(MoonBall, "Flaeron", 1120);
-// const sahovo = new user(MoonBall, "Sahovo", 233);
-// const ancourti = new user(MoonBall, "Ancourti", 180);
-// const tcolson = new user(MoonBall, "Tcolson", 122);
-
-
-// const users = [
-//     shadox, gerard, flareon, sahovo, ancourti, tcolson
-// ];
 
 const LeaderboardGrid = () => {
 

@@ -31,7 +31,7 @@ import { useGetUser } from '../hooks/useUser';
 export default function ProfilView() {
 
 	const location = useLocation();
-	const name = location.pathname.split("/profile/")[1];
+	const name = location.pathname.split("/profil/")[1];
 	const { data, error, isLoading, refetch } = useGetUser(name);
 
 	let user = null;
