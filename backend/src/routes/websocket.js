@@ -7,6 +7,31 @@ const HEARTBEAT_INTERVAL = 30000 // 30 s
 // S'il n'a pas repondu au ping precedent, on le coupe avec terminate().
 // La fermeture declenche ensuite 'close' -> removeSocket() nettoie la Map des connexions.
 
+function sendPacket(socket, packet) {
+    if (socket.readyState !== socket.OPEN) {
+        return
+    }
+
+    try {
+        socket.send(JSON.stringify(packet))
+    } catch (e) {
+        console.error('Error while sending packet: ', e)
+    }
+}
+
+function sendToUser(userId, packet) {
+    const sockets = getSockets(userId)
+    for (const socket of sockets) {
+        sendPacket(socket, packet)
+    }
+}
+
+function sendToUsers(userIds, packet) {
+    for (const userId of userIds) {
+        sendToUser(userId, packet)
+    }
+}
+
 // Envoie un message a tous les utilisateurs connectes, sauf au socket expediteur.
 function broadcast(message, sender = null) {
     const onlineUsers = getOnlineUsers()
