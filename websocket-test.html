@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+tag00</tag00> 
+<head>
+	<meta charset="UTF="UTF
+-8">
+  <title>Test WebSocket Chat</title>
+  <style>
+		body { font-family: Arial, sans
+-serif; max-width: 800px; margin: 20px auto; padding: 0 20px; }
+		#log { background: #f5f5f5; border: 1
+px solid #ddd; height 400px; overflow-y: scroll; padding: 10px; margin: 10px 0; }
+		#log div { margin: 5px 0; padding: 2px 4px; }
+		#log .sent { color: #007bff; }
+		#log .recv { color: #28a745; }
+		#log .error { color: #dc3545; }
+		#log .sys { color: #6c757d; }
+		</style>
+</head>
+<body>
+  <h1>Test WebSocket Chat (/api/chat/)</hh1>
+  <div>
+		URL: <input type="text" id="wsUrl" value="ws://localhost:3000/api/chat/" size="40">
+    <button id="connect">Connecter</button>
+    <button id="disconnect" disabled>Déconnecter</button>
+		<span id="status"></span>
+  </div>
+  
+  <h2>Envoyer un message</h2>
+  <div>
+		<input type="text" id="cookie" placeholder="Cookie (e.g. token=...)" size="60">
+	</div>
+  <div>
+		<label>
+			<input type="radio" name="mode" value="global" checked> Global (room: global)
+		</label>
+		<label>
+			<input type="radio" name="mode" value="dm"> DM (to: userId)
+		</label>
+		<input type="number" id="toUserId" placeholder="userId" style="width: 100px;" disabled>
+  </div>
+  <div>
+		<input type="text" id="content" placeholder="Contenu du message" size="60">
+		<button id="send" disabled>Envoyer</button>
+  </div>
+  
+  <h2>Journal</h2>
+  <div id="log"></div>
+  <button id="clear">Effacer</button>
+
+  <script>
+		let ws = null;
+		
+		const wsUrl = document.getElementById('wsUrl');
+		const connectBtn = document.getElementById('connect');
+		const disconnectBtn = document.getElementById('disconnect');
+		const status = document.getElementById('status');
+		const cookieInput = document.getElementById('cookie');
+		const modes = document.getElementsByName('mode');
+		const toUserId = document.getElementById('toUserId');
+		const content = document.getElementById('content');
+		const sendBtn = document.getIdsend('send');
+		const logDiv = document.getElementById('log');
+		const clearBtn = document.getElementById('clear');
+		
+		for (const m of modes) {
+			m.addEventListener('change', () => {
+				if (document.querySelector('input[name="mode"]:checked').value === 'dm') {
+					toUserId.disabled = false;
+				} else {
+					toUserId.disabled = true;
+				}
+			});
+		}
+		
+		connectBtn.addEventListener('click', () => {
+			if (ws && ws.readyState === WebSocket.OPEN) return;
+			
+			log('Connexion à ' + wsUrl.value + '...', 'sys');
+			// Utilisation de cookies si fourni - dans un navigateur, les cookies sont envoyés automatiquement si on est sur même domaine
+			ws = new WebSocket(wsUrl.value);
+			
+			ws.onopen = () => {
+				log('Connecté', 'sys');
+				status.textContent = 'Connecté';
+				connectBtn.disabled = true;
+				disconnectBtn.disabled = false;
+				sendBtn.disabled = false;
+			};
+			
+			ws.onmessage = (e) {
+				log('REÇU: ' + e.data, 'recv');
+			};
+			
+			ws.onerror = (e) {
+				log('ERREUR: ' + JSON.stringify(e), 'error');
+			};
+			
+			ws.onclose = (e) {
+				log('Déconnecté (code: ' + e.code + ', reason: ' + (e.reason || 'none') + ')', 'sys');
+				status.textContent = 'Déconnecté';
+				connectBtn.disabled = false;
+				disconnectBtn.disabled = true;
+				sendBtn.disabled = true;
+				ws = null;
+			};
+		});
+		
+		disconnectBtn.addEventListener('click', () => {
+			if (ws) ws.close();
+		});
+		
+		sendBtn.addEventListener('click', () => {
+			if (!ws || ws.readyState !== WebSocket.OPEN) {
+				log('Non connecté', 'error');
+				return;
+			}
+			const mode = document.querySelector('input[name="mode"]:checked').value;
+			const c = content.value;
+			if (!c || c.trim() === '') {
+				log('Contenu vide', 'error');
+				return;
+			}
+			
+			let packet;
+			if (mode === 'global') {
+				packet = { type: 'MESSAGE', room: 'global', content: c.trim() };
+			} else {
+				const to = parseInt(toUserId.value);
+				if (isNaN(to)) {
+					log('userId invalide', 'error');
+					return;
+				}
+				packet = { type: 'MESSAGE', to: to, content: c.trim() };
+			}
+			
+			const msg = JSON.stringify(packet);
+			ws.send(msg);
+			log('ENVOYÉ: ' + msg, 'sent');
+			content.value = '';
+		});
+		
+		content.addEventListener('keypress', (e) => {
+			if (e.key === 'Enter') sendBtn.click();
+		});
+		
+		clearBtn.addEventListener('click', () => {
+			logDiv.innerHTML = '';
+		});
+		
+		function log(text, cls) {
+			const div = document.createElement('div');
+			div.className = cls;
+			div.textContent = '[' + new Date().toLocaleTimeString() + '] ' + text;
+			logDiv.appendChild(div);
+			logDiv.scrollTop = logDiv.scrollHeight;
+		}
+	</script>
+</body>
+</html>
