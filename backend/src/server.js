@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/05 09:25:44 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/19 17:16:30 by rruiz           ###   ########.fr       */
+/* Updated: 2026/10/26 23:08:11 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -65,9 +65,16 @@ async function buildServer() {
     server.register(login, {prefix: "/api/user/login"})
     //  Route de test pour le front qui renvoie tous les users.
     server.register(getAllUsers, {prefix: "/api/user/list"})
+    
+    // GET /api/user/get et GET /api/user/get/<id|username> pour obtenir les infos.
+    server.register(getProfile, {prefix: "/api/user/get"})
 
+    
     // Ajoute un champ 'user' à chaque requête, initialisé à null.
     server.decorateRequest('user', null)
+
+    await server.register(fastifyWebSocket)
+
     server.register(protectedRoutes)
 
     // Routes protégées : chaque requête passe d'abord par le middleware
@@ -80,8 +87,6 @@ async function buildServer() {
         // La route delete est accessible via POST /api/user/delete
         server.register(deleteUser, {prefix: "/api/user/delete"})
 
-        // GET /api/profile et GET /api/profile/<id> pour obtenir les infos.
-        server.register(getProfile, {prefix: "/api/user/get"})
         // PATCH /api/profile/patch pour modifier son propre profil.
         server.register(patchProfile, {prefix: "/api/user/patch"})
         // PUT /api/profile/put pour modifier son propre profil.
@@ -102,13 +107,10 @@ async function buildServer() {
         server.register(deleteFriend, {prefix: "/api/friends/delete"})
         // POST /api/friends/list pour avoir sa liste d'ami.
         server.register(getUserFriends, {prefix: "/api/friends/list"})
-    }
 
-    // ================================================
-    //           WebSocket for real time chat
-    // ================================================
-    await server.register(fastifyWebSocket)
-    await server.register(websocket)
+        // GET /api/chat pour le chat en temps réel.
+        server.register(websocket, {prefix: '/api/chat'})
+    }
 
     return server
 }
