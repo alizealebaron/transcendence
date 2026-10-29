@@ -6,7 +6,7 @@
 /*   By: tcolson <tcolson@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/28 12:38:55 by tcolson           #+#    #+#             */
-/*   Updated: 2026/10/29 15:43:12 by tcolson          ###   ########.fr       */
+/*   Updated: 2026/10/29 15:45:22 by tcolson          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,7 @@ const TYPE_BG = {
 const AttackButton = ({label, onclick, class_css, type = 'button', ariaLabel, attack}) => {
     return (
         <div className={`flex w-[200px] h-[80px] rounded bg-linear-to-br ${attack?.type}-grad shadow-2xl items-center justify-center p-1`}>
-            <div type={type} className={`relative w-full h-full bg-${attack?.type} rounded text-blue1`}>
+            <div type={type} className={`relative w-full h-full ${TYPE_BG[attack?.type]} rounded text-blue1`}>
                 {/* attack name */}
                 <div className='absolute inset-2 flex items-top justify-center'>
                     <Text text={attack?.name} class_css='text-center'/>

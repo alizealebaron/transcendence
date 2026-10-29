@@ -6,7 +6,7 @@
 /*   By: tcolson <tcolson@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/28 11:43:15 by tcolson           #+#    #+#             */
-/*   Updated: 2026/10/28 12:51:06 by tcolson          ###   ########.fr       */
+/*   Updated: 2026/10/29 11:55:02 by tcolson          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,7 @@ const BattleFrame = () => {
         buttonDiv = (
             <div>
                 {/* attack buttons */}
-                <div>
+                <div className='flex gap-3'>
                     <AttackButton attack={charge}/>
                     <AttackButton attack={surf}/>
                     <AttackButton />
