@@ -6,13 +6,14 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/20 14:21:01 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/20 14:26:32 by rruiz           ###   ########.fr       */
+/* Updated: 2026/10/26 23:11:17 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
 import prisma from "../../lib/prisma.js"
 import result from "../../utils/return_result.js"
 import { removeAvatar } from "../../utils/avatar.js"
+import { closeUserSockets } from "../../utils/connections.js"
 
 async function deleteUserDb(userId) {
     // Recupere le nom de fichier de l'avatar AVANT la suppression en db,
@@ -51,6 +52,8 @@ async function deleteUserDb(userId) {
     // removeAvatar gere deja placeholder.png, null et fichier absent.
     await removeAvatar(avatarFileName)
 
+    closeUserSockets(userId, 4001, "User deleted.")
+
     return result(true, 200, "User has been deleted.")
 }
 
@@ -58,12 +61,18 @@ export default async function deleteUser(server) {
     server.delete('/', async (request, reply) => {
         const userId = request.user.user_id
 
-        let deleteUser
-        try{
-            deleteUser = await deleteUserDb(userId)
+        let deleted
+        try {
+            deleted = await deleteUserDb(userId)
         } catch (e) {
-            return result(false, 500, "Unexpected error while deleting the user.")
+            const response = {isError: true, code: 500, status: "Unexpected error while deleting the user."}
+            return reply.code(response.code).send(response)
         }
-        return deleteUser
+
+        if (deleted.ok) {
+            reply.clearCookie('session_token', {path: '/'})
+        }
+        const response = {isError: !deleted.ok, code: deleted.code, status: deleted.status}
+        return reply.code(response.code).send(response)
     })
 }
