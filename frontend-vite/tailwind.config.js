@@ -21,6 +21,7 @@ module.exports = {
         'yell1': '#FFD500',
         'yell2': '#FDC500',
         'yell3': '#EDA600',
+        'yell4': '#DC9A00',
 		'error': '#AA0E28',
 		'error1':'#970C23',
       },

@@ -16,6 +16,7 @@ import result from "../../utils/return_result.js"
 async function getUsers() {
     const users = await prisma.user_showdown.findMany({
         select: {
+			user_id: true,
             user_avatar: true,
             user_name: true,
             user_win: true,
