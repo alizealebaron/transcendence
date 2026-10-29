@@ -62,7 +62,9 @@
 	"accept": "Accept",
 	"lstFriends": "Your friends",
 	"delete": "Delete",
-	"invite_pending": "Pending request..."
+	"invite_pending": "Pending request...",
+	"already_friend": "Already Friend",
+	"request_already_send": "Request already send"
   },
   "privacy": {
     "title": "Privacy policy",

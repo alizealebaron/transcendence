@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/22 16:36:48 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/29 16:42:12 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/29 17:10:04 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -89,6 +89,17 @@ export default function FriendView()
 		return friendRequests.data.requestList.filter(req => req.statut === "PENDING");
 	}, [friendRequests.data?.requestList]);
 
+	// Ensemble des ids des amis (Set => recherche en O(1))
+	const friendIds = useMemo(() => {
+		const list = lstFriends.data?.friendList ?? [];
+		return new Set(list.map(({ user_1: user }) => user.user_id));
+	}, [lstFriends.data?.friendList]);
+
+	// Ensemble des ids des personnes à qui on a déjà envoyé une demande
+	const pendingIds = useMemo(() => {
+		return new Set(filteredSendRequests.map(({ user_1: user }) => user.user_id));
+	}, [filteredSendRequests]);
+
 	// Return le composant de page principale
 	return (
 		<>
@@ -106,7 +117,13 @@ export default function FriendView()
 
 				{loading && <p>{t("common.loading")}</p>}
 				{error && <p>{t("common.error")}</p>}
-				{!loading && !error && query && <SearchResults results={results} />}
+				{!loading && !error && query && (
+					<SearchResults
+						results={results}
+						friendIds={friendIds}
+						pendingIds={pendingIds}
+					/>
+				)}
 
 				{/* {...friendRequests} est la syntaxe de décomposition (spread) appliquée aux props d’un composant. Elle prend toutes les propriétés de l’objet friendRequests et les passe comme props individuelles. */}
 				{/* https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Operators/Spread_syntax */}
@@ -135,15 +152,25 @@ export default function FriendView()
 	);
 }
 
-function SearchResults({ results }) 
+function SearchResults({ results, friendIds, pendingIds }) 
 {
 	const { t } = useTranslation();
+
+	const getStatut = (user) => {
+		if (friendIds.has(user.user_id)) return "FRIEND";
+		if (pendingIds.has(user.user_id)) return "PENDING";
+		return null;
+	};
 
 	return (
 		<div className="w-full border-2 border-yell2 rounded bg-blue1 mt-1 p-1">
 			{results.length > 0 ? (
 				results.map((user) => (
-					<AddFriendLine key={user.user_name} user={user} />
+					<AddFriendLine
+						key={user.user_name}
+						user={user}
+						statut={getStatut(user)}
+					/>
 				))
 			) : (
 				<p>{t("friends.no_result")}</p>
