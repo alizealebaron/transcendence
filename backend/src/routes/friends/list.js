@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/16 13:44:52 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/16 13:46:02 by rruiz           ###   ########.fr       */
+/* Updated: 2026/10/29 16:42:42 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -41,6 +41,7 @@ async function prismaRequests(userId) {
         select: {
             user_1: {
                 select: {
+					user_id: true,
                     user_name: true,
                     user_avatar: true
                 }

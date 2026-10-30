@@ -14,7 +14,7 @@ import prisma from "../../lib/prisma.js"
 import bcrypt from "bcryptjs"
 import { Language, Role } from "../../../ORM/generated/prisma/index.js"
 import result from "../../utils/return_result.js"
-import {isFilledString, passwordValidation, emailValidation} from "../../utils/validators.js"
+import {isFilledString, passwordValidation, emailValidation, nameValidation} from "../../utils/validators.js"
 
 // Récupère la liste des langues disponibles depuis Prisma.
 const languages = Object.values(Language)
@@ -36,6 +36,11 @@ async function registerUser(name, email, password, language) {
     const taken = await checkAlreadyExist(name, email)
     if (taken != null) {
         return taken
+    }
+
+    const nameCheck = nameValidation(name)
+    if (!nameCheck.ok) {
+        return nameCheck
     }
 
     const emailCheck = emailValidation(email)

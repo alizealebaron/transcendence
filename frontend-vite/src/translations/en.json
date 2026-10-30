@@ -1,5 +1,9 @@
 {
-  "common": { "close": "Close" },
+  "common": { 
+	"close": "Close",
+	"loading": "Loading...",
+	"error": "An error occurred, oops..."
+  },
   "header": { "login": "Log in", "register": "Sign in" },
   "navigation": {
     "leaderboard": "Leaderboard",
@@ -48,12 +52,19 @@
 	"win": "Wins",
 	"loose": "Loses",
 	"winrate": "Winrate",
-	"addfriend": "Add as a friend"
+	"addfriend": "Add as friend"
   },
   "friends": {
 	"search_text": "Search for a friend",
 	"search_placeholder": "Username...",
-	"no_result": "No results."
+	"no_result": "No results.",
+	"request_received": "Friend requests received",
+	"accept": "Accept",
+	"lstFriends": "Your friends",
+	"delete": "Delete",
+	"invite_pending": "Pending request...",
+	"already_friend": "Already Friend",
+	"request_already_send": "Request already send"
   },
   "privacy": {
     "title": "Privacy policy",

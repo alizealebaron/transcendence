@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/17 12:44:01 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/27 18:06:44 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/29 17:32:55 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -61,7 +61,7 @@ const BurgerNavigation = ({ mode, onClose }) => {
 				<a className="link_nav" href="/teambuilder">{t('navigation.teambuilder')}</a>
 				<a className="link_nav" href="/friends">{t('navigation.friend')}</a>
 				<a className="link_nav" href="/teambuilder">{t('navigation.leaderboard')}</a>
-				<a className="link_nav" href="/teambuilder">{t('navigation.settings')}</a>
+				<a className="link_nav" href="/settings">{t('navigation.settings')}</a>
 				<LinkButton label={t('navigation.logout')} onclick={handleLogout} class_css="btn btn-red w-40"/>
 			</div>
 		</div>

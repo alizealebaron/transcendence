@@ -46,6 +46,8 @@
 - [Documentation de Tailwind](https://tailwindcss.com/)
 - [Documentation de Vite](https://vite.dev/guide/)
 - [Documentation Tanstack](https://tanstack.com/query/latest)
+- [Documentation de React Router](https://reactrouter.com/)
+- [React Icons](https://react-icons.github.io/react-icons/)
 
 #### Blog
 
