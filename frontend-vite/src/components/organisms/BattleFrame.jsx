@@ -6,7 +6,7 @@
 /*   By: tcolson <tcolson@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/28 11:43:15 by tcolson           #+#    #+#             */
-/*   Updated: 2026/10/29 11:55:02 by tcolson          ###   ########.fr       */
+/*   Updated: 2026/10/30 15:06:08 by tcolson          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,8 @@ class attack {
 
 var charge = new attack('charge', 'normal', '20', '40', 'physic')
 var surf = new attack('surf', 'water', '10', '60', 'special')
+var thunder = new attack('thunder', 'electric', '15', '70', 'special')
+var fire_punch = new attack('fire punch', 'fire', '10', '60', 'physic')
 
 const BattleFrame = () => {
     
@@ -54,32 +56,33 @@ const BattleFrame = () => {
     if (isfinished) {
         buttonDiv = (
             // leave and rematch buttons
-            <div>
-                <LinkButton />
-                <LinkButton />
+            <div className='flex gap-3'>
+                <LinkButton class_css='btn-whit w-30' label='Back to menu' onclick={() => window.location.href='/'}/>
+                <LinkButton class_css='btn-whit w-30' label='Rematch'/>
             </div>
         )
     } else {
         buttonDiv = (
             <div>
                 {/* attack buttons */}
-                <div className='flex gap-3'>
+                <div className='grid grid-cols-2 md:grid-cols-4 gap-3'>
                     <AttackButton attack={charge}/>
                     <AttackButton attack={surf}/>
-                    <AttackButton />
-                    <AttackButton />
+                    <AttackButton attack={thunder}/>
+                    <AttackButton attack={fire_punch}/>
                 </div>
                 {/* ff button */}
-                <LinkButton /> 
+                <LinkButton />
             </div>
         )
     }
     
     return (
-    <div className='flex flex-col items-center justify-center min-h-[89vh] bg-cover bg-center bg-no-repeat'>
+    <div className='flex flex-col items-center justify-top min-h-[89vh] bg-cover bg-center bg-no-repeat pt-5 gap-3'>
         {/* fight render */}
         <FightFrame />
-            {buttonDiv}
+        {buttonDiv}
+        
         {/* in game chat */}
         <Chat />
     </div>

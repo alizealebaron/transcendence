@@ -34,6 +34,9 @@
 .btn-yell { @apply bg-yell3 text-blue1; }
 .btn-yell:hover { @apply bg-yell4; }
 
+.btn-whit { @apply bg-slate-100 text-blue1 rounded p-1 border-2 border-slate-500}
+.btn-whit:hover { @apply bg-slate-300}
+
 /* +---------------------------------------------------------------------+ */
 /* |                                Input                                | */
 /* +---------------------------------------------------------------------+ */
@@ -85,7 +88,7 @@
 .fighting-grad {@apply from-[#731a0a] via-[#fab066] to-[#731a0a]}
 .fire-grad {@apply from-[#eb2626] via-[#ffa200] to-[#eb2626]}
 .flying-grad {@apply from-[#97B1F9] via-[#26d4eb] to-[#505EAE]}
-.ghost-grad {@apply from-[#bf5cbf] via-[#b811b8] to-[#583254]}
+.ghost-grad {@apply from-[#bf5cbf] via-[#420bd9] to-[#583254]}
 .grass-grad {@apply from-[#4ed10d] via-[#3c8c0b] to-[#C0F860]}
 .ground-grad {@apply from-[#D6C652] via-[#B59C5A] to-[#6B5A39]}
 .ice-grad {@apply from-[#51e9ed] via-[#47fff2] to-[#17bffc]}

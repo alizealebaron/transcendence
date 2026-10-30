@@ -6,7 +6,7 @@
 /*   By: tcolson <tcolson@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/28 12:27:14 by tcolson           #+#    #+#             */
-/*   Updated: 2026/10/28 12:27:52 by tcolson          ###   ########.fr       */
+/*   Updated: 2026/10/30 14:38:26 by tcolson          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ import React from 'react';
 const Chat = ({class_css,}) => {
 	return (
 		<div>
+
 		</div>
 	);
 };

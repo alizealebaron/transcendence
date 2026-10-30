@@ -68,30 +68,33 @@ const DebugComponent = () => {
 				<AttackButton attack={blizzard}/>
 			</div>
 			<div className='flex flex-row gap-2'>
-				<AttackButton attack={calm_mind}/>
-				<AttackButton attack={moon_blast}/>
 				<AttackButton attack={shadow_ball}/>
 				<AttackButton attack={poison_spike}/>
+				<AttackButton attack={calm_mind}/>
+				<AttackButton attack={moon_blast}/>
+			</div>
+			<div className='flex flex-row gap-2'>
+				<AttackButton attack={fire_punch}/>
+				<AttackButton attack={close_combat}/>
+				<AttackButton attack={seisme}/>
+				<AttackButton attack={stone_edge}/>
+			</div>
+			<div className='flex flex-row gap-2'>
+				<AttackButton attack={leech_seed}/>
+				<AttackButton attack={buzz_bug}/>
+				<AttackButton attack={thunder}/>
 			</div>
 			<div className='flex flex-row gap-2'>
 				<AttackButton attack={iron_tail}/>
 				<AttackButton attack={charge}/>
 				<AttackButton attack={sucker_punch}/>
 			</div>
-			<div className='flex flex-row gap-2'>
-				<AttackButton attack={leech_seed}/>
-				<AttackButton attack={buzz_bug}/>
-			</div>
-			<div className='flex flex-row gap-2'>
-				<AttackButton attack={seisme}/>
-				<AttackButton attack={stone_edge}/>
-			</div>
 
-			{
+			{/* {
                 moves.map((move, index) => {
                     return <AttackButton attack={move}/>
                 })
-            }		
+            }		 */}
 		</div>
 	);
 };
