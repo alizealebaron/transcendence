@@ -95,9 +95,6 @@ async function buildServer() {
         // POST /api/profile/avatar pour modifier son propre avatar.
         server.register(changeAvatarUser, {prefix: "/api/user/avatar"})
 
-		// GET /api/user/get et GET /api/user/get/<id|username> pour obtenir les infos.
-		server.register(getProfile, {prefix: "/api/user/get"})
-
 
         // POST /api/friends/requests/sent/<id> pour envoyer une demande d'ami.
         server.register(sendRequest, {prefix: "/api/friends/requests/create"})

@@ -73,7 +73,10 @@
 	"username": "Your username",
 	"email": "Your email",
 	"current_username": "Your current username",
-	"current_email": "Your current email"
+	"current_email": "Your current email",
+	"error": {
+		"default": "Unexepected Error, please try an another value."
+	}
   },
   "privacy": {
     "title": "Privacy policy",

@@ -19,6 +19,7 @@ import React, {useState} from 'react';
 
 import { FaPencilAlt } from "react-icons/fa";
 import { IoIosSave } from "react-icons/io";
+import { BiSolidErrorCircle } from "react-icons/bi";
 
 import { useTranslation } from 'react-i18next';
 import { useUpdateUser } from '../../hooks/useUser';
@@ -79,7 +80,23 @@ const SettingsInput = ({ text, value, field }) => {
 	};
 
 	// Message d'erreur
-	const errorMessage = error ? (error.response?.data?.message ?? error.message ?? t("common.error")) : null;
+	// const errorMessage = error ? (error.data?.status) : null;
+
+	// Traduire l'erreur
+	const getApiErrorMessage = (err) => {
+		switch (err.data?.status)
+		{
+			case "Name is already used.": return t("auth.errors.name_already_exists");
+			case "Email is already used.": return t("auth.errors.email_already_exists");
+			case "Invalid name, must be at most 30 characters.": return t("auth.errors.big_name");
+			case "Invalid name, name must contain only letters, numbers, underscores, and hyphens.": return t("auth.errors.password.wrong_charac");
+			case "Invalid Username.": return t("auth.errors.invalid_connexion");
+			case undefined: return t("auth.errors.connexion_issues"); // backend injoignable
+			default: return t("settings.error.default");
+		}
+	};
+
+	const errorMessage = error ? getApiErrorMessage(error) : null;
 
 	return (
 		<div className='mt-2'>
@@ -113,7 +130,10 @@ const SettingsInput = ({ text, value, field }) => {
 			</div>
 
 			{errorMessage && (
-				<p className='text-red-500 text-sm mt-1'>{errorMessage}</p>
+				<p className='text-red-500 text-sm mt-1 flex items-center gap-1'>
+					<BiSolidErrorCircle className='shrink-0'/>
+					<span className='mt-1'>{errorMessage}</span>
+				</p>
 			)}
 		</div>
 	);
