@@ -2,7 +2,9 @@
   "common": { 
 	"close": "Close",
 	"loading": "Loading...",
-	"error": "An error occurred, oops..."
+	"error": "An error occurred, oops...",
+	"modify": "Change",
+	"save": "Save"
   },
   "header": { "login": "Log in", "register": "Sign in" },
   "navigation": {
@@ -35,7 +37,8 @@
 			"uppercase": "Invalid password, must contain at least 1 uppercase letter.",
 			"number": "Invalid password, must contain at least 1 number.",
 			"too_short": "Invalid password, password is too short, must be at least 8 characters.",
-			"mismatch": "Confirmation password doesn't match."
+			"mismatch": "Confirmation password doesn't match.",
+			"wrong_charac": "Password must contain only letters, numbers and hyphens."
 		},
 		"invalid_connexion": "Invalid username or password.",
 		"connexion_issues": "Can't connect to the Database",
@@ -65,6 +68,12 @@
 	"invite_pending": "Pending request...",
 	"already_friend": "Already Friend",
 	"request_already_send": "Request already send"
+  },
+  "settings": {
+	"username": "Your username",
+	"email": "Your email",
+	"current_username": "Your current username",
+	"current_email": "Your current email"
   },
   "privacy": {
     "title": "Privacy policy",

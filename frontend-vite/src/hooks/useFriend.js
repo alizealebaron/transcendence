@@ -36,6 +36,7 @@ export const useFriendRequests = () =>
 	});
 
 // === Mutations ===
+
 export const useSendFriendRequest = () => {
 	const queryClient = useQueryClient();
 	return useMutation({

@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/29 17:29:55 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/29 17:31:21 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/30 13:08:44 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -15,26 +15,38 @@
 /* +---------------------------------------------------------------------+ */
 
 /* Récupération des autres components + react */
-import React from 'react';
+import React, { useState } from 'react';
 import Header from '../components/organisms/Header';
 import Footer from '../components/organisms/Footer';
-import UserProfil from '../components/organisms/UserProfil';
+import Subtitle from '../components/atoms/Subtitle';
+import UserSettings from '../components/organisms/UserSettings';
 
 /* Récupération des hooks */
-import { useLocation } from 'react-router';
-import { useGetUser } from '../hooks/useUser';
+import { useGetMeFull, useGetMe } from '../hooks/useUser';
+import { useTranslation } from 'react-i18next';
 
 /* +---------------------------------------------------------------------+ */
 /* |                               View                                  | */
 /* +---------------------------------------------------------------------+ */
 
 export default function SettingsView() {
-  return (
-    <>
-      <Header />
-      <div className="min-h-[79vh] md:min-h-[88vh] p-5">
-	  </div>
-      <Footer />
-    </>
-  );
+
+	const { t } = useTranslation();
+	const { data, error, isLoading } = useGetMe();
+
+	return (
+		<>
+		<Header />
+		<div className="min-h-[79vh] md:min-h-[88vh] p-5">
+
+			<Subtitle text={t("navigation.settings")} class_css="subtitle mt-1 mb-6" />
+
+			{isLoading && (<p className='text-center'>Chargement…</p>)}
+			{error && (<p className='text-center'>Erreur {error.status} : {error.message}</p>)}
+			{!error && !isLoading && (<UserSettings user={data}/>)}
+
+		</div>
+		<Footer />
+		</>
+	);
 }

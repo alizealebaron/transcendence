@@ -75,6 +75,7 @@ const AuthModal = ({ mode, onClose, onSwitch }) => {
 			case "Invalid password, must contain at least 1 uppercase let.": return t("auth.errors.password.uppercase");
 			case "Invalid password, must contain at least 1 number.": return t("auth.errors.password.number");
 			case "Invalid password, password is too short, must be at least 8 characters.": return t("auth.errors.password.too_short");
+			case "Invalid name, name must contain only letters, numbers, underscores, and hyphens.": return t("auth.errors.password.wrong_charac");
 			case "Invalid Username.": return t("auth.errors.invalid_connexion");
 			case "Invalid Password.": return t("auth.errors.invalid_connexion");
 			case undefined: return t("auth.errors.connexion_issues"); // backend injoignable

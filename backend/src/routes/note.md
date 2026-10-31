@@ -89,7 +89,7 @@ curl -k -b cookie.txt -w "\n" -X PATCH https://ft_showdown.42.localhost/api/prof
 
 ### PUT
 ```
-curl -k -b cookie.txt -w "\n" -X PATCH https://ft_showdown.42.localhost/api/profile -H "Content-Type: application/json" -d '{"<champ à changer>": "<nouvelle valeur>"}'
+curl -k -b cookie.txt -w "\n" -X PUT https://ft_showdown.42.localhost/api/profile -H "Content-Type: application/json" -d '{"<champ à changer>": "<nouvelle valeur>"}'
 ```
 
 # DEMANDE D'AMI

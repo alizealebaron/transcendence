@@ -22,13 +22,15 @@ module.exports = {
         'yell2': '#FDC500',
         'yell3': '#EDA600',
         'yell4': '#DC9A00',
+        'yell5': '#B88100',
 		'error': '#AA0E28',
 		'error1':'#970C23',
       },
       fontFamily: {
         stormgust: ["stormgust", "sans-serif"],
         zt_nature: ["zt_nature", "sans-serif"],
-        helpme: ["helpme", "sans-serif"]
+        helpme: ["helpme", "sans-serif"],
+		made_tommy: ["made_tommy", "sans-serif"]
       },
       keyframes: {
         'fade-in':  { from: { opacity: 0 }, to: { opacity: 1 } },

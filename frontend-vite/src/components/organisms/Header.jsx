@@ -23,6 +23,7 @@ import BurgerNavigation from './BurgerNavigation';
 import { useSession } from '../../hooks/useSession';
 import BurgerMenu from '../atoms/BurgerMenu';
 import BorderedAvatar from '../molecules/BorderedAvatar';
+import Text from '../atoms/Text';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
@@ -52,14 +53,16 @@ const Header = () => {
 						type="button"
 						aria-label="Open navigation menu"
 						aria-expanded={isHamburgerOpen}
+						className='flex gap-3 items-center'
 						onClick={() => setisHamburgerOpen((open) => !open)}>
+						<Text text={user.user_name} />
 						<BorderedAvatar
 							user={user}
 							class_css="border-avatar border-avatar-yell aspect-square w-12"
 						/>
 					</button>
                 ) : (
-                    <LoginButton
+                    <LoginButton	
 						class_css="flex items-center gap-3"
 						onLogin={() => setAuthMode('login')}
 						onRegister={() => setAuthMode('register')}
