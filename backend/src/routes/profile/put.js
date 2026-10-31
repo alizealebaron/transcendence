@@ -18,6 +18,7 @@ import prisma from "../../lib/prisma.js"
 // Construction d'un objet qui corresponds au changement à appliquer sur le user.
 async function buildChanges(userId, body) {
     const changes = {}
+    let changesCount = 0
 
     let user
     try {
@@ -28,57 +29,60 @@ async function buildChanges(userId, body) {
 
     // Test du nouveau name si il y a. Si un test ne réussi pas,
     // une erreur est renvoyée sinon, le nouveau name est enregistré dans changes.
-    if (body.name !== undefined) {
-        if (!isFilledString(body.name)) {
+    if (body.user_name !== undefined) {
+        if (!isFilledString(body.user_name)) {
             return result(false, 400, "Invalid field, name must be non-empty.")
         }
 
-        const nameCheck = nameValidation(body.name)
+        const nameCheck = nameValidation(body.user_name)
         if (!nameCheck.ok) {
             return nameCheck
         }
 
-        changes.user_name = body.name
+        changes.user_name = body.user_name
+        changesCount += 1
     } else {
         changes.user_name = user.user_name
     }
 
     // Test du nouveau email si il y a. Si un test ne réussi pas,
     // une erreur est renvoyée sinon, le nouveau email est enregistré dans changes.
-    if (body.email !== undefined) {
-        if (!isFilledString(body.email)) {
+    if (body.user_email !== undefined) {
+        if (!isFilledString(body.user_email)) {
             return result(false, 400, "Invalid field, email must be non-empty.")
         }
 
-        const emailCheck = emailValidation(body.email)
+        const emailCheck = emailValidation(body.user_email)
         if (!emailCheck.ok) {
             return emailCheck
         }
 
-        changes.user_email = body.email
+        changes.user_email = body.user_email
+        changesCount += 1
     } else {
         changes.user_email = user.user_email
     }
 
     // Test du nouveau password si il y a. Si un test ne réussi pas,
     // une erreur est renvoyée sinon, le nouveau password est enregistré dans changes.
-    if (body.password !== undefined) {
-        if (!isFilledString(body.password)) {
+    if (body.user_password !== undefined) {
+        if (!isFilledString(body.user_password)) {
             return result(false, 400, "Invalid field, password must be non-empty.")
         }
 
-        const passwordCheck = passwordValidation(body.password)
+        const passwordCheck = passwordValidation(body.user_password)
         if (!passwordCheck.ok) {
             return passwordCheck
         }
 
-        changes.user_password = await bcrypt.hash(body.password, 10)
+        changes.user_password = await bcrypt.hash(body.user_password, 10)
+        changesCount += 1
     } else {
         changes.user_password = user.user_password
     }
     
     // Si aucun changement n'est à faire, alors on renvoie une erreur.
-    if (Object.keys(changes).length == 0) {
+    if (changesCount === 0) {
         return result(false, 400, "No valid field to update.")
     }
 
