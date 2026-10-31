@@ -11,7 +11,7 @@
 /* *********************************************************************** */
 
 import { addSocket, removeSocket, getSockets, getOnlineUsers, getUserCount } from "../utils/connections.js"
-import { sendChatMessage } from "../utils/chat.js"
+import { sendChatMessage, getRoomHistory } from "../utils/chat.js"
 
 const HEARTBEAT_INTERVAL = 30000 // 30 s
 
@@ -20,10 +20,12 @@ const HEARTBEAT_INTERVAL = 30000 // 30 s
 // S'il n'a pas repondu au ping precedent, on le coupe avec terminate().
 // La fermeture declenche ensuite 'close' -> removeSocket() nettoie la Map des connexions.
 
+// Construit un objet pour les erreurs.
 function errorPacket(code, status) {
 	return {type: "ERROR", code: code, status: status}
 }
 
+// envoie du packet vers le socket en question.
 function sendPacket(socket, packet) {
 	if (socket.readyState !== socket.OPEN) {
 		return
@@ -36,6 +38,7 @@ function sendPacket(socket, packet) {
 	}
 }
 
+// Envoie le packet a tous les sockets du user.
 function sendToUser(userId, packet) {
 	const sockets = getSockets(userId)
 	for (const socket of sockets) {
@@ -43,6 +46,7 @@ function sendToUser(userId, packet) {
 	}
 }
 
+// envoie le packet à tous les sockets de tous les users.
 function sendToUsers(userIds, packet) {
 	for (const userId of userIds) {
 		sendToUser(userId, packet)
@@ -62,6 +66,7 @@ function broadcast(packet, sender = null) {
 	}
 }
 
+// Enregistre un message dans la db et l'envoie.
 async function handleMessagePacket(socket, packet) {
 	const sent = await sendChatMessage(socket.user_id, packet)
 	if (!sent.ok) {
@@ -72,10 +77,31 @@ async function handleMessagePacket(socket, packet) {
 	sendToUsers(sent.targetUserIds, sent.message)
 }
 
+// Renvoie l'historique des messages d'une room.
+async function handleHistoryPacket(socket, packet) {
+	const history = await getRoomHistory(socket.user_id, packet)
+	if (!history.ok) {
+		sendPacket(socket, errorPacket(history.code, history.status))
+		return
+	}
+
+	sendPacket(socket, {
+		type: "HISTORY",
+		room: history.room,
+		room_type: history.room_type,
+		messages: history.messages,
+		hasMore: history.hasMore,
+		nextBefore: history.nextBefore
+	})
+}
+
+// Dico pour associer les types de packets a leur fonction de handle.
 const packetHandlers = new Map([
-	["MESSAGE", handleMessagePacket]
+	["MESSAGE", handleMessagePacket],
+	["HISTORY", handleHistoryPacket]
 ])
 
+// Parse le message reçu, vérifie qu'il soit valide et l'envoie au bon handler.
 async function handleIncomingPacket(socket, rawMessage) {
 	let packet
 	try {
