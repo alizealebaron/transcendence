@@ -28,6 +28,8 @@ DROP TABLE IF EXISTS link_atk_pkm;
 DROP TABLE IF EXISTS link_user_friends;
 DROP TABLE IF EXISTS link_pkm_abi;
 DROP TABLE IF EXISTS link_pkm_type;
+DROP TABLE IF EXISTS link_user_chat;
+DROP TABLE IF EXISTS link_bat_chat;
 
 -- === Tables dépendantes === --
 DROP TABLE IF EXISTS pokemon_modification;
@@ -35,6 +37,7 @@ DROP TABLE IF EXISTS team;
 DROP TABLE IF EXISTS pokemon_attack;
 
 -- === Tables indépendantes === --
+DROP TABLE IF EXISTS messages;
 DROP TABLE IF EXISTS battle;
 DROP TABLE IF EXISTS pokemon_nature;
 DROP TABLE IF EXISTS pokemon_object;
@@ -42,6 +45,7 @@ DROP TABLE IF EXISTS user_showdown;
 DROP TABLE IF EXISTS pokemon_ability;
 DROP TABLE IF EXISTS pokemon_type;
 DROP TABLE IF EXISTS pokemon;
+DROP TABLE IF EXISTS chat_room;
 
 /* +-----------------------------------------------------------------------+ */
 /* |                         Création des tables                           | */
@@ -212,17 +216,12 @@ CREATE TABLE link_atk_mod(
 
 CREATE TABLE chat_room(
    room_id INT AUTO_INCREMENT,
-   room_status VARCHAR(10),
-   PRIMARY KEY(room_id)
-);
-
-CREATE TABLE room_participants(
-   room_id INT,
-   user_id INT,
-   room_role VARCHAR(10),
-   PRIMARY KEY(room_id, user_id),
-   FOREIGN KEY(room_id) REFERENCES chat_room(room_id),
-   FOREIGN KEY(user_id) REFERENCES user_showdown(user_id)
+   room_key VARCHAR(64) NOT NULL,
+   room_type ENUM('GLOBAL', 'BATTLE', 'DIRECT') NOT NULL,
+   room_status ENUM('ACTIVE', 'ARCHIVED') NOT NULL DEFAULT 'ACTIVE',
+   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+   PRIMARY KEY(room_id),
+   UNIQUE(room_key)
 );
 
 CREATE TABLE messages(
@@ -231,7 +230,25 @@ CREATE TABLE messages(
    user_id INT,
    content VARCHAR(2000),
    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-   FOREIGN KEY(room_id) REFERENCES chat_room(room_id),
-   FOREIGN KEY(user_id) REFERENCES user_showdown(user_id),
-   PRIMARY KEY(msg_id)
-)
+   PRIMARY KEY(msg_id),
+   FOREIGN KEY(room_id) REFERENCES chat_room(room_id) ON DELETE CASCADE,
+   FOREIGN KEY(user_id) REFERENCES user_showdown(user_id) ON DELETE CASCADE,
+   INDEX idx_messages_room_msg (room_id, msg_id)
+);
+
+CREATE TABLE link_user_chat(
+   user_id INT NOT NULL,
+   room_id INT NOT NULL,
+   PRIMARY KEY(user_id, room_id),
+   FOREIGN KEY(user_id) REFERENCES user_showdown(user_id) ON DELETE CASCADE,
+   FOREIGN KEY(room_id) REFERENCES chat_room(room_id) ON DELETE CASCADE
+);
+
+CREATE TABLE link_bat_chat(
+   bat_id INT NOT NULL,
+   room_id INT NOT NULL,
+   PRIMARY KEY(bat_id),
+   UNIQUE(room_id),
+   FOREIGN KEY(bat_id) REFERENCES battle(bat_id) ON DELETE CASCADE,
+   FOREIGN KEY(room_id) REFERENCES chat_room(room_id) ON DELETE CASCADE
+);

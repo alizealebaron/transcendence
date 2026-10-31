@@ -32,6 +32,7 @@ import DebugView from './views/DebugView';
 import ProfilView from './views/ProfilView';
 import LeaderboardView from './views/Leaderboard';
 import FriendView from './views/FriendView';
+import BattleView from './views/BattleView';
 import SettingsView from './views/SettingsView';
 
 // Liaison avec l'API
@@ -60,6 +61,7 @@ const router = createBrowserRouter([
 		element: <ProtectedRoute />,
 		children: [
 			{ path: "/friends", element: <FriendView /> },
+			{ path: "/battle", element: <BattleView /> },
 			{ path: "/settings", element: <SettingsView /> },
 		],
 	},

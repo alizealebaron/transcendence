@@ -34,7 +34,8 @@
 .btn-yell { @apply bg-yell3 text-blue1; }
 .btn-yell:hover { @apply bg-yell4; }
 
-.btn-yell-disabled { @apply bg-yell5 text-blue1; }
+.btn-whit { @apply bg-slate-100 text-blue1 rounded p-1 border-2 border-slate-500}
+.btn-whit:hover { @apply bg-slate-300}
 
 /* +---------------------------------------------------------------------+ */
 /* |                                Input                                | */
@@ -81,6 +82,28 @@
 .light-bronze-grad {@apply from-orange-200 to-orange-400}
 .silver-grad {@apply from-slate-100 via-slate-400 to-slate-500}
 .bronze-grad {@apply from-amber-300 via-amber-700 to-amber-900}
+
+/* === TYPE === */
+
+.bug-grad {@apply from-[#BDC23C] via-[#b8db2a] to-[#667A04]}
+.dark-grad {@apply from-[#50413F] via-[#7a5d77] to-[#261716]}
+.dragon-grad {@apply from-[#5847d1] via-[#0827d4] to-[#190ac2]}
+.electric-grad {@apply from-[#FF6D14] via-[#ffd30d] to-[#FF6D14]}
+.fairy-grad {@apply from-[#a95eff] via-[#ffc2ff] to-[#cf69ad]}
+.fighting-grad {@apply from-[#731a0a] via-[#fab066] to-[#731a0a]}
+.fire-grad {@apply from-[#eb2626] via-[#ffa200] to-[#eb2626]}
+.flying-grad {@apply from-[#97B1F9] via-[#26d4eb] to-[#505EAE]}
+.ghost-grad {@apply from-[#bf5cbf] via-[#420bd9] to-[#583254]}
+.grass-grad {@apply from-[#4ed10d] via-[#3c8c0b] to-[#C0F860]}
+.ground-grad {@apply from-[#D6C652] via-[#B59C5A] to-[#6B5A39]}
+.ice-grad {@apply from-[#51e9ed] via-[#47fff2] to-[#17bffc]}
+.normal-grad {@apply from-[#8c8888] via-[#b0a9a9] to-[#404040]}
+.poison-grad {@apply from-[#9840C0] via-[#581858] to-[#d106d1]}
+.psychic-grad {@apply from-[#FBB4DA] via-[#E42F53] to-[#F768B9]}
+.rock-grad {@apply from-[#DECE63] via-[#B59C5A] to-[#846329]}
+.steel-grad {@apply from-[#81C2D0] via-[#5e5e45] to-[#4A8AA3]}
+.water-grad {@apply from-[#0593f0] via-[#0A1DDE] to-[#17d2fc]}
+.miss-grad {@apply from-[#9CC6B9] via-[#65A893] to-[#174A38]}
 
 /* +---------------------------------------------------------------------+ */
 /* |                               Subtitle                              | */
