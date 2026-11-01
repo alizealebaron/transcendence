@@ -67,16 +67,19 @@
 	"delete": "Delete",
 	"invite_pending": "Pending request...",
 	"already_friend": "Already Friend",
-	"request_already_send": "Request already send"
+	"request_already_send": "Request already send",
+	"request_send": "Friend requests send"
   },
   "settings": {
-	"username": "Your username",
-	"email": "Your email",
-	"current_username": "Your current username",
-	"current_email": "Your current email",
-	"error": {
-		"default": "Unexepected Error, please try an another value."
-	}
+    "username": "Your username",
+    "email": "Your email",
+    "language": "Your language",
+    "current_username": "Your current username",
+    "current_email": "Your current email",
+    "current_language": "Your current language",
+    "error": {
+      "default": "Unexepected Error, please try an another value."
+    }
   },
   "privacy": {
     "title": "Privacy policy",

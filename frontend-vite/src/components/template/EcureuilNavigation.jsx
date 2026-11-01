@@ -3,13 +3,12 @@
 /*                                                     :::      ::::::::   */
 /* EcureuilNavigation.jsx                            :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
-/* Created: 2026/10/01 13:30:45 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/22 18:01:30 by alebaron        ###   ########.fr       */
+/* Created: 2026/11/01 15:16:58 by alebaron        #+#    #+#              */
+/* Updated: 2026/11/01 15:17:09 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
-
 
 /* +---------------------------------------------------------------------+ */
 /* |                            Importations                             | */
@@ -18,7 +17,7 @@
 import React from 'react';
 import Navigation from '../molecules/Navigation';
 import { useSession } from '../../hooks/useSession';
-import StartBattle from './StartBattle';
+import StartBattle from '../organisms/StartBattle';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */

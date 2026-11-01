@@ -3,10 +3,10 @@
 /*                                                     :::      ::::::::   */
 /* ProfilView.jsx                                    :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/21 11:14:05 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/22 16:02:00 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/01 15:24:01 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -16,9 +16,9 @@
 
 /* Récupération des autres components + react */
 import React from 'react';
-import Header from '../components/organisms/Header';
-import Footer from '../components/organisms/Footer';
-import UserProfil from '../components/organisms/UserProfil';
+import Header from '../components/template/Header';
+import Footer from '../components/template/Footer';
+import UserProfil from '../components/template/UserProfil';
 
 /* Récupération des hooks */
 import { useLocation } from 'react-router';

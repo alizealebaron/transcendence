@@ -1,26 +1,26 @@
-/* *********************************************************************** */
-/*                                                                         */
-/*                                                     :::      ::::::::   */
-/* FriendView.jsx                                    :+:      :+:    :+:   */
-/*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
-/*                                             +#+#+#+#+#+   +#+           */
-/* Created: 2026/10/22 16:36:48 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/29 17:10:04 by alebaron        ###   ########.fr       */
-/*                                                                         */
-/* *********************************************************************** */
+/* ************************************************************************ */
+/*      _  _     ____                     ,~~.                              */
+/*     | || |   |___  \             ,   (  ^ )>                             */
+/*     | || |_    __) |             )\~~'   (       _      _      _         */
+/*     |__   _|  / __/             (  .__)   )    >(.)__ <(^)__ =(o)__      */
+/*        |_|   |_____| .fr         \_.____,*      (___/  (___/  (___/      */
+/*                                                                          */
+/* ************************************************************************ */
+/* name   : FriendView.jsx                                                  */
+/* author : alebaron <alebaron@student.42.fr>                               */
+/*                                                                          */
+/* creation : Invalid date        by -----------                            */
+/* update   : 2026/11/01 15:13:23 by alebaron                               */
+/* ************************************************************************ */
 
-/* +---------------------------------------------------------------------+ */
-/* |                            Importations                             | */
-/* +---------------------------------------------------------------------+ */
 
 import React, { useState, useMemo } from 'react';
 
 import { FaCheck } from 'react-icons/fa';
 import { TiUserDelete } from "react-icons/ti";
 
-import Header from '../components/organisms/Header';
-import Footer from '../components/organisms/Footer';
+import Header from '../components/template/Header';
+import Footer from '../components/template/Footer';
 import Subtitle from '../components/atoms/Subtitle';
 import SearchBar from '../components/molecules/SearchBar';
 import AddFriendLine from '../components/molecules/AddFriendLine';
@@ -272,7 +272,7 @@ function FriendRequestsSend({ isLoading, error, requestList })
 	return (
 		<>
 			<Text
-				text={t("friends.request_received")}
+				text={t("friends.request_send")}
 				class_css="mt-10 mb-1 uppercase"
 			/>
 

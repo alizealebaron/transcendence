@@ -3,10 +3,10 @@
 /*                                                     :::      ::::::::   */
 /* SettingsView.jsx                                  :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/29 17:29:55 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/30 13:08:44 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/01 15:24:06 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -16,10 +16,10 @@
 
 /* Récupération des autres components + react */
 import React, { useState } from 'react';
-import Header from '../components/organisms/Header';
-import Footer from '../components/organisms/Footer';
+import Header from '../components/template/Header';
+import Footer from '../components/template/Footer';
 import Subtitle from '../components/atoms/Subtitle';
-import UserSettings from '../components/organisms/UserSettings';
+import UserSettings from '../components/template/UserSettings';
 
 /* Récupération des hooks */
 import { useGetMeFull, useGetMe } from '../hooks/useUser';
