@@ -1,3 +1,5 @@
+USE showdown;
+
 -- === Table des types === --
 
 INSERT INTO pokemon_type VALUES (1, "normal");
