@@ -55,8 +55,8 @@ async function registerUser(name, email, password, language) {
     // Hachage du mot de passe.
     password = await bcrypt.hash(password, 10)
 
-    const userLanguage = languages.includes(language) ? language : Language.ENGLISH
-    
+    const userLanguage = languages.includes(String(language).toUpperCase()) ? String(language).toUpperCase() : Language.EN
+
     const userAvatar = "placeholder.png"
 
     try {

@@ -110,7 +110,7 @@ model user_showdown {
   user_win          Int                 @db.SmallInt
   user_loose        Int                 @db.SmallInt
   user_elo          Int                 @db.SmallInt
-  user_language     Language            @default(ENGLISH)
+  user_language     Language            @default(EN)
   user_avatar       String              @db.VarChar(50)
   user_token        String?             @unique @db.VarChar(100)
   teams             team[]
@@ -245,10 +245,11 @@ enum Role {
 } 
 
 enum Language { 
-  FRENCH
-  ENGLISH
-  GERMAN
-  SPANISH
+  FR
+  EN
+  DE
+  ES
+  ZU
 }
 
 enum FriendStatut {
