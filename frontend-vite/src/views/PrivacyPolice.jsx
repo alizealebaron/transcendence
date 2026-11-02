@@ -12,8 +12,8 @@
 
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import Header from '../components/organisms/Header';
-import Footer from '../components/organisms/Footer';
+import Header from '../components/template/Header';
+import Footer from '../components/template/Footer';
 import './PrivacyPolice.css';
 
 export default function PrivacyView() {

@@ -3,10 +3,10 @@
 /*                                                     :::      ::::::::   */
 /* PrivacyPolice.js                                  :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/03 09:03:04 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/03 10:12:28 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/01 15:22:26 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -15,8 +15,8 @@
 /* +---------------------------------------------------------------------+ */
 
 import React from 'react';
-import Header from '../components/organisms/Header';
-import Footer from '../components/organisms/Footer';
+import Header from '../components/template/Header';
+import Footer from '../components/template/Footer';
 import './PrivacyPolice.css';
 
 /* +---------------------------------------------------------------------+ */

@@ -15,9 +15,9 @@
 /* +---------------------------------------------------------------------+ */
 
 import React from 'react';
-import Header from '../components/organisms/Header';
+import Header from '../components/template/Header';
 import BattleFrame from '../components/organisms/BattleFrame';
-import Footer from '../components/organisms/Footer';
+import Footer from '../components/template/Footer';
 
 /* +---------------------------------------------------------------------+ */
 /* |                               View                                  | */

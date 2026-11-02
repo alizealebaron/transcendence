@@ -1,116 +1,141 @@
 {
-  "common": { "close": "Cerrar" },
+  "common": {
+    "close": "Cerrar",
+    "loading": "Cargando...",
+    "error": "Ocurrió un error, uy...",
+    "modify": "Cambiar",
+    "save": "Guardar"
+  },
   "header": { "login": "Iniciar sesión", "register": "Registrarse" },
   "navigation": {
     "leaderboard": "Clasificación",
     "searchUser": "Buscar jugador",
     "spectate": "Espectar",
     "teambuilder": "Creador de equipos",
-	"profil": "Perfil",
-	"settings": "Configuración",
-	"logout": "Cerrar sesión",
-	"friend": "Amigos"
+    "profil": "Perfil",
+    "settings": "Ajustes",
+    "logout": "Cerrar sesión",
+    "friend": "Amigos"
   },
   "auth": {
-    "loginTitle": "¡Iniciar sesión!",
-    "registerTitle": "¡Registrarse!",
+    "loginTitle": "¡ Iniciar sesión !",
+    "registerTitle": "¡ Registrarse !",
     "pseudo": "Nombre de usuario",
     "email": "Correo electrónico",
     "password": "Contraseña",
     "confirmPassword": "Confirmar contraseña",
-    "notRegistered": "¿No estás registrado? ",
-    "alreadyRegistered": "¿Ya estás registrado? ",
+    "notRegistered": "¿ No estás registrado ? ",
+    "alreadyRegistered": "¿ Ya estás registrado ? ",
     "btnLogin": "Iniciar sesión",
     "btnSignin": "Registrarse",
-	"errors": {
-		"name_already_exists": "Este nombre de usuario ya está en uso.",
-		"email_already_exists": "Este correo electrónico ya está en uso.",
-		"big_name": "Nombre de usuario no válido, debe tener como máximo 30 caracteres.",
-		"password": {
-			"lowercase": "Contraseña no válida, debe contener al menos 1 letra minúscula.",
-			"uppercase": "Contraseña no válida, debe contener al menos 1 letra mayúscula.",
-			"number": "Contraseña no válida, debe contener al menos 1 número.",
-			"too_short": "Contraseña no válida, la contraseña es demasiado corta, debe tener al menos 8 caracteres.",
-			"mismatch": "La contraseña de confirmación no coincide."
-		},
-		"invalid_connexion": "Nombre de usuario o contraseña no válidos.",
-		"connexion_issues": "No se puede conectar a la base de datos",
-		"default": "Error inesperado"
-	}
+    "errors": {
+      "name_already_exists": "Este nombre de usuario ya está en uso.",
+      "email_already_exists": "Este correo electrónico ya está en uso.",
+      "big_name": "Nombre de usuario no válido, debe tener como máximo 30 caracteres.",
+      "password": {
+        "lowercase": "Contraseña no válida, debe contener al menos 1 letra minúscula.",
+        "uppercase": "Contraseña no válida, debe contener al menos 1 letra mayúscula.",
+        "number": "Contraseña no válida, debe contener al menos 1 número.",
+        "too_short": "Contraseña no válida, demasiado corta, debe tener al menos 8 caracteres.",
+        "mismatch": "La confirmación de la contraseña no coincide.",
+        "wrong_charac": "La contraseña solo debe contener letras, números y guiones."
+      },
+      "invalid_connexion": "Usuario o contraseña incorrectos.",
+      "connexion_issues": "No se puede conectar a la base de datos",
+      "default": "Error inesperado"
+    }
   },
   "footer": {
-    "disclaimer": "Ft_showdown© Todos los derechos reservados",
+    "disclaimer": "Ft_showdown© Sin derechos reservados",
     "credit": "Créditos",
     "policy": "Política de privacidad",
     "terms": "Términos del servicio"
   },
   "profil": {
-	"win": "Victorias",
-	"loose": "Derrotas",
-	"winrate": "Porcentaje de victorias",
-	"addfriend": "Añadir como amigo"
+    "win": "Victorias",
+    "loose": "Derrotas",
+    "winrate": "Porcentaje de victorias",
+    "addfriend": "Añadir como amigo"
+  },
+  "friends": {
+    "search_text": "Buscar un amigo",
+    "search_placeholder": "Nombre de usuario...",
+    "no_result": "Sin resultados.",
+    "request_received": "Solicitudes de amistad recibidas",
+    "accept": "Aceptar",
+    "lstFriends": "Tus amigos",
+    "delete": "Eliminar",
+    "invite_pending": "Solicitud pendiente...",
+    "already_friend": "Ya sois amigos",
+    "request_already_send": "Solicitud ya enviada"
+  },
+  "settings": {
+    "username": "Tu nombre de usuario",
+    "email": "Tu correo electrónico",
+    "current_username": "Tu nombre de usuario actual",
+    "current_email": "Tu correo electrónico actual"
   },
   "privacy": {
     "title": "Política de privacidad",
     "updated": "Última actualización: 9 de octubre de 2026",
-    "intro": "Este aviso explica qué información trata Ft_showdown cuando utiliza el servicio, con qué finalidad y cómo presentar una solicitud relacionada con la privacidad. Refleja las funciones y el código que actualmente forman parte del proyecto.",
+    "intro": "Este aviso explica qué información procesa Ft_showdown cuando utilizas el servicio, por qué se utiliza y cómo realizar una solicitud de privacidad. Refleja las funciones y el código actualmente presentes en el proyecto.",
     "sections": [
       {
-        "title": "Información tratada",
+        "title": "Información procesada",
         "paragraphs": [
-          "Al crear una cuenta, el servicio trata un nombre de usuario, una dirección de correo electrónico, una contraseña (almacenada como hash bcrypt), el idioma elegido y el identificador del avatar. La base de datos de la cuenta también contiene un token de sesión cuando se inicia sesión.",
-          "Las funciones de juego pueden asociar una cuenta con equipos, su configuración, resultados de partidas y estadísticas. También se pueden almacenar mensajes del chat, su autor, la sala y la fecha y hora. Los registros del servidor y de conexión pueden incluir datos técnicos de las solicitudes y una dirección IP."
+          "Cuando se crea una cuenta, el servicio procesa un nombre de usuario, dirección de correo electrónico, contraseña (almacenada como un hash bcrypt), idioma seleccionado e identificador de avatar. La base de datos de cuentas también contiene un token de sesión cuando un usuario inicia sesión.",
+          "Las funciones del juego pueden asociar una cuenta con equipos, ajustes de equipo, resultados de partidas y estadísticas. Los mensajes del chat, su autor, la sala y la marca de tiempo también se pueden almacenar. Los registros del servidor y de conexión pueden incluir detalles técnicos de las solicitudes y una dirección IP."
         ]
       },
       {
-        "title": "Uso de la información",
+        "title": "Cómo se utiliza la información",
         "paragraphs": [
-          "La información de la cuenta se utiliza para crear y autenticar cuentas, gestionar sesiones, ofrecer funciones de juego y permitir la comunicación entre usuarios. Los registros técnicos se utilizan para operar, proteger y resolver problemas del servicio.",
-          "El proyecto no configura actualmente herramientas de analítica ni de marketing, y no solicita números de teléfono ni envía SMS."
+          "La información de la cuenta se utiliza para crear y autenticar cuentas, mantener sesiones, proporcionar funciones del juego y facilitar la comunicación entre los usuarios. Los registros técnicos se utilizan para operar, asegurar y solucionar problemas del servicio.",
+          "El proyecto actualmente no configura herramientas de análisis o marketing, y no solicita números de teléfono ni envía mensajes SMS."
         ]
       },
       {
         "title": "Almacenamiento y conservación",
         "paragraphs": [
-          "Los datos de cuenta, juego y chat se almacenan en la base de datos del servicio. Las contraseñas se convierten en hashes antes de almacenarse; esto no significa que el resto de la información almacenada esté cifrada.",
-          "El proyecto no establece un plazo automático de conservación ni ofrece una función de eliminación de cuentas de autoservicio. Los datos solo deberían conservarse durante el tiempo necesario para los fines anteriores y para cumplir las obligaciones aplicables. Puede ponerse en contacto con nosotros para solicitar acceso, rectificación o eliminación; pueden aplicarse verificaciones de identidad y obligaciones legales de conservación."
+          "Los datos de la cuenta, del juego y del chat se almacenan en la base de datos del servicio. Las contraseñas se hashean antes del almacenamiento; esto no significa que toda la demás información almacenada esté encriptada.",
+          "El proyecto no define un período de conservación automático ni la eliminación de cuentas autoservicio. Los datos solo deben conservarse durante el tiempo necesario para los fines anteriores y las obligaciones aplicables. Puedes contactarnos para solicitar el acceso, corrección o eliminación; las solicitudes pueden estar sujetas a comprobaciones de identidad y requisitos legales de conservación."
         ]
       },
       {
         "title": "Almacenamiento del navegador y cookies",
         "paragraphs": [
-          "La función de idioma puede guardar el idioma seleccionado en el almacenamiento local del navegador. El código frontend revisado para este aviso no configura cookies publicitarias ni de analítica. Su navegador y la infraestructura de alojamiento pueden tratar datos técnicos necesarios para prestar el servicio."
+          "La función de idioma puede guardar el idioma seleccionado en el almacenamiento local de tu navegador. El código frontend revisado para este aviso no configura cookies publicitarias o de análisis. Tu navegador y la infraestructura de alojamiento pueden procesar datos técnicos como parte de la prestación del servicio."
         ]
       },
       {
-        "title": "Comunicación y transferencias",
+        "title": "Compartir y transferencias",
         "paragraphs": [
-          "La información está disponible para los componentes del servicio y los proveedores de infraestructura necesarios para operar la aplicación. El código del proyecto revisado no describe la venta de información personal ni su comunicación para el marketing de terceros.",
-          "La infraestructura puede estar ubicada en otro país. Las garantías aplicables dependen de los proveedores de alojamiento y despliegue que se utilicen realmente."
+          "La información está disponible para los componentes del servicio y los proveedores de infraestructura necesarios para ejecutar la aplicación. No describimos ninguna venta de información personal ni intercambio para marketing de terceros en el código del proyecto revisado.",
+          "La infraestructura puede estar ubicada en un país diferente. Las salvaguardias aplicables dependen de los proveedores de alojamiento y despliegue realmente utilizados."
         ]
       },
       {
-        "title": "Sus opciones y derechos",
+        "title": "Tus opciones y derechos",
         "paragraphs": [
-          "Según la legislación aplicable, puede tener derecho a acceder, rectificar, suprimir, limitar u oponerse al tratamiento de su información personal, obtener una copia y presentar una reclamación ante una autoridad de protección de datos. Póngase en contacto con nosotros para presentar una solicitud."
+          "Según la ley que se te aplique, puedes tener derecho a acceder, corregir, borrar, limitar, oponerte u obtener una copia de tu información personal, y a presentar una reclamación ante una autoridad de protección de datos. Contáctanos para realizar una solicitud."
         ]
       },
       {
-        "title": "Menores",
+        "title": "Niños",
         "paragraphs": [
-          "El servicio no está diseñado para recopilar información de menores. Si cree que un menor nos ha proporcionado información personal, póngase en contacto con nosotros para que podamos revisar la solicitud."
+          "El servicio no está diseñado para recopilar información de niños. Si crees que un niño ha proporcionado información personal, contáctanos para que se pueda revisar la solicitud."
         ]
       },
       {
         "title": "Cambios y contacto",
         "paragraphs": [
-          "Podemos actualizar este aviso cuando cambien el servicio o sus prácticas de datos. La fecha indicada arriba corresponde a la última actualización declarada."
+          "Podemos actualizar este aviso cuando cambien el servicio o sus prácticas de datos. La fecha anterior indica la última actualización declarada."
         ],
         "bullets": [
           "Solicitudes de privacidad: contact@ft_showdown.42.com"
         ]
       }
     ],
-    "contact": "Para cualquier pregunta o solicitud sobre privacidad, póngase en contacto con nosotros en la dirección indicada."
+    "contact": "Para preguntas o solicitudes de privacidad, ponte en contacto con la dirección anterior."
   }
 }

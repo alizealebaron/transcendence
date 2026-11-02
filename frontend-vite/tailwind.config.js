@@ -11,6 +11,7 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+
         'blue0':     '#000712',
         'blue1':     '#000E24',
         'blue2':     '#001C4A',
@@ -22,6 +23,7 @@ module.exports = {
         'yell2':     '#FDC500',
         'yell3':     '#EDA600',
         'yell4':     '#DC9A00',
+		'yell5':     '#B88100',
         
         // === type bg ===
         'bug':       '#F0FDD5',
@@ -42,13 +44,15 @@ module.exports = {
         'rock':      '#F5EABF',
         'steel':     '#E5EBFA',
         'water':     '#CFECFF',
+
 		'error': '#AA0E28',
 		'error1':'#970C23',
       },
       fontFamily: {
         stormgust: ["stormgust", "sans-serif"],
         zt_nature: ["zt_nature", "sans-serif"],
-        helpme: ["helpme", "sans-serif"]
+        helpme: ["helpme", "sans-serif"],
+		made_tommy: ["made_tommy", "sans-serif"]
       },
       keyframes: {
         'fade-in':  { from: { opacity: 0 }, to: { opacity: 1 } },

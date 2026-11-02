@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/09/30 17:34:05 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/28 12:45:56 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/30 14:04:32 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -42,7 +42,12 @@
 /* +---------------------------------------------------------------------+ */
 
 .input { @apply border-2 rounded w-60 text-sm border-black text-whit1}
+
+/* C'est pareil qu'un input mais en BIIIIIIIIIIIIIIIIG :D */
+.input-big { @apply border-2 rounded w-full text-sm border-black text-whit1}
+
 .input-yellow { @apply border-yell3 }
+.input-blue { @apply border-blue5 }
 .input-error { @apply border-error }
 
 .input-search { @apply w-full border-none }
@@ -105,7 +110,7 @@
 /* +---------------------------------------------------------------------+ */
 
 .subtitle {
-	@apply text-center font-stormgust text-4xl
+	@apply text-center font-made_tommy text-4xl
 }
 
 .profil-subtitle {

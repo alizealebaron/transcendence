@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/14 15:20:00 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/15 17:36:27 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/30 13:05:10 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -37,6 +37,37 @@ export const useCreateUser = () => {
 	});
 };
 
+/* === PUT === */
+
+export const useUpdateUser = () => {
+	const queryClient = useQueryClient();
+
+	return useMutation({
+		mutationFn: (data) => userService.updateUser(data),
+		onSuccess: () => {
+			// le profil connecté et les listes peuvent être périmés
+			queryClient.invalidateQueries({ queryKey: userKeys.me() });
+			queryClient.invalidateQueries({ queryKey: userKeys.lists() });
+		},
+	});
+};
+
+/* === DELETE === */
+
+export const useDeleteUser = () => {
+	const queryClient = useQueryClient();
+
+	return useMutation({
+		mutationFn: () => userService.deleteUser(),
+		onSuccess: () => {
+			// l'utilisateur n'existe plus : on supprime ses données du cache
+			// plutôt que de les refetch (ce qui renverrait une erreur)
+			queryClient.removeQueries({ queryKey: userKeys.me() });
+			queryClient.invalidateQueries({ queryKey: userKeys.lists() });
+		},
+	});
+};
+
 /* === GET === */
 
 export const useGetUsers = () =>
@@ -60,8 +91,15 @@ export const useGetMe = () =>
 			return {
 				user_id: response.profile.user_id,
 				user_name: response.profile.user_name,
+				user_email: response.profile.user_email,
 				user_avatar: response.profile.user_avatar,
-				user_role: response.profile.user_role,
+				user_language: response.profile.user_language,
 			};
 		},
+	});
+
+export const useGetMeFull = () =>
+	useQuery({
+		queryKey: userKeys.me(),
+		queryFn: ({ signal }) => userService.getMe(signal),
 	});

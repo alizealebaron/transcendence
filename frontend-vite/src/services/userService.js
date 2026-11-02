@@ -27,5 +27,5 @@ export const getUser = (id, signal) => api.get(`${resource}/get/${id}`, { signal
 export const getMe = (signal) => api.get(`${resource}/get`, { signal });
 export const createUser = (data) => api.post(`${resource}/create`, data);
 
-// export const updateUser = (id, data) => api.put(`${resource}/${id}`, data);
-// export const deleteUser = (id) => api.delete(`${resource}/${id}`);
+export const updateUser = (data) => api.put(`${resource}/put`, data);
+export const deleteUser = () => api.delete(`${resource}/delete`);
