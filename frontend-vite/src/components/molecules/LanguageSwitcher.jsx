@@ -22,13 +22,21 @@ import { useTranslation } from 'react-i18next';
 /* |                              Molecule                               | */
 /* +---------------------------------------------------------------------+ */
 
-const LanguageSwitcher = () => {
+const LanguageSwitcher = ({class_css, setter}) => {
+
     const { i18n } = useTranslation();
+
+	const changeLanguage = (e) => {
+		i18n.changeLanguage(e.target.value)
+		setter(e.target.value)
+	}
+
     return (
         <select
             value={i18n.resolvedLanguage}
-            onChange={(e) => i18n.changeLanguage(e.target.value)}
+            onChange={(e) => changeLanguage(e)}
             aria-label="Language"
+			className={class_css}
         >
             <option value="fr">Français</option>
             <option value="en">English</option>
@@ -37,6 +45,7 @@ const LanguageSwitcher = () => {
             <option value="zu">IsiZulu</option>
         </select>
     );
+
 };
 
 export default LanguageSwitcher;

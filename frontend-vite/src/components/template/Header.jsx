@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/01 15:16:46 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/01 15:16:49 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/02 14:00:41 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -46,7 +46,6 @@ const Header = () => {
         <>
             <header className="sticky top-0 z-50 flex justify-between items-center px-3 py-4 bg-blue1">
                 <a href="/"><TitleMolecules class_css="flex items-center gap-5"/></a>
-                <LanguageSwitcher />
 
 				{!isLoading && (isAuthenticated ? (
                     // <BurgerMenu class_css="flex items-center" color="#F0F5FA" isOpen={isHamburgerOpen} setIsOpen={setisHamburgerOpen}/>

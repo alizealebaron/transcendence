@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/30 16:42:55 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/01 16:01:31 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/02 14:06:51 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -23,16 +23,16 @@ import { BiSolidErrorCircle } from "react-icons/bi";
 
 import { useTranslation } from 'react-i18next';
 import { useUpdateUser } from '../../hooks/useUser';
+import LanguageSwitcher from './LanguageSwitcher';
 
 /* +---------------------------------------------------------------------+ */
 /* |                              Molecule                               | */
 /* +---------------------------------------------------------------------+ */
 
-const SettingsInput = ({ text, value, field }) => {
+const SettingsSelect = ({ text, value, field, children, setter }) => {
 
 	// Mise en place des variables
 	const [isEditing, setIsEditing] = useState(false);
-	const [inputValue, setInputValue] = useState(value);
 
 	// Récupération des hooks
 	const { mutate, error, isPending, reset } = useUpdateUser();
@@ -42,28 +42,16 @@ const SettingsInput = ({ text, value, field }) => {
 
 	// Fonctions de modifications
 	const startEditing = () => {
-		setInputValue(value); // repart de la valeur actuelle
-		reset();              // efface une éventuelle erreur précédente
 		setIsEditing(true);
 	};
 
 	const cancelEditing = () => {
-		setInputValue(value);
-		reset();
 		setIsEditing(false);
 	};
 
 	const save = () => {
-		const newValue = inputValue.trim();
-
-		// Rien n'a changé : on quitte simplement le mode édition
-		if (newValue === value) {
-			setIsEditing(false);
-			return;
-		}
-
 		mutate(
-			{ [field]: newValue },
+			{ [field]: value.toUpperCase() },
 			{
 				// On ne quitte le mode édition qu'en cas de succès,
 				// sinon l'utilisateur perd sa saisie et ne voit pas l'erreur
@@ -74,42 +62,15 @@ const SettingsInput = ({ text, value, field }) => {
 
 	const handleClickButton = () => (isEditing ? save() : startEditing());
 
-	const handleKeyDown = (e) => {
-		if (e.key === 'Enter') save();
-		if (e.key === 'Escape') cancelEditing();
-	};
-
 	// Message d'erreur
 	const errorMessage = error ? (error.data?.status) : null;
-
-	// Traduire l'erreur
-	//const getApiErrorMessage = (err) => {
-	//	switch (err.data?.status)
-	//	{
-	//		case "Name is already used.": return t("auth.errors.name_already_exists");
-	//		case "Email is already used.": return t("auth.errors.email_already_exists");
-	//		case "Invalid name, must be at most 30 characters.": return t("auth.errors.big_name");
-	//		case "Invalid name, name must contain only letters, numbers, underscores, and hyphens.": return t("auth.errors.password.wrong_charac");
-	//		case "Invalid Username.": return t("auth.errors.invalid_connexion");
-	//		case undefined: return t("auth.errors.connexion_issues"); // backend injoignable
-	//		default: return t("settings.error.default");
-	//	}
-	//};
 
 	return (
 		<div className='mt-2'>
 			<div className='flex justify-between items-center gap-5'>
 
 				{isEditing ? (
-					<input
-						type="text"
-						value={inputValue}
-						onChange={(e) => setInputValue(e.target.value)}
-						onKeyDown={handleKeyDown}
-						disabled={isPending}
-						autoFocus
-						className='input-big input-blue p-1'
-					/>
+					children
 				) : (
 					<p>{text}: <strong>{value}</strong></p>
 				)}
@@ -137,4 +98,4 @@ const SettingsInput = ({ text, value, field }) => {
 	);
 };
 
-export default SettingsInput;
+export default SettingsSelect;

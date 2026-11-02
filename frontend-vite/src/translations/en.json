@@ -74,9 +74,12 @@
     "username": "Your username",
     "email": "Your email",
     "language": "Your language",
+	"password": "Your Password",
     "current_username": "Your current username",
     "current_email": "Your current email",
     "current_language": "Your current language",
+	"current_password": "You can't see your current password, but you can still change it.",
+	"succespassword": "Password successfully changed !",
     "error": {
       "default": "Unexepected Error, please try an another value."
     }
