@@ -6,7 +6,7 @@
 /* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/05 09:25:44 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/30 10:12:07 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/02 16:04:34 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -25,7 +25,6 @@ import getAllUsers from './routes/profile/users.js'
 
 import getProfile from './routes/profile/get.js'
 import getPublicProfile from './routes/profile/get_public.js'
-import patchProfile from './routes/profile/patch.js'
 import putProfile from './routes/profile/put.js'
 
 import sendRequest from './routes/friends/requests/send.js'
@@ -88,8 +87,6 @@ async function buildServer() {
 
         // GET /api/user/get et GET /api/user/get/<id|username> pour obtenir les infos.
         server.register(getProfile, {prefix: "/api/user/get"})
-        // PATCH /api/profile/patch pour modifier son propre profil.
-        server.register(patchProfile, {prefix: "/api/user/patch"})
         // PUT /api/profile/put pour modifier son propre profil.
         server.register(putProfile, {prefix: "/api/user/put"})
         // POST /api/profile/avatar pour modifier son propre avatar.
