@@ -3,10 +3,10 @@
 /*                                                     :::      ::::::::   */
 /* put.js                                            :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/09 12:49:00 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/15 15:50:36 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/02 15:56:56 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -14,6 +14,7 @@ import bcrypt from "bcryptjs"
 import result from "../../utils/return_result.js"
 import {emailValidation, isFilledString, nameValidation, passwordValidation} from "../../utils/validators.js"
 import prisma from "../../lib/prisma.js"
+import { Language } from "../../../ORM/generated/prisma/index.js"
 
 // Construction d'un objet qui corresponds au changement à appliquer sur le user.
 async function buildChanges(userId, body) {
@@ -110,6 +111,17 @@ async function buildChanges(userId, body) {
     } else {
         changes.user_password = user.user_password
     }
+
+    if (body.user_language !== undefined) {
+        if (!Object.values(Language).includes(String(body.user_language).toUpperCase())) {
+            return result(false, 400, "Invalid field, language must be valid.")
+        }
+
+        changes.user_language = String(body.user_language).toUpperCase()
+        changesCount += 1
+    } else {
+        changes.user_language = user.user_language
+    }
     
     // Si aucun changement n'est à faire, alors on renvoie une erreur.
     if (changesCount === 0) {
@@ -120,7 +132,6 @@ async function buildChanges(userId, body) {
     changes.user_win = user.user_win
     changes.user_loose = user.user_loose
     changes.user_elo = user.user_elo
-    changes.user_language = user.user_language
     changes.user_avatar = user.user_avatar
     changes.user_token = user.user_token
 
