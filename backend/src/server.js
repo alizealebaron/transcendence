@@ -6,7 +6,7 @@
 /* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/05 09:25:44 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/02 16:04:34 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/02 16:45:00 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -26,6 +26,8 @@ import getAllUsers from './routes/profile/users.js'
 import getProfile from './routes/profile/get.js'
 import getPublicProfile from './routes/profile/get_public.js'
 import putProfile from './routes/profile/put.js'
+
+import { getPokemonList } from './routes/pokemon/list.js'
 
 import sendRequest from './routes/friends/requests/send.js'
 import acceptRequest from './routes/friends/requests/accept.js'
@@ -67,6 +69,8 @@ async function buildServer() {
     server.register(getAllUsers, {prefix: "/api/user/list"})
     // GET /api/user/get et GET /api/user/get/public/<id|username> pour obtenir les infos.
     server.register(getPublicProfile, {prefix: "/api/user/get/public"})
+
+    server.register(getPokemonList, {prefix: "/api/pokemon/list"})
     
     // Ajoute un champ 'user' à chaque requête, initialisé à null.
     server.decorateRequest('user', null)

@@ -65,23 +65,6 @@ curl -k -c cookie.txt -w "\n" -X GET https://ft_showdown.42.localhost/api/user/l
 curl -k -b cookie.txt -w "\n" -X POST https://ft_showdown.42.localhost/api/user/avatar -F "avatar=@<image>"
 ```
 
-### PATCH
-
-#### Modifier son nom
-```
-curl -k -b cookie.txt -w "\n" -X PATCH https://ft_showdown.42.localhost/api/user/patch -H "Content-Type: application/json" -d '{"name": "test3"}'
-```
-
-#### Modifier son email
-```
-curl -k -b cookie.txt -w "\n" -X PATCH https://ft_showdown.42.localhost/api/user/patch -H "Content-Type: application/json" -d '{"password": "Test12345"}'
-```
-
-#### Modifier son password
-```
-curl -k -b cookie.txt -w "\n" -X PATCH https://ft_showdown.42.localhost/api/user/patch -H "Content-Type: application/json" -d '{"email": "testSuperBien@t.fr"}'
-```
-
 ### PUT
 ```
 curl -k -b cookie.txt -w "\n" -X PUT https://ft_showdown.42.localhost/api/user/put -H "Content-Type: application/json" -d '{"<champ à changer>": "<nouvelle valeur>"}'
