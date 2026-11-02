@@ -52,6 +52,19 @@ export const useUpdateUser = () => {
 	});
 };
 
+export const useUploadAvatar = () => {
+	const queryClient = useQueryClient();
+
+	return useMutation({
+		mutationFn: (file) => userService.uploadAvatar(file),
+		onSuccess: () => {
+			// l'avatar a changé : profil connecté et listes sont périmés
+			queryClient.invalidateQueries({ queryKey: userKeys.me() });
+			queryClient.invalidateQueries({ queryKey: userKeys.lists() });
+		},
+	});
+};
+
 /* === DELETE === */
 
 export const useDeleteUser = () => {
@@ -103,3 +116,4 @@ export const useGetMeFull = () =>
 		queryKey: userKeys.me(),
 		queryFn: ({ signal }) => userService.getMe(signal),
 	});
+
