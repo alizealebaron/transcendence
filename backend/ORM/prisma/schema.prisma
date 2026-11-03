@@ -34,6 +34,7 @@ model pokemon_ability {
   abi_name        String          @db.VarChar(20)
   abi_description String          @db.VarChar(300)
   pokemons        link_pkm_abi[]
+  modifications   pokemon_modification[]
 }
 
 model pokemon_type {
@@ -60,7 +61,7 @@ model pokemon_attack {
 
 model pokemon_modification {
   pkm_mod_id    Int             @id @default(autoincrement())
-  pkm_gender    String          @db.VarChar(10)
+  pkm_gender    Gender
   pkm_ev_pv     Int             @db.TinyInt
   pkm_ev_atk    Int             @db.TinyInt
   pkm_ev_def    Int             @db.TinyInt
@@ -70,10 +71,12 @@ model pokemon_modification {
   team_id       Int
   nat_id        Int
   obj_id        Int
+  abi_id        Int
   pkm_id        Int             @db.SmallInt
-  team          team            @relation(fields: [team_id], references: [team_id])
+  team          team            @relation(fields: [team_id], references: [team_id], onDelete: Cascade)
   nature        pokemon_nature  @relation(fields: [nat_id], references: [nat_id])
   object        pokemon_object  @relation(fields: [obj_id], references: [obj_id])
+  ability       pokemon_ability @relation(fields: [abi_id], references: [abi_id])
   pkm           pokemon         @relation(fields: [pkm_id], references: [pkm_id])
   attacks       link_atk_mod[]
 }
@@ -97,7 +100,7 @@ model team {
   team_id       Int                     @id @default(autoincrement())
   team_name     String                  @db.VarChar(50)
   user_id       Int
-  user          user_showdown           @relation(fields: [user_id], references: [user_id])
+  user          user_showdown           @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
   modifications pokemon_modification[]
 }
 
@@ -191,7 +194,7 @@ model link_atk_mod {
   atk_id      Int
   pkm_mod_id  Int
   atk         pokemon_attack        @relation(fields: [atk_id], references: [atk_id])
-  pkm_mod     pokemon_modification  @relation(fields: [pkm_mod_id], references: [pkm_mod_id])
+  pkm_mod     pokemon_modification  @relation(fields: [pkm_mod_id], references: [pkm_mod_id], onDelete: Cascade)
 
   @@id([atk_id, pkm_mod_id])
 }
@@ -200,8 +203,8 @@ model link_user_friends {
   user_id   Int
   user_id_1 Int
   statut    FriendStatut  @default(NON_FRIEND)
-  user      user_showdown @relation("UserFriendSource", fields: [user_id], references: [user_id])
-  user_1    user_showdown @relation("UserFriendTarget", fields: [user_id_1], references: [user_id])
+  user      user_showdown @relation("UserFriendSource", fields: [user_id], references: [user_id], onDelete: Cascade)
+  user_1    user_showdown @relation("UserFriendTarget", fields: [user_id_1], references: [user_id], onDelete: Cascade)
 
   @@id([user_id, user_id_1])
 }
@@ -210,9 +213,9 @@ model link_user_bat {
   user_id   Int
   user_id_1 Int
   bat_id    Int
-  user      user_showdown @relation("UserBattleSource", fields: [user_id], references: [user_id])
-  users_1   user_showdown @relation("UserBattleTarget", fields: [user_id_1], references: [user_id])
-  battle    battle        @relation(fields: [bat_id], references: [bat_id])
+  user      user_showdown @relation("UserBattleSource", fields: [user_id], references: [user_id], onDelete: Cascade)
+  users_1   user_showdown @relation("UserBattleTarget", fields: [user_id_1], references: [user_id], onDelete: Cascade)
+  battle    battle        @relation(fields: [bat_id], references: [bat_id], onDelete: Cascade)
 
   @@id([user_id, user_id_1, bat_id])
 }
@@ -243,6 +246,12 @@ enum Role {
   USER
   ADMIN
 } 
+
+enum Gender {
+  MALE
+  FEMALE
+  GENDERLESS
+}
 
 enum Language { 
   FR
