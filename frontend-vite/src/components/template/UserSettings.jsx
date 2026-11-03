@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/01 15:16:22 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/02 14:04:24 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/03 15:21:21 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -35,8 +35,8 @@ import SettingsPassword from '../molecules/SettingsPassword';
 
 const UserSettings = ({user}) => {
 
-	const { t } = useTranslation();
-	const [ languageValue, setLanguageValue ] = useState(user.user_language);
+	const { t, i18n } = useTranslation();
+	const [ languageDraft, setLanguageDraft ] = useState(user.user_language);
 
 	return (
 		<div className="gris grid-cols-1 place-items-center">
@@ -47,8 +47,19 @@ const UserSettings = ({user}) => {
 				<SettingsInput placeholder={user.user_email} user={user} text={t('settings.current_email')} value={user.user_email} field="user_email"/>
 			</SettingsCard>
 			<SettingsCard title={t('settings.language')} icone={<IoLanguage />}>
-				<SettingsSelect text={t('settings.current_language')} value={languageValue} field="user_language" setter={setLanguageValue}>
-					<LanguageSwitcher class_css="select select-blue" setter={setLanguageValue}/>
+				<SettingsSelect
+					text={t('settings.current_language')}
+					savedValue={user.user_language}
+					draftValue={languageDraft}
+					setDraft={setLanguageDraft}
+					field="user_language"
+					onSaved={(lang) => i18n.changeLanguage(lang.toLowerCase())}
+				>
+					<LanguageSwitcher
+						class_css="select select-blue"
+						value={languageDraft}
+						onChange={setLanguageDraft}
+					/>
 				</SettingsSelect>
 			</SettingsCard>
 			<SettingsCard title={t('settings.password')} icone={<RiLockPasswordFill />}>

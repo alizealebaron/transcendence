@@ -3,10 +3,10 @@
 /*                                                     :::      ::::::::   */
 /* atoms.css                                         :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/09/30 17:34:05 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/30 14:04:32 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/03 15:32:59 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -36,6 +36,13 @@
 
 .btn-whit { @apply bg-slate-100 text-blue1 rounded p-1 border-2 border-slate-500}
 .btn-whit:hover { @apply bg-slate-300}
+
+.btn-whit-yell { @apply bg-slate-100 text-blue1 p-1 border-2 border-yell3}
+.btn-whit-yell:hover { @apply bg-slate-300}
+
+/* En fait, c'est un bouton petit et rond, et c'était halloween y'a pas longtemps donc "potiron" */
+/* On me dit dans l'oreillette que c'est les citrouilles à halloween mais bon le potiron c'est super bon (surtout dans la soupe) donc je laisse comme ça */
+.btn-potiron { @apply rounded-full p-2}
 
 /* +---------------------------------------------------------------------+ */
 /* |                                Input                                | */

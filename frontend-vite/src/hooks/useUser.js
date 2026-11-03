@@ -3,10 +3,10 @@
 /*                                                     :::      ::::::::   */
 /* useUser.js                                        :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/14 15:20:00 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/30 13:05:10 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/03 14:46:04 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -58,9 +58,7 @@ export const useUploadAvatar = () => {
 	return useMutation({
 		mutationFn: (file) => userService.uploadAvatar(file),
 		onSuccess: () => {
-			// l'avatar a changé : profil connecté et listes sont périmés
-			queryClient.invalidateQueries({ queryKey: userKeys.me() });
-			queryClient.invalidateQueries({ queryKey: userKeys.lists() });
+			queryClient.invalidateQueries({ queryKey: userKeys.all });
 		},
 	});
 };
