@@ -26,7 +26,7 @@ import BurgerMenu from '../atoms/BurgerMenu';
 import BorderedAvatar from '../molecules/BorderedAvatar';
 import Text from '../atoms/Text';
 import LinkButton from '../atoms/LinkButton';
-import { IoChatboxEllipses } from "react-icons/io5";
+import { IoIosChatboxes } from "react-icons/io";
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
@@ -52,7 +52,7 @@ const Header = () => {
 				{!isLoading && (isAuthenticated ? (
                     // <BurgerMenu class_css="flex items-center" color="#F0F5FA" isOpen={isHamburgerOpen} setIsOpen={setisHamburgerOpen}/>
 					<div className='flex items-center gap-5'>
-						<LinkButton label={<IoChatboxEllipses />} class_css="text-3xl text-yell3" ariaLabel="chat button"/>
+						<LinkButton label={<IoIosChatboxes />} class_css="text-3xl text-yell3" ariaLabel="chat button"/>
 						<button
 							type="button"
 							aria-label="Open navigation menu"
