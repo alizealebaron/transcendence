@@ -12,7 +12,7 @@ generator client {
 // +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 
 model pokemon {
-  pkm_id        Int                     @id
+  pkm_id        Int                     @id @db.SmallInt
   pkm_num       Int                     @db.SmallInt
   pkm_name      String                  @db.VarChar(40)
   pkm_height    Int                     @db.SmallInt
@@ -161,7 +161,7 @@ model messages {
 
 model link_pkm_abi {
   pkm_id    Int             @db.SmallInt
-  abi_id    Int             @db.SmallInt
+  abi_id    Int
   is_hidden Boolean         @default(false)
   pkm       pokemon         @relation(fields: [pkm_id], references: [pkm_id])
   abi       pokemon_ability @relation(fields: [abi_id], references: [abi_id])
