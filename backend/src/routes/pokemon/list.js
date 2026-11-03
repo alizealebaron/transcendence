@@ -6,7 +6,7 @@
 /* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/02 16:22:23 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/02 18:04:18 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/03 12:06:51 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -23,13 +23,14 @@ async function pokemonList(start) {
                 }
             },
             select: {
+                pkm_id: true,
                 pkm_num: true,
                 pkm_name: true,
                 pkm_pv: true,
                 pkm_atk: true,
                 pkm_def: true,
-                 pkm_spatk: true,
-                 pkm_spdef: true,
+                pkm_spatk: true,
+                pkm_spdef: true,
                 pkm_spd: true,
                 types: {
                     select: {
@@ -52,11 +53,18 @@ async function pokemonList(start) {
                     is_hidden: true
                     }
                 }
+            },
+            orderBy: {
+                pkm_name: "asc"
             }
         })
     } catch (e) {
         // return result(false, 500, "Failed to retrieve the list of Pokémon.")
         return result(false, 500, e)
+    }
+
+    for (const pkm of pkmList) {
+        pkm.pkm_bst = pkm.pkm_pv + pkm.pkm_atk + pkm.pkm_def + pkm.pkm_spatk + pkm.pkm_spdef + pkm.pkm_spd
     }
 
     const response = result(true, 200, "Pokemon list found.")
