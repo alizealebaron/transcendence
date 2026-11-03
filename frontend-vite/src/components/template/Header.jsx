@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/01 15:16:46 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/02 14:00:41 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/03 16:38:04 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -25,6 +25,8 @@ import { useSession } from '../../hooks/useSession';
 import BurgerMenu from '../atoms/BurgerMenu';
 import BorderedAvatar from '../molecules/BorderedAvatar';
 import Text from '../atoms/Text';
+import LinkButton from '../atoms/LinkButton';
+import { IoChatboxEllipses } from "react-icons/io5";
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
@@ -49,18 +51,21 @@ const Header = () => {
 
 				{!isLoading && (isAuthenticated ? (
                     // <BurgerMenu class_css="flex items-center" color="#F0F5FA" isOpen={isHamburgerOpen} setIsOpen={setisHamburgerOpen}/>
-					<button
-						type="button"
-						aria-label="Open navigation menu"
-						aria-expanded={isHamburgerOpen}
-						className='flex gap-3 items-center'
-						onClick={() => setisHamburgerOpen((open) => !open)}>
-						<Text text={user.user_name} />
-						<BorderedAvatar
-							user={user}
-							class_css="border-avatar border-avatar-yell aspect-square w-12"
-						/>
-					</button>
+					<div className='flex items-center gap-5'>
+						<LinkButton label={<IoChatboxEllipses />} class_css="text-3xl text-yell3" ariaLabel="chat button"/>
+						<button
+							type="button"
+							aria-label="Open navigation menu"
+							aria-expanded={isHamburgerOpen}
+							className='flex gap-3 items-center'
+							onClick={() => setisHamburgerOpen((open) => !open)}>
+							<Text text={user.user_name} />
+							<BorderedAvatar
+								user={user}
+								class_css="border-avatar border-avatar-yell aspect-square w-12"
+							/>
+						</button>
+					</div>
                 ) : (
                     <LoginButton	
 						class_css="flex items-center gap-3"
