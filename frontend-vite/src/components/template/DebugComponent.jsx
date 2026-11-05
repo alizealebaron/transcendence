@@ -3,10 +3,10 @@
 /*                                                     :::      ::::::::   */
 /* DebugComponent.jsx                                :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/12 11:24:30 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/21 13:50:58 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/05 12:46:55 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -15,70 +15,61 @@
 /* +---------------------------------------------------------------------+ */
 
 import React, { useState, useEffect } from 'react';
+import { ThemeProvider, createTheme } from '@mui/material/styles';
 import { ChatBox } from '@mui/x-chat';
+import { useSession } from '../../hooks/useSession';
+import { useChatAdapter } from '../../hooks/useChatAdapter';
+import { getAvatarUrl } from '../../services/avatarService';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
 /* +---------------------------------------------------------------------+ */
 
-function DebugComponent() 
+const conversations = [{ id: 'global', title: 'Global' }];
+const darkTheme = createTheme({ palette: { mode: 'dark' } });
+
+function ChatBoxConnected({ user }) 
 {
-	const [messages, setMessages] = useState([]);
-	const [messageInput, setMessageInput] = useState('');
-
-	useEffect(() => {
-
-		const socket = new WebSocket('wss://ft_showdown.42.localhost/api/chat');
-
-		socket.onopen = () => {
-			console.log('WebSocket connection established.');
-		};
-
-		socket.onmessage = (event) => {
-			const receivedMessage = JSON.parse(event.data);
-			setMessages([...messages, receivedMessage]);
-		};
-
-		return () => {
-			socket.close();
-		};
-
-	}, [messages]);
-
-	const sendMessage = () => {
-		const socket = new WebSocket('wss://ft_showdown.42.localhost/api/chat');
-		if (messageInput.trim() !== '') {
-			const message = {
-				text: messageInput,
-				timestamp: new Date().toISOString(),
-			};
-			socket.send(JSON.stringify(message));
-			setMessageInput('');
-		}
-	};
+	const adapter = useChatAdapter(user);
 
 	return (
-		<div className="App">
-		<div className="chat-container">
-			<div className="chat-messages">
-			{messages.map((message, index) => (
-				<div key={index} className="message">
-				{JSON.stringify(message)}
-				</div>
-			))}
-			</div>
-			<div className="chat-input">
-			<input
-				type="text"
-				placeholder="Type your message..."
-				value={messageInput}
-				onChange={(e) => setMessageInput(e.target.value)}
+		<ThemeProvider theme={darkTheme}>
+			<ChatBox
+				adapter={adapter}
+				currentUser={{
+					id: String(user.user_id),
+					displayName: user.user_name,
+					avatarUrl: getAvatarUrl(user.user_avatar),
+				}}
+				initialConversations={conversations}
+				initialActiveConversationId="global"
+				variant="default"
+				density="standard"
+				layoutMode="split"
+				suggestionsAutoSubmit={false}
+				features={{
+					attachments: false,
+					conversationList: true,
+					conversationHeader: true,
+					scrollToBottom: true,
+					helperText: false,
+					autoScroll: true,
+				}}
+				sx={{ height: '100%' }}
 			/>
-			<button onClick={sendMessage}>Send</button>
-			</div>
-		</div>
-		</div>
+		</ThemeProvider>
 	);
+	
+}
+
+function DebugComponent() 
+{
+	const { user, isAuthenticated, isLoading, isError } = useSession();
+
+	if (isLoading) return <p>Chargement du chat…</p>;
+	if (isError || !isAuthenticated) return <p>Connecte-toi pour accéder au chat.</p>;
+
+	return <ChatBoxConnected user={user} />;
 }
 
 export default DebugComponent;
