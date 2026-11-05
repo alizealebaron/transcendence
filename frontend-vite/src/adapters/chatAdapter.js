@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/05 10:47:25 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/05 12:25:12 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/05 16:06:35 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -39,17 +39,25 @@ function toPacket(conversationId, content)
 	return { type: 'MESSAGE', room: 'global', content };
 }
 
-function fromServer(data) 
+// 'global' -> 'global' ; 'dm:1' -> 'to:1'
+function toRoom(conversationId) 
+{
+	return conversationId?.startsWith('dm:') ? `to:${conversationId.slice(3)}` : 'global';
+}
+
+function fromServer(data, currentUser, forcedConversationId) 
 {
 	if (data.type !== 'MESSAGE') return null;
 
 	const authorId = String(data.user.user_id);
-	const conversationId = data.room_type === 'GLOBAL' ? GLOBAL_ID : `dm:${authorId}`;
+	const isMine = authorId === String(currentUser.id);
+	const conversationId =
+		forcedConversationId ?? (data.room_type === 'GLOBAL' ? GLOBAL_ID : `dm:${authorId}`);
 
 	return {
 		id: `${conversationId}:${data.msg_id}`,
 		conversationId,
-		role: 'assistant', // messages des autres : affichés à gauche
+		role: isMine ? 'user' : 'assistant', // les autres s'affichent à gauche
 		parts: [{ type: 'text', text: data.content }],
 		author: {
 			id: authorId,
@@ -63,22 +71,44 @@ function fromServer(data)
 export function createChatAdapter(currentUser, socket = createChatSocket()) 
 {
 	return {
-		// Appelé quand l'utilisateur envoie un message depuis le composer
-		async sendMessage({ conversationId, message }) {
+		async sendMessage({ conversationId, message }) 
+		{
 			const text = message.parts
 				.filter((p) => p.type === 'text')
 				.map((p) => p.text)
 				.join('');
 			socket.send(toPacket(conversationId, text));
 
-			// Pas de réponse correcte dans un chat entre joueurs : on ferme tout de suite
 			return new ReadableStream({ start: (c) => c.close() });
 		},
 
-		// Appelé au montage de ChatBox, le cleanup au démontage
+		async listMessages({ conversationId, cursor }) 
+		{
+			const id = conversationId ?? GLOBAL_ID;
+			const room = toRoom(id);
+
+			const packet = { type: 'HISTORY', room, limit: 50 };
+			if (cursor) packet.before = Number(cursor);
+
+			const res = await socket.request(
+				packet,
+				(data) => data.type === 'HISTORY' && data.room === room,
+			);
+
+			const messages = res.messages
+				.map((m) => fromServer({ type: 'MESSAGE', ...m }, currentUser, id))
+				.filter(Boolean);
+
+			return {
+				messages,
+				cursor: res.nextBefore != null ? String(res.nextBefore) : undefined,
+				hasMore: res.hasMore,
+			};
+		},
+
 		subscribe({ onEvent }) {
 			return socket.subscribe((data) => {
-				const message = fromServer(data);
+				const message = fromServer(data, currentUser);
 				if (!message) return;
 				if (message.author.id === String(currentUser.id)) return; // écho de nos propres messages
 				onEvent({ type: 'message-added', message });

@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/12 11:24:30 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/05 12:46:55 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/05 16:15:24 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -14,7 +14,7 @@
 /* |                            Importations                             | */
 /* +---------------------------------------------------------------------+ */
 
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import { ChatBox } from '@mui/x-chat';
 import { useSession } from '../../hooks/useSession';
@@ -43,7 +43,7 @@ function ChatBoxConnected({ user })
 				}}
 				initialConversations={conversations}
 				initialActiveConversationId="global"
-				variant="default"
+				variant="compact"
 				density="standard"
 				layoutMode="split"
 				suggestionsAutoSubmit={false}
@@ -55,10 +55,32 @@ function ChatBoxConnected({ user })
 					helperText: false,
 					autoScroll: true,
 				}}
-				sx={{ height: '100%' }}
+				sx={{ height: '80vh' }}
 			/>
 		</ThemeProvider>
 	);
+
+// 	<ChatBox
+//   adapter={adapter}
+//   currentUser={currentUser}
+//   members={members}
+//   initialConversations={conversations}
+//   activeConversationId={activeConversationId}
+//   onActiveConversationChange={setActiveConversationId}
+//   variant="compact"
+//   density="standard"
+//   layoutMode="split"
+//   suggestions={sampleSuggestions}
+//   suggestionsAutoSubmit={false}
+//   features={{
+//     conversationList: true,
+//     conversationHeader: true,
+//     scrollToBottom: true,
+//     helperText: true,
+//     autoScroll: true,
+//   }}
+//   sx={{ height: '100%' }}
+// />
 	
 }
 
@@ -75,7 +97,7 @@ function DebugComponent()
 export default DebugComponent;
 
 
-// === Composants de debug par défaut, à pas supprimé, me sert à me souvenir de certaines choses === //
+// === Composants de debug par défaut, à pas supprimer, me sert à me souvenir de certaines choses === //
 // Si vous plaît merci de passer votre chemin Ô noble voyageur, il n'y a rien à voir, simplement du debug 
 // une certaine folie naissante, mais je crois que c'est parceque je commence un peu à vriller avec ce projet.
 
