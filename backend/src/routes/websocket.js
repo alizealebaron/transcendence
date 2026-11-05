@@ -38,18 +38,20 @@ function sendPacket(socket, packet) {
 	}
 }
 
-// Envoie le packet a tous les sockets du user.
-function sendToUser(userId, packet) {
+// Envoie le packet a tous les sockets du user, sauf au socket exclu si fourni.
+function sendToUser(userId, packet, excludedSocket = null) {
 	const sockets = getSockets(userId)
 	for (const socket of sockets) {
-		sendPacket(socket, packet)
+		if (socket !== excludedSocket) {
+			sendPacket(socket, packet)
+		}
 	}
 }
 
-// envoie le packet à tous les sockets de tous les users.
-function sendToUsers(userIds, packet) {
+// Envoie le packet à tous les sockets de tous les users, sauf au socket exclu si fourni.
+function sendToUsers(userIds, packet, excludedSocket = null) {
 	for (const userId of userIds) {
-		sendToUser(userId, packet)
+		sendToUser(userId, packet, excludedSocket)
 	}
 }
 
@@ -66,7 +68,7 @@ function broadcast(packet, sender = null) {
 	}
 }
 
-// Enregistre un message dans la db et l'envoie.
+// Enregistre un message dans la db et l'envoie (sans le renvoyer au socket expediteur).
 async function handleMessagePacket(socket, packet) {
 	const sent = await sendChatMessage(socket.user_id, packet)
 	if (!sent.ok) {
@@ -74,7 +76,7 @@ async function handleMessagePacket(socket, packet) {
 		return
 	}
 
-	sendToUsers(sent.targetUserIds, sent.message)
+	sendToUsers(sent.targetUserIds, sent.message, socket)
 }
 
 // Renvoie l'historique des messages d'une room.
