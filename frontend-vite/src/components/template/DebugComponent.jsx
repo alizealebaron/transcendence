@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/12 11:24:30 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/05 16:15:24 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/05 20:31:58 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -20,6 +20,7 @@ import { ChatBox } from '@mui/x-chat';
 import { useSession } from '../../hooks/useSession';
 import { useChatAdapter } from '../../hooks/useChatAdapter';
 import { getAvatarUrl } from '../../services/avatarService';
+import { useChatConversations } from '../../hooks/useChatConversations';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
@@ -28,20 +29,56 @@ import { getAvatarUrl } from '../../services/avatarService';
 const conversations = [{ id: 'global', title: 'Global' }];
 const darkTheme = createTheme({ palette: { mode: 'dark' } });
 
+//function ChatBoxConnected({ user }) 
+//{
+//	const adapter = useChatAdapter(user);
+
+//	return (
+//		<ThemeProvider theme={darkTheme}>
+//			<ChatBox
+//				adapter={adapter}
+//				currentUser={{
+//					id: String(user.user_id),
+//					displayName: user.user_name,
+//					avatarUrl: getAvatarUrl(user.user_avatar),
+//				}}
+//				initialConversations={conversations}
+//				initialActiveConversationId="global"
+//				variant="compact"
+//				density="standard"
+//				layoutMode="split"
+//				suggestionsAutoSubmit={false}
+//				features={{
+//					attachments: false,
+//					conversationList: true,
+//					conversationHeader: true,
+//					scrollToBottom: true,
+//					helperText: false,
+//					autoScroll: true,
+//				}}
+//				sx={{ height: '80vh' }}
+//			/>
+//		</ThemeProvider>
+//	);
+	
+//}
+
 function ChatBoxConnected({ user }) 
 {
-	const adapter = useChatAdapter(user);
+	const currentUser = {
+		id: String(user.user_id),
+		displayName: user.user_name,
+		avatarUrl: getAvatarUrl(user.user_avatar),
+	};
+	const { conversations, onActivity } = useChatConversations();
+	const adapter = useChatAdapter(currentUser, onActivity);
 
 	return (
 		<ThemeProvider theme={darkTheme}>
 			<ChatBox
 				adapter={adapter}
-				currentUser={{
-					id: String(user.user_id),
-					displayName: user.user_name,
-					avatarUrl: getAvatarUrl(user.user_avatar),
-				}}
-				initialConversations={conversations}
+				currentUser={currentUser}
+				conversations={conversations}
 				initialActiveConversationId="global"
 				variant="compact"
 				density="standard"
@@ -59,29 +96,6 @@ function ChatBoxConnected({ user })
 			/>
 		</ThemeProvider>
 	);
-
-// 	<ChatBox
-//   adapter={adapter}
-//   currentUser={currentUser}
-//   members={members}
-//   initialConversations={conversations}
-//   activeConversationId={activeConversationId}
-//   onActiveConversationChange={setActiveConversationId}
-//   variant="compact"
-//   density="standard"
-//   layoutMode="split"
-//   suggestions={sampleSuggestions}
-//   suggestionsAutoSubmit={false}
-//   features={{
-//     conversationList: true,
-//     conversationHeader: true,
-//     scrollToBottom: true,
-//     helperText: true,
-//     autoScroll: true,
-//   }}
-//   sx={{ height: '100%' }}
-// />
-	
 }
 
 function DebugComponent() 

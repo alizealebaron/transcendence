@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/05 10:47:25 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/05 16:06:35 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/05 20:22:34 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -68,7 +68,7 @@ function fromServer(data, currentUser, forcedConversationId)
 	};
 }
 
-export function createChatAdapter(currentUser, socket = createChatSocket()) 
+export function createChatAdapter(currentUser, { socket = createChatSocket(), onActivity } = {})
 {
 	return {
 		async sendMessage({ conversationId, message }) 
@@ -78,6 +78,11 @@ export function createChatAdapter(currentUser, socket = createChatSocket())
 				.map((p) => p.text)
 				.join('');
 			socket.send(toPacket(conversationId, text));
+
+			onActivity?.({
+				conversationId: conversationId ?? GLOBAL_ID,
+				at: new Date().toISOString(),
+			});
 
 			return new ReadableStream({ start: (c) => c.close() });
 		},
@@ -112,6 +117,11 @@ export function createChatAdapter(currentUser, socket = createChatSocket())
 				if (!message) return;
 				if (message.author.id === String(currentUser.id)) return; // écho de nos propres messages
 				onEvent({ type: 'message-added', message });
+				onActivity?.({
+					conversationId: message.conversationId,
+					at: message.createdAt,
+					author: message.author,
+				});
 			});
 		},
 	};
