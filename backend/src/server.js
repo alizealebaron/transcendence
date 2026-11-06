@@ -6,7 +6,7 @@
 /* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/05 09:25:44 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/06 14:12:34 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/06 14:18:22 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -26,6 +26,7 @@ import getAllUsers from './routes/profile/users.js'
 import getProfile from './routes/profile/get.js'
 import getPublicProfile from './routes/profile/get_public.js'
 import putProfile from './routes/profile/put.js'
+import deleteUser from './routes/profile/delete.js'
 
 import { getPokemonList } from './routes/pokemon/list.js'
 
@@ -39,15 +40,14 @@ import getUserFriends from './routes/friends/list.js'
 
 import middleware from './utils/middleware.js'
 import {getAvatarsDir} from './utils/avatar.js'
+import changeAvatarUser from './routes/profile/avatar.js'
 
 import createTeam from './routes/pokemon/team/create.js'
 import deleteTeam from './routes/pokemon/team/delete.js'
+import getAllTeams from './routes/pokemon/team/list.js'
 
 import fastifyWebSocket from "@fastify/websocket"
 import websocket from "./routes/websocket.js"
-import changeAvatarUser from './routes/profile/avatar.js'
-import deleteUser from './routes/profile/delete.js'
-import getAllTeams from './routes/pokemon/team/list.js'
 
 // Création d'une instance de serveur Fastify avec le logger,
 // afin d'afficher en console les requêtes reçues et les erreurs.
@@ -123,6 +123,8 @@ async function buildServer() {
         server.register(deleteTeam, {prefix: '/api/teams/delete'})
         // GET /api/teams/get pour recuperer toutes les equipes.
         server.register(getAllTeams, {prefix: '/api/teams/list'})
+        // GET /api/teams/get pour recuperer toutes les equipes.
+        server.register(getTeam, {prefix: '/api/teams/list'})
     }
 
     return server
