@@ -3,10 +3,10 @@
 /*                                                     :::      ::::::::   */
 /* friendService.js                                  :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/28 16:17:21 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/28 16:23:00 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/06 14:16:55 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -30,4 +30,4 @@ export const declineRequest = (id) => api.post(`${resource}/requests/decline/${i
 
 // === Amis ===
 export const getFriends = (signal) => api.get(`${resource}/list`, { signal });
-export const deleteFriend = (id) => api.post(`${resource}/delete/${id}`);
+export const deleteFriend = (id) => api.delete(`${resource}/delete/${id}`);
