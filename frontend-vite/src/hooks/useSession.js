@@ -3,10 +3,10 @@
 /*                                                     :::      ::::::::   */
 /* useSession.js                                     :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/16 16:54:02 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/16 16:54:19 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/05 11:00:25 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 

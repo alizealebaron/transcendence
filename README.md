@@ -57,6 +57,8 @@
 - [JWT Authentication and Authorization in React.](https://towardsdev.com/jwt-authentication-and-authorization-in-react-254066a738eb)
 - [Authentifier avec des cookie sur React](https://grafikart.fr/tutoriels/react-auth-cookie-2151)
 - [Secure Role-Based Access Control in React with HTTP-Only Cookies and Express](https://sragu2000.medium.com/secure-role-based-access-control-in-react-with-http-only-cookies-and-express-2c3e55660a57#c276)
+- [Building a Real-time Chat Application with React and WebSocket](https://dev.to/amarondev/building-a-real-time-chat-application-with-react-and-websocket-3138)
+- [The complete guide to WebSockets with React](https://ably.com/blog/websockets-react-tutorial)
 
 #### Vidéo
 

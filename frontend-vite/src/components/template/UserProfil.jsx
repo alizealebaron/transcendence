@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/21 17:40:01 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/03 14:48:36 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/05 12:43:01 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -88,12 +88,12 @@ const UserProfil = ({user}) => {
 	
 			<Subtitle text={user.user_name} class_css={"profil-subtitle subtitle m-3"}/>
 
-			{/* Affichage du bouton d'amitié si les conditions sont requises*/}
-			{ print_add_friend && (
+			{/* Affichage du bouton d'amitié si les conditions sont requises, pour l'instant c'est commenté parceque flemme*/}
+			{/* { print_add_friend && (
                 <div className='flex flex-col items-center'>
 					<LinkButton label={t('profil.addfriend')} class_css="btn btn-yell text-center content-center"/>	
 				</div>
-            )}
+            )} */}
 
 			<Text text={"Elo: "+ user.user_elo} class_css="text-center mt-5"/>
 			

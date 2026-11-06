@@ -3,10 +3,10 @@
 /*                                                     :::      ::::::::   */
 /* BurgerNavigation.jsx                              :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/17 12:44:01 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/29 17:32:55 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/06 11:44:39 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -60,7 +60,7 @@ const BurgerNavigation = ({ mode, onClose }) => {
 				<a className="link_nav" href={"/profil/" + user.user_name}>{t('navigation.profil')}</a>
 				<a className="link_nav" href="/teambuilder">{t('navigation.teambuilder')}</a>
 				<a className="link_nav" href="/friends">{t('navigation.friend')}</a>
-				<a className="link_nav" href="/teambuilder">{t('navigation.leaderboard')}</a>
+				<a className="link_nav" href="/leaderboard">{t('navigation.leaderboard')}</a>
 				<a className="link_nav" href="/settings">{t('navigation.settings')}</a>
 				<LinkButton label={t('navigation.logout')} onclick={handleLogout} class_css="btn btn-red w-40"/>
 			</div>
