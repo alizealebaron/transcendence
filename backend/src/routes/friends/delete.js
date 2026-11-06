@@ -6,7 +6,7 @@
 /* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/16 09:30:36 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/06 10:16:41 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/06 12:43:05 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -90,7 +90,7 @@ async function beNonFriend(requesterId, friendId) {
 }
 
 export default async function deleteFriend(server) {
-    server.post('/:id', async (request, reply) => {
+    server.delete('/:id', async (request, reply) => {
         const userId = request.user.user_id
         const friendId = Number(request.params.id)
     

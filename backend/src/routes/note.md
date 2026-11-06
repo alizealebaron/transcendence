@@ -101,7 +101,7 @@ curl -k -b cookie.txt -w "\n" -X GET https://ft_showdown.42.localhost/api/friend
 
 ### DELETE AMITIÉ
 ```
-curl -k -b cookie.txt -w "\n" -X POST https://ft_showdown.42.localhost/api/friends/delete/<id>
+curl -k -b cookie.txt -w "\n" -X DELETE https://ft_showdown.42.localhost/api/friends/delete/<id>
 ```
 
 # WEBSOCKET

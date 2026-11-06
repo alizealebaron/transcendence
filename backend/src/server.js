@@ -6,7 +6,7 @@
 /* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/05 09:25:44 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/04 11:14:39 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/06 12:42:50 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -47,6 +47,7 @@ import fastifyWebSocket from "@fastify/websocket"
 import websocket from "./routes/websocket.js"
 import changeAvatarUser from './routes/profile/avatar.js'
 import deleteUser from './routes/profile/delete.js'
+import getAllTeams from './routes/pokemon/team/get_teams.js'
 
 // Création d'une instance de serveur Fastify avec le logger,
 // afin d'afficher en console les requêtes reçues et les erreurs.
@@ -89,7 +90,7 @@ async function buildServer() {
         server.addHook('onRequest', middleware)
         // La route logout est accessible via POST /api/user/logout.
         server.register(logout, {prefix: "/api/user/logout"})
-        // La route delete est accessible via POST /api/user/delete
+        // La route delete est accessible via DELETE /api/user/delete
         server.register(deleteUser, {prefix: "/api/user/delete"})
 
         // GET /api/user/get et GET /api/user/get/<id|username> pour obtenir les infos.
@@ -120,6 +121,8 @@ async function buildServer() {
         server.register(createTeam, {prefix: '/api/teams/create'})
         // DELETE /api/teams/delete/id pour supprimer une equipe.
         server.register(deleteTeam, {prefix: '/api/teams/delete'})
+        // GET /api/teams/get pour recuperer toutes les equipes.
+        server.register(getAllTeams, {prefix: '/api/teams/get'})
     }
 
     return server
