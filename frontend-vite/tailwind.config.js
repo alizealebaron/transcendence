@@ -11,23 +11,48 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        'blue0': '#000712',
-        'blue1': '#000E24',
-        'blue2': '#001C4A',
-        'blue3': '#00296B',
-        'blue4': '#003F88',
-        'blue5': '#00509D',
-        'whit1': '#F0F5FA',
-        'yell1': '#FFD500',
-        'yell2': '#FDC500',
-        'yell3': '#EDA600',
+
+        'blue0':     '#000712',
+        'blue1':     '#000E24',
+        'blue2':     '#001C4A',
+        'blue3':     '#00296B',
+        'blue4':     '#003F88',
+        'blue5':     '#00509D',
+        'whit1':     '#F0F5FA',
+        'yell1':     '#FFD500',
+        'yell2':     '#FDC500',
+        'yell3':     '#EDA600',
+        'yell4':     '#DC9A00',
+		'yell5':     '#B88100',
+        
+        // === type bg ===
+        'bug':       '#F0FDD5',
+        'dark':      '#a49da5',
+        'dragon':    '#B7C5FF',
+        'electric':  '#FFEE91',
+        'fairy':     '#F8E0FF',
+        'fighting':  '#F8D7C7',
+        'fire':      '#FDE0B9',
+        'flying':    '#ECF3FF',
+        'ghost':     '#E5C2F0',
+        'grass':     '#C6FDB7',
+        'ground':    '#F8E099',
+        'ice':       '#EAFBFF',
+        'normal':    '#EBEBF0',
+        'poison':    '#C79AEC',
+        'psychic':   '#FFCBF4',
+        'rock':      '#F5EABF',
+        'steel':     '#E5EBFA',
+        'water':     '#CFECFF',
+
 		'error': '#AA0E28',
 		'error1':'#970C23',
       },
       fontFamily: {
         stormgust: ["stormgust", "sans-serif"],
         zt_nature: ["zt_nature", "sans-serif"],
-        helpme: ["helpme", "sans-serif"]
+        helpme: ["helpme", "sans-serif"],
+		made_tommy: ["made_tommy", "sans-serif"]
       },
       keyframes: {
         'fade-in':  { from: { opacity: 0 }, to: { opacity: 1 } },

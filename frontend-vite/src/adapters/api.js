@@ -40,12 +40,16 @@ async function request(method, endpoint, { body, params, signal } = {})
 {
 	const query = params ? `?${new URLSearchParams(params)}` : "";
 
+	// Permet de détecter si fichier il y a a passer
+	const isFormData = body instanceof FormData;
+
 	const response = await fetch(`${BASE_URL}/${endpoint}${query}`, {
 		method,
-		headers: body !== undefined ? { "Content-Type": "application/json" } : {},
-		// Le navigateur envoie automatiquement le cookie HttpOnly à l'API.
+		// FormData : pas de Content-Type, le navigateur ajoute le boundary
+		headers: body !== undefined && !isFormData ? { "Content-Type": "application/json" } : {},
 		credentials: "include",
-		body: body !== undefined ? JSON.stringify(body) : undefined,
+		// Double ternaire pour vérifier ce que j'envoie au serveur entre json à parser ou fichier
+		body: body === undefined ? undefined : isFormData ? body : JSON.stringify(body),
 		signal,
 	});
 

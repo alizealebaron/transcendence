@@ -60,6 +60,11 @@ Un username numérique reste un username : "007" cherche le nom "007", pas l'id 
 curl -k -c cookie.txt -w "\n" -X GET https://ft_showdown.42.localhost/api/user/list
 ```
 
+#### GET tous les users
+```
+curl -k -c cookie.txt -w "\n" -X GET https://ft_showdown.42.localhost/api/user/list
+```
+
 #### Modifier son avatar
 ```
 curl -k -b cookie.txt -w "\n" -X POST https://ft_showdown.42.localhost/api/user/avatar -F "avatar=@<image>"

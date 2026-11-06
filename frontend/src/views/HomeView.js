@@ -1,12 +1,12 @@
 /* *********************************************************************** */
 /*                                                                         */
 /*                                                     :::      ::::::::   */
-/* Accueil.js                                        :+:      :+:    :+:   */
+/* HomeView.js                                       :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/01 16:33:46 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/01 16:41:41 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/01 15:22:26 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -15,9 +15,9 @@
 /* +---------------------------------------------------------------------+ */
 
 import React from 'react';
-import Header from '../components/organisms/Header';
+import Header from '../components/template/Header';
 import EcureuilNavigation from '../components/organisms/EcureuilNavigation';
-import Footer from '../components/organisms/Footer';
+import Footer from '../components/template/Footer';
 
 /* +---------------------------------------------------------------------+ */
 /* |                               View                                  | */

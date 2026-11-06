@@ -3,10 +3,10 @@
 /*                                                     :::      ::::::::   */
 /* atoms.css                                         :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/09/30 17:34:05 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/17 16:09:14 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/03 15:32:59 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -31,13 +31,34 @@
 .btn-red { @apply bg-error text-white; }
 .btn-red:hover { @apply bg-error1; }
 
+.btn-yell { @apply bg-yell3 text-blue1; }
+.btn-yell:hover { @apply bg-yell4; }
+
+.btn-whit { @apply bg-slate-100 text-blue1 rounded p-1 border-2 border-slate-500}
+.btn-whit:hover { @apply bg-slate-300}
+
+.btn-whit-yell { @apply bg-slate-100 text-blue1 p-1 border-2 border-yell3}
+.btn-whit-yell:hover { @apply bg-slate-300}
+
+/* En fait, c'est un bouton petit et rond, et c'était halloween y'a pas longtemps donc "potiron" */
+/* On me dit dans l'oreillette que c'est les citrouilles à halloween mais bon le potiron c'est super bon (surtout dans la soupe) donc je laisse comme ça */
+.btn-potiron { @apply rounded-full p-2}
+
 /* +---------------------------------------------------------------------+ */
 /* |                                Input                                | */
 /* +---------------------------------------------------------------------+ */
 
 .input { @apply border-2 rounded w-60 text-sm border-black text-whit1}
+
+/* C'est pareil qu'un input mais en BIIIIIIIIIIIIIIIIG :D */
+.input-big { @apply border-2 rounded w-full text-sm border-black text-whit1}
+
 .input-yellow { @apply border-yell3 }
+.input-blue { @apply border-blue5 }
 .input-error { @apply border-error }
+
+.input-search { @apply w-full border-none }
+.input-search:focus { @apply outline-none }
 
 /* +---------------------------------------------------------------------+ */
 /* |                                Label                                | */
@@ -50,3 +71,75 @@
 /* +---------------------------------------------------------------------+ */
 
 .cont-blue { @apply text-2xl py-2 px-4 bg-blue3 text-white border-2 rounded border-yell3; }
+.cont-gold { @apply text-2xl py-2 px-4 bg-gradient-to-r from-amber-400 via-amber-100 to-amber-400 border-2 rounded border-yell3; }
+.cont-silver { @apply text-2xl py-2 px-4 bg-gradient-to-r from-slate-400 via-slate-100 to-slate-400 border-2 rounded border-slate-400; }
+.cont-bronze { @apply text-2xl py-2 px-4 bg-gradient-to-r from-orange-900 via-orange-300 to-orange-900 border-2 rounded border-orange-300; }
+
+/* +---------------------------------------------------------------------+ */
+/* |                               Gradient                              | */
+/* +---------------------------------------------------------------------+ */
+
+.gold-grad {@apply from-amber-400 via-amber-500 to-amber-600}
+.light-gold-grad {@apply from-amber-300 via-amber-400 to-amber-500}
+
+.silver-grad {@apply from-slate-300 to-slate-600}
+.light-silver-grad {@apply from-slate-100 via-slate-400 to-slate-500}
+
+.bronze-grad {@apply from-orange-200 to-orange-900}
+.light-bronze-grad {@apply from-orange-200 to-orange-400}
+.silver-grad {@apply from-slate-100 via-slate-400 to-slate-500}
+.bronze-grad {@apply from-amber-300 via-amber-700 to-amber-900}
+
+/* === TYPE === */
+
+.bug-grad {@apply from-[#BDC23C] via-[#b8db2a] to-[#667A04]}
+.dark-grad {@apply from-[#50413F] via-[#7a5d77] to-[#261716]}
+.dragon-grad {@apply from-[#5847d1] via-[#0827d4] to-[#190ac2]}
+.electric-grad {@apply from-[#FF6D14] via-[#ffd30d] to-[#FF6D14]}
+.fairy-grad {@apply from-[#a95eff] via-[#ffc2ff] to-[#cf69ad]}
+.fighting-grad {@apply from-[#731a0a] via-[#fab066] to-[#731a0a]}
+.fire-grad {@apply from-[#eb2626] via-[#ffa200] to-[#eb2626]}
+.flying-grad {@apply from-[#97B1F9] via-[#26d4eb] to-[#505EAE]}
+.ghost-grad {@apply from-[#bf5cbf] via-[#420bd9] to-[#583254]}
+.grass-grad {@apply from-[#4ed10d] via-[#3c8c0b] to-[#C0F860]}
+.ground-grad {@apply from-[#D6C652] via-[#B59C5A] to-[#6B5A39]}
+.ice-grad {@apply from-[#51e9ed] via-[#47fff2] to-[#17bffc]}
+.normal-grad {@apply from-[#8c8888] via-[#b0a9a9] to-[#404040]}
+.poison-grad {@apply from-[#9840C0] via-[#581858] to-[#d106d1]}
+.psychic-grad {@apply from-[#FBB4DA] via-[#E42F53] to-[#F768B9]}
+.rock-grad {@apply from-[#DECE63] via-[#B59C5A] to-[#846329]}
+.steel-grad {@apply from-[#81C2D0] via-[#5e5e45] to-[#4A8AA3]}
+.water-grad {@apply from-[#0593f0] via-[#0A1DDE] to-[#17d2fc]}
+.miss-grad {@apply from-[#9CC6B9] via-[#65A893] to-[#174A38]}
+
+/* +---------------------------------------------------------------------+ */
+/* |                               Subtitle                              | */
+/* +---------------------------------------------------------------------+ */
+
+.subtitle {
+	@apply text-center font-made_tommy text-4xl
+}
+
+.profil-subtitle {
+	@apply mt-4
+}
+
+/* +---------------------------------------------------------------------+ */
+/* |                                 Text                                | */
+/* +---------------------------------------------------------------------+ */
+
+.text-stat {
+	@apply text-center font-bold
+}
+
+.atoms-text-yell {
+	@apply text-yell3
+}
+
+.atoms-text-red {
+	@apply text-error1
+}
+
+.atoms-text-blue {
+	@apply text-blue-400
+}

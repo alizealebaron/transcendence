@@ -1,5 +1,11 @@
 {
-  "common": { "close": "Close" },
+  "common": { 
+	"close": "Close",
+	"loading": "Loading...",
+	"error": "An error occurred, oops...",
+	"modify": "Change",
+	"save": "Save"
+  },
   "header": { "login": "Log in", "register": "Sign in" },
   "navigation": {
     "leaderboard": "Leaderboard",
@@ -8,7 +14,8 @@
     "teambuilder": "Teambuilder",
 	"profil": "Profil",
 	"settings": "Settings",
-	"logout": "Log out"
+	"logout": "Log out",
+	"friend": "Friends"
   },
   "auth": {
     "loginTitle": "Log in !",
@@ -30,7 +37,8 @@
 			"uppercase": "Invalid password, must contain at least 1 uppercase letter.",
 			"number": "Invalid password, must contain at least 1 number.",
 			"too_short": "Invalid password, password is too short, must be at least 8 characters.",
-			"mismatch": "Confirmation password doesn't match."
+			"mismatch": "Confirmation password doesn't match.",
+			"wrong_charac": "Password must contain only letters, numbers and hyphens."
 		},
 		"invalid_connexion": "Invalid username or password.",
 		"connexion_issues": "Can't connect to the Database",
@@ -42,6 +50,43 @@
     "credit": "Credits",
     "policy": "Privacy Policy",
     "terms": "Terms of service"
+  },
+  "profil": {
+	"win": "Wins",
+	"loose": "Loses",
+	"winrate": "Winrate",
+	"addfriend": "Add as friend",
+	"error": {
+		"unsupported_format": "Unsupported format",
+		"big_image": "Image is too large (2 MB max)"
+	}
+  },
+  "friends": {
+	"search_text": "Search for a friend",
+	"search_placeholder": "Username...",
+	"no_result": "No results.",
+	"request_received": "Friend requests received",
+	"accept": "Accept",
+	"lstFriends": "Your friends",
+	"delete": "Delete",
+	"invite_pending": "Pending request...",
+	"already_friend": "Already Friend",
+	"request_already_send": "Request already send",
+	"request_send": "Friend requests send"
+  },
+  "settings": {
+    "username": "Your username",
+    "email": "Your email",
+    "language": "Your language",
+	"password": "Your Password",
+    "current_username": "Your current username",
+    "current_email": "Your current email",
+    "current_language": "Your current language",
+	"current_password": "You can't see your current password, but you can still change it.",
+	"succespassword": "Password successfully changed !",
+    "error": {
+      "default": "Unexepected Error, please try an another value."
+    }
   },
   "privacy": {
     "title": "Privacy policy",

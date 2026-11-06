@@ -22,10 +22,19 @@ import { api } from "../adapters/api";
 
 const resource = "user";
 
-export const getUsers = (signal) => api.get(`${resource }/users`, { signal });
+// Accesseurs
+export const getUsers = (signal) => api.get(`${resource }/list`, { signal });
 export const getUser = (id, signal) => api.get(`${resource}/get/${id}`, { signal });
 export const getMe = (signal) => api.get(`${resource}/get`, { signal });
-export const createUser = (data) => api.post(`${resource}/create`, data);
 
-// export const updateUser = (id, data) => api.put(`${resource}/${id}`, data);
-// export const deleteUser = (id) => api.delete(`${resource}/${id}`);
+// Modification
+export const createUser = (data) => api.post(`${resource}/create`, data);
+export const updateUser = (data) => api.put(`${resource}/put`, data);
+export const deleteUser = () => api.delete(`${resource}/delete`);
+
+// Gestion de l'avatar
+export const uploadAvatar = (file) => {
+	const formData = new FormData();
+	formData.append("avatar", file);
+	return api.post(`${resource}/avatar`, formData);
+};

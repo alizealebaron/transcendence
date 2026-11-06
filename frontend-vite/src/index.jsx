@@ -1,12 +1,12 @@
 /* *********************************************************************** */
 /*                                                                         */
 /*                                                     :::      ::::::::   */
-/* index.js                                          :+:      :+:    :+:   */
+/* index.jsx                                         :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/01 17:15:04 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/03 09:17:00 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/29 17:33:05 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -29,11 +29,18 @@ import HomeView from './views/HomeView';
 import ErrorView from './views/ErrorView';
 import PrivacyView from './views/PrivacyPolice';
 import DebugView from './views/DebugView';
+import ProfilView from './views/ProfilView';
 import LeaderboardView from './views/Leaderboard';
+import FriendView from './views/FriendView';
+import BattleView from './views/BattleView';
+import SettingsView from './views/SettingsView';
 
 // Liaison avec l'API
 import { QueryClient, QueryClientProvider, QueryCache, MutationCache } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+
+// Protection des routes
+import ProtectedRoute from './components/ProtectedRoute';
 
 /* +---------------------------------------------------------------------+ */
 /* |                                Routes                               | */
@@ -41,26 +48,26 @@ import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 
 // Définition des routes
 const router = createBrowserRouter([
+
+	// Route accessible pour tout le monde ! Yepee :D
+	{ path: "/", element: <HomeView /> },
+	{ path: "/privacypolicy", element: <PrivacyView /> },
+	{ path: "/leaderboard", element: <LeaderboardView /> },
+	{ path: "/debug", element: <DebugView /> },
+	{ path: "/profil/*", element: <ProfilView /> },
+
+	// Routes protégées : le parent n'a pas de path, il sert juste de garde
 	{
-		path: "/",
-		element: <HomeView />,
+		element: <ProtectedRoute />,
+		children: [
+			{ path: "/friends", element: <FriendView /> },
+			{ path: "/battle", element: <BattleView /> },
+			{ path: "/settings", element: <SettingsView /> },
+		],
 	},
-	{
-		path: "/privacypolicy",
-		element: <PrivacyView />,
-	},
-	{
-		path: "/leaderboard",
-		element: <LeaderboardView />,
-	},
-	{
-		path: "/debug",
-		element: <DebugView />,
-	},
-	{
-		path: "*", // Route pour gérer les pages 404 (introuvables)
-		element: <ErrorView />,
-	},
+
+	// Route par défaut pour les erreurs 404
+	{ path: "*", element: <ErrorView /> },
 ]);
 
 /* +---------------------------------------------------------------------+ */

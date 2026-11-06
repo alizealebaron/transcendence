@@ -1,109 +1,141 @@
 {
-  "common": { "close": "Fermer" },
-  "header": { "login": "Connexion", "register": "Inscription" },
+  "common": {
+    "close": "Fermer",
+    "loading": "Chargement...",
+    "error": "Une erreur est survenue, oups...",
+    "modify": "Modifier",
+    "save": "Enregistrer"
+  },
+  "header": { "login": "Connexion", "register": "S'inscrire" },
   "navigation": {
     "leaderboard": "Classement",
-    "searchUser": "Rechercher un joueur",
-    "spectate": "Spectateur",
+    "searchUser": "Chercher un joueur",
+    "spectate": "Mode spectateur",
     "teambuilder": "Créateur d'équipe",
-	"profil": "Profile",
-	"settings": "Paramètres",
-	"logout": "Déconnexion"
+    "profil": "Profil",
+    "settings": "Paramètres",
+    "logout": "Déconnexion",
+    "friend": "Amis"
   },
   "auth": {
-    "loginTitle": "Connectez-vous !",
-    "registerTitle": "Inscrivez-vous !",
-    "pseudo": "Pseudo",
-    "email": "Email",
+    "loginTitle": "Connexion !",
+    "registerTitle": "Inscription !",
+    "pseudo": "Nom d'utilisateur",
+    "email": "E-mail",
     "password": "Mot de passe",
     "confirmPassword": "Confirmer le mot de passe",
     "notRegistered": "Pas encore inscrit ? ",
     "alreadyRegistered": "Déjà inscrit ? ",
-    "btnLogin": "Connexion",
-    "btnSignin": "Inscription",
-	"errors": {
-		"name_already_exists": "Ce nom d'utilisateur est déjà utilisé.",
-		"email_already_exists": "Cet e-mail est déjà utilisé.",
-		"big_name": "Nom d'utilisateur invalide, il doit faire 30 caractères maximum.",
-		"password": {
-			"lowercase": "Mot de passe invalide, il doit contenir au moins 1 lettre minuscule.",
-			"uppercase": "Mot de passe invalide, il doit contenir au moins 1 lettre majuscule.",
-			"number": "Mot de passe invalide, il doit contenir au moins 1 chiffre.",
-			"too_short": "Mot de passe invalide, le mot de passe est trop court, il doit faire au moins 8 caractères.",
-			"mismatch": "Le mot de passe de confirmation ne correspond pas."
-		},
-		"invalid_connexion": "Pseudo ou mot de passe invalide.",
-		"connexion_issues": "Impossible de se connecter à la base de données",
-		"default": "Erreur inattendue"
-	}
+    "btnLogin": "Se connecter",
+    "btnSignin": "S'inscrire",
+    "errors": {
+      "name_already_exists": "Ce nom d'utilisateur est déjà utilisé.",
+      "email_already_exists": "Cet e-mail est déjà utilisé.",
+      "big_name": "Nom d'utilisateur invalide, 30 caractères maximum.",
+      "password": {
+        "lowercase": "Mot de passe invalide, doit contenir au moins 1 lettre minuscule.",
+        "uppercase": "Mot de passe invalide, doit contenir au moins 1 lettre majuscule.",
+        "number": "Mot de passe invalide, doit contenir au moins 1 chiffre.",
+        "too_short": "Mot de passe invalide, trop court, doit contenir au moins 8 caractères.",
+        "mismatch": "La confirmation du mot de passe ne correspond pas.",
+        "wrong_charac": "Le mot de passe ne doit contenir que des lettres, des chiffres et des tirets."
+      },
+      "invalid_connexion": "Nom d'utilisateur ou mot de passe incorrect.",
+      "connexion_issues": "Impossible de se connecter à la base de données",
+      "default": "Erreur inattendue"
+    }
   },
   "footer": {
-    "disclaimer": "Ft_showdown© Aucun droit réservé",
+    "disclaimer": "Ft_showdown© Tous droits non réservés",
     "credit": "Crédits",
     "policy": "Politique de confidentialité",
-    "terms": "CGU"
+    "terms": "Conditions d'utilisation"
+  },
+  "profil": {
+    "win": "Victoires",
+    "loose": "Défaites",
+    "winrate": "Taux de victoire",
+    "addfriend": "Ajouter en ami"
+  },
+  "friends": {
+    "search_text": "Rechercher un ami",
+    "search_placeholder": "Nom d'utilisateur...",
+    "no_result": "Aucun résultat.",
+    "request_received": "Demandes d'ami reçues",
+    "accept": "Accepter",
+    "lstFriends": "Vos amis",
+    "delete": "Supprimer",
+    "invite_pending": "Demande en attente...",
+    "already_friend": "Déjà ami",
+    "request_already_send": "Demande déjà envoyée"
+  },
+  "settings": {
+    "username": "Votre nom d'utilisateur",
+    "email": "Votre e-mail",
+    "current_username": "Votre nom d'utilisateur actuel",
+    "current_email": "Votre e-mail actuel"
   },
   "privacy": {
     "title": "Politique de confidentialité",
     "updated": "Dernière mise à jour : 9 octobre 2026",
-    "intro": "Cette notice explique quelles informations Ft_showdown traite lorsque vous utilisez le service, pourquoi elles sont utilisées et comment exercer une demande relative à vos données. Elle reflète les fonctionnalités et le code actuellement présents dans le projet.",
+    "intro": "Ceci explique quelles informations Ft_showdown traite lorsque vous utilisez le service, pourquoi elles sont utilisées et comment effectuer une demande relative à la confidentialité. Cela reflète les fonctionnalités et le code actuellement présents dans le projet.",
     "sections": [
       {
         "title": "Informations traitées",
         "paragraphs": [
-          "Lors de la création d'un compte, le service traite un nom d'utilisateur, une adresse e-mail, un mot de passe (stocké sous forme de hachage bcrypt), la langue choisie et l'identifiant de l'avatar. La base de données du compte contient également un jeton de session lors de la connexion.",
-          "Les fonctionnalités de jeu peuvent associer un compte à des équipes, à leur configuration, aux résultats des matchs et à des statistiques. Les messages de chat, leur auteur, leur salon et leur horodatage peuvent également être enregistrés. Les journaux du serveur et des connexions peuvent contenir des informations techniques sur les requêtes ainsi qu'une adresse IP."
+          "Lors de la création d'un compte, le service traite un nom d'utilisateur, une adresse e-mail, un mot de passe (stocké sous forme de hachage bcrypt), la langue sélectionnée et un identifiant d'avatar. La base de données des comptes contient également un jeton de session lorsqu'un utilisateur se connecte.",
+          "Les fonctionnalités du jeu peuvent associer un compte à des équipes, des paramètres d'équipe, des résultats de matchs et des statistiques. Les messages de chat, leur auteur, le salon et l'horodatage peuvent également être stockés. Les journaux de serveur et de connexion peuvent inclure des détails techniques sur les requêtes ainsi qu'une adresse IP."
         ]
       },
       {
         "title": "Utilisation des informations",
         "paragraphs": [
-          "Les informations du compte servent à créer et authentifier les comptes, gérer les sessions, fournir les fonctionnalités de jeu et permettre la communication entre utilisateurs. Les journaux techniques servent au fonctionnement, à la sécurité et au diagnostic du service.",
-          "Le projet ne configure actuellement aucun outil d'analyse d'audience ou de marketing et ne demande pas de numéro de téléphone ni n'envoie de SMS."
+          "Les informations de compte sont utilisées pour créer et authentifier les comptes, maintenir les sessions, fournir les fonctionnalités du jeu et faciliter la communication entre les utilisateurs. Les journaux techniques permettent d'exploiter, de sécuriser et de dépanner le service.",
+          "Le projet ne configure actuellement aucun outil d'analyse ou de marketing, et ne demande pas de numéro de téléphone ni n'envoie de SMS."
         ]
       },
       {
         "title": "Stockage et conservation",
         "paragraphs": [
-          "Les données de compte, de jeu et de chat sont stockées dans la base de données du service. Les mots de passe sont hachés avant stockage; cela ne signifie pas que toutes les autres informations stockées sont chiffrées.",
-          "Le projet ne définit pas de durée automatique de conservation ni de fonction de suppression de compte en libre-service. Les données ne devraient être conservées que pendant la durée nécessaire aux finalités ci-dessus et au respect des obligations applicables. Vous pouvez nous contacter pour demander l'accès, la rectification ou l'effacement de vos données; une vérification d'identité et des obligations légales de conservation peuvent s'appliquer."
+          "Les données de compte, de jeu et de chat sont stockées dans la base de données du service. Les mots de passe sont hachés avant le stockage ; cela ne signifie pas pour autant que toutes les autres informations stockées sont chiffrées.",
+          "Le projet ne définit pas de période de conservation automatique ni de suppression de compte en libre-service. Les données ne doivent être conservées que le temps nécessaire aux fins décrites ci-dessus et aux obligations applicables. Vous pouvez nous contacter pour demander l'accès, la rectification ou la suppression de vos données ; les demandes peuvent faire l'objet de vérifications d'identité et de contraintes légales de conservation."
         ]
       },
       {
-        "title": "Stockage du navigateur et cookies",
+        "title": "Stockage navigateur et cookies",
         "paragraphs": [
-          "La fonctionnalité de langue peut enregistrer la langue choisie dans le stockage local de votre navigateur. Le code frontend examiné pour cette notice ne configure pas de cookies publicitaires ou d'analyse d'audience. Votre navigateur et l'infrastructure d'hébergement peuvent traiter des données techniques nécessaires à la fourniture du service."
+          "La fonctionnalité de langue peut enregistrer la langue sélectionnée dans le stockage local de votre navigateur. Le code frontend examiné pour cet avis ne configure pas de cookies publicitaires ou d'analyse. Votre navigateur et l'infrastructure d'hébergement peuvent traiter des données techniques dans le cadre de la fourniture du service."
         ]
       },
       {
         "title": "Partage et transferts",
         "paragraphs": [
-          "Les informations sont accessibles aux composants du service et aux prestataires d'infrastructure nécessaires au fonctionnement de l'application. Le code du projet examiné ne décrit ni vente de données personnelles ni partage à des fins de marketing par des tiers.",
-          "L'infrastructure peut se trouver dans un autre pays. Les garanties applicables dépendent des prestataires d'hébergement et de déploiement effectivement utilisés."
+          "Les informations sont accessibles aux composants du service et aux fournisseurs d'infrastructures nécessaires au fonctionnement de l'application. Nous ne décrivons aucune vente d'informations personnelles ni aucun partage à des fins de marketing tiers dans le code du projet examiné.",
+          "L'infrastructure peut être située dans un autre pays. Les garanties applicables dépendent des fournisseurs d'hébergement et de déploiement réellement utilisés."
         ]
       },
       {
         "title": "Vos choix et vos droits",
         "paragraphs": [
-          "Selon la législation qui vous est applicable, vous pouvez disposer de droits d'accès, de rectification, d'effacement, de limitation, d'opposition ou de portabilité de vos informations personnelles, ainsi que du droit d'introduire une réclamation auprès d'une autorité de protection des données. Contactez-nous pour exercer une demande."
+          "Selon la législation qui vous s'applique, vous pouvez disposer de droits d'accès, de rectification, d'effacement, de limitation, d'opposition ou d'obtention d'une copie de vos informations personnelles, ainsi que du droit d'introduire une réclamation auprès d'une autorité de protection des données. Contactez-nous pour formuler une demande."
         ]
       },
       {
         "title": "Enfants",
         "paragraphs": [
-          "Le service n'est pas conçu pour collecter des informations concernant des enfants. Si vous pensez qu'un enfant nous a communiqué des informations personnelles, contactez-nous afin que la demande puisse être examinée."
+          "Le service n'est pas conçu pour recueillir des informations auprès des enfants. Si vous pensez qu'un enfant a fourni des informations personnelles, contactez-nous afin que la demande puisse être examinée."
         ]
       },
       {
         "title": "Modifications et contact",
         "paragraphs": [
-          "Nous pouvons modifier cette notice lorsque le service ou ses pratiques en matière de données évoluent. La date ci-dessus indique la dernière mise à jour déclarée."
+          "Nous pouvons mettre à jour cet avis lorsque le service ou ses pratiques relatives aux données évoluent. La date ci-dessus indique la dernière mise à jour effectuée."
         ],
         "bullets": [
           "Demandes relatives à la confidentialité : contact@ft_showdown.42.com"
         ]
       }
     ],
-    "contact": "Pour toute question ou demande relative à la confidentialité, contactez-nous à l'adresse ci-dessus."
+    "contact": "Pour toute question ou demande concernant la confidentialité, contactez l'adresse ci-dessus."
   }
 }

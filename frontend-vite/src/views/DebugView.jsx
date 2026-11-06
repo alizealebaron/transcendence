@@ -3,10 +3,10 @@
 /*                                                     :::      ::::::::   */
 /* DebugView.jsx                                     :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/12 11:14:27 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/13 10:16:50 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/01 15:23:23 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -15,9 +15,9 @@
 /* +---------------------------------------------------------------------+ */
 
 import React from 'react';
-import Header from '../components/organisms/Header';
-import DebugComponent from '../components/organisms/DebugComponent';
-import Footer from '../components/organisms/Footer';
+import Header from '../components/template/Header';
+import DebugComponent from '../components/template/DebugComponent';
+import Footer from '../components/template/Footer';
 
 
 /* +---------------------------------------------------------------------+ */
@@ -28,7 +28,7 @@ export default function DebugView() {
   return (
     <>
       <Header />
-      <DebugComponent />
+      <DebugComponent/>
       <Footer />
     </>
   );

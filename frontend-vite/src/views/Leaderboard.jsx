@@ -6,7 +6,7 @@
 /*   By: tcolson <tcolson@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 14:28:12 by tcolson           #+#    #+#             */
-/*   Updated: 2026/10/12 15:31:24 by tcolson          ###   ########.fr       */
+/*   Updated: 2026/10/26 13:00:30 by tcolson          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,9 +15,9 @@
 /* +---------------------------------------------------------------------+ */
 
 import React from 'react';
-import Header from '../components/organisms/Header';
+import Header from '../components/template/Header';
 import LeaderboardGrid from '../components/organisms/LeaderboardGrid';
-import Footer from '../components/organisms/Footer';
+import Footer from '../components/template/Footer';
 
 /* +---------------------------------------------------------------------+ */
 /* |                               View                                  | */

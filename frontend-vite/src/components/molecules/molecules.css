@@ -3,10 +3,10 @@
 /*                                                     :::      ::::::::   */
 /* molecules.css                                     :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/01 11:27:38 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/02 13:59:11 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/02 14:04:43 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -23,3 +23,28 @@
 
 .lbl-input { @apply grid grid-cols-1; }
 .lbl-input-error { @apply grid grid-cols-1 text-error; }
+
+/* +---------------------------------------------------------------------+ */
+/* |                           BorderedAvatar                            | */
+/* +---------------------------------------------------------------------+ */
+
+.border-avatar { @apply border-2 rounded-full }
+.border-avatar-blue { @apply border-blue4 }
+.border-avatar-yell { @apply border-yell3 }
+
+/* +---------------------------------------------------------------------+ */
+/* |                              SearchBar                              | */
+/* +---------------------------------------------------------------------+ */
+
+.search-bar { @apply flex items-center gap-3 bg-blue1 rounded p-2 border-2}
+.search-bar-yell { @apply border-yell3 }
+
+/* +---------------------------------------------------------------------+ */
+/* |                               Select                                | */
+/* +---------------------------------------------------------------------+ */
+
+.select { @apply border-2 rounded w-full text-sm border-black text-whit1 p-1}
+
+.select-yellow { @apply border-yell3 }
+.select-blue { @apply border-blue5 }
+.select-error { @apply border-error }

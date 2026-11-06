@@ -42,10 +42,13 @@
 
 #### Documentation
 
+- [Documentation HTML/CSS](https://developer.mozilla.org/en-US/)
 - [Documentation de React](https://react.dev/)
 - [Documentation de Tailwind](https://tailwindcss.com/)
 - [Documentation de Vite](https://vite.dev/guide/)
 - [Documentation Tanstack](https://tanstack.com/query/latest)
+- [Documentation de React Router](https://reactrouter.com/)
+- [React Icons](https://react-icons.github.io/react-icons/)
 
 #### Blog
 
@@ -54,10 +57,17 @@
 - [JWT Authentication and Authorization in React.](https://towardsdev.com/jwt-authentication-and-authorization-in-react-254066a738eb)
 - [Authentifier avec des cookie sur React](https://grafikart.fr/tutoriels/react-auth-cookie-2151)
 - [Secure Role-Based Access Control in React with HTTP-Only Cookies and Express](https://sragu2000.medium.com/secure-role-based-access-control-in-react-with-http-only-cookies-and-express-2c3e55660a57#c276)
+- [Building a Real-time Chat Application with React and WebSocket](https://dev.to/amarondev/building-a-real-time-chat-application-with-react-and-websocket-3138)
+- [The complete guide to WebSockets with React](https://ably.com/blog/websockets-react-tutorial)
+
+#### Vidéo
+
+- [Make a Search Bar with React (with API Calls)](https://www.youtube.com/watch?v=sWVgMcz8Q44)
 
 #### Inspiration UI
 
 - [Pokémon Showdown](https://play.pokemonshowdown.com/)
+- [Holopocket](https://holopocket.fr/)
 - [Pokelike](https://pokelike.xyz/)
 - [Pokechill](https://play-pokechill.github.io/)
 - [Pokedoku](https://pokedoku.com/)

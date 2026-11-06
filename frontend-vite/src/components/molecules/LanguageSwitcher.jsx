@@ -1,12 +1,12 @@
 /* *********************************************************************** */
 /*                                                                         */
 /*                                                     :::      ::::::::   */
-/* LanguageSwitcher.js                               :+:      :+:    :+:   */
+/* LanguageSwitcher.jsx                              :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/02 17:11:13 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/02 17:44:21 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/03 15:19:18 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -16,27 +16,28 @@
 
 import './molecules.css';
 import React from 'react';
-import { useTranslation } from 'react-i18next';
 
 /* +---------------------------------------------------------------------+ */
 /* |                              Molecule                               | */
 /* +---------------------------------------------------------------------+ */
 
-const LanguageSwitcher = () => {
-    const { i18n } = useTranslation();
-    return (
-        <select
-            value={i18n.resolvedLanguage}
-            onChange={(e) => i18n.changeLanguage(e.target.value)}
-            aria-label="Language"
-        >
-            <option value="fr">Français</option>
-            <option value="en">English</option>
-            <option value="de">Deutsch</option>
-            <option value="es">Español</option>
-            <option value="zu">IsiZulu</option>
-        </select>
-    );
+const LanguageSwitcher = ({ class_css, value, onChange }) => {
+
+	return (
+		<select
+			value={value}
+			onChange={(e) => onChange(e.target.value)}
+			aria-label="Language"
+			className={class_css}
+		>
+			<option value="fr">Français</option>
+			<option value="en">English</option>
+			<option value="de">Deutsch</option>
+			<option value="es">Español</option>
+			<option value="zu">IsiZulu</option>
+		</select>
+	);
+
 };
 
 export default LanguageSwitcher;

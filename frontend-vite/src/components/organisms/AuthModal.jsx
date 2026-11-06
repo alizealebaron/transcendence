@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/02 15:34:34 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/17 16:57:28 by alebaron        ###   ########.fr       */
+/* Updated: 2026/10/21 11:20:43 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -19,7 +19,7 @@ import Modal from '../molecules/Modal';
 import LabelInput from '../molecules/LabelInput';
 import LinkButton from '../atoms/LinkButton';
 
-import './organims.css';
+import './organisms.css';
 
 import { useTranslation } from 'react-i18next';
 
@@ -66,7 +66,7 @@ const AuthModal = ({ mode, onClose, onSwitch }) => {
 	// Traduire l'erreur
 	const getApiErrorMessage = (err) => {
 		if (!err) return null;
-		switch (err.data.status)
+		switch (err.data?.status)
 		{
 			case "Name is already used.": return t("auth.errors.name_already_exists");
 			case "Email is already used.": return t("auth.errors.email_already_exists");
@@ -75,6 +75,7 @@ const AuthModal = ({ mode, onClose, onSwitch }) => {
 			case "Invalid password, must contain at least 1 uppercase let.": return t("auth.errors.password.uppercase");
 			case "Invalid password, must contain at least 1 number.": return t("auth.errors.password.number");
 			case "Invalid password, password is too short, must be at least 8 characters.": return t("auth.errors.password.too_short");
+			case "Invalid name, name must contain only letters, numbers, underscores, and hyphens.": return t("auth.errors.password.wrong_charac");
 			case "Invalid Username.": return t("auth.errors.invalid_connexion");
 			case "Invalid Password.": return t("auth.errors.invalid_connexion");
 			case undefined: return t("auth.errors.connexion_issues"); // backend injoignable
@@ -103,13 +104,29 @@ const AuthModal = ({ mode, onClose, onSwitch }) => {
 				return;
 			}
 
-			mutate(
+			register.mutate(
 				{
 					name: form_data.name,
 					email: form_data.email,
 					password: form_data.password,
 				},
-				{ onSuccess: onClose }
+				{
+					onSuccess: () => {
+						login.mutate(
+							{
+								name: form_data.name,
+								password: form_data.password,
+							},
+							{
+								onSuccess: () => {
+									window.location.reload();
+									onClose();
+								},
+								onError: (err) => setFormError(getApiErrorMessage(err)),
+							}
+						);
+					},
+				}
 			);
 		}
 		else 
