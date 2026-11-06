@@ -6,7 +6,7 @@
 /* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/05 09:25:44 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/06 13:40:04 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/06 14:12:34 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -99,7 +99,6 @@ async function buildServer() {
         server.register(putProfile, {prefix: "/api/user/put"})
         // POST /api/profile/avatar pour modifier son propre avatar.
         server.register(changeAvatarUser, {prefix: "/api/user/avatar"})
-
 
         // POST /api/friends/requests/sent/<id> pour envoyer une demande d'ami.
         server.register(sendRequest, {prefix: "/api/friends/requests/create"})
