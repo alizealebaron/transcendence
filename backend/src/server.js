@@ -6,7 +6,7 @@
 /* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/05 09:25:44 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/02 16:45:00 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/04 11:14:39 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -39,6 +39,9 @@ import getUserFriends from './routes/friends/list.js'
 
 import middleware from './utils/middleware.js'
 import {getAvatarsDir} from './utils/avatar.js'
+
+import createTeam from './routes/pokemon/team/create.js'
+import deleteTeam from './routes/pokemon/team/delete.js'
 
 import fastifyWebSocket from "@fastify/websocket"
 import websocket from "./routes/websocket.js"
@@ -112,6 +115,11 @@ async function buildServer() {
 
         // GET /api/chat pour le chat en temps réel.
         server.register(websocket, {prefix: '/api/chat'})
+
+        // POST /api/teams/create pour creer une equipe.
+        server.register(createTeam, {prefix: '/api/teams/create'})
+        // POST /api/teams/delete pour supprimer une equipe.
+        server.register(deleteTeam, {prefix: '/api/teams/delete'})
     }
 
     return server

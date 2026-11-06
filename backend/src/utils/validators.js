@@ -3,10 +3,10 @@
 /*                                                     :::      ::::::::   */
 /* validators.js                                     :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/09 14:21:57 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/15 15:47:07 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/04 11:06:37 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -74,4 +74,20 @@ export async function isValidId(Id) {
     }
 
     return true
+}
+
+export function teamNameValidation(teamName) {
+    if (String(teamName).trim() === "") {
+        return result(false, 400, "Invalid team name; the team name must contain at least one character and cannot consist solely of spaces.")
+    }
+
+    const regex = /^[a-zA-Z0-9-_ ]+$/
+    if (!regex.test(teamName)) {
+        return result(false, 400, "Invalid team name, team name must contain only letters, spaces, numbers, underscores, and hyphens.")
+    }
+    if (teamName.length > 50) {
+        return result(false, 400, "Invalid team name, must be at most 50 characters.")
+    }
+
+    return result(true, 200, "Valid team name.")
 }

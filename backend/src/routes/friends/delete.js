@@ -3,14 +3,14 @@
 /*                                                     :::      ::::::::   */
 /* delete.js                                         :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/16 09:30:36 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/16 13:42:21 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/06 10:16:41 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
-import idCheck from "../../utils/id_check.js"
+import {idCheck} from "../../utils/id_check.js"
 import getFriendRelation from "../../utils/get_relation.js"
 import { FriendStatut } from "../../../ORM/generated/prisma/index.js"
 import result from "../../utils/return_result.js"

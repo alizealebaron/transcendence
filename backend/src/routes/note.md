@@ -105,7 +105,18 @@ curl -k -b cookie.txt -w "\n" -X POST https://ft_showdown.42.localhost/api/frien
 ```
 
 # WEBSOCKET
-
 ```
 npx wscat -c wss://ft_showdown.42.localhost/api/chat -H "Cookie: session_token=<token cookie>" --no-check
+```
+
+# TEAMS
+
+### CREATE
+```
+curl -k -b cookie.txt -w "\n" -X POST https://ft_showdown.42.localhost/api/teams/create -H "Content-Type: application/json" -d '{"team_name": <nom de l'ekip>}'
+```
+
+### DELETE
+```
+curl -k -b cookie.txt -w "\n" -X POST https://ft_showdown.42.localhost/api/teams/delete -H "Content-Type: application/json" -d '{"team_id": <id de l'ekip>}'
 ```

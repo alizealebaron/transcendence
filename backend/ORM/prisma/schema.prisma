@@ -102,6 +102,8 @@ model team {
   user_id       Int
   user          user_showdown           @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
   modifications pokemon_modification[]
+
+  @@unique([user_id, team_name])
 }
 
 model user_showdown {

@@ -3,10 +3,10 @@
 /*                                                     :::      ::::::::   */
 /* chat.js                                           :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/29 21:49:13 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/29 23:53:25 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/06 10:17:08 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -14,7 +14,7 @@ import prisma from "../lib/prisma.js"
 import { FriendStatut, RoomType } from "../../ORM/generated/prisma/index.js"
 import result from "./return_result.js"
 import { getOnlineUsers } from "./connections.js"
-import idCheck from "./id_check.js"
+import {idCheck} from "./id_check.js"
 import getFriendRelation from "./get_relation.js"
 
 export const GLOBAL_ROOM_KEY = "global"

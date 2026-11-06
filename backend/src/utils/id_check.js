@@ -1,19 +1,20 @@
 /* *********************************************************************** */
 /*                                                                         */
 /*                                                     :::      ::::::::   */
-/* idCheck.js                                        :+:      :+:    :+:   */
+/* id_check.js                                       :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/16 10:10:44 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/16 10:22:50 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/06 10:39:54 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
+import prisma from "../lib/prisma.js"
 import result from "./return_result.js"
 import {isValidId} from "./validators.js"
 
-export default async function idCheck(id) {
+export async function idCheck(id) {
     // Verification de si friendId est bien un int.
     if (!Number.isInteger(id)) {
         return result(false, 400, "Id must be a integer.")
@@ -32,4 +33,28 @@ export default async function idCheck(id) {
     }
 
     return result(true, 200, "User found.")
+}
+
+export async function teamIdCheck(userId, teamId) {
+    if (!Number.isInteger(teamId)) {
+        return result(false, 400, "Id must be an integer.")
+    }
+
+    let exist
+    try {
+        exist = await prisma.team.findUnique({
+            where: {
+                user_id: userId,
+                team_id: teamId
+            }
+        })
+    } catch (e) {
+        return result(false, 500, e.message || "Team lookup failed.")
+    }
+
+    if (exist === null) {
+        return result(false, 404, "Team not found.")
+    }
+
+    return result(true, 200, "Team found.")
 }
