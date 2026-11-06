@@ -6,7 +6,7 @@
 /* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/05 09:25:44 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/06 12:42:50 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/06 13:40:04 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -47,7 +47,7 @@ import fastifyWebSocket from "@fastify/websocket"
 import websocket from "./routes/websocket.js"
 import changeAvatarUser from './routes/profile/avatar.js'
 import deleteUser from './routes/profile/delete.js'
-import getAllTeams from './routes/pokemon/team/get_teams.js'
+import getAllTeams from './routes/pokemon/team/list.js'
 
 // Création d'une instance de serveur Fastify avec le logger,
 // afin d'afficher en console les requêtes reçues et les erreurs.
@@ -109,7 +109,7 @@ async function buildServer() {
         // GET /api/friends/requests/list pour lister les demandes d'ami.
         server.register(getFriendRequests, {prefix: "/api/friends/requests/list"})
         
-        // POST /api/friends/delete/<id> pour supprimer un ami.
+        // DELETE /api/friends/delete/<id> pour supprimer un ami.
         server.register(deleteFriend, {prefix: "/api/friends/delete"})
         // POST /api/friends/list pour avoir sa liste d'ami.
         server.register(getUserFriends, {prefix: "/api/friends/list"})
@@ -122,7 +122,7 @@ async function buildServer() {
         // DELETE /api/teams/delete/id pour supprimer une equipe.
         server.register(deleteTeam, {prefix: '/api/teams/delete'})
         // GET /api/teams/get pour recuperer toutes les equipes.
-        server.register(getAllTeams, {prefix: '/api/teams/get'})
+        server.register(getAllTeams, {prefix: '/api/teams/list'})
     }
 
     return server
