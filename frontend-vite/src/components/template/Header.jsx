@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/01 15:16:46 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/03 16:38:04 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/06 12:32:53 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -14,25 +14,35 @@
 /* |                            Importations                             | */
 /* +---------------------------------------------------------------------+ */
 
-
+// React
 import React, { useState, useCallback } from 'react';
-import LoginButton from '../molecules/LoginButton';
-import TitleMolecules from '../molecules/TitleMolecules';
-import LanguageSwitcher from '../molecules/LanguageSwitcher';
-import AuthModal from '../organisms/AuthModal';
-import BurgerNavigation from '../organisms/BurgerNavigation';
-import { useSession } from '../../hooks/useSession';
-import BurgerMenu from '../atoms/BurgerMenu';
-import BorderedAvatar from '../molecules/BorderedAvatar';
+
+// Atoms
 import Text from '../atoms/Text';
 import LinkButton from '../atoms/LinkButton';
+
+// Molecules
+import LoginButton from '../molecules/LoginButton';
+import TitleMolecules from '../molecules/TitleMolecules';
+import BorderedAvatar from '../molecules/BorderedAvatar';
+
+// Organisms
+import AuthModal from '../organisms/AuthModal';
+import BurgerNavigation from '../organisms/BurgerNavigation';
+
+// Icones
 import { IoIosChatboxes } from "react-icons/io";
+
+// Hooks
+import { useSession } from '../../hooks/useSession';
+import ChatModal from '../organisms/ChatModal';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
 /* +---------------------------------------------------------------------+ */
 
 const Header = () => {
+
     // null = modal fermée | 'login' | 'register'
     const [authMode, setAuthMode] = useState(null);
     const closeModal = useCallback(() => setAuthMode(null), []);
@@ -41,8 +51,12 @@ const Header = () => {
 	const [isHamburgerOpen, setisHamburgerOpen] = useState(false);
     const closeHamburger = useCallback(() => setisHamburgerOpen(false), []);
 
+	// Gestion du CHAT (Animal de compagnie plutôt mignon qui a été domestiqué il y a environ 10 000 ans, donc un peu avant le hamburger)
+	const [isChatOpen, setisChatOpen] = useState(false);
+    const closeChat = useCallback(() => setisChatOpen(false), []);
+
 	// Récupération des informations de la session (les cookies, décidément l'html ça donne faim entre ça et les HAMBURGERS)
-	const { user, isAuthenticated, isLoading } = useSession();
+	const { user, error, isAuthenticated, isLoading } = useSession();
 
     return (
         <>
@@ -52,7 +66,7 @@ const Header = () => {
 				{!isLoading && (isAuthenticated ? (
                     // <BurgerMenu class_css="flex items-center" color="#F0F5FA" isOpen={isHamburgerOpen} setIsOpen={setisHamburgerOpen}/>
 					<div className='flex items-center gap-5'>
-						<LinkButton label={<IoIosChatboxes />} class_css="text-3xl text-yell3" ariaLabel="chat button"/>
+						<LinkButton label={<IoIosChatboxes />} class_css="text-3xl text-yell3" ariaLabel="chat button" onclick={() => setisChatOpen((open) => !open)}/>
 						<button
 							type="button"
 							aria-label="Open navigation menu"
@@ -75,8 +89,10 @@ const Header = () => {
                 ))}
 
             </header>
+
 			<BurgerNavigation mode={isHamburgerOpen} onClose={closeHamburger}></BurgerNavigation>
             <AuthModal mode={authMode} onClose={closeModal} onSwitch={setAuthMode}/>
+			{!isLoading && !error && <ChatModal mode={isChatOpen} onClose={closeChat} user={user}></ChatModal>}
         </>
     );
 };
