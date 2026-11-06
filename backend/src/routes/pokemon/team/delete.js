@@ -14,11 +14,10 @@ import prisma from "../../../lib/prisma.js"
 import { teamIdCheck } from "../../../utils/id_check.js"
 
 export default async function deleteTeam(server) {
-    server.delete('/', async (request, reply) => {
+    server.delete('/:id', async (request, reply) => {
         const userId = request.user.user_id
 
-        const body = request.body ?? {}
-        const teamId = Number(body.team_id)
+        const teamId = Number(request.params.id)
 
         const teamCheck = await teamIdCheck(userId, teamId)
         if (!teamCheck.ok) {

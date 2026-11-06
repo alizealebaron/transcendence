@@ -118,7 +118,7 @@ async function buildServer() {
 
         // POST /api/teams/create pour creer une equipe.
         server.register(createTeam, {prefix: '/api/teams/create'})
-        // DELETE /api/teams/delete pour supprimer une equipe.
+        // DELETE /api/teams/delete/id pour supprimer une equipe.
         server.register(deleteTeam, {prefix: '/api/teams/delete'})
     }
 
