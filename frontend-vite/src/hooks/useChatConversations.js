@@ -25,7 +25,8 @@ import { getAvatarUrl } from '../services/avatarService';
 // Les plus récentes d'abord ; sans date, en bas
 const byRecent = (a, b) => (b.lastMessageAt ?? '').localeCompare(a.lastMessageAt ?? '');
 
-export function useChatConversations() 
+// Permet de récupérer mes conversations avec mes amis
+export function useChatConversations(currentUserId)
 {
 	const { data } = useFriends();
 
@@ -51,14 +52,15 @@ export function useChatConversations()
 		const map = new Map();
 		map.set('global', { id: 'global', title: 'Global' });
 
-		friends.forEach((f) => {
-			f = f.user_1
-			const id = `dm:${f.user_id}`;
+		friends.forEach((relation) => {
+			const friend = relation.user_1;
+
+			const id = `dm:${friend.user_id}`;
 			map.set(id, {
 				id,
-				title: f.user_name,
-				avatarUrl: getAvatarUrl(f.user_avatar),
-				lastMessageAt: f.last_message_at, // ⚠️ nom du champ à confirmer
+				title: friend.user_name,
+				avatarUrl: getAvatarUrl(friend.user_avatar),
+				lastMessageAt: relation.last_message_at,
 			});
 		});
 
@@ -69,7 +71,7 @@ export function useChatConversations()
 		});
 
 		return [...map.values()].sort(byRecent);
-	}, [friends, seen]);
+	}, [friends, seen, currentUserId]);
 
 	return { conversations, onActivity };
 }

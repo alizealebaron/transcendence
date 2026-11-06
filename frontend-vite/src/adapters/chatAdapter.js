@@ -39,10 +39,24 @@ function toPacket(conversationId, content)
 	return { type: 'MESSAGE', room: 'global', content };
 }
 
-// 'global' -> 'global' ; 'dm:1' -> 'to:1'
-function toRoom(conversationId) 
+// global -> { type: 'HISTORY', room: 'global' } ; 'dm:7' -> { type: 'HISTORY', to: 7 }
+function toHistoryPacket(conversationId, cursor)
 {
-	return conversationId?.startsWith('dm:') ? `to:${conversationId.slice(3)}` : 'global';
+	const packet = conversationId?.startsWith('dm:')
+		? { type: 'HISTORY', to: Number(conversationId.slice(3)) }
+		: { type: 'HISTORY', room: GLOBAL_ID };
+
+	if (cursor) packet.before = Number(cursor); // ⚠️ nom du champ à confirmer avec le backend
+	return packet;
+}
+
+// Reconnaît la réponse à une requête HISTORY.
+function isHistoryResponse(data, conversationId)
+{
+	if (data.type !== 'HISTORY') return false;
+
+	const isGlobal = data.room === GLOBAL_ID || data.room_type === 'GLOBAL';
+	return conversationId.startsWith('dm:') ? !isGlobal : isGlobal;
 }
 
 function fromServer(data, currentUser, forcedConversationId) 
@@ -57,7 +71,7 @@ function fromServer(data, currentUser, forcedConversationId)
 	return {
 		id: `${conversationId}:${data.msg_id}`,
 		conversationId,
-		role: isMine ? 'user' : 'assistant', // les autres s'affichent à gauche
+		role: isMine ? 'user' : 'assistant',
 		parts: [{ type: 'text', text: data.content }],
 		author: {
 			id: authorId,
@@ -68,7 +82,11 @@ function fromServer(data, currentUser, forcedConversationId)
 	};
 }
 
-export function createChatAdapter(currentUser, { socket = createChatSocket(), onActivity } = {})
+// Créer une seule fois un chat adapter pour éviter de le faire dans chacun des components qui pourrait l'utiliser
+export function createChatAdapter(
+	currentUser,
+	{ socket = createChatSocket(), onActivity, getActiveConversationId = () => GLOBAL_ID } = {},
+)
 {
 	return {
 		async sendMessage({ conversationId, message }) 
@@ -90,17 +108,13 @@ export function createChatAdapter(currentUser, { socket = createChatSocket(), on
 		async listMessages({ conversationId, cursor }) 
 		{
 			const id = conversationId ?? GLOBAL_ID;
-			const room = toRoom(id);
-
-			const packet = { type: 'HISTORY', room, limit: 50 };
-			if (cursor) packet.before = Number(cursor);
 
 			const res = await socket.request(
-				packet,
-				(data) => data.type === 'HISTORY' && data.room === room,
+				toHistoryPacket(id, cursor),
+				(data) => isHistoryResponse(data, id),
 			);
 
-			const messages = res.messages
+			const messages = (res.messages ?? [])
 				.map((m) => fromServer({ type: 'MESSAGE', ...m }, currentUser, id))
 				.filter(Boolean);
 
@@ -116,12 +130,17 @@ export function createChatAdapter(currentUser, { socket = createChatSocket(), on
 				const message = fromServer(data, currentUser);
 				if (!message) return;
 				if (message.author.id === String(currentUser.id)) return; // écho de nos propres messages
-				onEvent({ type: 'message-added', message });
+				// Met à jour la liste (tri + conversation créée à la volée), quelle que soit la conversation
 				onActivity?.({
 					conversationId: message.conversationId,
 					at: message.createdAt,
 					author: message.author,
 				});
+
+				// MUI applique les événements temps réel à la conversation affichée, sans regarder
+				// conversationId : on ne lui transmet donc que les messages de la conversation active
+				if (message.conversationId !== getActiveConversationId()) return;
+				onEvent({ type: 'message-added', message });
 			});
 		},
 	};

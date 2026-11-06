@@ -21,10 +21,11 @@ import { createChatAdapter } from '../adapters/chatAdapter';
 /* |                               Hooks                                 | */
 /* +---------------------------------------------------------------------+ */
 
-export function useChatAdapter(currentUser, onActivity) 
+// Passerelle entre mon adapter et mes components
+export function useChatAdapter(currentUser, onActivity, getActiveConversationId)
 {
 	return useMemo (
-		() => createChatAdapter(currentUser, { onActivity }),
-		[currentUser.id, onActivity],
+		() => createChatAdapter(currentUser, { onActivity, getActiveConversationId }),
+		[currentUser.id, onActivity, getActiveConversationId],
 	);
 }
