@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/21 17:40:01 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/05 12:43:01 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/07 14:35:22 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -15,16 +15,21 @@
 /* +---------------------------------------------------------------------+ */
 
 import React, { useRef, useState } from 'react';
-import BorderedAvatar from '../molecules/BorderedAvatar';
-import StatBox from '../molecules/StatBox';
+
 import Subtitle from '../atoms/Subtitle';
 import Text from '../atoms/Text';
 import LinkButton from '../atoms/LinkButton';
+
+import BorderedAvatar from '../molecules/BorderedAvatar';
+import StatBox from '../molecules/StatBox';
 import ChangeImageButton from '../molecules/ChangeImageButton';
+
+import AvatarCropModal from '../organisms/AvatarCropModal';
 
 import { useTranslation } from 'react-i18next';
 import { useSession } from '../../hooks/useSession';
 import { useUploadAvatar } from "../../hooks/useUser";
+import { getCroppedFile } from '../../utils/cropImage';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
@@ -51,7 +56,20 @@ const UserProfil = ({user}) => {
 	const [error, setError] = useState(null);
 	const { mutate, isPending } = useUploadAvatar();
 
+	// Le fichier choisi et son URL temporaire pour la preview / le recadrage
+	const [pendingFile, setPendingFile] = useState(null);
+	const [previewUrl, setPreviewUrl] = useState(null);
+
+	// On nettoie l'URL temporaire (sinon fuite mémoire) et on ferme la modale
+	const closeCrop = () => {
+		if (previewUrl) URL.revokeObjectURL(previewUrl);
+		setPreviewUrl(null);
+		setPendingFile(null);
+		if (inputRef.current) inputRef.current.value = "";
+	};
+
 	// Ensuite on déclare la fonction qui va faire changer l'image (cette goat)
+	// Maintenant elle valide juste le fichier puis ouvre la modale de recadrage
 	const handleImage = (e) => {
 	
 		const file = e.target.files?.[0];
@@ -61,13 +79,28 @@ const UserProfil = ({user}) => {
 		if (!ALLOWED.includes(file.type)) return setError(t('profil.error.unsupported_format'));
 		if (file.size > MAX_SIZE) return setError(t('profil.error.big_image'));
 		setError(null);
-	
-		// Là on voit si ça passe ou non
-		mutate(file, {
-			onError: (err) => setError(err.message),
-			onSettled: () => { if (inputRef.current) inputRef.current.value = ""; }
-		});
+
+		setPendingFile(file);
+		setPreviewUrl(URL.createObjectURL(file));
 	}
+
+	// Quand l'utilisateur valide le recadrage on découpe l'image puis on l'envoie
+	const handleCropConfirm = async (croppedAreaPixels) => {
+		try {
+			const croppedFile = await getCroppedFile(previewUrl, croppedAreaPixels, pendingFile);
+
+			// Le fichier recadré peut être un peu plus gros dans de rares cas, on revérifie
+			if (croppedFile.size > MAX_SIZE) return setError(t('profil.error.big_image'));
+
+			mutate(croppedFile, {
+				onError: (err) => setError(err.message),
+				onSettled: closeCrop
+			});
+		} catch (err) {
+			setError(err.message);
+			closeCrop();
+		}
+	};
 
 	// Le crayon doit apparaître que sur notre profil
 	const isOwnProfile = session.isAuthenticated && session.user.user_name === user.user_name;
@@ -85,6 +118,15 @@ const UserProfil = ({user}) => {
 				)}
 			</BorderedAvatar>
 			{error && <p className="text-red-500 text-center text-sm mt-4">{error}</p>}
+
+			{previewUrl && (
+				<AvatarCropModal
+					imageSrc={previewUrl}
+					onCancel={closeCrop}
+					onConfirm={handleCropConfirm}
+					isPending={isPending}
+				/>
+			)}
 	
 			<Subtitle text={user.user_name} class_css={"profil-subtitle subtitle m-3"}/>
 
@@ -107,4 +149,3 @@ const UserProfil = ({user}) => {
 };
 
 export default UserProfil;
-

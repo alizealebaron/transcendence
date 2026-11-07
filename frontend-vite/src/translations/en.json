@@ -52,14 +52,20 @@
     "terms": "Terms of service"
   },
   "profil": {
-	"win": "Wins",
-	"loose": "Loses",
-	"winrate": "Winrate",
-	"addfriend": "Add as friend",
-	"error": {
-		"unsupported_format": "Unsupported format",
-		"big_image": "Image is too large (2 MB max)"
-	}
+    "win": "Wins",
+    "loose": "Loses",
+    "winrate": "Winrate",
+    "addfriend": "Add as friend",
+    "error": {
+      "unsupported_format": "Unsupported format",
+      "big_image": "Image is too large (2 MB max)"
+    },
+    "crop": {
+      "title": "Your avatar",
+      "zoom": "Zoom",
+      "cancel": "Cancel",
+      "confirm": "Save"
+    }
   },
   "friends": {
 	"search_text": "Search for a friend",
