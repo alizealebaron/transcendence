@@ -40,7 +40,7 @@ export default async function (server) {
             })
         } catch (e) {
             if (e?.code === "P2002") {
-                return reply.code(409).send({isError: true, code: 409, status: "Team name already exist."})
+                return reply.code(409).send({isError: true, code: 409, status: "Team name is already used."})
             }
             return reply.code(500).send({isError: true, code: 500, status: "Unexpected error during team creating."})
         }
