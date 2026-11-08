@@ -115,6 +115,7 @@ CREATE TABLE team(
    team_id INT AUTO_INCREMENT,
    team_name VARCHAR(50) ,
    user_id INT NOT NULL,
+   UNIQUE(user_id, team_name),
    PRIMARY KEY(team_id),
    FOREIGN KEY(user_id) REFERENCES user_showdown(user_id)
 );

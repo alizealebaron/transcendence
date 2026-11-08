@@ -46,6 +46,7 @@ import createTeam from './routes/pokemon/team/create.js'
 import deleteTeam from './routes/pokemon/team/delete.js'
 import getAllTeams from './routes/pokemon/team/list.js'
 import getTeam from './routes/pokemon/team/get.js'
+import renameTeam from './routes/pokemon/team/rename.js'
 
 import fastifyWebSocket from "@fastify/websocket"
 import websocket from "./routes/websocket.js"
@@ -120,12 +121,14 @@ async function buildServer() {
 
         // POST /api/teams/create pour creer une equipe.
         server.register(createTeam, {prefix: '/api/teams/create'})
-        // DELETE /api/teams/delete/id pour supprimer une equipe.
+        // DELETE /api/teams/delete/<id> pour supprimer une equipe.
         server.register(deleteTeam, {prefix: '/api/teams/delete'})
         // GET /api/teams/get pour recuperer toutes les equipes.
         server.register(getAllTeams, {prefix: '/api/teams/list'})
-        // GET /api/teams/get pour recuperer toutes les equipes.
+        // GET /api/teams/get/<id> pour recuperer toutes les equipes.
         server.register(getTeam, {prefix: '/api/teams/get'})
+        // PATCH /api/teams/rename/<id> pour rename une team.
+        server.register(renameTeam, {prefix: '/api/teams/rename'})
     }
 
     return server

@@ -126,7 +126,17 @@ curl -k -b cookie.txt -w "\n" -X POST https://ft_showdown.42.localhost/api/teams
 curl -k -b cookie.txt -w "\n" -X DELETE https://ft_showdown.42.localhost/api/teams/delete/<id de l'ekip>
 ```
 
+### LIST EKIP
+```
+curl -k -b cookie.txt -w "\n" -X GET https://ft_showdown.42.localhost/api/teams/list
+```
+
 ### GET
 ```
 curl -k -b cookie.txt -w "\n" -X GET https://ft_showdown.42.localhost/api/teams/get/<id de l'ekip>
+```
+
+### RENAME
+```
+curl -k -b cookie.txt -w "\n" -X PATCH https://ft_showdown.42.localhost/api/teams/rename/<id de l'ekip> -H "Content-Type: application/json" -d '{"team_name": <nom de l'ekip>}'
 ```
