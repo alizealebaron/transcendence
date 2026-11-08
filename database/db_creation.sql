@@ -152,11 +152,13 @@ CREATE TABLE pokemon_modification(
    team_id INT NOT NULL,
    nat_id INT NOT NULL,
    obj_id INT,
+   abi_id INT,
    pkm_id SMALLINT NOT NULL,
    PRIMARY KEY(pkm_mod_id),
    FOREIGN KEY(team_id) REFERENCES team(team_id),
    FOREIGN KEY(nat_id) REFERENCES pokemon_nature(nat_id),
    FOREIGN KEY(obj_id) REFERENCES pokemon_object(obj_id),
+   FOREIGN KEY(abi_id) REFERENCES pokemon_ability(abi_id),
    FOREIGN KEY(pkm_id) REFERENCES pokemon(pkm_id)
 );
 

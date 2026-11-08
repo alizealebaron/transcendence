@@ -42,7 +42,7 @@ export async function teamIdCheck(userId, teamId) {
 
     let exist
     try {
-        exist = await prisma.team.findUnique({
+        exist = await prisma.team.findFirst({
             where: {
                 user_id: userId,
                 team_id: teamId

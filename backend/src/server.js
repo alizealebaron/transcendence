@@ -45,6 +45,7 @@ import changeAvatarUser from './routes/profile/avatar.js'
 import createTeam from './routes/pokemon/team/create.js'
 import deleteTeam from './routes/pokemon/team/delete.js'
 import getAllTeams from './routes/pokemon/team/list.js'
+import getTeam from './routes/pokemon/team/get.js'
 
 import fastifyWebSocket from "@fastify/websocket"
 import websocket from "./routes/websocket.js"
@@ -124,7 +125,7 @@ async function buildServer() {
         // GET /api/teams/get pour recuperer toutes les equipes.
         server.register(getAllTeams, {prefix: '/api/teams/list'})
         // GET /api/teams/get pour recuperer toutes les equipes.
-        server.register(getTeam, {prefix: '/api/teams/list'})
+        server.register(getTeam, {prefix: '/api/teams/get'})
     }
 
     return server

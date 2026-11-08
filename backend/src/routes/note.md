@@ -123,5 +123,10 @@ curl -k -b cookie.txt -w "\n" -X POST https://ft_showdown.42.localhost/api/teams
 
 ### DELETE
 ```
-curl -k -b cookie.txt -w "\n" -X POST https://ft_showdown.42.localhost/api/teams/delete/<id de l'ekip>'
+curl -k -b cookie.txt -w "\n" -X DELETE https://ft_showdown.42.localhost/api/teams/delete/<id de l'ekip>
+```
+
+### GET
+```
+curl -k -b cookie.txt -w "\n" -X GET https://ft_showdown.42.localhost/api/teams/get/<id de l'ekip>
 ```
