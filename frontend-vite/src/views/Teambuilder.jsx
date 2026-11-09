@@ -39,7 +39,7 @@ export default function TeambuilderView() {
 			<Header />
 			<div className="min-h-[79vh] md:min-h-[88vh] p-5">
 
-				<Subtitle text={t("navigation.teambuilder")} class_css="subtitle mt-1 mb-6" />
+				<Subtitle text={t("teambuilder.title")} class_css="subtitle mt-1 mb-6" />
 
 				{isLoading && (<p className='text-center'>Chargement…</p>)}
 				{error && (<p className='text-center'>Erreur {error.status} : {error.message}</p>)}

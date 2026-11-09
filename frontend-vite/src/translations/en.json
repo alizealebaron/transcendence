@@ -94,6 +94,16 @@
       "default": "Unexepected Error, please try an another value."
     }
   },
+  "teambuilder": {
+    "title": "My team",
+    "search": "Search for a Pokémon",
+    "search_placeholder": "Pokémon name...",
+    "no_result": "No results.",
+    "team": {
+      "title": "Your team",
+      "empty": "Your team is empty, add some Pokémon !"
+    }
+  },
   "privacy": {
     "title": "Privacy policy",
     "updated": "Last updated: October 9, 2026",
