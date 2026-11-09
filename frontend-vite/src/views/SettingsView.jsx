@@ -18,7 +18,7 @@
 import React, { useState } from 'react';
 import Header from '../components/template/Header';
 import Footer from '../components/template/Footer';
-import Subtitle from '../components/atoms/Subtitle';
+import Subtitle from '../components/atoms/text/Subtitle';
 import UserSettings from '../components/template/UserSettings';
 
 /* Récupération des hooks */

@@ -19,7 +19,7 @@ import React from 'react';
 import Header from '../components/template/Header';
 import Footer from '../components/template/Footer';
 import TeambuilderSelection from '../components/template/TeambuilderSelection';
-import Subtitle from '../components/atoms/Subtitle';
+import Subtitle from '../components/atoms/text/Subtitle';
 
 /* Récupération des hooks */
 import { useGetMe } from '../hooks/useUser';

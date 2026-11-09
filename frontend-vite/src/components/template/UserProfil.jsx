@@ -16,15 +16,15 @@
 
 import React, { useRef, useState } from 'react';
 
-import Subtitle from '../atoms/Subtitle';
-import Text from '../atoms/Text';
-import LinkButton from '../atoms/LinkButton';
+import Subtitle from '../atoms/text/Subtitle';
+import Text from '../atoms/text/Text';
+import LinkButton from '../atoms/button/LinkButton';
 
-import BorderedAvatar from '../molecules/BorderedAvatar';
-import StatBox from '../molecules/StatBox';
-import ChangeImageButton from '../molecules/ChangeImageButton';
+import BorderedAvatar from '../molecules/image/BorderedAvatar';
+import StatBox from '../molecules/profile/StatBox';
+import ChangeImageButton from '../molecules/image/ChangeImageButton';
 
-import AvatarCropModal from '../organisms/AvatarCropModal';
+import AvatarCropModal from '../organisms/modal/AvatarCropModal';
 
 import { useTranslation } from 'react-i18next';
 import { useSession } from '../../hooks/useSession';
