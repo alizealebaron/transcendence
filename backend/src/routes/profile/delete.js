@@ -14,8 +14,14 @@ import prisma from "../../lib/prisma.js"
 import result from "../../utils/return_result.js"
 import { removeAvatar } from "../../utils/avatar.js"
 import { closeUserSockets } from "../../utils/connections.js"
+import { isFilledString } from "../../utils/validators.js"
+import bcrypt from "bcryptjs"
 
-async function deleteUserDb(userId) {
+async function deleteUserDb(userId, body) {
+    const passwordCheck = await checkPassword(userId, body)
+    if (!passwordCheck.ok) {
+        return passwordCheck
+    }
     // Recupere le nom de fichier de l'avatar AVANT la suppression en db,
     // une fois la ligne supprimee on ne peut plus le recuperer.
     let avatarFileName
@@ -57,13 +63,53 @@ async function deleteUserDb(userId) {
     return result(true, 200, "User has been deleted.")
 }
 
+async function checkPassword(userId, body) {
+    const userPassword = body.user_password
+    if (!isFilledString(userPassword)) {
+        return result(false, 400, "Need password to delete an account.")
+    }
+
+    let user
+    try {
+        user = await prisma.user_showdown.findUnique({
+            where: {
+                user_id: userId
+            },
+            select: {
+                user_password: true
+            }
+        })
+    } catch (e) {
+        return result(false, 500, "Error during password checking.")
+    }
+
+    if (user === null) {
+        return result(false, 404, "User not found.")
+    }
+
+    let password
+    try {
+        password = await bcrypt.compare(userPassword, user.user_password)
+    } catch (e) {
+        return result(false, 500, "Error during password checking.")
+    }
+
+    if (!password) {
+        return result(false, 400, "Password not good.")
+    }
+
+    return result(true, 200, "Password is good")
+}
+
 export default async function deleteUser(server) {
     server.delete('/', async (request, reply) => {
         const userId = request.user.user_id
 
+        const body = request.body ?? {}
+
         let deleted
         try {
-            deleted = await deleteUserDb(userId)
+            deleted = await deleteUserDb(userId, body)
         } catch (e) {
             const response = {isError: true, code: 500, status: "Unexpected error while deleting the user."}
             return reply.code(response.code).send(response)
