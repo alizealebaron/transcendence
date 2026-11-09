@@ -14,7 +14,7 @@
 /* |                            Importations                             | */
 /* +---------------------------------------------------------------------+ */
 
-import './molecules.css';
+import '../molecules.css';
 import React from 'react';
 import LinkButton from '../atoms/LinkButton';
 import { useTranslation } from 'react-i18next';

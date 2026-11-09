@@ -15,9 +15,9 @@
 /* +---------------------------------------------------------------------+ */
 
 import React from 'react';
-import Navigation from '../molecules/Navigation';
+import Navigation from '../molecules/header/Navigation';
 import { useSession } from '../../hooks/useSession';
-import StartBattle from '../organisms/StartBattle';
+import StartBattle from '../organisms/home/StartBattle';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */

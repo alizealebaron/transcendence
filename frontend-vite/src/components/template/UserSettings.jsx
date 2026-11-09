@@ -16,10 +16,10 @@
 
 import React, { useState } from 'react';
 
-import SettingsCard from '../organisms/SettingsCard';
-import SettingsInput from '../molecules/SettingsInput';
-import SettingsSelect from '../molecules/SettingsSelect';
-import LanguageSwitcher from '../molecules/LanguageSwitcher';
+import SettingsCard from '../organisms/card/SettingsCard';
+import SettingsInput from '../molecules/settings/SettingsInput';
+import SettingsSelect from '../molecules/settings/SettingsSelect';
+import LanguageSwitcher from '../molecules/input/LanguageSwitcher';
 
 import { FaUser } from "react-icons/fa";
 import { MdOutlineAlternateEmail } from "react-icons/md";
@@ -27,7 +27,7 @@ import { IoLanguage } from "react-icons/io5";
 import { RiLockPasswordFill } from "react-icons/ri";
 
 import { useTranslation } from 'react-i18next';
-import SettingsPassword from '../molecules/SettingsPassword';
+import SettingsPassword from '../molecules/settings/SettingsPassword';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */

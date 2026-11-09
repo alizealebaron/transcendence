@@ -14,7 +14,7 @@
 /* |                            Importations                             | */
 /* +---------------------------------------------------------------------+ */
 
-import './molecules.css';
+import '../molecules.css';
 import React from 'react';
 import Input from '../atoms/Input';
 import Label from '../atoms/Label';

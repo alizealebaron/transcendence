@@ -52,14 +52,20 @@
     "terms": "Terms of service"
   },
   "profil": {
-	"win": "Wins",
-	"loose": "Loses",
-	"winrate": "Winrate",
-	"addfriend": "Add as friend",
-	"error": {
-		"unsupported_format": "Unsupported format",
-		"big_image": "Image is too large (2 MB max)"
-	}
+    "win": "Wins",
+    "loose": "Loses",
+    "winrate": "Winrate",
+    "addfriend": "Add as friend",
+    "error": {
+      "unsupported_format": "Unsupported format",
+      "big_image": "Image is too large (2 MB max)"
+    },
+    "crop": {
+      "title": "Your avatar",
+      "zoom": "Zoom",
+      "cancel": "Cancel",
+      "confirm": "Save"
+    }
   },
   "friends": {
 	"search_text": "Search for a friend",
@@ -86,6 +92,16 @@
 	"succespassword": "Password successfully changed !",
     "error": {
       "default": "Unexepected Error, please try an another value."
+    }
+  },
+  "teambuilder": {
+    "title": "My team",
+    "search": "Search for a Pokémon",
+    "search_placeholder": "Pokémon name...",
+    "no_result": "No results.",
+    "team": {
+      "title": "Your team",
+      "empty": "Your team is empty, add some Pokémon !"
     }
   },
   "privacy": {

@@ -21,11 +21,11 @@ import { TiUserDelete } from "react-icons/ti";
 
 import Header from '../components/template/Header';
 import Footer from '../components/template/Footer';
-import Subtitle from '../components/atoms/Subtitle';
-import SearchBar from '../components/molecules/SearchBar';
-import AddFriendLine from '../components/molecules/AddFriendLine';
-import FriendCard from '../components/molecules/FriendCard';
-import Text from '../components/atoms/Text';
+import Subtitle from '../components/atoms/text/Subtitle';
+import SearchBar from '../components/molecules/search/SearchBar';
+import AddFriendLine from '../components/molecules/friend/AddFriendLine';
+import FriendCard from '../components/molecules/friend/FriendCard';
+import Text from '../components/atoms/text/Text';
 
 import { useTranslation } from 'react-i18next';
 import { useGetUsers } from '../hooks/useUser';

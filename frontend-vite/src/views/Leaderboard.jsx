@@ -16,7 +16,7 @@
 
 import React from 'react';
 import Header from '../components/template/Header';
-import LeaderboardGrid from '../components/organisms/LeaderboardGrid';
+import LeaderboardGrid from '../components/organisms/leaderboard/LeaderboardGrid';
 import Footer from '../components/template/Footer';
 
 /* +---------------------------------------------------------------------+ */
