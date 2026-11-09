@@ -51,8 +51,7 @@ async function getATeam(userId, teamId) {
         })
 
     } catch (e) {
-        return result(false, 500, e.message)
-        // return result(false, 500, "Error during team recovery.")
+        return result(false, 500, "Error during team recovery.")
     }
 
     if (team === null) {

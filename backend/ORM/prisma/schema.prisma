@@ -51,7 +51,6 @@ model pokemon_attack {
   atk_pp          Int             @db.TinyInt
   atk_precision   Int             @db.TinyInt
   atk_description String          @db.VarChar(100)
-  atk_effect      String          @db.VarChar(50)
   atk_effect_prob Int             @db.TinyInt
   type_id         Int
   type            pokemon_type    @relation(fields: [type_id], references: [type_id])
