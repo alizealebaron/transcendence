@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/09/30 17:34:05 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/03 15:32:59 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/09 16:27:07 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -21,7 +21,7 @@
 /* |                               Buttons                               | */
 /* +---------------------------------------------------------------------+ */
 
-.btn { @apply font-bold py-1 px-3 rounded; }
+.btn { @apply flex items-center justify-center gap-3 font-bold py-1 px-3 rounded; }
 
 .big-btn { @apply text-2xl py-2 px-4 rounded;}
 

@@ -1,12 +1,12 @@
 /* *********************************************************************** */
 /*                                                                         */
 /*                                                     :::      ::::::::   */
-/* Input.js                                          :+:      :+:    :+:   */
+/* Input.jsx                                         :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/02 13:05:30 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/02 15:36:47 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/09 16:36:07 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -21,8 +21,8 @@ import '../atoms.css';
 /* |                               Atoms                                 | */
 /* +---------------------------------------------------------------------+ */
 
-const Input = ({label, type, class_css, name}) => {
-    return <input id={name} type={type} className={class_css} placeholder={label} name={name}/>;
+const Input = ({label, type, class_css, name, autofocus, required}) => {
+    return <input id={name} type={type} className={class_css} placeholder={label} name={name} autoFocus={autofocus} required={required}/>;
 };
 
 export default Input;

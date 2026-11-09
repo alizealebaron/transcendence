@@ -3,10 +3,10 @@
 /*                                                     :::      ::::::::   */
 /* api.js                                            :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/13 10:12:07 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/15 17:18:22 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/09 16:30:36 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -67,5 +67,5 @@ export const api = {
 	get: (endpoint, opts) => request("GET", endpoint, opts),
 	post: (endpoint, body, opts) => request("POST", endpoint, { ...opts, body }),
 	put: (endpoint, body, opts) => request("PUT", endpoint, { ...opts, body }),
-	delete: (endpoint, opts) => request("DELETE", endpoint, opts),
+	delete: (endpoint, body, opts) => request("DELETE", endpoint, { ...opts, body }),
 };
