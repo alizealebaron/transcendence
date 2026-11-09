@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/12 11:14:27 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/01 15:23:23 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/09 16:49:59 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -26,10 +26,12 @@ import Footer from '../components/template/Footer';
 
 export default function DebugView() {
   return (
-    <>
-      <Header />
-      <DebugComponent/>
-      <Footer />
-    </>
+	<>
+		<Header />
+		<div className="min-h-[79vh] md:min-h-[88vh] p-5">
+			<DebugComponent/>
+		</div>
+		<Footer />
+	</>
   );
 }

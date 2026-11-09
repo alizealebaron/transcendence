@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/12 11:24:30 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/05 20:31:58 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/09 17:52:20 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -14,75 +14,26 @@
 /* |                            Importations                             | */
 /* +---------------------------------------------------------------------+ */
 
-import React, { useCallback, useRef, useState } from 'react';
-import { ThemeProvider, createTheme } from '@mui/material/styles';
-import { ChatBox } from '@mui/x-chat';
-import { useSession } from '../../hooks/useSession';
-import { useChatAdapter } from '../../hooks/useChatAdapter';
-import { getAvatarUrl } from '../../services/avatarService';
-import { useChatConversations } from '../../hooks/useChatConversations';
+import React from 'react';
+import PokemonImage from '../atoms/image/PokemonImage';
+import Text from '../atoms/text/Text';
+import TeamDisplay from '../molecules/teambuilder/TeamDisplay';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
 /* +---------------------------------------------------------------------+ */
 
-const darkTheme = createTheme({ palette: { mode: 'dark' } });
-
-function ChatBoxConnected({ user }) 
-{
-	const currentUser = {
-		id: String(user.user_id),
-		displayName: user.user_name,
-		avatarUrl: getAvatarUrl(user.user_avatar),
-	};
-
-	const { conversations, onActivity } = useChatConversations(currentUser.id);
-	// Conversation affichée : l'adapter doit la connaître pour n'envoyer à MUI que ses messages
-	const [activeId, setActiveId] = useState('global');
-	const activeIdRef = useRef('global');
-	const getActiveId = useCallback(() => activeIdRef.current, []);
-	// id vaut undefined quand l'utilisateur revient à la liste (flèche <-) : on le garde tel quel
-	const handleActiveChange = useCallback((id) => {
-		activeIdRef.current = id;
-		setActiveId(id);
-	}, []);
-
-	const adapter = useChatAdapter(currentUser, onActivity, getActiveId);
-
-	return (
-		<ThemeProvider theme={darkTheme}>
-			<ChatBox
-				adapter={adapter}
-				currentUser={currentUser}
-				conversations={conversations}
-				activeConversationId={activeId}
-				onActiveConversationChange={handleActiveChange}
-				variant="compact"
-				density="standard"
-				layoutMode="split"
-				suggestionsAutoSubmit={false}
-				features={{
-					attachments: false,
-					conversationList: true,
-					conversationHeader: true,
-					scrollToBottom: true,
-					helperText: false,
-					autoScroll: true,
-				}}
-				sx={{ height: '80vh' }}
-			/>
-		</ThemeProvider>
-	);
-}
-
 function DebugComponent() 
 {
-	const { user, isAuthenticated, isLoading, isError } = useSession();
+	const num_pkm = [3, 6, 9, 580, 570];
+	const empty = [];
 
-	if (isLoading) return <p>Chargement du chat…</p>;
-	if (isError || !isAuthenticated) return <p>Connecte-toi pour accéder au chat.</p>;
-
-	return <ChatBoxConnected user={user} />;
+	return (
+		<>
+			<TeamDisplay class_css="team_display" lst_num_pkm={num_pkm}/>
+			<TeamDisplay class_css="team_display mt-5" lst_num_pkm={empty}/>
+		</>
+	);
 }
 
 export default DebugComponent;
