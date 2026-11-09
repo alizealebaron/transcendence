@@ -35,7 +35,7 @@ Le flag -b permet d'envoyer le cookie sauvegarder dans cookie.txt sans le modifi
 
 # DELETE
 ```
-curl -k -b cookie.txt -w "\n" -X DELETE https://ft_showdown.42.localhost/api/user/delete
+curl -k -b cookie.txt -w "\n" -X DELETE https://ft_showdown.42.localhost/api/user/delete -H "Content-Type: application/json" -d '{"user_password": "Test1234"}'
 ```
 
 # PROFILE
