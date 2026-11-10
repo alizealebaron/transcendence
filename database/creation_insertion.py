@@ -3,10 +3,10 @@
 #                                                      :::      ::::::::    #
 #  creation_insertion.py                             :+:      :+:    :+:    #
 #                                                  +:+ +:+         +:+      #
-#  By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+         #
+#  By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/10/03 17:28:57 by alebaron        #+#    #+#               #
-#  Updated: 2026/10/06 19:38:26 by alebaron        ###   ########.fr        #
+#  Updated: 2026/11/10 17:13:05 by rruiz           ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -202,6 +202,94 @@ def get_pokemons(file: TextIOWrapper, session: requests.Session, cache: dict):
     file.write(",\n".join(lignes) + ";\n\n")
 
 """
+Valeur SQL numérique : NULL si la donnée est absente.
+"""
+def valeur_ou_null(valeur):
+    if valeur is None:
+        return "NULL"
+    return str(valeur)
+
+"""
+Valeur SQL texte : entre quotes simples, avec échappement (NULL si absente).
+"""
+def texte(valeur):
+    if valeur is None:
+        return "NULL"
+ 
+    texte = str(valeur)
+    texte = texte.replace("\\", "\\\\")
+    texte = texte.replace("'", "''")
+    texte = texte.replace("\n", " ")
+    return "'" + texte + "'"
+
+"""
+Effets de l'attaque (statut, flinch, drain, ...) sous forme de valeurs SQL.
+Pour les attaques de statut pures, PokeAPI met la probabilité à 0 : ça veut dire "toujours", on met 100.
+"""
+def get_meta(d):
+    meta = d["meta"]
+    if meta is None:
+        meta = {}
+
+    ailment = "none"
+    if meta.get("ailment") is not None:
+        ailment = meta["ailment"]["name"]
+
+    ailment_chance = meta.get("ailment_chance")
+    if ailment_chance == None:
+        ailment_chance = 0
+
+    if ailment != "none" and ailment_chance == 0:
+        ailment_chance = 100
+
+    stat_chance = meta.get("stat_chance")
+    if stat_chance == None:
+        stat_chance = 0
+
+    if len(d["stat_changes"]) > 0 and stat_chance == 0:
+        stat_chance = 100
+
+    return {
+        "ailment": texte(ailment),
+        "ailment_chance": ailment_chance,
+        "flinch_chance": meta.get("flinch_chance") or 0,
+        "drain": meta.get("drain") or 0,
+        "healing": meta.get("healing") or 0,
+        "crit_rate": meta.get("crit_rate") or 0,
+        "min_hits": valeur_ou_null(meta.get("min_hits")),
+        "max_hits": valeur_ou_null(meta.get("max_hits")),
+        "min_turns": valeur_ou_null(meta.get("min_turns")),
+        "max_turns": valeur_ou_null(meta.get("max_turns")),
+        "stat_chance": stat_chance,
+    }
+
+ 
+"""
+Changements de stats en JSON compact : [{"stat": "attack", "change": -1}]
+"""
+def get_stat_changes(d: dict) -> str:
+    changements = []
+    for changement in d["stat_changes"]:
+        changements.append({"stat": changement["stat"]["name"], "change": changement["change"]})
+ 
+    return json.dumps(changements, separators=(",", ":"))
+
+"""
+Description anglaise de l'attaque, avec $effect_chance remplacé par la vraie valeur.
+"""
+def get_description(d: dict) -> str:
+    entrees_en = [e for e in d["effect_entries"] if e["language"]["name"] == "en"]
+    if len(entrees_en) == 0:
+        return ""
+ 
+    texte = entrees_en[0]["short_effect"]
+    if d["effect_chance"] is not None:
+        texte = texte.replace("$effect_chance", str(d["effect_chance"]))
+ 
+    return texte[:300]
+
+
+"""
 Récupération des attaques de pokémons depuis la pokeapi
 """
 def get_attack(file: TextIOWrapper, session: requests.Session, cache: dict):
@@ -221,36 +309,69 @@ def get_attack(file: TextIOWrapper, session: requests.Session, cache: dict):
         d = api_get(session, cache, f"move/{attack['name']}")
 
         # Récupération des données importantes
-        categorie = d["damage_class"]["name"]
 
-        # Vérification de la présence des données et envoie de null ou vide si données absentes
-        if ((len(d['effect_entries']) - 1)) <= 0:
-            desc = ""
-        else:
-            desc = (d['effect_entries'][(len(d['effect_entries']) - 1)]['short_effect'])
+        # id: Identifiant de l'attaque
+        atk_id = d['id']
 
-        if (d['accuracy'] == None):
-            acc = "NULL"
-        else:
-            acc = d['accuracy']
+        # name: Nom anglais de l'attaque
+        name = texte(d['name'])
 
-        if (d['effect_chance'] == None):
-            eff_c = "NULL"
-        else:
-            eff_c = d['effect_chance']
+        # accuracy: Précision en pourcentage
+        accuracy = valeur_ou_null(d['accuracy'])
 
-        if (d['pp'] == None):
-            pp = "NULL"
-        else:
-            pp = d['pp']
+        # power: Puissance de base (avant calcule quoi)
+        power = valeur_ou_null(d['power'])
+
+        # pp: Nombre d'utilisation de la capacité.
+        pp = valeur_ou_null(d['pp'])
+
+        # priotity: est ce que le move est prioritaire ? (entre +8 et -8)
+        priority = d['priority']
+
+        # effect_chance: Si y'a un effet en +, la proba d'activation
+        effect_chance = valeur_ou_null(d['effect_chance'])
+
+        # type du move
+        atk_type = texte(d['type']['name'])
 
         # Récupération de l'id du type
         type_id = DICT_TYPE[d['type']['name']]
-        
-        # Ligne d'exemple {atk_id, atk_name, atk_categorie, atk_pp, atk_precision, atk_description, atk_effect_prob, atk_priority, type_id}
-        lignes.append(f"({d['id']}, '{d['name']}', '{categorie}', {pp}, {acc}, \"{desc}\" , {eff_c}, {d['priority']}, {type_id})")
 
-    file.write("INSERT INTO pokemon_attack (atk_id, atk_name, atk_categorie, atk_pp, atk_precision, atk_description, atk_effect_prob, atk_priority, type_id) VALUES\n")
+        # catégorie du move (Physique, Spécial, Statut)
+        category = texte(d["damage_class"]["name"])
+
+        # cible du move
+        target = texte(d['target']['name'])
+        # meta: plein d'info comme l'effet et autre.
+        meta = get_meta(d)
+
+        # stat_changes: les changements de stat, positif ou negatif.
+        stat_changes = texte(get_stat_changes(d))
+
+        # desc: description du move de max 300 char
+        desc = texte(get_description(d))
+
+        # liste de pokemon pouvant apprendre l'attaque
+        learned_by_pokemon = d['learned_by_pokemon']
+        
+        # Ligne d'exemple {atk_id, atk_name, atk_precision, atk_power, atk_pp, atk_priority, atk_effect_prob, atk_type,
+        # type_id, atk_category, atk_target, meta..., atk_stat_changes, atk_description}
+        lignes.append(
+            f"({atk_id}, {name}, {accuracy}, {power}, {pp}, {priority}, {effect_chance}, "
+            f"{atk_type}, {type_id}, {category}, {target}, "
+            f"{meta['ailment']}, {meta['ailment_chance']}, {meta['flinch_chance']}, "
+            f"{meta['drain']}, {meta['healing']}, {meta['crit_rate']}, "
+            f"{meta['min_hits']}, {meta['max_hits']}, {meta['min_turns']}, {meta['max_turns']}, "
+            f"{meta['stat_chance']}, {stat_changes}, {desc})"
+        )
+
+    file.write(
+        "INSERT INTO pokemon_attack (atk_id, atk_name, atk_precision, atk_power, atk_pp, atk_priority, "
+        "atk_effect_prob, atk_type, type_id, atk_category, atk_target, "
+        "atk_ailment, atk_ailment_chance, atk_flinch_chance, atk_drain, atk_healing, atk_crit_rate, "
+        "atk_min_hits, atk_max_hits, atk_min_turns, atk_max_turns, "
+        "atk_stat_chance, atk_stat_changes, atk_description) VALUES\n"
+    )
     file.write(",\n".join(lignes) + ";\n\n")
 
 """
@@ -346,6 +467,8 @@ if __name__ == "__main__":
  
     try:
         with requests.Session() as session, open(INSERT_FILE, "w", encoding="utf-8") as f:
+            f.write("USE showdown;\n\n")
+
             get_types(f, session, cache)
             get_natures(f, session, cache)
             get_ability(f, session, cache)

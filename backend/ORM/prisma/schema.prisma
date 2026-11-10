@@ -52,7 +52,10 @@ model pokemon_attack {
   atk_precision   Int             @db.TinyInt
   atk_description String          @db.VarChar(100)
   atk_effect      String          @db.VarChar(50)
-  atk_effect_prob Int             @db.TinyInt
+  atk_effect_prob Int?            @db.TinyInt
+  atk_priority    Int             @db.TinyInt @default(0)
+  atk_power       Int?            @db.SmallInt
+  atk_target      String?         @db.VarChar(30)
   type_id         Int
   type            pokemon_type    @relation(fields: [type_id], references: [type_id])
   pokemons        link_atk_pkm[]
