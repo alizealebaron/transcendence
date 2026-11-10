@@ -100,7 +100,7 @@ CREATE TABLE user_showdown(
 CREATE TABLE pokemon_attack(
    atk_id INT AUTO_INCREMENT,
    atk_name VARCHAR(50) ,
-   atk_category VARCHAR(20) ,
+   atk_categorie VARCHAR(20) ,
    atk_pp TINYINT,
    atk_precision TINYINT,
    atk_description VARCHAR(300),
