@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/09/30 17:34:05 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/09 16:27:07 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/10 17:21:12 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -33,6 +33,9 @@
 
 .btn-yell { @apply bg-yell3 text-blue1; }
 .btn-yell:hover { @apply bg-yell4; }
+
+.btn-green { @apply bg-green text-blue1; }
+.btn-green:hover { @apply bg-green1; }
 
 .btn-whit { @apply bg-slate-100 text-blue1 rounded p-1 border-2 border-slate-500}
 .btn-whit:hover { @apply bg-slate-300}

@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/01 11:27:38 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/09 17:49:48 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/10 16:59:50 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -53,6 +53,4 @@
 /* |                            Team Display                             | */
 /* +---------------------------------------------------------------------+ */
 
-.team_display { @apply flex items-center justify-center gap-10 border-2 rounded w-full text-sm border-yell3 bg-blue1 text-whit1 p-1}
-
-
+.team_display { @apply grid grid-cols-2 place-items-center md:grid-cols-6 justify-center gap-5 w-full m-auto text-sm  bg-blue1 text-whit1 p-1 md:px-20}

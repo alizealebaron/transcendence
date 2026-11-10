@@ -3,10 +3,10 @@
 /*                                                     :::      ::::::::   */
 /* list.js                                           :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/06 12:35:41 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/06 13:59:16 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/10 13:15:33 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -58,7 +58,7 @@ export default async function getAllTeams(server) {
         const teams = await getTeams(userId)
         let response = {isError: !teams.ok, code: teams.code, status: teams.status}
         if (teams.ok) {
-            response.teamList = teams
+            response.teamList = teams.teams
         }
         return reply.code(response.code).send(response)
     })

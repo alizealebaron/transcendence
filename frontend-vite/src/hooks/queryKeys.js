@@ -3,10 +3,10 @@
 /*                                                     :::      ::::::::   */
 /* queryKeys.js                                      :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/14 09:39:43 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/28 16:26:25 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/10 12:36:45 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -29,4 +29,10 @@ export const friendKeys = {
 	all: ["friends"],
 	lists: () => [...friendKeys.all, "list"],
 	requests: () => [...friendKeys.all, "requests"],
+};
+
+export const teamKeys = {
+	all: ["teams"],
+	lists: () => [...teamKeys.all, "list"],
+	requests: () => [...teamKeys.all, "requests"],
 };

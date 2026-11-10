@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/09 17:02:52 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/09 17:51:14 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/10 17:04:38 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -28,20 +28,20 @@ const TeamDisplay = ({class_css, lst_num_pkm}) => {
     const { t } = useTranslation();
     
     return (
-        <div className={class_css}>
-            {lst_num_pkm.length > 0 ? (
-				lst_num_pkm.map((numPkm) => (
+        lst_num_pkm.length > 0 ? (
+			<div className={class_css}>
+				{lst_num_pkm.map((pokemon) => (
 					<PokemonImage
-						key={numPkm}
-                        num_pkm={numPkm}
+						key={pokemon.pkm_id}
+						num_pkm={pokemon.pkm_id}
 						side="front"
 						class_css={"w-30"}
 					/>
-				))
-			) : (
-				<p>{t("teambuilder.team.empty")}</p>
-			)}
-        </div>
+				))}
+			</div>
+		) : (
+			<p className='text-center'>{t("teambuilder.team.empty")}</p>
+		)
     );
 };
  

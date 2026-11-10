@@ -101,7 +101,8 @@
     "title": "My team",
     "search": "Search for a Pokémon",
     "search_placeholder": "Pokémon name...",
-    "no_result": "No results.",
+    "no_team": "If you don't have a team yet, start by creating one !",
+    "visitor_help": "As visitors, you cannot register your teams. However, you can use the teambuilder as needed.",
     "team": {
       "title": "Your team",
       "empty": "Your team is empty, add some Pokémon !"
