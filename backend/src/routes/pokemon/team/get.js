@@ -6,7 +6,7 @@
 /* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/06 14:18:51 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/06 15:04:43 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/10 09:33:35 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -51,8 +51,7 @@ async function getATeam(userId, teamId) {
         })
 
     } catch (e) {
-        return result(false, 500, e.message)
-        // return result(false, 500, "Error during team recovery.")
+        return result(false, 500, "Error during team recovery.")
     }
 
     if (team === null) {
