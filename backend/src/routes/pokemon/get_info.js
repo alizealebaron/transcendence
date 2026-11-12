@@ -6,7 +6,7 @@
 /* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/03 12:56:58 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/10 09:35:25 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/12 14:42:02 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -66,14 +66,16 @@ async function pokemonInfo(pkmId) {
                         atk_id: true,
                         atk: {
                             select: {
+                                atk_id: true,
                                 atk_name: true,
                                 atk_category: true,
                                 atk_pp: true,
                                 atk_precision: true,
                                 atk_description: true,
-                                atk_effect_prob: true,
-                                type_id: true,
                                 type: {
+                                    where: {
+                                        type_id: type_id
+                                    },
                                     select: {
                                         type_name: true
                                     }

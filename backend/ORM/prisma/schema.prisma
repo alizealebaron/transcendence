@@ -143,7 +143,7 @@ model chat_room {
   room_key    String     @unique @db.VarChar(64)
   room_type   RoomType
   room_status RoomStatus @default(ACTIVE)
-  created_at  DateTime   @default(now()) @db.DateTime(0)
+  room_created_at  DateTime   @default(now()) @db.DateTime(0)
 
   users    link_user_chat[]
   battle   link_bat_chat?
@@ -154,8 +154,8 @@ model messages {
   msg_id     Int      @id @default(autoincrement())
   room_id    Int
   user_id    Int
-  content    String   @db.VarChar(2000)
-  created_at DateTime @default(now()) @db.DateTime(0)
+  msg_content    String   @db.VarChar(2000)
+  msg_created_at DateTime @default(now()) @db.DateTime(0)
 
   room chat_room     @relation(fields: [room_id], references: [room_id], onDelete: Cascade)
   user user_showdown @relation(fields: [user_id], references: [user_id], onDelete: Cascade)

@@ -6,7 +6,7 @@
 #  By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/10/03 17:28:57 by alebaron        #+#    #+#               #
-#  Updated: 2026/11/10 17:13:05 by rruiz           ###   ########.fr        #
+#  Updated: 2026/11/12 14:16:46 by rruiz           ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -184,7 +184,7 @@ def get_pokemons(file: TextIOWrapper, session: requests.Session, cache: dict):
  
         d = api_get(session, cache, f"pokemon/{entree}")
         stats = {s["stat"]["name"]: s["base_stat"] for s in d["stats"]}
- 
+
         # Numéro de Pokédex : l'id de l'espèce (identique pour les formes)
         num = int(d["species"]["url"].rstrip("/").split("/")[-1])
  
@@ -331,9 +331,6 @@ def get_attack(file: TextIOWrapper, session: requests.Session, cache: dict):
         # effect_chance: Si y'a un effet en +, la proba d'activation
         effect_chance = valeur_ou_null(d['effect_chance'])
 
-        # type du move
-        atk_type = texte(d['type']['name'])
-
         # Récupération de l'id du type
         type_id = DICT_TYPE[d['type']['name']]
 
@@ -358,16 +355,15 @@ def get_attack(file: TextIOWrapper, session: requests.Session, cache: dict):
         # type_id, atk_category, atk_target, meta..., atk_stat_changes, atk_description}
         lignes.append(
             f"({atk_id}, {name}, {accuracy}, {power}, {pp}, {priority}, {effect_chance}, "
-            f"{atk_type}, {type_id}, {category}, {target}, "
-            f"{meta['ailment']}, {meta['ailment_chance']}, {meta['flinch_chance']}, "
-            f"{meta['drain']}, {meta['healing']}, {meta['crit_rate']}, "
+            f"{type_id}, {category}, {target}, {meta['ailment']}, {meta['ailment_chance']}, "
+            f"{meta['flinch_chance']}, {meta['drain']}, {meta['healing']}, {meta['crit_rate']}, "
             f"{meta['min_hits']}, {meta['max_hits']}, {meta['min_turns']}, {meta['max_turns']}, "
             f"{meta['stat_chance']}, {stat_changes}, {desc})"
         )
 
     file.write(
         "INSERT INTO pokemon_attack (atk_id, atk_name, atk_precision, atk_power, atk_pp, atk_priority, "
-        "atk_effect_prob, atk_type, type_id, atk_category, atk_target, "
+        "atk_effect_prob, type_id, atk_category, atk_target, "
         "atk_ailment, atk_ailment_chance, atk_flinch_chance, atk_drain, atk_healing, atk_crit_rate, "
         "atk_min_hits, atk_max_hits, atk_min_turns, atk_max_turns, "
         "atk_stat_chance, atk_stat_changes, atk_description) VALUES\n"
@@ -375,7 +371,7 @@ def get_attack(file: TextIOWrapper, session: requests.Session, cache: dict):
     file.write(",\n".join(lignes) + ";\n\n")
 
 """
-Récupération des attaques de pokémons depuis la pokeapi
+Récupération des types de pokémons depuis la pokeapi
 """
 def get_pokemon_type(file: TextIOWrapper, session: requests.Session, cache: dict):
 
@@ -429,6 +425,37 @@ def get_pokemon_ability(file: TextIOWrapper, session: requests.Session, cache: d
     file.write("INSERT INTO link_pkm_abi (pkm_id, abi_id, is_hidden) VALUES\n")
     file.write(",\n".join(lignes) + ";\n\n")
 
+def choisir_version(moves: list):
+    pokemon_version = [
+        "scarlet-violet", "the-indigo-disk", "the-teal-mask", "sword-shield",
+        "the-crown-tundra", "the-isle-of-armor", "brilliant-diamond-and-shining-pearl",
+        "ultra-sun-ultra-moon", "sun-moon", "omega-ruby-alpha-sapphire", "x-y",
+        "black-2-white-2", "black-white", "heartgold-soulsilver", "platinum",
+        "diamond-pearl", "emerald", "firered-leafgreen", "ruby-sapphire", "crystal",
+        "gold-silver", "yellow", "red-blue"
+        ]
+
+    versions = set()
+    for move in moves:
+        for version_group_details in move['version_group_details']:
+            versions.add(version_group_details['version_group']['name'])
+
+    for version in pokemon_version:
+        if version in versions:
+            return version
+
+    return None
+
+def appris_dans(move: dict, version: str):
+    for detail in move['version_group_details']:
+        if detail['version_group']['name'] == version:
+            return True
+
+    return False
+
+def id_url(url: str):
+    return int(url.rstrip('/').split('/')[-1])
+
 """
 Récupération des attacks de pokémons depuis la pokeapi
 """
@@ -446,13 +473,21 @@ def get_pokemon_attacks(file: TextIOWrapper, session: requests.Session, cache: d
      
         d = api_get(session, cache, f"pokemon/{entree}")
 
-        for move in d["moves"]:
+        version = choisir_version(d['moves'])
+        if version is None:
+            print(f"{d['name']} ignoré.")
+            continue
 
-            move_name = move["move"]["name"]
-            d_move = api_get(session, cache, f"move/{move_name}")
-        
-            # Exemple: (pkm_id, atk_id)
-            lignes.append(f"({d['id']}, {d_move['id']})")
+        # print(f"{d['name']}: {version}")
+
+        id_attacks = set()
+        for move in d['moves']:
+            if appris_dans(move, version):
+                id_attacks.add(id_url(move["move"]["url"]))
+
+        for atk_id in sorted(id_attacks):
+            lignes.append(f"({d['id']}, {atk_id})")
+    
 
     file.write("INSERT INTO link_atk_pkm (pkm_id, atk_id) VALUES\n")
     file.write(",\n".join(lignes) + ";\n\n")
