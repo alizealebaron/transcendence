@@ -64,6 +64,7 @@ model pokemon_attack {
 
 model pokemon_modification {
   pkm_mod_id    Int             @id @default(autoincrement())
+  pkm_slot      Int             @db.TinyInt
   pkm_gender    Gender
   pkm_ev_pv     Int             @db.TinyInt
   pkm_ev_atk    Int             @db.TinyInt
@@ -81,7 +82,12 @@ model pokemon_modification {
   object        pokemon_object  @relation(fields: [obj_id], references: [obj_id])
   ability       pokemon_ability @relation(fields: [abi_id], references: [abi_id])
   pkm           pokemon         @relation(fields: [pkm_id], references: [pkm_id])
+  ability_link  link_pkm_abi    @relation(fields: [pkm_id, abi_id], references: [pkm_id, abi_id])
   attacks       link_atk_mod[]
+
+  @@unique([team_id, pkm_slot])
+  @@unique([team_id, pkm_id])
+  @@unique([pkm_mod_id, pkm_id])
 }
 
 model pokemon_object {
@@ -168,11 +174,12 @@ model messages {
 // +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 
 model link_pkm_abi {
-  pkm_id    Int             @db.SmallInt
-  abi_id    Int
-  is_hidden Boolean         @default(false)
-  pkm       pokemon         @relation(fields: [pkm_id], references: [pkm_id])
-  abi       pokemon_ability @relation(fields: [abi_id], references: [abi_id])
+  pkm_id        Int                     @db.SmallInt
+  abi_id        Int
+  is_hidden     Boolean                 @default(false)
+  pkm           pokemon                 @relation(fields: [pkm_id], references: [pkm_id])
+  abi           pokemon_ability         @relation(fields: [abi_id], references: [abi_id])
+  modifications pokemon_modification[]
 
   @@id([pkm_id, abi_id])
 }
@@ -187,10 +194,11 @@ model link_pkm_type {
 }
 
 model link_atk_pkm {
-  pkm_id  Int             @db.SmallInt
-  atk_id  Int
-  pkm     pokemon         @relation(fields: [pkm_id], references: [pkm_id])
-  atk     pokemon_attack  @relation(fields: [atk_id], references: [atk_id])
+  pkm_id    Int             @db.SmallInt
+  atk_id    Int
+  pkm       pokemon         @relation(fields: [pkm_id], references: [pkm_id])
+  atk       pokemon_attack  @relation(fields: [atk_id], references: [atk_id])
+  mod_links link_atk_mod[]
 
   @@id([pkm_id, atk_id])
 }
@@ -198,10 +206,14 @@ model link_atk_pkm {
 model link_atk_mod {
   atk_id      Int
   pkm_mod_id  Int
+  pkm_id      Int                   @db.SmallInt
+  atk_slot    Int                   @db.TinyInt
   atk         pokemon_attack        @relation(fields: [atk_id], references: [atk_id])
-  pkm_mod     pokemon_modification  @relation(fields: [pkm_mod_id], references: [pkm_mod_id], onDelete: Cascade)
+  pkm_mod     pokemon_modification  @relation(fields: [pkm_mod_id, pkm_id], references: [pkm_mod_id, pkm_id], onDelete: Cascade)
+  learnable   link_atk_pkm          @relation(fields: [pkm_id, atk_id], references: [pkm_id, atk_id])
 
   @@id([atk_id, pkm_mod_id])
+  @@unique([pkm_mod_id, atk_slot])
 }
 
 model link_user_friends {

@@ -72,10 +72,8 @@ async function pokemonInfo(pkmId) {
                                 atk_pp: true,
                                 atk_precision: true,
                                 atk_description: true,
+                                type_id: true,
                                 type: {
-                                    where: {
-                                        type_id: type_id
-                                    },
                                     select: {
                                         type_name: true
                                     }

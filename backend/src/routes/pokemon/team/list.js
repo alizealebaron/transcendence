@@ -58,7 +58,7 @@ export default async function getAllTeams(server) {
         const teams = await getTeams(userId)
         let response = {isError: !teams.ok, code: teams.code, status: teams.status}
         if (teams.ok) {
-            response.teamList = teams
+            response.teamList = teams.teams
         }
         return reply.code(response.code).send(response)
     })

@@ -170,6 +170,7 @@ CREATE TABLE pokemon_modification(
    abi_id INT,
    pkm_id SMALLINT NOT NULL,
    PRIMARY KEY(pkm_mod_id),
+   UNIQUE(team_id, pkm_id),
    FOREIGN KEY(team_id) REFERENCES team(team_id),
    FOREIGN KEY(nat_id) REFERENCES pokemon_nature(nat_id),
    FOREIGN KEY(obj_id) REFERENCES pokemon_object(obj_id),
