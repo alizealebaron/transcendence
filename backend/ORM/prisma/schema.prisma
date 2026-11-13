@@ -23,6 +23,7 @@ model pokemon {
   pkm_spatk     Int                     @db.SmallInt
   pkm_spdef     Int                     @db.SmallInt
   pkm_spd       Int                     @db.SmallInt
+  pkm_gender    String                  @db.VarChar(50)
   types         link_pkm_type[]
   abilities     link_pkm_abi[]
   attacks       link_atk_pkm[]
@@ -52,7 +53,10 @@ model pokemon_attack {
   atk_precision   Int             @db.TinyInt
   atk_description String          @db.VarChar(100)
   atk_effect      String          @db.VarChar(50)
-  atk_effect_prob Int             @db.TinyInt
+  atk_effect_prob Int?            @db.TinyInt
+  atk_priority    Int             @db.TinyInt @default(0)
+  atk_power       Int?            @db.SmallInt
+  atk_target      String?         @db.VarChar(30)
   type_id         Int
   type            pokemon_type    @relation(fields: [type_id], references: [type_id])
   pokemons        link_atk_pkm[]
@@ -60,25 +64,31 @@ model pokemon_attack {
 }
 
 model pokemon_modification {
-  pkm_mod_id    Int             @id @default(autoincrement())
-  pkm_gender    Gender
-  pkm_ev_pv     Int             @db.TinyInt
-  pkm_ev_atk    Int             @db.TinyInt
-  pkm_ev_def    Int             @db.TinyInt
-  pkm_ev_spatk  Int             @db.TinyInt
-  pkm_ev_spdef  Int             @db.TinyInt
-  pkm_ev_spd    Int             @db.TinyInt
+  pkm_mod_id    Int               @id @default(autoincrement())
+  pkm_slot      Int               @db.TinyInt
+  pkm_gender    Gender            @default(MALE)
+  pkm_ev_pv     Int               @db.TinyInt @default(0)
+  pkm_ev_atk    Int               @db.TinyInt @default(0)
+  pkm_ev_def    Int               @db.TinyInt @default(0)
+  pkm_ev_spatk  Int               @db.TinyInt @default(0)
+  pkm_ev_spdef  Int               @db.TinyInt @default(0)
+  pkm_ev_spd    Int               @db.TinyInt @default(0)
   team_id       Int
-  nat_id        Int
-  obj_id        Int
-  abi_id        Int
-  pkm_id        Int             @db.SmallInt
-  team          team            @relation(fields: [team_id], references: [team_id], onDelete: Cascade)
-  nature        pokemon_nature  @relation(fields: [nat_id], references: [nat_id])
-  object        pokemon_object  @relation(fields: [obj_id], references: [obj_id])
-  ability       pokemon_ability @relation(fields: [abi_id], references: [abi_id])
-  pkm           pokemon         @relation(fields: [pkm_id], references: [pkm_id])
+  nat_id        Int               @default(1)
+  obj_id        Int?
+  abi_id        Int?
+  pkm_id        Int               @db.SmallInt
+  team          team              @relation(fields: [team_id], references: [team_id], onDelete: Cascade)
+  nature        pokemon_nature    @relation(fields: [nat_id], references: [nat_id])
+  object        pokemon_object?   @relation(fields: [obj_id], references: [obj_id])
+  ability       pokemon_ability?  @relation(fields: [abi_id], references: [abi_id])
+  pkm           pokemon           @relation(fields: [pkm_id], references: [pkm_id])
+  ability_link  link_pkm_abi?     @relation(fields: [pkm_id, abi_id], references: [pkm_id, abi_id])
   attacks       link_atk_mod[]
+
+  @@unique([team_id, pkm_slot])
+  @@unique([team_id, pkm_id])
+  @@unique([pkm_mod_id, pkm_id])
 }
 
 model pokemon_object {
@@ -99,6 +109,7 @@ model pokemon_nature {
 model team {
   team_id       Int                     @id @default(autoincrement())
   team_name     String                  @db.VarChar(50)
+  team_is_valid Boolean                 @default(false)
   user_id       Int
   user          user_showdown           @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
   modifications pokemon_modification[]
@@ -140,7 +151,7 @@ model chat_room {
   room_key    String     @unique @db.VarChar(64)
   room_type   RoomType
   room_status RoomStatus @default(ACTIVE)
-  created_at  DateTime   @default(now()) @db.DateTime(0)
+  room_created_at  DateTime   @default(now()) @db.DateTime(0)
 
   users    link_user_chat[]
   battle   link_bat_chat?
@@ -151,8 +162,8 @@ model messages {
   msg_id     Int      @id @default(autoincrement())
   room_id    Int
   user_id    Int
-  content    String   @db.VarChar(2000)
-  created_at DateTime @default(now()) @db.DateTime(0)
+  msg_content    String   @db.VarChar(2000)
+  msg_created_at DateTime @default(now()) @db.DateTime(0)
 
   room chat_room     @relation(fields: [room_id], references: [room_id], onDelete: Cascade)
   user user_showdown @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
@@ -165,11 +176,12 @@ model messages {
 // +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 
 model link_pkm_abi {
-  pkm_id    Int             @db.SmallInt
-  abi_id    Int
-  is_hidden Boolean         @default(false)
-  pkm       pokemon         @relation(fields: [pkm_id], references: [pkm_id])
-  abi       pokemon_ability @relation(fields: [abi_id], references: [abi_id])
+  pkm_id        Int                     @db.SmallInt
+  abi_id        Int
+  is_hidden     Boolean                 @default(false)
+  pkm           pokemon                 @relation(fields: [pkm_id], references: [pkm_id])
+  abi           pokemon_ability         @relation(fields: [abi_id], references: [abi_id])
+  modifications pokemon_modification[]
 
   @@id([pkm_id, abi_id])
 }
@@ -184,10 +196,11 @@ model link_pkm_type {
 }
 
 model link_atk_pkm {
-  pkm_id  Int             @db.SmallInt
-  atk_id  Int
-  pkm     pokemon         @relation(fields: [pkm_id], references: [pkm_id])
-  atk     pokemon_attack  @relation(fields: [atk_id], references: [atk_id])
+  pkm_id    Int             @db.SmallInt
+  atk_id    Int
+  pkm       pokemon         @relation(fields: [pkm_id], references: [pkm_id])
+  atk       pokemon_attack  @relation(fields: [atk_id], references: [atk_id])
+  mod_links link_atk_mod[]
 
   @@id([pkm_id, atk_id])
 }
@@ -195,10 +208,14 @@ model link_atk_pkm {
 model link_atk_mod {
   atk_id      Int
   pkm_mod_id  Int
+  pkm_id      Int                   @db.SmallInt
+  atk_slot    Int                   @db.TinyInt
   atk         pokemon_attack        @relation(fields: [atk_id], references: [atk_id])
-  pkm_mod     pokemon_modification  @relation(fields: [pkm_mod_id], references: [pkm_mod_id], onDelete: Cascade)
+  pkm_mod     pokemon_modification  @relation(fields: [pkm_mod_id, pkm_id], references: [pkm_mod_id, pkm_id], onDelete: Cascade)
+  learnable   link_atk_pkm          @relation(fields: [pkm_id, atk_id], references: [pkm_id, atk_id])
 
   @@id([atk_id, pkm_mod_id])
+  @@unique([pkm_mod_id, atk_slot])
 }
 
 model link_user_friends {

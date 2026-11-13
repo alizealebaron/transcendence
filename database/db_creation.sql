@@ -63,6 +63,7 @@ CREATE TABLE pokemon(
    pkm_spatk SMALLINT,
    pkm_spdef SMALLINT,
    pkm_spd SMALLINT,
+   pkm_gender VARCHAR(50),
    PRIMARY KEY(pkm_id)
 );
 
@@ -100,20 +101,35 @@ CREATE TABLE user_showdown(
 CREATE TABLE pokemon_attack(
    atk_id INT AUTO_INCREMENT,
    atk_name VARCHAR(50) ,
-   atk_categorie VARCHAR(20) ,
-   atk_pp TINYINT,
    atk_precision TINYINT,
-   atk_description VARCHAR(300),
-   atk_effect_prob TINYINT,
+   atk_power SMALLINT,
+   atk_pp TINYINT,
    atk_priority TINYINT,
+   atk_effect_prob TINYINT,
    type_id INT NOT NULL,
+   atk_category VARCHAR(20),
+   atk_target VARCHAR(30),
+   atk_ailment VARCHAR(20),
+   atk_ailment_chance TINYINT,
+   atk_flinch_chance TINYINT,
+   atk_drain TINYINT,
+   atk_healing TINYINT,
+   atk_crit_rate TINYINT,
+   atk_min_hits TINYINT,
+   atk_max_hits TINYINT,
+   atk_min_turns TINYINT,
+   atk_max_turns TINYINT,
+   atk_stat_chance TINYINT,
+   atk_stat_changes VARCHAR(300),
+   atk_description VARCHAR(300),
    PRIMARY KEY(atk_id),
    FOREIGN KEY(type_id) REFERENCES pokemon_type(type_id)
 );
 
 CREATE TABLE team(
    team_id INT AUTO_INCREMENT,
-   team_name VARCHAR(50) ,
+   team_name VARCHAR(50),
+   team_is_valid BOOLEAN,
    user_id INT NOT NULL,
    UNIQUE(user_id, team_name),
    PRIMARY KEY(team_id),
@@ -155,7 +171,11 @@ CREATE TABLE pokemon_modification(
    obj_id INT,
    abi_id INT,
    pkm_id SMALLINT NOT NULL,
+   pkm_slot TINYINT NOT NULL,
    PRIMARY KEY(pkm_mod_id),
+   UNIQUE(team_id, pkm_id),
+   UNIQUE(team_id, pkm_slot),
+   UNIQUE(pkm_mod_id, pkm_id),
    FOREIGN KEY(team_id) REFERENCES team(team_id),
    FOREIGN KEY(nat_id) REFERENCES pokemon_nature(nat_id),
    FOREIGN KEY(obj_id) REFERENCES pokemon_object(obj_id),
@@ -210,9 +230,13 @@ CREATE TABLE link_user_bat(
 CREATE TABLE link_atk_mod(
    atk_id INT,
    pkm_mod_id INT,
+   pkm_id SMALLINT NOT NULL,
+   atk_slot TINYINT NOT NULL,
    PRIMARY KEY(atk_id, pkm_mod_id),
+   UNIQUE(pkm_mod_id, atk_slot),
    FOREIGN KEY(atk_id) REFERENCES pokemon_attack(atk_id),
-   FOREIGN KEY(pkm_mod_id) REFERENCES pokemon_modification(pkm_mod_id)
+   FOREIGN KEY(pkm_mod_id, pkm_id) REFERENCES pokemon_modification(pkm_mod_id, pkm_id) ON DELETE CASCADE,
+   FOREIGN KEY(pkm_id, atk_id) REFERENCES link_atk_pkm(pkm_id, atk_id)
 );
 
 /* CHAT TABLES */
@@ -222,7 +246,7 @@ CREATE TABLE chat_room(
    room_key VARCHAR(64) NOT NULL,
    room_type ENUM('GLOBAL', 'BATTLE', 'DIRECT') NOT NULL,
    room_status ENUM('ACTIVE', 'ARCHIVED') NOT NULL DEFAULT 'ACTIVE',
-   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+   room_created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
    PRIMARY KEY(room_id),
    UNIQUE(room_key)
 );
@@ -231,8 +255,8 @@ CREATE TABLE messages(
    msg_id INT AUTO_INCREMENT,
    room_id INT,
    user_id INT,
-   content VARCHAR(2000),
-   created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+   msg_content VARCHAR(2000),
+   msg_created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
    PRIMARY KEY(msg_id),
    FOREIGN KEY(room_id) REFERENCES chat_room(room_id) ON DELETE CASCADE,
    FOREIGN KEY(user_id) REFERENCES user_showdown(user_id) ON DELETE CASCADE,

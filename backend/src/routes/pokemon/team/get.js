@@ -6,7 +6,7 @@
 /* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/06 14:18:51 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/06 15:04:43 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/10 09:33:35 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -30,6 +30,7 @@ async function getATeam(userId, teamId) {
             select: {
                 team_id: true,
                 team_name: true,
+                team_is_valid: true,
                 modifications: {
                     select: {
                         pkm_mod_id: true,
@@ -51,8 +52,8 @@ async function getATeam(userId, teamId) {
         })
 
     } catch (e) {
-        return result(false, 500, e.message)
-        // return result(false, 500, "Error during team recovery.")
+        console.error(e.message)
+        return result(false, 500, "Error during team recovery.")
     }
 
     if (team === null) {
@@ -63,6 +64,7 @@ async function getATeam(userId, teamId) {
     response.team = {
         team_id: team.team_id,
         team_name: team.team_name,
+        team_is_valid: team.team_is_valid,
         pokemons: team.modifications
     }
 

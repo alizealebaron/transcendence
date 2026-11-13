@@ -6,7 +6,7 @@
 /* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/29 21:49:13 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/06 10:17:08 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/12 13:59:58 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -62,7 +62,7 @@ function checkContent(content) {
 	}
 
 	const checked = result(true, 200, "Valid content.")
-	checked.content = trimmed
+	checked.msg_content = trimmed
 	return checked
 }
 
@@ -191,7 +191,7 @@ async function findRoom(senderId, packet) {
 
 // Valide le message a envoyer, trouve la room ou l'envoyer, save le message dans la db et renvoie le packet pret à etre envoyer. 
 export async function sendChatMessage(senderId, packet) {
-	const checked = checkContent(packet.content)
+	const checked = checkContent(packet.msg_content)
 	if (!checked.ok) {
 		return checked
 	}
@@ -209,12 +209,12 @@ export async function sendChatMessage(senderId, packet) {
 			data: {
 				room_id: room.room_id,
 				user_id: senderId,
-				content: checked.content
+				msg_content: checked.msg_content
 			},
 			select: {
 				msg_id: true,
-				content: true,
-				created_at: true,
+				msg_content: true,
+				msg_created_at: true,
 				user: {
 					select: {
 						user_id: true,
@@ -234,8 +234,8 @@ export async function sendChatMessage(senderId, packet) {
 		room: room.room_key,
 		room_type: room.room_type,
 		user: saved.user,
-		content: saved.content,
-		created_at: saved.created_at
+		msg_content: saved.msg_content,
+		msg_created_at: saved.msg_created_at
 	}
 
 	const sent = result(true, 200, "Message sent.")
@@ -305,8 +305,8 @@ export async function getRoomHistory(senderId, packet) {
 			take: limit + 1,
 			select: {
 				msg_id: true,
-				content: true,
-				created_at: true,
+				msg_content: true,
+				msg_created_at: true,
 				user: {
 					select: {
 						user_id: true,

@@ -3,10 +3,10 @@
 /*                                                     :::      ::::::::   */
 /* chatAdapter.js                                    :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
+/* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/05 10:47:25 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/05 20:22:34 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/12 14:00:49 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -29,11 +29,11 @@ const GLOBAL_ID = 'global';
 /* +---------------------------------------------------------------------+ */
 
 // conversationId 'global' -> room ; 'dm:42' -> message privé à l'userId 42
-function toPacket(conversationId, content) 
+function toPacket(conversationId, msg_content) 
 {
 	if (conversationId?.startsWith('dm:')) 
 	{
-		return { type: 'MESSAGE', to: Number(conversationId.slice(3)), content };
+		return { type: 'MESSAGE', to: Number(conversationId.slice(3)), msg_content };
 	}
 
 	return { type: 'MESSAGE', room: 'global', content };
@@ -72,13 +72,13 @@ function fromServer(data, currentUser, forcedConversationId)
 		id: `${conversationId}:${data.msg_id}`,
 		conversationId,
 		role: isMine ? 'user' : 'assistant',
-		parts: [{ type: 'text', text: data.content }],
+		parts: [{ type: 'text', text: data.msg_content }],
 		author: {
 			id: authorId,
 			displayName: data.user.user_name,
 			avatarUrl: getAvatarUrl(data.user.user_avatar),
 		},
-		createdAt: data.created_at,
+		createdAt: data.msg_created_at,
 	};
 }
 

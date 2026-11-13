@@ -6,7 +6,7 @@
 /* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/05 09:25:44 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/06 14:18:22 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/10 09:57:13 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -47,6 +47,7 @@ import deleteTeam from './routes/pokemon/team/delete.js'
 import getAllTeams from './routes/pokemon/team/list.js'
 import getTeam from './routes/pokemon/team/get.js'
 import renameTeam from './routes/pokemon/team/rename.js'
+import getPokemonInfo from './routes/pokemon/get_info.js'
 
 import fastifyWebSocket from "@fastify/websocket"
 import websocket from "./routes/websocket.js"
@@ -75,9 +76,11 @@ async function buildServer() {
     server.register(getAllUsers, {prefix: "/api/user/list"})
     // GET /api/user/get et GET /api/user/get/public/<id|username> pour obtenir les infos.
     server.register(getPublicProfile, {prefix: "/api/user/get/public"})
-
+    // GET /api/pokemon/list pour recup la liste de tous les pokemons dispo.
     server.register(getPokemonList, {prefix: "/api/pokemon/list"})
-    
+    // GET /api/pokemon/get/<id> pour recup les infos d'un pokemons.
+    server.register(getPokemonInfo, {prefix: "/api/pokemon/get"})
+
     // Ajoute un champ 'user' à chaque requête, initialisé à null.
     server.decorateRequest('user', null)
 
