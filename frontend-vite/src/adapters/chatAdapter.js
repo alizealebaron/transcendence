@@ -36,7 +36,7 @@ function toPacket(conversationId, msg_content)
 		return { type: 'MESSAGE', to: Number(conversationId.slice(3)), msg_content };
 	}
 
-	return { type: 'MESSAGE', room: 'global', content };
+	return { type: 'MESSAGE', room: 'global', msg_content };
 }
 
 // global -> { type: 'HISTORY', room: 'global' } ; 'dm:7' -> { type: 'HISTORY', to: 7 }
