@@ -6,7 +6,7 @@
 /* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/05 09:25:44 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/10 09:57:13 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/13 13:04:00 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -51,6 +51,7 @@ import getPokemonInfo from './routes/pokemon/get_info.js'
 
 import fastifyWebSocket from "@fastify/websocket"
 import websocket from "./routes/websocket.js"
+import addToTeam from './routes/pokemon/team/add_pokemon.js'
 
 // Création d'une instance de serveur Fastify avec le logger,
 // afin d'afficher en console les requêtes reçues et les erreurs.
@@ -132,6 +133,8 @@ async function buildServer() {
         server.register(getTeam, {prefix: '/api/teams/get'})
         // PATCH /api/teams/rename/<id> pour rename une team.
         server.register(renameTeam, {prefix: '/api/teams/rename'})
+        // POST /api/teams/pokemons/add/<team_id> pour un pokemon à une team avec son set.
+        server.register(addToTeam, {prefix: '/api/teams/pokemons/add'})
     }
 
     return server
