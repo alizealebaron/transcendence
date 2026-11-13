@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/13 14:45:03 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/13 15:10:25 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/13 17:23:20 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -56,7 +56,7 @@ const NewTeamModal = ({ mode, onClose, showSnackbar }) => {
 		if (!err) return null;
 		switch (err.data?.status)
 		{
-			case "Name is already used.": return t("auth.errors.name_already_exists");
+			case "Team name is already used.": return t("teambuilder.error.name_already_use");
 			case undefined: return t("auth.errors.connexion_issues"); // backend injoignable
 			default: return t("auth.errors.default");
 		}
@@ -92,7 +92,7 @@ const NewTeamModal = ({ mode, onClose, showSnackbar }) => {
 			{errorMessage && (<p role="alert" className="bg-error p-1 mb-4 text-xs w-60 m-auto rounded text-center">{errorMessage}</p>)}
 
             <form onSubmit={handleSubmit} className="flex flex-col items-center gap-3">
-                <LabelInput name="name" txt_label={t('teambuilder.team.name')} type="text" class_css="lbl-input" css_input="input-yellow"/>
+                <LabelInput name="name" txt_label={t('teambuilder.team.name')} type="text" class_css="lbl-input" css_input="input-yellow" required={true}/>
 
                 <LinkButton
                     type="submit"

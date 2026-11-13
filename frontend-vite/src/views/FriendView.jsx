@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/13 12:42:40 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/13 12:42:54 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/13 17:02:38 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -84,13 +84,13 @@ export default function FriendView()
 		return friendRequests.data.requestList.filter(req => req.statut === "INVITE_RECEIVED");
 	}, [friendRequests.data?.requestList]);
 
-	// Filtre les requêtes envoyées par soi à d'autres gens pour genre devenir (ous savez, le truc que les normy ils font)
+	// Filtre les requêtes envoyées par soi à d'autres gens pour genre devenir ami (vous savez, le truc que les normy ils font)
 	const filteredSendRequests = useMemo(() => {
 		if (!friendRequests.data?.requestList) return [];
 		return friendRequests.data.requestList.filter(req => req.statut === "PENDING");
 	}, [friendRequests.data?.requestList]);
 
-	// Ensemble des ids des amis (Set => recherche en O(1))
+	// Ensemble des ids des amis (Set => recherche en O(1) <= c'est de la complexité algorithmiques)
 	const friendIds = useMemo(() => {
 		const list = lstFriends.data?.friendList ?? [];
 		return new Set(list.map(({ user_1: user }) => user.user_id));

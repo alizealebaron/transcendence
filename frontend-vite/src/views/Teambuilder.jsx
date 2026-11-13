@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/06 14:00:47 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/10 15:16:31 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/13 16:11:11 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -37,7 +37,7 @@ export default function TeambuilderView() {
 	return (
 		<>
 			<Header />
-			<div className="min-h-[79vh] md:min-h-[88vh] p-5 text-center">
+			<div className="flex flex-col min-h-[79vh] md:min-h-[88vh] p-5 text-center">
 
 				<Subtitle text={t("teambuilder.title")} class_css="subtitle mt-1 mb-6" />
 
