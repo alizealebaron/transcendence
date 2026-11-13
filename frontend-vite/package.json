@@ -12,6 +12,7 @@
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^9.5.0",
     "@mui/material": "^9.5.0",
     "@mui/x-chat": "^9.0.0-alpha.21",
     "@tailwindcss/vite": "^4.3.3",
@@ -20,6 +21,8 @@
     "hamburger-react": "^2.5.2",
     "i18next": "^26.4.2",
     "i18next-browser-languagedetector": "^8.2.1",
+    "material-icons": "^1.13.14",
+    "notistack": "^3.0.2",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-easy-crop": "^6.2.4",

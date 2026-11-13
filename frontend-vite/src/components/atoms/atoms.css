@@ -22,6 +22,7 @@
 /* +---------------------------------------------------------------------+ */
 
 .btn { @apply flex items-center justify-center gap-3 font-bold py-1 px-3 rounded; }
+.btn-icone { @apply flex items-center justify-center gap-3 font-bold py-2 px-2 rounded; }
 
 .big-btn { @apply text-2xl py-2 px-4 rounded;}
 
@@ -34,7 +35,7 @@
 .btn-yell { @apply bg-yell3 text-blue1; }
 .btn-yell:hover { @apply bg-yell4; }
 
-.btn-green { @apply bg-green text-blue1; }
+.btn-green { @apply bg-green text-whit1; }
 .btn-green:hover { @apply bg-green1; }
 
 .btn-whit { @apply bg-slate-100 text-blue1 rounded p-1 border-2 border-slate-500}

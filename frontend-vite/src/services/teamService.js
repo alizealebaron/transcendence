@@ -22,7 +22,9 @@ import { api } from "../adapters/api";
 
 const resource = "teams";
 
-// === Requêtes ===
+// === Queries ===
 export const getMyTeam = (signal) => api.get(`${resource}/list`, { signal });
 
-// === Amis ===
+// === Mutation ===
+export const createTeam = (data) => api.post(`${resource}/create`, data);
+export const deleteTeam = (id) => api.delete(`${resource}/delete/${id}`);

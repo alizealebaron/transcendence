@@ -1,18 +1,18 @@
-/* ************************************************************************ */
-/*      _  _     ____                     ,~~.                              */
-/*     | || |   |___  \             ,   (  ^ )>                             */
-/*     | || |_    __) |             )\~~'   (       _      _      _         */
-/*     |__   _|  / __/             (  .__)   )    >(.)__ <(^)__ =(o)__      */
-/*        |_|   |_____| .fr         \_.____,*      (___/  (___/  (___/      */
-/*                                                                          */
-/* ************************************************************************ */
-/* name   : FriendView.jsx                                                  */
-/* author : alebaron <alebaron@student.42.fr>                               */
-/*                                                                          */
-/* creation : Invalid date        by -----------                            */
-/* update   : 2026/11/01 15:13:23 by alebaron                               */
-/* ************************************************************************ */
+/* *********************************************************************** */
+/*                                                                         */
+/*                                                     :::      ::::::::   */
+/* FriendView.jsx                                    :+:      :+:    :+:   */
+/*                                                 +:+ +:+         +:+     */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
+/*                                             +#+#+#+#+#+   +#+           */
+/* Created: 2026/11/13 12:42:40 by alebaron        #+#    #+#              */
+/* Updated: 2026/11/13 12:42:54 by alebaron        ###   ########.fr       */
+/*                                                                         */
+/* *********************************************************************** */
 
+/* +---------------------------------------------------------------------+ */
+/* |                            Importations                             | */
+/* +---------------------------------------------------------------------+ */
 
 import React, { useState, useMemo } from 'react';
 
@@ -46,6 +46,7 @@ const normalize = (str) => str.toLowerCase();
 const MAX_SEARCH_RESULTS = 5;
 
 // Bon, cette page est littéralement imbuvable en terme de code alors j'ai essayé de la commentée et de l'aérer au plus possible
+// Ok j'ai clairement des PTSD quand je dois retourner ici pour lire du code alors déso par avance
 export default function FriendView() 
 {
 	// Déclarations des hooks de sessions et de traduction

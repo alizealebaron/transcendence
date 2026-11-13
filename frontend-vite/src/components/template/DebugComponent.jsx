@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/12 11:24:30 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/10 14:40:23 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/13 12:44:17 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -14,26 +14,66 @@
 /* |                            Importations                             | */
 /* +---------------------------------------------------------------------+ */
 
-import React from 'react';
-import { useGetMyTeam } from '../../hooks/useTeam';
-import { useGetMe } from '../../hooks/useUser';
+import * as React from 'react';
+import Button from '@mui/material/Button';
+import Alert from '@mui/material/Alert';
+import Snackbar from '../molecules/snackbar/Snackbar';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
 /* +---------------------------------------------------------------------+ */
 
-const DebugComponent = () => {
+export default function CustomizedSnackbars() 
+{
+	const [state, setState] = React.useState({
+		open: false,
+		vertical: 'top',
+		horizontal: 'right',
+	});
+	const { vertical, horizontal, open } = state;
 
-	// const { data, error, isLoading } = useGetMe();
-	const { data, error, isLoading } = useGetMyTeam();
+	const handleClick = (newState) => () => {
+		setState({ ...newState, open: true });
+	};
 
-	if (isLoading) return <p>Chargement…</p>;
-	if (error) return <p>Erreur {error.status} : {error.message}</p>;
+	const handleClose = () => {
+		setState({ ...state, open: false });
+	};
 
-	return (<div><pre>{JSON.stringify(data, null, 2)}</pre></div>);
-};
+	return (
+		<div>
+		<Button onClick={handleClick({ vertical: 'top', horizontal: 'right' })}>
+            Top-Right
+        </Button>
+		<Snackbar
+			open={open}
+			onClose={handleClose}
+		>
+			<Alert
+				onClose={handleClose}
+				severity="success"
+				variant="filled"
+				sx={{ width: '100%' }}
+				>
+				This is a success Alert inside a Snackbar!
+			</Alert>
+		</Snackbar>
+		</div>
+	);
+}
 
-export default DebugComponent;
+// const DebugComponent = () => {
+
+// 	// const { data, error, isLoading } = useGetMe();
+// 	const { data, error, isLoading } = useGetMyTeam();
+
+// 	if (isLoading) return <p>Chargement…</p>;
+// 	if (error) return <p>Erreur {error.status} : {error.message}</p>;
+
+// 	return (<div><pre>{JSON.stringify(data, null, 2)}</pre></div>);
+// };
+
+// export default DebugComponent;
 
 
 // === Composants de debug par défaut, à pas supprimer, me sert à me souvenir de certaines choses === //
