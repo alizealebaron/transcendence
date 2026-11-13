@@ -192,13 +192,13 @@ def get_pokemons(file: TextIOWrapper, session: requests.Session, cache: dict):
         gender_rate = species_data["gender_rate"]
 
         if gender_rate == -1:
-            gender = '["Genderless"]'
+            gender = '["GENDERLESS"]'
         elif gender_rate == 0:
-            gender = '["Male"]'
+            gender = '["MALE"]'
         elif gender_rate == 8:
-            gender = '["Female"]'
+            gender = '["FEMALE"]'
         else:
-            gender = '["Male", "Female"]'
+            gender = '["MALE", "FEMALE"]'
  
         lignes.append(
             f"({d['id']}, {num}, '{d['name']}', {d['height']}, {d['weight']}, "
