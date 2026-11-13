@@ -6,7 +6,7 @@
 /* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/02 16:22:23 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/03 12:06:51 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/13 13:54:41 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -32,6 +32,7 @@ async function pokemonList(start) {
                 pkm_spatk: true,
                 pkm_spdef: true,
                 pkm_spd: true,
+                pkm_gender: true,
                 types: {
                     select: {
                         type: {

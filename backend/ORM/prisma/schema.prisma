@@ -23,6 +23,7 @@ model pokemon {
   pkm_spatk     Int                     @db.SmallInt
   pkm_spdef     Int                     @db.SmallInt
   pkm_spd       Int                     @db.SmallInt
+  pkm_gender    String                  @db.VarChar(50)
   types         link_pkm_type[]
   abilities     link_pkm_abi[]
   attacks       link_atk_pkm[]

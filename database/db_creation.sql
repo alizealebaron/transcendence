@@ -63,6 +63,7 @@ CREATE TABLE pokemon(
    pkm_spatk SMALLINT,
    pkm_spdef SMALLINT,
    pkm_spd SMALLINT,
+   pkm_gender VARCHAR(50),
    PRIMARY KEY(pkm_id)
 );
 

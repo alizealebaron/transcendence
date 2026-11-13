@@ -6,7 +6,7 @@
 #  By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/10/03 17:28:57 by alebaron        #+#    #+#               #
-#  Updated: 2026/11/12 14:16:46 by rruiz           ###   ########.fr        #
+#  Updated: 2026/11/13 14:03:30 by rruiz           ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -187,17 +187,29 @@ def get_pokemons(file: TextIOWrapper, session: requests.Session, cache: dict):
 
         # Numéro de Pokédex : l'id de l'espèce (identique pour les formes)
         num = int(d["species"]["url"].rstrip("/").split("/")[-1])
+
+        species_data = api_get(session, cache, f"pokemon-species/{num}")
+        gender_rate = species_data["gender_rate"]
+
+        if gender_rate == -1:
+            gender = '["Genderless"]'
+        elif gender_rate == 0:
+            gender = '["Male"]'
+        elif gender_rate == 8:
+            gender = '["Female"]'
+        else:
+            gender = '["Male", "Female"]'
  
         lignes.append(
             f"({d['id']}, {num}, '{d['name']}', {d['height']}, {d['weight']}, "
             f"{stats['hp']}, {stats['attack']}, {stats['defense']}, "
-            f"{stats['special-attack']}, {stats['special-defense']}, {stats['speed']})"
+            f"{stats['special-attack']}, {stats['special-defense']}, {stats['speed']}, '{gender}')"
         )
  
     file.write(
         "INSERT INTO pokemon "
         "(pkm_id, pkm_num, pkm_name, pkm_height, pkm_weight, "
-        "pkm_pv, pkm_atk, pkm_def, pkm_spatk, pkm_spdef, pkm_spd) VALUES\n"
+        "pkm_pv, pkm_atk, pkm_def, pkm_spatk, pkm_spdef, pkm_spd, pkm_gender) VALUES\n"
     )
     file.write(",\n".join(lignes) + ";\n\n")
 
