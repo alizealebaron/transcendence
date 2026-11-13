@@ -23,6 +23,7 @@ async function getTeams(userId) {
             select: {
                 team_id: true,
                 team_name: true,
+                team_is_valid: true,
                 modifications: {
                     select: {
                         pkm: {
@@ -42,6 +43,7 @@ async function getTeams(userId) {
     const formatted = teams.map((team) => ({
         team_id: team.team_id,
         team_name: team.team_name,
+        team_is_valid: team.team_is_valid,
         pokemons: team.modifications.map((mod) => mod.pkm),
         pokemons_count: team.modifications.length
     }))

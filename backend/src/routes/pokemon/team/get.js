@@ -30,6 +30,7 @@ async function getATeam(userId, teamId) {
             select: {
                 team_id: true,
                 team_name: true,
+                team_is_valid: true,
                 modifications: {
                     select: {
                         pkm_mod_id: true,
@@ -51,6 +52,7 @@ async function getATeam(userId, teamId) {
         })
 
     } catch (e) {
+        console.error(e.message)
         return result(false, 500, "Error during team recovery.")
     }
 
@@ -62,6 +64,7 @@ async function getATeam(userId, teamId) {
     response.team = {
         team_id: team.team_id,
         team_name: team.team_name,
+        team_is_valid: team.team_is_valid,
         pokemons: team.modifications
     }
 

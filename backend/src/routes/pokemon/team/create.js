@@ -21,7 +21,7 @@ export default async function (server) {
         const teamName = body.team_name
 
         if (!isFilledString(teamName)){
-            return reply.code(400).send({isError: true, code: 400, status: "Invalid field: teamName is required."})
+            return reply.code(400).send({isError: true, code: 400, status: "Invalid field: team_name is required."})
         }
 
         const teamNameCheck = teamNameValidation(teamName)

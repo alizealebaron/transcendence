@@ -63,26 +63,26 @@ model pokemon_attack {
 }
 
 model pokemon_modification {
-  pkm_mod_id    Int             @id @default(autoincrement())
-  pkm_slot      Int             @db.TinyInt
-  pkm_gender    Gender
-  pkm_ev_pv     Int             @db.TinyInt
-  pkm_ev_atk    Int             @db.TinyInt
-  pkm_ev_def    Int             @db.TinyInt
-  pkm_ev_spatk  Int             @db.TinyInt
-  pkm_ev_spdef  Int             @db.TinyInt
-  pkm_ev_spd    Int             @db.TinyInt
+  pkm_mod_id    Int               @id @default(autoincrement())
+  pkm_slot      Int               @db.TinyInt
+  pkm_gender    Gender            @default(MALE)
+  pkm_ev_pv     Int               @db.TinyInt @default(0)
+  pkm_ev_atk    Int               @db.TinyInt @default(0)
+  pkm_ev_def    Int               @db.TinyInt @default(0)
+  pkm_ev_spatk  Int               @db.TinyInt @default(0)
+  pkm_ev_spdef  Int               @db.TinyInt @default(0)
+  pkm_ev_spd    Int               @db.TinyInt @default(0)
   team_id       Int
-  nat_id        Int
-  obj_id        Int
-  abi_id        Int
-  pkm_id        Int             @db.SmallInt
-  team          team            @relation(fields: [team_id], references: [team_id], onDelete: Cascade)
-  nature        pokemon_nature  @relation(fields: [nat_id], references: [nat_id])
-  object        pokemon_object  @relation(fields: [obj_id], references: [obj_id])
-  ability       pokemon_ability @relation(fields: [abi_id], references: [abi_id])
-  pkm           pokemon         @relation(fields: [pkm_id], references: [pkm_id])
-  ability_link  link_pkm_abi    @relation(fields: [pkm_id, abi_id], references: [pkm_id, abi_id])
+  nat_id        Int               @default(1)
+  obj_id        Int?
+  abi_id        Int?
+  pkm_id        Int               @db.SmallInt
+  team          team              @relation(fields: [team_id], references: [team_id], onDelete: Cascade)
+  nature        pokemon_nature    @relation(fields: [nat_id], references: [nat_id])
+  object        pokemon_object?   @relation(fields: [obj_id], references: [obj_id])
+  ability       pokemon_ability?  @relation(fields: [abi_id], references: [abi_id])
+  pkm           pokemon           @relation(fields: [pkm_id], references: [pkm_id])
+  ability_link  link_pkm_abi?     @relation(fields: [pkm_id, abi_id], references: [pkm_id, abi_id])
   attacks       link_atk_mod[]
 
   @@unique([team_id, pkm_slot])
@@ -108,6 +108,7 @@ model pokemon_nature {
 model team {
   team_id       Int                     @id @default(autoincrement())
   team_name     String                  @db.VarChar(50)
+  team_is_valid Boolean                 @default(false)
   user_id       Int
   user          user_showdown           @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
   modifications pokemon_modification[]
