@@ -6,7 +6,7 @@
 /* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/13 12:52:03 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/14 14:28:18 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/14 15:27:13 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -67,7 +67,7 @@ export async function genderValidator(pkmId, gender) {
     }
 
     if (!Array.isArray(genders) || !genders.includes(gender)) {
-        return result(false, 404, "This pokemon cannot have this gender.")
+        return result(false, 400, "This pokemon cannot have this gender.")
     }
 
     return result(true, 200, "Gender is valid.")
@@ -164,4 +164,50 @@ export async function evValidator(evs) {
     }
 
     return result(true, 200, "Evs are valid.")
+}
+
+export async function natureValidator(natId) {
+    if (!Number.isInteger(natId)) {
+        return result(false, 400, "Nature id must be an integer.")
+    }
+
+    let nature
+    try {
+        nature = await prisma.pokemon_nature.findUnique({
+            where: {
+                nat_id: natId
+            }
+        })
+    } catch (e) {
+        return result(false, 500, "Nature lookup failed.")
+    }
+
+    if (nature === null) {
+        return result(false, 404, "Nature not found.")
+    }
+
+    return result(true, 200, "Nature is valid.")
+}
+
+export async function objValidator(objId) {
+    if (!Number.isInteger(objId)) {
+        return result(false, 400, "Object id must be an integer.")
+    }
+
+    let obj
+    try {
+        obj = await prisma.pokemon_object.findUnique({
+            where: {
+                obj_id: objId
+            }
+        })
+    } catch (e) {
+        return result(false, 500, "Object lookup failed.")
+    }
+
+    if (obj === null) {
+        return result(false, 404, "Object not found.")
+    }
+
+    return result(true, 200, "Object is valid.")
 }
