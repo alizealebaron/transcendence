@@ -6,7 +6,7 @@
 /* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/13 12:52:03 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/14 10:15:02 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/14 14:28:18 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -151,7 +151,7 @@ export async function evValidator(evs) {
             return result(false, 400, `Unknown ev name in evs.`)
         }
         if (!Number.isInteger(value)) {
-            return result(false, 400, "Each ev must be between 0 and 32.")
+            return result(false, 400, "Each ev must be an integer.")
         }
         if (value < 0 || value > 32) {
             return result(false, 400, "Ev value must be between 0 and 32.")
