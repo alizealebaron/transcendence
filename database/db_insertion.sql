@@ -1514,7 +1514,7 @@ INSERT INTO pokemon_attack (atk_id, atk_name, atk_precision, atk_power, atk_pp, 
 
 -- === Table des objets === --
 
-INSERT INTO pokemon_object (obj_id, obj_name, obj_description, obj_fling_power, obj_fling_effect, obj_attributes, obj_category) VALUES
+INSERT INTO pokemon_object (obj_num, obj_name, obj_description, obj_fling_power, obj_fling_effect, obj_attributes, obj_category) VALUES
 (135, 'sitrus-berry', 'Held: Consumed at 1/2 max HP to recover 1/4 max HP.', 10, 'berry-effect', '["holdable-active"]', 'medicine'),
 (134, 'lum-berry', 'Held: Consumed to cure any status condition or confusion.', 10, 'berry-effect', '["holdable-active"]', 'medicine'),
 (161, 'occa-berry', 'Held: Consumed when struck by a super-effective Fire-type attack to halve the damage.', 10, NULL, '["holdable-active"]', 'type-protection'),

@@ -551,7 +551,7 @@ def get_objects(file: TextIOWrapper, session: requests.Session, cache: dict):
         )
 
     file.write(
-        "INSERT INTO pokemon_object (obj_id, obj_name, obj_description, obj_fling_power, obj_fling_effect, obj_attributes, "
+        "INSERT INTO pokemon_object (obj_num, obj_name, obj_description, obj_fling_power, obj_fling_effect, obj_attributes, "
         "obj_category) VALUES\n"
     )
     file.write(",\n".join(lignes) + ";\n\n")

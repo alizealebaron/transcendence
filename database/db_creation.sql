@@ -138,6 +138,7 @@ CREATE TABLE team(
 
 CREATE TABLE pokemon_object(
    obj_id INT AUTO_INCREMENT,
+   obj_num SMALLINT,
    obj_name VARCHAR(50),
    obj_description VARCHAR(300),
    obj_fling_power SMALLINT,
