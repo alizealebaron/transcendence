@@ -6,7 +6,7 @@
 #  By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/10/03 17:28:57 by alebaron        #+#    #+#               #
-#  Updated: 2026/11/13 14:03:30 by rruiz           ###   ########.fr        #
+#  Updated: 2026/11/14 13:53:41 by rruiz           ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -44,6 +44,14 @@ LST_POKEMON = [
     "urshifu-single-strike", "urshifu-rapid-strike",
     908, 911, 914, 927, 934, 936, 937, 980, 981, 984, 987, 988,
     992, 1007, 1008, 1019,
+]
+
+LST_ITEMS = [
+    135, 134, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172,
+    173, 174, 175, 176, 177, 723, 219, 226, 227, 220, 225, 218, 223, 216,
+    217, 228, 210, 222, 215, 2105, 199, 214, 221, 224, 605, 591, 600, 604,
+    596, 595, 597, 668, 601, 602, 599, 592, 669, 603, 731, 593, 594, 598,
+    247, 197, 274, 211, 250, 249, 245, 612
 ]
 
 DICT_TYPE = dict()
@@ -490,8 +498,6 @@ def get_pokemon_attacks(file: TextIOWrapper, session: requests.Session, cache: d
             print(f"{d['name']} ignoré.")
             continue
 
-        # print(f"{d['name']}: {version}")
-
         id_attacks = set()
         for move in d['moves']:
             if appris_dans(move, version):
@@ -502,6 +508,52 @@ def get_pokemon_attacks(file: TextIOWrapper, session: requests.Session, cache: d
     
 
     file.write("INSERT INTO link_atk_pkm (pkm_id, atk_id) VALUES\n")
+    file.write(",\n".join(lignes) + ";\n\n")
+
+"""
+Récupération des objets depuis la pokeapi
+"""
+def get_objects(file: TextIOWrapper, session: requests.Session, cache: dict):
+    print("Getting objects...")
+         
+    # Initilisation de la partie du document avec les attaques de pokémons
+    file.write("-- === Table des objets === --\n\n")
+
+    lignes = []
+
+    # La liste des objets 
+    for entree in LST_ITEMS:
+        d = api_get(session, cache, f'item/{entree}')
+        
+        item_id = d['id']
+        name = texte(d['name'])
+
+        item_effect = [e for e in d.get('effect_entries', []) if e['language']['name'] == 'en']
+        if item_effect:
+            desc = texte(item_effect[0]['short_effect'][:300])
+        else:
+            desc = "NULL"
+
+        fling_power = valeur_ou_null(d.get('fling_power'))
+
+        if d.get('fling_effect'):
+            fling_effect = texte(d['fling_effect']['name'])
+        else:
+            fling_effect = "NULL"
+
+        attributes_list = [attr['name'] for attr in d.get('attributes', [])]
+        attributes = texte(json.dumps(attributes_list))
+        
+        category = texte(d['category']['name'])
+
+        lignes.append(
+            f"({item_id}, {name}, {desc}, {fling_power}, {fling_effect}, {attributes}, {category})"
+        )
+
+    file.write(
+        "INSERT INTO pokemon_object (obj_id, obj_name, obj_description, obj_fling_power, obj_fling_effect, obj_attributes, "
+        "obj_category) VALUES\n"
+    )
     file.write(",\n".join(lignes) + ";\n\n")
 
 # +-----------------------------------------------------------------------+ #
@@ -521,6 +573,7 @@ if __name__ == "__main__":
             get_ability(f, session, cache)
             get_pokemons(f, session, cache)
             get_attack(f, session, cache)
+            get_objects(f, session, cache)
 
             get_pokemon_type(f, session, cache)
             get_pokemon_ability(f, session, cache)

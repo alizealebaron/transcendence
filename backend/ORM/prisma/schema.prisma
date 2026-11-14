@@ -92,10 +92,14 @@ model pokemon_modification {
 }
 
 model pokemon_object {
-  obj_id          Int                     @id @default(autoincrement())
-  obj_name        String                  @db.VarChar(50)
-  obj_description String                  @db.VarChar(50)
-  modifications   pokemon_modification[]
+  obj_id           Int                     @id @default(autoincrement())
+  obj_name         String                  @db.VarChar(50)
+  obj_description  String?                 @db.VarChar(300)
+  obj_fling_power  Int?                    @db.SmallInt
+  obj_fling_effect String?                 @db.VarChar(50)
+  obj_attributes   String                  @db.VarChar(300)
+  obj_category     String                  @db.VarChar(50)
+  modifications    pokemon_modification[]
 }
 
 model pokemon_nature {
