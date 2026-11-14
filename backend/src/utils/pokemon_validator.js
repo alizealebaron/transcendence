@@ -6,7 +6,7 @@
 /* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/13 12:52:03 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/13 16:24:30 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/14 10:15:02 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -26,8 +26,7 @@ export async function duplicateValidator(teamId, pkmId) {
             }
         })
     } catch (e) {
-        // return result(false, 500, "Error while checking for Pokémon duplication.")
-        return result(false, 500, e.message)
+        return result(false, 500, "Error while checking for Pokémon duplication.")
     }
 
     if (exist !== null) {
@@ -39,7 +38,7 @@ export async function duplicateValidator(teamId, pkmId) {
 
 export async function genderValidator(pkmId, gender) {
     if (typeof(gender) !== 'string' || gender.length === 0) {
-        return result(false, 400, "Error, gender is requiered.")
+        return result(false, 400, "Error, gender must be a non empty string.")
     }
 
     let pkmGender
@@ -68,10 +67,10 @@ export async function genderValidator(pkmId, gender) {
     }
 
     if (!Array.isArray(genders) || !genders.includes(gender)) {
-        return result(false, 404, "Error, gender must be between MALE, FEMALE and GENDERLESS.")
+        return result(false, 404, "This pokemon cannot have this gender.")
     }
 
-    return result(true, 200, "Gender is good.")
+    return result(true, 200, "Gender is valid.")
 }
 
 export async function abilityValidator(pkmId, abiId) {
@@ -92,19 +91,19 @@ export async function abilityValidator(pkmId, abiId) {
     }
 
     if (abilities === null) {
-        return result(false, 400, "The Pokémon cannot have this ability.")
+        return result(false, 400, "This Pokémon cannot have this ability.")
     }
 
-    return result(true, 200, "Ability is good.")
+    return result(true, 200, "Ability is valid.")
 }
 
 export async function attacksValidator(pkmId, attacks) {
-    if (!Array.isArray(attacks) || attacks.length === 0) {
-        return result(false, 400, "At least one attack is required.")
+    if (!Array.isArray(attacks)) {
+        return result(false, 400, "Attacks must be an array.")
     }
 
     if (attacks.length > 4) {
-        return result(false, 400, "To many attacks in body.")
+        return result(false, 400, "Error, a moveset cannot contain more than 4 attacks.")
     }
 
     const uniqueAttacks = [];
@@ -113,7 +112,7 @@ export async function attacksValidator(pkmId, attacks) {
             return result(false, 400, "Each attack id must be an integer.")
         }
         if (uniqueAttacks.includes(attacks[i])) {
-            return result(false, 400, "The same attack cannot be present two time in moveset.")
+            return result(false, 400, "The same attack cannot appear twice in a moveset.")
         }
         uniqueAttacks.push(attacks[i]);
     }
@@ -133,26 +132,26 @@ export async function attacksValidator(pkmId, attacks) {
     }
 
     if (count !== uniqueAttacks.length) {
-        return result(false, 400, "The Pokémon cannot have this attack.")
+        return result(false, 400, "This Pokemon cannot learn one of these attacks.")
     }
 
-    return result(true, 200, "Move set is good.")
+    return result(true, 200, "Moveset is valid.")
 }
 
 export async function evValidator(evs) {
     const evKey = ["pv", "atk", "def", "spatk", "spdef", "spd"]
 
     if (typeof evs !== "object" || evs === null || Array.isArray(evs)) {
-        return result(false, 400, "evs must be an object.")
+        return result(false, 400, "Evs must be an object.")
     }
 
     let evTotal = 0
     for (const [ev, value] of Object.entries(evs)) {
         if (!evKey.includes(ev)) {
-            return result(false, 400, `Bad ev name (${ev}) in evs.`)
+            return result(false, 400, `Unknown ev name in evs.`)
         }
         if (!Number.isInteger(value)) {
-            return result(false, 400, "Ev must be an integer.")
+            return result(false, 400, "Each ev must be between 0 and 32.")
         }
         if (value < 0 || value > 32) {
             return result(false, 400, "Ev value must be between 0 and 32.")
@@ -161,8 +160,8 @@ export async function evValidator(evs) {
     }
 
     if (evTotal > 66) {
-        return result(false, 400, "The total number of EVs is capped at 66.")
+        return result(false, 400, "The total of evs cannot exceed 66.")
     }
 
-    return result(true, 200, "Ev is good")
+    return result(true, 200, "Evs are valid.")
 }

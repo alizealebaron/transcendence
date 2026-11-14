@@ -35,7 +35,7 @@ async function test1(userId, teamId, pokemons){
         ids.add(pokemon.pkm_id)
     }
     if (ids.size !== pokemons.length) {
-        return result(false, 409, "Pokemon is duplicated in the body.")
+        return result(false, 409, "The same Pokemon appears twice in the body.")
     }
 
     for (const [index, pokemon] of pokemons.entries()) {
@@ -46,7 +46,7 @@ async function test1(userId, teamId, pokemons){
         }
     }
 
-    return result(true, 200, "Pokemons saved in team.")
+    return result(true, 200, "Pokemons are valid.")
 }
 
 async function checkPokemon(teamId, pokemon) {
@@ -60,27 +60,44 @@ async function checkPokemon(teamId, pokemon) {
         return duplicateCheck
     }
 
-    const genderCheck = await genderValidator(pokemon.pkm_id, pokemon.gender)
-    if (!genderCheck.ok) {
-        return genderCheck
+    const genderProvided = isProvided(pokemon.gender)
+    if (genderProvided) {
+        const genderCheck = await genderValidator(pokemon.pkm_id, pokemon.gender)
+        if (!genderCheck.ok) {
+            return genderCheck
+        }
     }
 
-    const abilityCheck = await abilityValidator(pokemon.pkm_id, pokemon.abi_id)
-    if (!abilityCheck.ok) {
-        return abilityCheck
+    const abilityProvided = isProvided(pokemon.abi_id)
+    if (abilityProvided) {
+        const abilityCheck = await abilityValidator(pokemon.pkm_id, pokemon.abi_id)
+        if (!abilityCheck.ok) {
+            return abilityCheck
+        }
     }
 
-    const attackCheck = await attacksValidator(pokemon.pkm_id, pokemon.attacks)
-    if (!attackCheck.ok) {
-        return attackCheck
+    const attacksProvided = isProvided(pokemon.attacks)
+    if (attacksProvided) {
+        const attackCheck = await attacksValidator(pokemon.pkm_id, pokemon.attacks)
+        if (!attackCheck.ok) {
+            return attackCheck
+        }
     }
 
-    const evCheck = await evValidator(pokemon.evs)
-    if (!evCheck.ok) {
-        return evCheck
+    const evProvided = isProvided(pokemon.evs)
+    if (evProvided) {
+        const evCheck = await evValidator(pokemon.evs)
+        if (!evCheck.ok) {
+            return evCheck
+        }
     }
 
-    return result(true, 200, "All is good.")
+    return result(true, 200, "pokemon is good.")
+}
+
+// Permet de pas flag un champ manquant comme une erreur.
+function isProvided(value) {
+    return value !== undefined && value !== null
 }
 
 export default async function addToTeam(server) {
