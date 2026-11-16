@@ -29,17 +29,12 @@ import { useUpdateUser } from '../../../hooks/useUser';
 /* +---------------------------------------------------------------------+ */
 
 const SettingsSelect = ({ text, savedValue, draftValue, setDraft, field, onSaved, children }) => {
+
 	const [isEditing, setIsEditing] = useState(false);
 	const { mutate, error, isPending, reset } = useUpdateUser();
 	const { t } = useTranslation();
 
 	const startEditing = () => setIsEditing(true);
-
-	const cancelEditing = () => {
-		setDraft(savedValue); // on revient à la valeur de la DB
-		reset();
-		setIsEditing(false);
-	};
 
 	const save = () => {
 		mutate(

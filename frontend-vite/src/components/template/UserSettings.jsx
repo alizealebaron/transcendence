@@ -64,7 +64,7 @@ const UserSettings = ({user}) => {
 				>
 					<LanguageSwitcher
 						class_css="select select-blue"
-						value={languageDraft}
+						value={languageDraft.toLowerCase()}
 						onChange={setLanguageDraft}
 					/>
 				</SettingsSelect>

@@ -44,7 +44,7 @@
 /* |                               Select                                | */
 /* +---------------------------------------------------------------------+ */
 
-.select { @apply border-2 rounded w-full text-sm border-black text-whit1 p-1}
+.select { @apply border-2 rounded w-full text-sm border-black text-whit1 p-1 bg-blue1}
 
 .select-yellow { @apply border-yell3 }
 .select-blue { @apply border-blue5 }
