@@ -140,3 +140,14 @@ curl -k -b cookie.txt -w "\n" -X GET https://ft_showdown.42.localhost/api/teams/
 ```
 curl -k -b cookie.txt -w "\n" -X PATCH https://ft_showdown.42.localhost/api/teams/rename/<id de l'ekip> -H "Content-Type: application/json" -d '{"team_name": <nom de l'ekip>}'
 ```
+
+# POKEMONS
+
+### GET
+```
+curl -k -b cookie.txt -w "\n" -X GET https://ft_showdown.42.localhost/api/pokemon/get/<id du pokemon>
+```
+
+```
+curl -k -b cookie.txt -w "\n" -X POST https://ft_showdown.42.localhost/api/teams/pokemons/add/<id> -H "Content-Type: application/json" -d '{"team_name": <nom de l'ekip>}'
+```

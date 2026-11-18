@@ -3,10 +3,10 @@
 /*                                                     :::      ::::::::   */
 /* get.js                                            :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/06 14:18:51 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/10 09:33:35 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/18 12:55:16 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -41,18 +41,48 @@ async function getATeam(userId, teamId) {
                         pkm_ev_spatk: true,
                         pkm_ev_spdef: true,
                         pkm_ev_spd: true,
-                        nature: true,
-                        object: true,
-                        ability: true,
-                        pkm: true,
-                        attacks: true
+                        nature: {
+                            select: {
+                                nat_id: true,
+                                nat_name: true
+                            }
+                        },
+                        object: {
+                            select: {
+                                obj_id: true,
+                                obj_name: true
+                            }
+                        },
+                        ability: {
+                            select: {
+                                abi_id: true,
+                                abi_name: true,
+                            }
+                        },
+                        pkm: {
+                            select: {
+                                pkm_id: true,
+                                pkm_name: true,
+                                types: {
+                                    select: {
+                                        type_id: true
+                                    }
+                                }
+                            }
+                        },
+                        attacks: {
+                            select: {
+                                atk_id: true,
+                                atk_slot: true
+                            }
+                        },
+                        pkm_slot: true
                     }
                 }
             }
         })
 
     } catch (e) {
-        console.error(e.message)
         return result(false, 500, "Error during team recovery.")
     }
 
