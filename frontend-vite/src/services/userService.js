@@ -3,10 +3,10 @@
 /*                                                     :::      ::::::::   */
 /* userService.js                                    :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/14 11:27:57 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/15 17:26:14 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/09 16:29:00 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -30,7 +30,7 @@ export const getMe = (signal) => api.get(`${resource}/get`, { signal });
 // Modification
 export const createUser = (data) => api.post(`${resource}/create`, data);
 export const updateUser = (data) => api.put(`${resource}/put`, data);
-export const deleteUser = () => api.delete(`${resource}/delete`);
+export const deleteUser = (data) => api.delete(`${resource}/delete`, data);
 
 // Gestion de l'avatar
 export const uploadAvatar = (file) => {

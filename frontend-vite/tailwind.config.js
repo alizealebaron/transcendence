@@ -23,7 +23,7 @@ module.exports = {
         'yell2':     '#FDC500',
         'yell3':     '#EDA600',
         'yell4':     '#DC9A00',
-		'yell5':     '#B88100',
+		    'yell5':     '#B88100',
         
         // === type bg ===
         'bug':       '#F0FDD5',
@@ -47,6 +47,9 @@ module.exports = {
 
 		'error': '#AA0E28',
 		'error1':'#970C23',
+    'green': '#0e8c1e',
+    'green1': '#0a7d19',
+
       },
       fontFamily: {
         stormgust: ["stormgust", "sans-serif"],

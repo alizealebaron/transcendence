@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/01 15:16:22 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/03 15:21:21 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/09 13:33:45 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -14,20 +14,23 @@
 /* |                            Importations                             | */
 /* +---------------------------------------------------------------------+ */
 
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 
-import SettingsCard from '../organisms/SettingsCard';
-import SettingsInput from '../molecules/SettingsInput';
-import SettingsSelect from '../molecules/SettingsSelect';
-import LanguageSwitcher from '../molecules/LanguageSwitcher';
+import SettingsCard from '../organisms/card/SettingsCard';
+import SettingsInput from '../molecules/settings/SettingsInput';
+import SettingsSelect from '../molecules/settings/SettingsSelect';
+import LanguageSwitcher from '../molecules/input/LanguageSwitcher';
+import LinkButton from '../atoms/button/LinkButton';
 
 import { FaUser } from "react-icons/fa";
 import { MdOutlineAlternateEmail } from "react-icons/md";
 import { IoLanguage } from "react-icons/io5";
 import { RiLockPasswordFill } from "react-icons/ri";
+import { FaTrash } from "react-icons/fa";
 
 import { useTranslation } from 'react-i18next';
-import SettingsPassword from '../molecules/SettingsPassword';
+import SettingsPassword from '../molecules/settings/SettingsPassword';
+import DeleteAccountModal from '../organisms/modal/DeleteAccountModal';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
@@ -37,6 +40,10 @@ const UserSettings = ({user}) => {
 
 	const { t, i18n } = useTranslation();
 	const [ languageDraft, setLanguageDraft ] = useState(user.user_language);
+
+	// Gestion de la modal de suppression de compote (je voulais écrire compte mais compote c'est très marrant in the end of the compote)
+	const [isModalOpen, setisModalOpen] = useState(false);
+	const closeModal = useCallback(() => setisModalOpen(false), []);
 
 	return (
 		<div className="gris grid-cols-1 place-items-center">
@@ -65,6 +72,15 @@ const UserSettings = ({user}) => {
 			<SettingsCard title={t('settings.password')} icone={<RiLockPasswordFill />}>
 				<SettingsPassword text={t('settings.current_password')} field="user_password" />
 			</SettingsCard>
+
+			<LinkButton 
+				label={<><FaTrash /> {t('settings.delete_account')}</>}
+				type="button"
+				class_css="btn btn-red"
+				onclick={() => setisModalOpen((open) => !open)}
+			/>
+
+			<DeleteAccountModal mode={isModalOpen} onClose={closeModal}></DeleteAccountModal>
 		</div>
 	);
 

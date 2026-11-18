@@ -18,24 +18,24 @@
 import React, { useState, useCallback } from 'react';
 
 // Atoms
-import Text from '../atoms/Text';
-import LinkButton from '../atoms/LinkButton';
+import Text from '../atoms/text/Text';
+import LinkButton from '../atoms/button/LinkButton';
 
 // Molecules
-import LoginButton from '../molecules/LoginButton';
-import TitleMolecules from '../molecules/TitleMolecules';
-import BorderedAvatar from '../molecules/BorderedAvatar';
+import LoginButton from '../molecules/header/LoginButton';
+import TitleMolecules from '../molecules/header/TitleMolecules';
+import BorderedAvatar from '../molecules/image/BorderedAvatar';
 
 // Organisms
-import AuthModal from '../organisms/AuthModal';
-import BurgerNavigation from '../organisms/BurgerNavigation';
+import AuthModal from '../organisms/modal/AuthModal';
+import BurgerNavigation from '../organisms/home/BurgerNavigation';
 
 // Icones
 import { IoIosChatboxes } from "react-icons/io";
 
 // Hooks
 import { useSession } from '../../hooks/useSession';
-import ChatModal from '../organisms/ChatModal';
+import ChatModal from '../organisms/modal/ChatModal';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */

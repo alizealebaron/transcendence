@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/14 15:20:00 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/03 14:46:04 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/09 16:29:21 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -69,7 +69,7 @@ export const useDeleteUser = () => {
 	const queryClient = useQueryClient();
 
 	return useMutation({
-		mutationFn: () => userService.deleteUser(),
+		mutationFn: (data) => userService.deleteUser(data),
 		onSuccess: () => {
 			// l'utilisateur n'existe plus : on supprime ses données du cache
 			// plutôt que de les refetch (ce qui renverrait une erreur)

@@ -3,10 +3,10 @@
 /*                                                     :::      ::::::::   */
 /* index.jsx                                         :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/01 17:15:04 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/29 17:33:05 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/06 14:04:37 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -34,6 +34,7 @@ import LeaderboardView from './views/Leaderboard';
 import FriendView from './views/FriendView';
 import BattleView from './views/BattleView';
 import SettingsView from './views/SettingsView';
+import TeambuilderView from './views/Teambuilder';
 
 // Liaison avec l'API
 import { QueryClient, QueryClientProvider, QueryCache, MutationCache } from "@tanstack/react-query";
@@ -55,6 +56,7 @@ const router = createBrowserRouter([
 	{ path: "/leaderboard", element: <LeaderboardView /> },
 	{ path: "/debug", element: <DebugView /> },
 	{ path: "/profil/*", element: <ProfilView /> },
+	{ path: "/teambuilder", element: <TeambuilderView /> },
 
 	// Routes protégées : le parent n'a pas de path, il sert juste de garde
 	{

@@ -14,7 +14,7 @@
 /* |                            Importations                             | */
 /* +---------------------------------------------------------------------+ */
 
-import './molecules.css';
+import '../molecules.css';
 import React from 'react';
 import SiteLogo from '../atoms/SiteLogo';
 import Title from '../atoms/Title';

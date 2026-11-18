@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/09/30 17:34:05 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/03 15:32:59 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/10 17:21:12 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -21,7 +21,7 @@
 /* |                               Buttons                               | */
 /* +---------------------------------------------------------------------+ */
 
-.btn { @apply font-bold py-1 px-3 rounded; }
+.btn { @apply flex items-center justify-center gap-3 font-bold py-1 px-3 rounded; }
 
 .big-btn { @apply text-2xl py-2 px-4 rounded;}
 
@@ -33,6 +33,9 @@
 
 .btn-yell { @apply bg-yell3 text-blue1; }
 .btn-yell:hover { @apply bg-yell4; }
+
+.btn-green { @apply bg-green text-blue1; }
+.btn-green:hover { @apply bg-green1; }
 
 .btn-whit { @apply bg-slate-100 text-blue1 rounded p-1 border-2 border-slate-500}
 .btn-whit:hover { @apply bg-slate-300}

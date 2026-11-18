@@ -16,7 +16,7 @@
 
 import React from 'react';
 import Header from '../components/template/Header';
-import BattleFrame from '../components/organisms/BattleFrame';
+import BattleFrame from '../components/organisms/fight/BattleFrame';
 import Footer from '../components/template/Footer';
 
 /* +---------------------------------------------------------------------+ */

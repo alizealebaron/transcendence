@@ -41,6 +41,7 @@
 			"wrong_charac": "Password must contain only letters, numbers and hyphens."
 		},
 		"invalid_connexion": "Invalid username or password.",
+    "invalid_password": "Invalid password.",
 		"connexion_issues": "Can't connect to the Database",
 		"default": "Unexepected Error"
 	}
@@ -52,14 +53,20 @@
     "terms": "Terms of service"
   },
   "profil": {
-	"win": "Wins",
-	"loose": "Loses",
-	"winrate": "Winrate",
-	"addfriend": "Add as friend",
-	"error": {
-		"unsupported_format": "Unsupported format",
-		"big_image": "Image is too large (2 MB max)"
-	}
+    "win": "Wins",
+    "loose": "Loses",
+    "winrate": "Winrate",
+    "addfriend": "Add as friend",
+    "error": {
+      "unsupported_format": "Unsupported format",
+      "big_image": "Image is too large (2 MB max)"
+    },
+    "crop": {
+      "title": "Your avatar",
+      "zoom": "Zoom",
+      "cancel": "Cancel",
+      "confirm": "Save"
+    }
   },
   "friends": {
 	"search_text": "Search for a friend",
@@ -78,14 +85,27 @@
     "username": "Your username",
     "email": "Your email",
     "language": "Your language",
-	"password": "Your Password",
-    "current_username": "Your current username",
-    "current_email": "Your current email",
-    "current_language": "Your current language",
-	"current_password": "You can't see your current password, but you can still change it.",
-	"succespassword": "Password successfully changed !",
+    "password": "Your Password",
+      "current_username": "Your current username",
+      "current_email": "Your current email",
+      "current_language": "Your current language",
+    "current_password": "You can't see your current password, but you can still change it.",
+    "succespassword": "Password successfully changed !",
     "error": {
       "default": "Unexepected Error, please try an another value."
+    },
+    "delete_account": "Delete my account",
+    "confirm_delete": "Confirm the closure of your account"
+  },
+  "teambuilder": {
+    "title": "My team",
+    "search": "Search for a Pokémon",
+    "search_placeholder": "Pokémon name...",
+    "no_team": "If you don't have a team yet, start by creating one !",
+    "visitor_help": "As visitors, you cannot register your teams. However, you can use the teambuilder as needed.",
+    "team": {
+      "title": "Your team",
+      "empty": "Your team is empty, add some Pokémon !"
     }
   },
   "privacy": {
