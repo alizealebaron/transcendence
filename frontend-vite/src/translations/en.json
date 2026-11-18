@@ -109,7 +109,7 @@
     "search_placeholder": "Team name...",
     "team": {
       "title": "Your team",
-      "name": "Your team name",
+      "name": "Team name",
       "empty": "Your team is empty, add some Pokémon !"
     },
     "success": {
@@ -119,6 +119,11 @@
     "error": {
       "delete": "An error occurred while removing your team. Please try again later.",
       "name_already_use": "That team name is already used."
+    },
+    "builder_button": {
+      "back": "Team list",
+      "validate": "Validate",
+      "clear_all": "Clear all"
     }
   },
   "privacy": {

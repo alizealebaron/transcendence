@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/10 12:35:11 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/17 05:44:13 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/18 13:45:03 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -28,4 +28,5 @@ export const getATeam = (id, signal) => api.get(`${resource}/get/${id}`, { signa
 
 // === Mutation ===
 export const createTeam = (data) => api.post(`${resource}/create`, data);
+export const modifyTeamName = (id, data) => api.patch(`${resource}/rename/${id}`, data);
 export const deleteTeam = (id) => api.delete(`${resource}/delete/${id}`);

@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/09 17:02:52 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/10 17:04:38 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/18 11:21:18 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -20,7 +20,7 @@ import PokemonImage from '../../atoms/image/PokemonImage';
 import { useTranslation } from 'react-i18next';
 
 /* +---------------------------------------------------------------------+ */
-/* |                               Atoms                                 | */
+/* |                              Molecule                               | */
 /* +---------------------------------------------------------------------+ */
 
 const TeamDisplay = ({class_css, lst_num_pkm}) => {

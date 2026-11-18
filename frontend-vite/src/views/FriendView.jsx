@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/13 12:42:40 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/13 17:02:38 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/18 14:05:47 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -190,7 +190,6 @@ function FriendRequests({ isLoading, error, requestList })
 	if (!requestList) return null;
 
 	const handleAccept = (user) => {
-		
 		acceptFriend.mutate(user.user_id);
 	};
 

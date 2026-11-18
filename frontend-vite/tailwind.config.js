@@ -45,17 +45,17 @@ module.exports = {
         'steel':     '#E5EBFA',
         'water':     '#CFECFF',
 
-		'error': '#AA0E28',
-		'error1':'#970C23',
-    'green': '#0e8c1e',
-    'green1': '#0a7d19',
+        'error': '#AA0E28',
+        'error1':'#970C23',
+        'green': '#0e8c1e',
+        'green1': '#0a7d19',
 
       },
       fontFamily: {
         stormgust: ["stormgust", "sans-serif"],
         zt_nature: ["zt_nature", "sans-serif"],
         helpme: ["helpme", "sans-serif"],
-		made_tommy: ["made_tommy", "sans-serif"]
+		    made_tommy: ["made_tommy", "sans-serif"]
       },
       keyframes: {
         'fade-in':  { from: { opacity: 0 }, to: { opacity: 1 } },
