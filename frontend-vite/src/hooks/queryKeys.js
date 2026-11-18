@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/14 09:39:43 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/10 12:36:45 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/17 05:54:09 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -35,4 +35,5 @@ export const teamKeys = {
 	all: ["teams"],
 	lists: () => [...teamKeys.all, "list"],
 	requests: () => [...teamKeys.all, "requests"],
+	detail: (id) => [...teamKeys.all, "detail", id],
 };

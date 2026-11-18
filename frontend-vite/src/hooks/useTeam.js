@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/10 12:46:06 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/13 14:56:54 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/17 05:46:31 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -28,6 +28,13 @@ export const useGetMyTeam = () => useQuery(
 {
     queryKey: teamKeys.lists(),
     queryFn: ({ signal }) => teamService.getMyTeam(signal),
+});
+
+export const useGetATeam = (id) =>
+    useQuery({
+        queryKey: teamKeys.detail(id),
+        queryFn: ({ signal }) => teamService.getATeam(id, signal),
+        enabled: !!id,
 });
 
 // === Mutation ===

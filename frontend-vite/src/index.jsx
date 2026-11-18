@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/01 17:15:04 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/06 14:04:37 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/17 05:12:15 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -35,6 +35,7 @@ import FriendView from './views/FriendView';
 import BattleView from './views/BattleView';
 import SettingsView from './views/SettingsView';
 import TeambuilderView from './views/Teambuilder';
+import BuilderView from './views/BuilderView';
 
 // Liaison avec l'API
 import { QueryClient, QueryClientProvider, QueryCache, MutationCache } from "@tanstack/react-query";
@@ -57,6 +58,7 @@ const router = createBrowserRouter([
 	{ path: "/debug", element: <DebugView /> },
 	{ path: "/profil/*", element: <ProfilView /> },
 	{ path: "/teambuilder", element: <TeambuilderView /> },
+	{ path: "/builder/:teamId", element: <BuilderView /> },
 
 	// Routes protégées : le parent n'a pas de path, il sert juste de garde
 	{

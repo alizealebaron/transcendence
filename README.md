@@ -68,6 +68,7 @@
 
 - [Pokémon Showdown](https://play.pokemonshowdown.com/)
 - [Holopocket](https://holopocket.fr/)
+- [Champteams](https://champteams.gg/builder)
 - [Pokelike](https://pokelike.xyz/)
 - [Pokechill](https://play-pokechill.github.io/)
 - [Pokedoku](https://pokedoku.com/)

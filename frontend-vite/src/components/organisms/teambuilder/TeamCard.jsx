@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/09 17:56:56 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/13 15:10:40 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/17 05:19:22 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -14,7 +14,8 @@
 /* |                            Importations                             | */
 /* +---------------------------------------------------------------------+ */
 
-import React, { useState } from 'react';
+import React from 'react';
+import { Link } from "react-router";
 
 // Components
 import Subtitle from '../../atoms/text/Subtitle';
@@ -63,7 +64,7 @@ const TeamCard = ({ team, showSnackbar }) => {
 			
 			<div className='flex items-center justify-center gap-10'>
 				<LinkButton label={<FaCopy />} class_css="btn-icone btn-blue" ariaLabel={t("common.copy")}/>
-				<LinkButton label={<FaPencilAlt />} class_css="btn-icone btn-yell" ariaLabel={t("common.modify")}/>
+				<Link to={`/builder/${team.team_id}`} className='btn-icone btn-yell'><FaPencilAlt /></Link>
 				<LinkButton label={<FaTrash />} class_css="btn-icone btn-red" ariaLabel={t("common.delete")} onclick={() => handleDelete(team.team_id)}/>
 			</div>
 		</div>
