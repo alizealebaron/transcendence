@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/06 14:18:51 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/18 13:32:24 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/18 15:00:04 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -83,9 +83,6 @@ async function getATeam(userId, teamId) {
                                         atk_name: true
                                     }
                                 }
-                            },
-                            orderBy: {
-                                atk_slot: "asc"
                             }
                         },
                         pkm_slot: true
@@ -98,6 +95,7 @@ async function getATeam(userId, teamId) {
         })
 
     } catch (e) {
+        console.error(e)
         return result(false, 500, "Error during team recovery.")
     }
 

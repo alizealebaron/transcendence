@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/18 10:15:38 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/18 12:51:34 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/18 16:08:16 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -75,10 +75,10 @@ export async function checkPokemonContent(pokemon) {
         }
 
         await optionnalCheck.validate()
-        // const check = await optionnalCheck.validate()
-        // if (!check.ok) {
-        //     return check
-        // }
+        const check = await optionnalCheck.validate()
+        if (!check.ok) {
+            return check
+        }
     }
 
     return result(true, 200, "Pokemon is valid.")

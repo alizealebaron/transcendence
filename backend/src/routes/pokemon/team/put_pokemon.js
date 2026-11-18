@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/18 11:15:12 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/18 12:53:58 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/18 16:54:42 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -29,18 +29,18 @@ async function validateRequest(userId, teamId, pokemons) {
 
     for (const [index, pokemon] of pokemons.entries()) {
         await checkPokemonContent(pokemon)
-        // const contentCheck = await checkPokemonContent(pokemon)
-        // if (!contentCheck.ok) {
-        //     contentCheck.errorIndex = index
-        //     return contentCheck
-        // }
+        const contentCheck = await checkPokemonContent(pokemon)
+        if (!contentCheck.ok) {
+            contentCheck.errorIndex = index
+            return contentCheck
+        }
     }
 
     return result(true, 200, "pokemons are valid.")
 }
 
 async function replaceTeam(teamId, pokemons) {
-    const slots = pokemons.map((pokemon, index) => index + 1)
+    const slots = pokemons.map((index) => index + 1)
 
     let created
     try {
@@ -65,10 +65,10 @@ async function replaceTeam(teamId, pokemons) {
         })
     } catch (e) {
         if (isConflictError(e)) {
-            console.error(e)
             return result(false, 409, "Conflict while saving the team.")
         }
 
+        console.error(e.message)
         return result(false, 500, "Unexpected error while saving the team.")
     }
 
