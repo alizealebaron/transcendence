@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/17 05:28:07 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/18 14:26:01 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/18 17:01:57 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -66,7 +66,7 @@ export default function BuilderTemplate()
 	// == Return de la vrai vue la vrai là == //
 
 	return (
-		// const pkm
+
 		<>
 			<div className='flex justify-between'>
 				<Link to={`/teambuilder`} className='btn-simple'><><IoArrowBack /> <span className="hidden md:inline">{t("teambuilder.builder_button.back")}</span></></Link>
@@ -93,13 +93,6 @@ export default function BuilderTemplate()
 			<TeamName team={data.team}/>
 
 			<div className='mx-auto mt-7 grid grid-cols-3 gap-2 md:gap-5 md:grid-cols-6'>
-				{/* <PokemonSelect pkm_id={581}/>
-				<PokemonSelect pkm_id={581}/>
-				<PokemonSelect pkm_id={581}/>
-				<PokemonSelect pkm_id={581}/>
-				<PokemonSelect pkm_id={581}/>	
-				<PokemonSelect pkm_id={581}/>
-				 */}
 				{Array.from({ length: 6 }, (_, i) => (
 					<PokemonSelect key={i} pkm={data.team.pokemons[i] ?? null} />
 				))}
