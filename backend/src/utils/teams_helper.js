@@ -34,13 +34,13 @@ export function checkPokemonsBody(pokemons, minItems) {
     for (const [index, pokemon] of pokemons.entries()) {
         if (typeof pokemon !== "object" || pokemon === null || Array.isArray(pokemon)) {
             const notObject = result(false, 400, "Each pokemon must be an object.")
-            notObject.errorIndex = index
+            notObject.errorIndex = index + 1
             return notObject
         }
 
         if (!Number.isInteger(pokemon.pkm_id)) {
             const badPkmId = result(false, 400, "pokemon.pkm_id must be an integer.")
-            badPkmId.errorIndex = index
+            badPkmId.errorIndex = index + 1
             return badPkmId
         }
 
@@ -52,36 +52,6 @@ export function checkPokemonsBody(pokemons, minItems) {
     }
 
     return result(true, 200, "pokemons body is valid.")
-}
-
-export async function checkPokemonContent(pokemon) {
-    const idCheck = await pkmIdCheck(pokemon.pkm_id)
-    if (!idCheck.ok) {
-        return idCheck
-    }
-
-    const optionnalChecks = [
-        {value: pokemon.gender, validate: () => genderValidator(pokemon.pkm_id, pokemon.gender)},
-        {value: pokemon.abi_id, validate: () => abilityValidator(pokemon.pkm_id, pokemon.abi_id)},
-        {value: pokemon.attacks, validate: () => attacksValidator(pokemon.pkm_id, pokemon.attacks)},
-        {value: pokemon.evs, validate: () => evValidator(pokemon.evs)},
-        {value: pokemon.nat_id, validate: () => natureValidator(pokemon.nat_id)},
-        {value: pokemon.obj_id, validate: () => objValidator(pokemon.obj_id)},
-    ]
-
-    for (const optionnalCheck of optionnalChecks) {
-        if (!isProvided(optionnalCheck.value)) {
-            continue
-        }
-
-        await optionnalCheck.validate()
-        const check = await optionnalCheck.validate()
-        if (!check.ok) {
-            return check
-        }
-    }
-
-    return result(true, 200, "Pokemon is valid.")
 }
 
 export function buildPokemonData(teamId, pokemon, slot) {
