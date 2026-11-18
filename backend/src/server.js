@@ -3,10 +3,10 @@
 /*                                                     :::      ::::::::   */
 /* server.js                                         :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/05 09:25:44 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/10 09:57:13 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/18 11:33:58 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -51,6 +51,7 @@ import getPokemonInfo from './routes/pokemon/get_info.js'
 
 import fastifyWebSocket from "@fastify/websocket"
 import websocket from "./routes/websocket.js"
+import putPokemons from './routes/pokemon/team/put_pokemon.js'
 
 // Création d'une instance de serveur Fastify avec le logger,
 // afin d'afficher en console les requêtes reçues et les erreurs.
@@ -132,6 +133,8 @@ async function buildServer() {
         server.register(getTeam, {prefix: '/api/teams/get'})
         // PATCH /api/teams/rename/<id> pour rename une team.
         server.register(renameTeam, {prefix: '/api/teams/rename'})
+        // PUT /api/teams/pokemons/add/<team_id> pour ajouter un ou plusieurs pokemon.s à une team avec son/leur set.
+        server.register(putPokemons, {prefix: '/api/teams/pokemons/put'})
     }
 
     return server
