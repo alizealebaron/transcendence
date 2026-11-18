@@ -3,10 +3,10 @@
 /*                                                     :::      ::::::::   */
 /* validators.js                                     :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/09 14:21:57 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/04 11:06:37 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/18 09:58:19 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -90,4 +90,9 @@ export function teamNameValidation(teamName) {
     }
 
     return result(true, 200, "Valid team name.")
+}
+
+// Permet de pas flag un champ manquant comme une erreur.
+export function isProvided(value) {
+    return value !== undefined && value !== null
 }

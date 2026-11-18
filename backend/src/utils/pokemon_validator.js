@@ -3,15 +3,17 @@
 /*                                                     :::      ::::::::   */
 /* pokemon_validator.js                              :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/13 12:52:03 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/14 15:27:13 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/18 10:08:37 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
 import prisma from "../lib/prisma.js"
 import result from "./return_result.js"
+import { pkmIdCheck } from "./id_check.js"
+import { isProvided } from "./validators.js"
 
 export async function duplicateValidator(teamId, pkmId) {
     let exist
@@ -210,4 +212,55 @@ export async function objValidator(objId) {
     }
 
     return result(true, 200, "Object is valid.")
+}
+
+export async function checkPokemonContent(pokemon) {
+    const idCheck = await pkmIdCheck(pokemon.pkm_id)
+    if (!idCheck.ok) {
+        return idCheck
+    }
+
+    if (isProvided(pokemon.gender)) {
+        const genderCheck = await genderValidator(pokemon.pkm_id, pokemon.gender)
+        if (!genderCheck.ok) {
+            return genderCheck
+        }
+    }
+
+    if (isProvided(pokemon.abi_id)) {
+        const abilityCheck = await abilityValidator(pokemon.pkm_id, pokemon.abi_id)
+        if (!abilityCheck.ok) {
+            return abilityCheck
+        }
+    }
+
+    if (isProvided(pokemon.attacks)) {
+        const attackCheck = await attacksValidator(pokemon.pkm_id, pokemon.attacks)
+        if (!attackCheck.ok) {
+            return attackCheck
+        }
+    }
+
+    if (isProvided(pokemon.evs)) {
+        const evCheck = await evValidator(pokemon.evs)
+        if (!evCheck.ok) {
+            return evCheck
+        }
+    }
+
+    if (isProvided(pokemon.nat_id)) {
+        const natCheck = await natureValidator(pokemon.nat_id)
+        if (!natCheck.ok) {
+            return natCheck
+        }
+    }
+
+    if (isProvided(pokemon.obj_id)) {
+        const objCheck = await objValidator(pokemon.obj_id)
+        if (!objCheck.ok) {
+            return objCheck
+        }
+    }
+
+    return result(true, 200, "pokemon is good.")
 }
