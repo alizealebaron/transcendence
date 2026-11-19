@@ -13,13 +13,14 @@
 import result from "./return_result.js"
 import { isProvided } from "./validators.js"
 
+const TEAM_SIZE = 6
+
 export function checkPokemonsBody(pokemons, minItems) {
     if (!Array.isArray(pokemons)) {
         return result(false, 400, "pokemons must be an array.")
     }
 
-    const maxTeamSize = 6
-    if (pokemons.length > maxTeamSize) {
+    if (pokemons.length > TEAM_SIZE) {
         return result(false, 400, "pokemons cannot contain more than 6 pokemon.")
     }
 
