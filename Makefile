@@ -6,7 +6,7 @@
 #  By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/10/12 11:05:53 by ancourti        #+#    #+#               #
-#  Updated: 2026/10/12 11:08:45 by alebaron        ###   ########.fr        #
+#  Updated: 2026/11/19 13:15:15 by rruiz           ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -19,6 +19,9 @@
 #                  Et donc ça ne supporte pas les <( ... ), ça marche sur Arch parcequ'il pointe directement vers le /bin/bash. 
 SHELL := /bin/bash
 
+re-back:
+	docker compose build back
+	docker compose up -d --force-recreate --no-deps back
 
 run:
 		docker compose stop
