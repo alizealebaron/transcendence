@@ -92,9 +92,6 @@ export default async function putPokemons(server) {
         const requestCheck = await validateRequest(userId, teamId, body.pokemons)
         if (!requestCheck.ok) {
             const errorResponse = {isError: true, code: requestCheck.code, status: requestCheck.status}
-            if (requestCheck.errorSlot !== undefined) {
-                errorResponse.errorSlot = requestCheck.errorSlot
-            }
             if (requestCheck.errors !== undefined) {
                 errorResponse.errors = requestCheck.errors
             }

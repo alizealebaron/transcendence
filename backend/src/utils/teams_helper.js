@@ -11,9 +11,6 @@
 /* *********************************************************************** */
 
 import result from "./return_result.js"
-import { pkmIdCheck } from "./id_check.js"
-import { abilityValidator, attacksValidator, evValidator, genderValidator, natureValidator, objValidator } from "./pokemon_validator.js"
-import { isPromise } from "util/types"
 import { isProvided } from "./validators.js"
 
 export function checkPokemonsBody(pokemons, minItems) {
@@ -32,16 +29,13 @@ export function checkPokemonsBody(pokemons, minItems) {
 
     const ids = new Set()
     for (const [index, pokemon] of pokemons.entries()) {
+        const slot = index + 1
         if (typeof pokemon !== "object" || pokemon === null || Array.isArray(pokemon)) {
-            const notObject = result(false, 400, "Each pokemon must be an object.")
-            notObject.errorIndex = index + 1
-            return notObject
+            return slotError(slot, "Each pokemon must be an object.")
         }
 
         if (!Number.isInteger(pokemon.pkm_id)) {
-            const badPkmId = result(false, 400, "pokemon.pkm_id must be an integer.")
-            badPkmId.errorIndex = index + 1
-            return badPkmId
+            return slotError(slot, "pokemon.pkm_id must be an integer.")
         }
 
         ids.add(pokemon.pkm_id)
@@ -129,4 +123,10 @@ export async function createPokemons(tx, teamId, pokemons, slots) {
 export function isConflictError(error) {
     const code = error?.code
     return code === 409 || code === "P2002" || code === "P2034"
+}
+
+function slotError(slot, message) {
+    const response = result(false, 400, "Pokemon validation failed.")
+    response.errors = {[slot]: [message]}
+    return response
 }
