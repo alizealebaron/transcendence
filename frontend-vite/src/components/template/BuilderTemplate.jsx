@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/17 05:28:07 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/19 11:34:10 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/19 16:43:01 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -55,7 +55,7 @@ export default function BuilderTemplate({data})
 	return (
 		<>
             <ButtonBar t={t} clearAll={clearAll}/>
-			<TeamName team={data.team}/>
+			<TeamName name={draft.team_name} setName={setName}/>
 
 			<div className='mx-auto mt-7 grid grid-cols-3 gap-2 md:gap-5 md:grid-cols-6'>
 				{Array.from({ length: 6 }, (_, i) => (
@@ -105,17 +105,16 @@ const ButtonBar = ({t, clearAll}) => {
 }
 
 // Affichage et gestion du changement de nom d'ékip
-const TeamName = ({team}) => {
+const TeamName = ({name, setName}) => {
 
 	// Hooks
 	const [isEditing, setIsEditing] = useState(false);
-	const [inputValue, setInputValue] = useState(team.team_name);
-	const { mutate, error, isPending, reset } = useModifyTeamName();
-	
+	const [inputValue, setInputValue] = useState(name);
+
 	// Functions
 
 	const cancelEditing = () => {
-		setInputValue(team.team_name);
+		setInputValue(name);
 		reset();
 		setIsEditing(false);
 	};
@@ -126,21 +125,13 @@ const TeamName = ({team}) => {
 	};
 
 	const handleSave = () => {
-		const newValue = inputValue.trim();
+        const newValue = inputValue.trim();
 
-		// Rien n'a changé : on quitte simplement le mode édition
-		if (newValue === team.team_name) {
-			setIsEditing(false);
-			return;
-		}
+        // On ne remplace le nom que s'il a changé et n'est pas vide
+        if (newValue && newValue !== name) setName(newValue);
 
-		mutate(
-			{ id: team.team_id, data: { team_name: newValue } },
-			{
-				onSuccess: () => setIsEditing(false),
-			}
-		);
-	};
+        setIsEditing(false);
+    };
 
 	// Components
 	if (isEditing) 
@@ -152,7 +143,6 @@ const TeamName = ({team}) => {
 					value={inputValue}
 					onChange={(e) => setInputValue(e.target.value)}
 					onKeyDown={handleKeyDown}
-					disabled={isPending}
 					autoFocus
 					className='input input-blue p-1'
 				/>
@@ -169,7 +159,7 @@ const TeamName = ({team}) => {
 	{
 		return (
 			<div className='flex gap-2 items-center justify-center mt-5'>
-				<Subtitle text={team.team_name} class_css='subtitle'/>
+				<Subtitle text={name} class_css='subtitle'/>
 				<LinkButton
 					label={<><FaPencilAlt /></>}
 					class_css="btn-potiron btn-yell"

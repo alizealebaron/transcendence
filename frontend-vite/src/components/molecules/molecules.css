@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/01 11:27:38 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/19 11:36:05 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/19 14:30:03 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -55,6 +55,16 @@
 /* +---------------------------------------------------------------------+ */
 
 .team_display { @apply grid grid-cols-2 place-items-center md:grid-cols-6 justify-center gap-5 w-full m-auto text-sm  bg-blue1 text-whit1 p-1 md:px-20}
+
+/* +---------------------------------------------------------------------+ */
+/* |                            Pokemon Name                             | */
+/* +---------------------------------------------------------------------+ */
+
+.pkm_name { @apply flex items-center gap-2}
+
+/* +---------------------------------------------------------------------+ */
+/* |                           Croix fermeture                           | */
+/* +---------------------------------------------------------------------+ */
 
 .close_cross { @apply absolute top-1 right-1 text-xl hover:cursor-pointer p-0.5}
 .close_cross:hover { @apply bg-error text-whit1 rounded}

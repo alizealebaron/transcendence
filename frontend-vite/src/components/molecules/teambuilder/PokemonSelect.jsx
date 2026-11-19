@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/18 11:21:02 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/19 11:31:13 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/19 14:43:56 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -62,8 +62,8 @@ const PokemonInfo = ({pkm, index, removePokemon}) => {
 			</div>
 			<Text text={capitalizeFirst(pkm.pkm_name)} class_css="font-bold"/>
 			<div className='flex flex-nowrap items-center justify-center gap-1 sm:gap-2 mt-1 max-w-full'>
-				<TypeBadge type={pkm.types[0]} />
-				{pkm.types[1] && (<TypeBadge type={pkm.types[1]} />)}
+				<TypeBadge type={pkm.types[0]} class_css="type_badge"/>
+				{pkm.types[1] && (<TypeBadge type={pkm.types[1]} class_css="type_badge"/>)}
 			</div>
 		</div>
 	);
