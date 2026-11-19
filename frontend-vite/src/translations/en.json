@@ -110,7 +110,8 @@
     "team": {
       "title": "Your team",
       "name": "Team name",
-      "empty": "Your team is empty, add some Pokémon !"
+      "empty": "Your team is empty, add some Pokémon !",
+      "new_team": "New Team"
     },
     "success": {
       "delete": "Your team has successfully been deleted.",

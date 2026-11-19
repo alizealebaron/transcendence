@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/18 14:57:58 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/18 15:25:32 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/19 10:57:12 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -46,16 +46,16 @@ const TYPE_BG = {
 
 const TypeBadge = ({ type }) => {
 
-    const bg = TYPE_BG[type?.toLowerCase()] ?? 'bg-blue3';
+	const bg = TYPE_BG[type?.toLowerCase()] ?? 'bg-blue3';
 
-    return (
-        <span className={`${bg} px-3 py-1 rounded text-blue0 font-bold`}>
-            <Text text={capitalizeFirst(type)} />
-        </span>
+	return (
+		<span className={`${bg} px-1.5 py-0.5 text-[10px] sm:px-3 sm:py-1 sm:text-base rounded text-blue0 font-bold whitespace-nowrap`}>
+			<Text text={capitalizeFirst(type)} />
+		</span>
 		// <span className={`bg-gradient-to-r ${type}-grad px-3 py-1 rounded text-white font-bold`}>
 		//     <Text text={capitalizeFirst(type)} />
 		// </span>
-    );
+	);
 };
 
 export default TypeBadge;

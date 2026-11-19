@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/19 09:59:49 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/19 10:30:46 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/19 11:06:23 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -15,6 +15,7 @@
 /* +---------------------------------------------------------------------+ */
 
 import { useState, useCallback } from "react";
+import { useTranslation } from 'react-i18next';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Constante                               | */
@@ -23,7 +24,7 @@ import { useState, useCallback } from "react";
 export const MAX_POKEMON = 6;
 
 const normalize = (team) => ({
-	team_name: team?.team_name ?? 'Nouvelle équipe',
+	team_name: team?.team_name ?? "New Team",
 	pokemons: (team?.pokemons ?? []).slice(0, MAX_POKEMON),
 });
 

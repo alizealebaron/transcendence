@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/17 05:28:07 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/18 17:01:57 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/19 11:34:10 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -32,69 +32,39 @@ import { IoArrowBack } from "react-icons/io5";
 import { FaPencilAlt } from "react-icons/fa";
 
 // Hooks
-import { useParams } from "react-router";
-import { useGetATeam, useModifyTeamName } from '../../hooks/api/useTeam';
-import { Navigate, Outlet, useLocation } from "react-router";
+import { useModifyTeamName } from '../../hooks/api/useTeam';
 import { useTranslation } from 'react-i18next';
+import { useTeamDraft } from '../../hooks/teambuilder/useTeamDraft';
 
 /* +---------------------------------------------------------------------+ */
 /* |                              Template                               | */
 /* +---------------------------------------------------------------------+ */
 
 // Pour le bien être des développeurs et des potentiels lecteurs de ce code, ce components sera découpés en diverses parties s'autogérant
-export default function BuilderTemplate() 
+export default function BuilderTemplate({data}) 
 {
-    // == Hook de récupération de l'ID de l'équipe == //
-    const { teamId } = useParams();
-
-	// == Hook d'appel à l'API == //
-	const { data, isLoading, error } = useGetATeam(teamId);
-
-	// == Hook de localisation == //
-	const location = useLocation();
-
 	// == Hook de traduction == //
 	const { t } = useTranslation();
 
-	// == Changement de vue selon si loading ou error == //
-	if (isLoading) return <p>Chargement…</p>;
+    // == Hook de gestion du brouillon == //
+    const { draft, isDirty, setName, addPokemon, updatePokemon, removePokemon, clearAll } = useTeamDraft(data.team);
 
-	if (error && teamId != "temp") {
-		return <Navigate to="/" replace state={{ from: location }} />;
-	}
+    console.log(draft);
 
 	// == Return de la vrai vue la vrai là == //
-
 	return (
-
 		<>
-			<div className='flex justify-between'>
-				<Link to={`/teambuilder`} className='btn-simple'><><IoArrowBack /> <span className="hidden md:inline">{t("teambuilder.builder_button.back")}</span></></Link>
-				<div className='flex items-center gap-2'>
-					<LinkButton
-						label={<><FaCircleXmark className='size-4'/> <span className="hidden md:inline">{t("teambuilder.builder_button.clear_all")}</span></>}
-						class_css="btn-icone md:btn btn-red"
-					/>
-					<LinkButton
-						label={<><LuImport /> <span className="hidden md:inline">Showdown</span></>}
-						class_css="btn-icone md:btn btn-blue-light"
-					/>
-					<LinkButton
-						label={<><FaCircleCheck className='size-4'/> <span className="hidden md:inline">{t("teambuilder.builder_button.validate")}</span></>}
-						class_css="btn-icone md:btn btn-blue-light"
-					/>
-					<LinkButton
-						label={<><IoIosSave /> <span className="hidden md:inline">{t("common.save")}</span></>}
-						class_css="btn-icone md:btn btn-yell"
-					/>
-				</div>
-			</div>
-
+            <ButtonBar t={t} clearAll={clearAll}/>
 			<TeamName team={data.team}/>
 
 			<div className='mx-auto mt-7 grid grid-cols-3 gap-2 md:gap-5 md:grid-cols-6'>
 				{Array.from({ length: 6 }, (_, i) => (
-					<PokemonSelect key={i} pkm={data.team.pokemons[i] ?? null} />
+					<PokemonSelect 
+                        key={i} 
+                        pkm={draft.pokemons[i] ?? null}
+                        index={i}
+                        removePokemon={removePokemon}
+                    />
 				))}
 			</div>
 		</>
@@ -104,6 +74,35 @@ export default function BuilderTemplate()
 /* +---------------------------------------------------------------------+ */
 /* |                           Sous components                           | */
 /* +---------------------------------------------------------------------+ */
+
+const ButtonBar = ({t, clearAll}) => {
+
+    return (
+        <div className='flex justify-between'>
+			<Link to={`/teambuilder`} className='btn-simple'><><IoArrowBack /> <span className="hidden md:inline">{t("teambuilder.builder_button.back")}</span></></Link>
+			<div className='flex items-center gap-2'>
+				<LinkButton
+					label={<><FaCircleXmark className='size-4'/> <span className="hidden md:inline">{t("teambuilder.builder_button.clear_all")}</span></>}
+					class_css="btn-icone md:btn btn-red"
+                    onclick={() => clearAll()}
+				/>
+				<LinkButton
+					label={<><LuImport /> <span className="hidden md:inline">Showdown</span></>}
+					class_css="btn-icone md:btn btn-blue-light"
+				/>
+				<LinkButton
+					label={<><FaCircleCheck className='size-4'/> <span className="hidden md:inline">{t("teambuilder.builder_button.validate")}</span></>}
+					class_css="btn-icone md:btn btn-blue-light"
+				/>
+				<LinkButton
+					label={<><IoIosSave /> <span className="hidden md:inline">{t("common.save")}</span></>}
+					class_css="btn-icone md:btn btn-yell"
+				/>
+			</div>
+		</div>
+    );
+
+}
 
 // Affichage et gestion du changement de nom d'ékip
 const TeamName = ({team}) => {

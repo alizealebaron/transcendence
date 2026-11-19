@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/18 11:21:02 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/18 16:57:36 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/19 11:31:13 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -21,8 +21,10 @@ import Text from '../../atoms/text/Text';
 import TypeBadge from '../../atoms/text/TypeBadge';
 import PokemonImage from '../../atoms/image/PokemonImage';
 import ObjectImage from '../../atoms/image/ObjectImage';
+import LinkButton from '../../atoms/button/LinkButton';
 
 import { FaCirclePlus } from "react-icons/fa6";
+import { RxCross2 } from "react-icons/rx";
 
 import { capitalizeFirst } from '../../../utils/utils'
 
@@ -39,11 +41,16 @@ const UndefinedInfo = () => {
 	);
 }
 
-const PokemonInfo = (pkm) => {
-	
-	pkm = pkm.pkm;
+const PokemonInfo = ({pkm, index, removePokemon}) => {
+
 	return (
-		<div className='pokemon_card grid grid-cols-1 place-items-center '>
+		<div className='pokemon_card grid grid-cols-1 place-items-center'>
+			<LinkButton
+                label={<RxCross2 />}
+                ariaLabel="Fermer"
+                class_css="close_cross"
+				onclick={() => removePokemon(index)}
+            />
 			<div className="relative w-fit">
 				<PokemonImage num_pkm={pkm.pkm_id} side="front" />
 				{pkm.obj_name && (
@@ -54,7 +61,7 @@ const PokemonInfo = (pkm) => {
 				)}
 			</div>
 			<Text text={capitalizeFirst(pkm.pkm_name)} class_css="font-bold"/>
-			<div className='flex items-center gap-2 mt-1'>
+			<div className='flex flex-nowrap items-center justify-center gap-1 sm:gap-2 mt-1 max-w-full'>
 				<TypeBadge type={pkm.types[0]} />
 				{pkm.types[1] && (<TypeBadge type={pkm.types[1]} />)}
 			</div>
@@ -62,8 +69,8 @@ const PokemonInfo = (pkm) => {
 	);
 }
 
-const PokemonSelect = ({class_css, pkm}) => {
-	return pkm ? <PokemonInfo pkm={pkm}/> : <UndefinedInfo />;
+const PokemonSelect = ({pkm, index, removePokemon}) => {
+	return (pkm ? <PokemonInfo pkm={pkm} index={index} removePokemon={removePokemon}/> : <UndefinedInfo />);
 };
  
 export default PokemonSelect;
