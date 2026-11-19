@@ -3,25 +3,20 @@
 /*                                                     :::      ::::::::   */
 /* list.js                                           :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/02 16:22:23 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/13 13:54:41 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/19 13:09:06 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
 import prisma from "../../lib/prisma.js"
 import result from "../../utils/return_result.js"
 
-async function pokemonList(start) {
+async function pokemonList() {
     let pkmList
     try {
         pkmList = await prisma.pokemon.findMany({
-            where: {
-                pkm_name: {
-                    startsWith: start
-                }
-            },
             select: {
                 pkm_id: true,
                 pkm_num: true,
@@ -60,8 +55,7 @@ async function pokemonList(start) {
             }
         })
     } catch (e) {
-        // return result(false, 500, "Failed to retrieve the list of Pokémon.")
-        return result(false, 500, e)
+        return result(false, 500, "Failed to retrieve the list of Pokémon.")
     }
 
     for (const pkm of pkmList) {
@@ -74,10 +68,8 @@ async function pokemonList(start) {
 }
 
 export async function getPokemonList(server) {
-    server.get('/:start', async (request, reply) => {
-        const start = request.params.start
-
-        const pkmList = await pokemonList(start)
+    server.get('/', async (request, reply) => {
+        const pkmList = await pokemonList()
 
         const response = {isError: !pkmList.ok, code: pkmList.code, status: pkmList.status}
         if (pkmList.ok) {

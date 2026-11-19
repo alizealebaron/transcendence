@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/13 12:52:03 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/18 10:08:37 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/18 15:50:09 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -215,51 +215,61 @@ export async function objValidator(objId) {
 }
 
 export async function checkPokemonContent(pokemon) {
+    const errors = []
+
     const idCheck = await pkmIdCheck(pokemon.pkm_id)
     if (!idCheck.ok) {
-        return idCheck
+        const unknownPokemon = result(false, 400, "Pokemon validation failed.")
+        unknownPokemon.errors = [idCheck.status]
+        return unknownPokemon
     }
 
     if (isProvided(pokemon.gender)) {
         const genderCheck = await genderValidator(pokemon.pkm_id, pokemon.gender)
         if (!genderCheck.ok) {
-            return genderCheck
+            errors.push(genderCheck.status)
         }
     }
 
     if (isProvided(pokemon.abi_id)) {
         const abilityCheck = await abilityValidator(pokemon.pkm_id, pokemon.abi_id)
         if (!abilityCheck.ok) {
-            return abilityCheck
+            errors.push(abilityCheck.status)
         }
     }
 
     if (isProvided(pokemon.attacks)) {
         const attackCheck = await attacksValidator(pokemon.pkm_id, pokemon.attacks)
         if (!attackCheck.ok) {
-            return attackCheck
+            errors.push(attackCheck.status)
         }
     }
 
     if (isProvided(pokemon.evs)) {
         const evCheck = await evValidator(pokemon.evs)
         if (!evCheck.ok) {
-            return evCheck
+            errors.push(evCheck.status)
         }
     }
 
     if (isProvided(pokemon.nat_id)) {
         const natCheck = await natureValidator(pokemon.nat_id)
         if (!natCheck.ok) {
-            return natCheck
+            errors.push(natCheck.status)
         }
     }
 
     if (isProvided(pokemon.obj_id)) {
         const objCheck = await objValidator(pokemon.obj_id)
         if (!objCheck.ok) {
-            return objCheck
+            errors.push(objCheck.status)
         }
+    }
+
+    if (errors.length > 0) {
+        const response = result(false, 400, "Pokemon validation failed.")
+        response.errors = errors
+        return response
     }
 
     return result(true, 200, "pokemon is good.")
