@@ -3,10 +3,10 @@
 #                                                      :::      ::::::::    #
 #  creation_insertion.py                             :+:      :+:    :+:    #
 #                                                  +:+ +:+         +:+      #
-#  By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+         #
+#  By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/10/03 17:28:57 by alebaron        #+#    #+#               #
-#  Updated: 2026/11/14 14:18:43 by rruiz           ###   ########.fr        #
+#  Updated: 2026/11/18 15:12:46 by rruiz           ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -18,7 +18,6 @@ import json
 import requests
 from pathlib import Path
 from io import TextIOWrapper
- 
 
 # +-----------------------------------------------------------------------+ #
 # |                             Constantes                                | #
@@ -32,7 +31,7 @@ LST_POKEMON = [
     3, 6, 9, 31, 34, 68, 89, "muk-alola", 94, 131, 134, 135,
     136, 139, 141, 142, 144, "articuno-galar", 145, "zapdos-galar",
     146, "moltres-galar", 149, 154, 157, "typhlosion-hisui", 160, 169,
-    184, 189, 196, 197, 242, 243, 244, 245, 254, 257, 260, 303,
+    184, 189, 196, 197, 242, 243, 244, 245, 254, 257, 260, 282, 303,
     319, 323, 337, 338, 340, 373, 376, 382, 383, 385, 389, 392,
     395, 405, 407, 429, 445, 448, 460, 468, 469, 470, 471, 472,
     474, 475, 477, 488, 491, 497, 500, 503, "samurott-hisui",
@@ -85,7 +84,7 @@ def charger_cache() -> dict:
         return {}
 
     return json.loads(CACHE_FILE.read_text(encoding="utf-8"))
- 
+
 """
 Sauvegarde le cache dans le fichier (le dossier est créé s'il n'existe pas).
 """
@@ -104,17 +103,17 @@ Récupération des types des pokémons (Eau, Plante, Feu, ...)
 def get_types(file: TextIOWrapper, session: requests.Session, cache: dict):
 
     print("Getting Pokemon Types...")
- 
+
     file.write("-- === Table des types === --\n\n")
- 
+
     # limit=100 : par défaut l'API ne renvoie que 20 résultats
     data = api_get(session, cache, "type?limit=100")
- 
+
     for i, pkm_type in enumerate(data["results"], start=1):
         nom = pkm_type["name"]
         DICT_TYPE[pkm_type["name"]] = i
         file.write(f"INSERT INTO pokemon_type VALUES ({i}, \"{nom}\");\n")
- 
+
     file.write("\n")
 
 """
@@ -182,14 +181,14 @@ Récupération des pokémons depuis la pokeapi et la liste en constante
 def get_pokemons(file: TextIOWrapper, session: requests.Session, cache: dict):
 
     print("Getting Pokemon...")
- 
+
     # Initilisation de la partie du document avec les pokémons
     file.write("-- === Table des pokemons === --\n\n")
- 
+
     lignes = []
- 
+
     for entree in LST_POKEMON:
- 
+
         d = api_get(session, cache, f"pokemon/{entree}")
         stats = {s["stat"]["name"]: s["base_stat"] for s in d["stats"]}
 
@@ -207,13 +206,13 @@ def get_pokemons(file: TextIOWrapper, session: requests.Session, cache: dict):
             gender = '["FEMALE"]'
         else:
             gender = '["MALE", "FEMALE"]'
- 
+
         lignes.append(
             f"({d['id']}, {num}, '{d['name']}', {d['height']}, {d['weight']}, "
             f"{stats['hp']}, {stats['attack']}, {stats['defense']}, "
             f"{stats['special-attack']}, {stats['special-defense']}, {stats['speed']}, '{gender}')"
         )
- 
+
     file.write(
         "INSERT INTO pokemon "
         "(pkm_id, pkm_num, pkm_name, pkm_height, pkm_weight, "
@@ -235,7 +234,7 @@ Valeur SQL texte : entre quotes simples, avec échappement (NULL si absente).
 def texte(valeur):
     if valeur is None:
         return "NULL"
- 
+
     texte = str(valeur)
     texte = texte.replace("\\", "\\\\")
     texte = texte.replace("'", "''")
@@ -283,7 +282,7 @@ def get_meta(d):
         "stat_chance": stat_chance,
     }
 
- 
+
 """
 Changements de stats en JSON compact : [{"stat": "attack", "change": -1}]
 """
@@ -291,7 +290,7 @@ def get_stat_changes(d: dict) -> str:
     changements = []
     for changement in d["stat_changes"]:
         changements.append({"stat": changement["stat"]["name"], "change": changement["change"]})
- 
+
     return json.dumps(changements, separators=(",", ":"))
 
 """
@@ -301,11 +300,11 @@ def get_description(d: dict) -> str:
     entrees_en = [e for e in d["effect_entries"] if e["language"]["name"] == "en"]
     if len(entrees_en) == 0:
         return ""
- 
+
     texte = entrees_en[0]["short_effect"]
     if d["effect_chance"] is not None:
         texte = texte.replace("$effect_chance", str(d["effect_chance"]))
- 
+
     return texte[:300]
 
 
@@ -315,7 +314,7 @@ Récupération des attaques de pokémons depuis la pokeapi
 def get_attack(file: TextIOWrapper, session: requests.Session, cache: dict):
 
     print("Getting Attack...")
-     
+
     # Initilisation de la partie du document avec les attaques de pokémons
     file.write("-- === Table des attaques === --\n\n")
 
@@ -396,7 +395,7 @@ Récupération des types de pokémons depuis la pokeapi
 def get_pokemon_type(file: TextIOWrapper, session: requests.Session, cache: dict):
 
     print("Getting pokemons types...")
-         
+
     # Initilisation de la partie du document avec les attaques de pokémons
     file.write("-- === Table des types de pokémons === --\n\n")
 
@@ -404,7 +403,7 @@ def get_pokemon_type(file: TextIOWrapper, session: requests.Session, cache: dict
     
     # La liste des pok
     for entree in LST_POKEMON:
-     
+
         d = api_get(session, cache, f"pokemon/{entree}")
 
         for types in d["types"]:
@@ -423,7 +422,7 @@ Récupération des talents de pokémons depuis la pokeapi
 def get_pokemon_ability(file: TextIOWrapper, session: requests.Session, cache: dict):
 
     print("Getting pokemons ability...")
-         
+
     # Initilisation de la partie du document avec les attaques de pokémons
     file.write("-- === Table des talents de pokémons === --\n\n")
 
@@ -431,7 +430,7 @@ def get_pokemon_ability(file: TextIOWrapper, session: requests.Session, cache: d
 
     # La liste des pok
     for entree in LST_POKEMON:
-     
+
         d = api_get(session, cache, f"pokemon/{entree}")
 
         for abilitie in d["abilities"]:
@@ -482,7 +481,7 @@ Récupération des attacks de pokémons depuis la pokeapi
 def get_pokemon_attacks(file: TextIOWrapper, session: requests.Session, cache: dict):
 
     print("Getting pokemons attacks...")
-         
+
     # Initilisation de la partie du document avec les attaques de pokémons
     file.write("-- === Table des attaques de pokémons === --\n\n")
 
@@ -490,7 +489,7 @@ def get_pokemon_attacks(file: TextIOWrapper, session: requests.Session, cache: d
 
     # La liste des pokemons 
     for entree in LST_POKEMON:
-     
+
         d = api_get(session, cache, f"pokemon/{entree}")
 
         version = choisir_version(d['moves'])
@@ -515,7 +514,7 @@ Récupération des objets depuis la pokeapi
 """
 def get_objects(file: TextIOWrapper, session: requests.Session, cache: dict):
     print("Getting objects...")
-         
+
     # Initilisation de la partie du document avec les attaques de pokémons
     file.write("-- === Table des objets === --\n\n")
 
@@ -559,11 +558,11 @@ def get_objects(file: TextIOWrapper, session: requests.Session, cache: dict):
 # +-----------------------------------------------------------------------+ #
 # |                          Création de la DB                            | #
 # +-----------------------------------------------------------------------+ #
- 
+
 if __name__ == "__main__":
- 
+
     cache = charger_cache()
- 
+
     try:
         with requests.Session() as session, open(INSERT_FILE, "w", encoding="utf-8") as f:
             f.write("USE showdown;\n\n")
@@ -578,7 +577,7 @@ if __name__ == "__main__":
             get_pokemon_type(f, session, cache)
             get_pokemon_ability(f, session, cache)
             get_pokemon_attacks(f, session, cache)
- 
+
         print(f"[\033[32mSUCCESS\033[0m]\033[1mᕙ( •̀ ᗜ •́ )ᕗ\033[0m Completed parsing ! Check {INSERT_FILE} !")
 
     except Exception as e:

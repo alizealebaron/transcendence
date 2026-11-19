@@ -52,6 +52,7 @@ import getPokemonInfo from './routes/pokemon/get_info.js'
 import fastifyWebSocket from "@fastify/websocket"
 import websocket from "./routes/websocket.js"
 import putPokemons from './routes/pokemon/team/put_pokemon.js'
+import validateTeam from './routes/pokemon/team/validate.js'
 
 // Création d'une instance de serveur Fastify avec le logger,
 // afin d'afficher en console les requêtes reçues et les erreurs.
@@ -135,6 +136,8 @@ async function buildServer() {
         server.register(renameTeam, {prefix: '/api/teams/rename'})
         // PUT /api/teams/pokemons/add/<team_id> pour ajouter un ou plusieurs pokemon.s à une team avec son/leur set.
         server.register(putPokemons, {prefix: '/api/teams/pokemons/put'})
+        // POST /api/teams/validate/<team_id> pour verifier qu'une equipe est complete et jouable.
+        server.register(validateTeam, {prefix: '/api/teams/validate'})
     }
 
     return server

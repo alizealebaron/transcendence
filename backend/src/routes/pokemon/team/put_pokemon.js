@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/18 11:15:12 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/18 12:53:58 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/18 16:54:42 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -27,13 +27,18 @@ async function validateRequest(userId, teamId, pokemons) {
         return bodyCheck
     }
 
+    const slotErrors = {}
     for (const [index, pokemon] of pokemons.entries()) {
-        await checkPokemonContent(pokemon)
-        // const contentCheck = await checkPokemonContent(pokemon)
-        // if (!contentCheck.ok) {
-        //     contentCheck.errorIndex = index
-        //     return contentCheck
-        // }
+        const contentCheck = await checkPokemonContent(pokemon)
+        if (!contentCheck.ok) {
+            slotErrors[index + 1] = contentCheck.errors
+        }
+    }
+
+    if (Object.keys(slotErrors).length > 0) {
+        const response = result(false, 400, "Pokemon validation failed.")
+        response.errors = slotErrors
+        return response
     }
 
     return result(true, 200, "pokemons are valid.")
@@ -65,7 +70,6 @@ async function replaceTeam(teamId, pokemons) {
         })
     } catch (e) {
         if (isConflictError(e)) {
-            console.error(e)
             return result(false, 409, "Conflict while saving the team.")
         }
 
@@ -88,8 +92,8 @@ export default async function putPokemons(server) {
         const requestCheck = await validateRequest(userId, teamId, body.pokemons)
         if (!requestCheck.ok) {
             const errorResponse = {isError: true, code: requestCheck.code, status: requestCheck.status}
-            if (requestCheck.errorIndex !== undefined) {
-                errorResponse.errorIndex = requestCheck.errorIndex
+            if (requestCheck.errors !== undefined) {
+                errorResponse.errors = requestCheck.errors
             }
             return reply.code(errorResponse.code).send(errorResponse)
         }
