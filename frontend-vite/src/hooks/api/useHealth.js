@@ -15,7 +15,7 @@
 /* +---------------------------------------------------------------------+ */
 
 import { useQuery } from "@tanstack/react-query";
-import * as healthService from "../services/healthService";
+import * as healthService from "../../services/healthService";
 import { healthKeys } from "./queryKeys";
 
 /* +---------------------------------------------------------------------+ */

@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/06 14:00:47 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/13 16:11:11 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/19 10:42:37 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -22,7 +22,7 @@ import TeambuilderSelection from '../components/template/TeambuilderSelection';
 import Subtitle from '../components/atoms/text/Subtitle';
 
 /* Récupération des hooks */
-import { useSession } from '../hooks/useSession';
+import { useSession } from '../hooks/api/useSession';
 import { useTranslation } from 'react-i18next';
 
 /* +---------------------------------------------------------------------+ */

@@ -15,7 +15,7 @@
 /* +---------------------------------------------------------------------+ */
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import * as logoutService from "../services/logoutService";
+import * as logoutService from "../../services/logoutService";
 import { userKeys } from "./queryKeys";
 
 /* +---------------------------------------------------------------------+ */

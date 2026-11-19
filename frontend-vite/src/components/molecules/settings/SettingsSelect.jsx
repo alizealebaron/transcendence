@@ -22,7 +22,7 @@ import { IoIosSave } from "react-icons/io";
 import { BiSolidErrorCircle } from "react-icons/bi";
 
 import { useTranslation } from 'react-i18next';
-import { useUpdateUser } from '../../../hooks/useUser';
+import { useUpdateUser } from '../../../hooks/api/useUser';
 
 /* +---------------------------------------------------------------------+ */
 /* |                              Molecule                               | */

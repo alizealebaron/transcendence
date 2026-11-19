@@ -28,10 +28,10 @@ import FriendCard from '../components/molecules/friend/FriendCard';
 import Text from '../components/atoms/text/Text';
 
 import { useTranslation } from 'react-i18next';
-import { useGetUsers } from '../hooks/useUser';
-import { useSession } from '../hooks/useSession';
-import { useAcceptFriendRequest, useDeleteFriend, useFriendRequests, useFriends } from '../hooks/useFriend';
-import useDebounce from '../hooks/useDebounce';
+import { useGetUsers } from '../hooks/api/useUser';
+import { useSession } from '../hooks/api/useSession';
+import { useAcceptFriendRequest, useDeleteFriend, useFriendRequests, useFriends } from '../hooks/api/useFriend';
+import useDebounce from '../hooks/utils/useDebounce';
 
 /* +---------------------------------------------------------------------+ */
 /* |                               View                                  | */

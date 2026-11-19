@@ -22,7 +22,7 @@ import LinkButton from '../../atoms/button/LinkButton';
 import '../organisms.css';
 
 import { useTranslation } from 'react-i18next';
-import { useCreateTeam } from '../../../hooks/useTeam';
+import { useCreateTeam } from '../../../hooks/api/useTeam';
 
 // Icones
 import { IoMdAddCircleOutline } from "react-icons/io";

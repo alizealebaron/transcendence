@@ -17,9 +17,9 @@
 import React, { useCallback, useRef, useState } from 'react';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import { ChatBox } from '@mui/x-chat';
-import { useChatAdapter } from '../../../hooks/useChatAdapter';
+import { useChatAdapter } from '../../../hooks/chat/useChatAdapter';
 import { getAvatarUrl } from '../../../services/avatarService';
-import { useChatConversations } from '../../../hooks/useChatConversations';
+import { useChatConversations } from '../../../hooks/chat/useChatConversations';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */

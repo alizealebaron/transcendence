@@ -1,12 +1,12 @@
 /* *********************************************************************** */
 /*                                                                         */
 /*                                                     :::      ::::::::   */
-/* useLogin.js                                       :+:      :+:    :+:   */
+/* useChatAdapter.js                                 :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
-/* Created: 2026/10/15 15:53:34 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/16 12:05:00 by alebaron       ###   ########.fr       */
+/* Created: 2026/11/05 10:56:09 by alebaron        #+#    #+#              */
+/* Updated: 2026/11/05 20:21:00 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -14,24 +14,18 @@
 /* |                            Importations                             | */
 /* +---------------------------------------------------------------------+ */
 
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import * as loginService from "../services/loginService";
-import { userKeys } from "./queryKeys";
+import { useMemo } from 'react';
+import { createChatAdapter } from '../../adapters/chatAdapter';
 
 /* +---------------------------------------------------------------------+ */
 /* |                               Hooks                                 | */
 /* +---------------------------------------------------------------------+ */
 
-/* === POST === */
-
-export const useLogin = () => {
-	const queryClient = useQueryClient();
-
-	return useMutation({
-		mutationFn: (data) => loginService.postLogin(data),
-		onSuccess: (response) => {
-			queryClient.setQueryData(userKeys.me(), response.user);
-		},
-	});
-
-};
+// Passerelle entre mon adapter et mes components
+export function useChatAdapter(currentUser, onActivity, getActiveConversationId)
+{
+	return useMemo (
+		() => createChatAdapter(currentUser, { onActivity, getActiveConversationId }),
+		[currentUser.id, onActivity, getActiveConversationId],
+	);
+}

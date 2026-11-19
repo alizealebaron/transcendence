@@ -19,7 +19,7 @@ import PlayerScore from '../../molecules/leaderboard/PlayerScore';
 import Subtitle from '../../atoms/text/Subtitle';
 import Podium from './Podium';
 import { useTranslation } from 'react-i18next';
-import { useGetUsers } from "../../../hooks/useUser";
+import { useGetUsers } from "../../../hooks/api/useUser";
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */

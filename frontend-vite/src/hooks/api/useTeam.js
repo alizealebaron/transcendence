@@ -15,7 +15,7 @@
 /* +---------------------------------------------------------------------+ */
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import * as teamService from "../services/teamService";
+import * as teamService from "../../services/teamService";
 import { teamKeys } from "./queryKeys";
 
 /* +---------------------------------------------------------------------+ */
@@ -84,4 +84,3 @@ export const useDeleteTeam = () => {
 	});
 
 };
-

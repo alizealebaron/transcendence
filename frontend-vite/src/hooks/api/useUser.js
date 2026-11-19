@@ -15,7 +15,7 @@
 /* +---------------------------------------------------------------------+ */
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import * as userService from "../services/userService";
+import * as userService from "../../services/userService";
 import { userKeys } from "./queryKeys";
 
 /* +---------------------------------------------------------------------+ */

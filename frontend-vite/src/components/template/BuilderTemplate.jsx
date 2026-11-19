@@ -33,7 +33,7 @@ import { FaPencilAlt } from "react-icons/fa";
 
 // Hooks
 import { useParams } from "react-router";
-import { useGetATeam, useModifyTeamName } from '../../hooks/useTeam';
+import { useGetATeam, useModifyTeamName } from '../../hooks/api/useTeam';
 import { Navigate, Outlet, useLocation } from "react-router";
 import { useTranslation } from 'react-i18next';
 

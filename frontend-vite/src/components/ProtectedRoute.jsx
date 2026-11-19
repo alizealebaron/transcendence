@@ -15,7 +15,7 @@
 /* +---------------------------------------------------------------------+ */
 
 import { Navigate, Outlet, useLocation } from "react-router";
-import { useSession } from "../hooks/useSession";
+import { useSession } from "../hooks/api/useSession";
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Components                              | */

@@ -29,7 +29,7 @@ import { FaTrash } from "react-icons/fa";
 
 // Hooks
 import { useTranslation } from 'react-i18next';
-import { useDeleteTeam } from '../../../hooks/useTeam';
+import { useDeleteTeam } from '../../../hooks/api/useTeam';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */

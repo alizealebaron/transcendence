@@ -18,7 +18,7 @@ import '../molecules.css';
 import React from 'react';
 import LinkButton from '../../atoms/button/LinkButton';
 import { useTranslation } from 'react-i18next';
-import { useSession } from '../../../hooks/useSession';
+import { useSession } from '../../../hooks/api/useSession';
 
 /* +---------------------------------------------------------------------+ */
 /* |                              Molecule                               | */

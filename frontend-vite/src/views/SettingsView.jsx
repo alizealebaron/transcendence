@@ -22,7 +22,7 @@ import Subtitle from '../components/atoms/text/Subtitle';
 import UserSettings from '../components/template/UserSettings';
 
 /* Récupération des hooks */
-import { useGetMeFull, useGetMe } from '../hooks/useUser';
+import { useGetMeFull, useGetMe } from '../hooks/api/useUser';
 import { useTranslation } from 'react-i18next';
 
 /* +---------------------------------------------------------------------+ */

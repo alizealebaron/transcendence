@@ -15,8 +15,8 @@
 /* +---------------------------------------------------------------------+ */
 
 import { useCallback, useMemo, useState } from 'react';
-import { useFriends } from './useFriend';
-import { getAvatarUrl } from '../services/avatarService';
+import { useFriends } from '../api/useFriend';
+import { getAvatarUrl } from '../../services/avatarService';
 
 /* +---------------------------------------------------------------------+ */
 /* |                               Hooks                                 | */

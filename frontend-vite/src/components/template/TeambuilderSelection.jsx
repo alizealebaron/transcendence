@@ -30,8 +30,8 @@ import { IoMdAddCircleOutline } from "react-icons/io";
 
 // Hooks
 import { useTranslation } from 'react-i18next';
-import { useGetMyTeam } from '../../hooks/useTeam';
-import useDebounce from '../../hooks/useDebounce';
+import { useGetMyTeam } from '../../hooks/api/useTeam';
+import useDebounce from '../../hooks/utils/useDebounce';
 
 
 /* +---------------------------------------------------------------------+ */

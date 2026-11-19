@@ -22,7 +22,7 @@ import UserProfil from '../components/template/UserProfil';
 
 /* Récupération des hooks */
 import { useLocation } from 'react-router';
-import { useGetUser } from '../hooks/useUser';
+import { useGetUser } from '../hooks/api/useUser';
 
 /* +---------------------------------------------------------------------+ */
 /* |                               View                                  | */
