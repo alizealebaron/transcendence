@@ -32,7 +32,7 @@ const PokemonLine = ({pokemon}) => {
 		<div className="w-full bg-blue4 text-whit1 p-2 rounded flex items-center justify-between my-1">
 			<PokemonName pkm_name={capitalizeFirst(pokemon.pkm_name)} pkm_num={pokemon.pkm_id} class_css="pkm_name"/>
             <div className='flex flex-nowrap items-center justify-center gap-1 sm:gap-2 mt-1 max-w-full'>
-				{types.map(name => <TypeBadge key={name} type={name} class_css="type_badge-little"/>)}
+				{types.map(name => <TypeBadge key={name} type={name} class_css="type_badge_little"/>)}
 			</div>
 		</div>
 	);

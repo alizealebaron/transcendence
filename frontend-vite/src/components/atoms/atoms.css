@@ -158,4 +158,4 @@
 
 .type_badge { @apply px-1.5 py-0.5 text-[10px] sm:px-3 sm:py-1 sm:text-base rounded text-blue0 font-bold whitespace-nowrap }
 
-.type_badge-little { @apply px-1 py-0.5 text-[9px] sm:px-2 sm:py-0.5 sm:text-xs rounded text-blue0 font-bold whitespace-nowrap }
+.type_badge_little { @apply px-1 py-0.5 text-[9px] sm:px-2 sm:py-0.5 sm:text-xs rounded text-blue0 font-bold }

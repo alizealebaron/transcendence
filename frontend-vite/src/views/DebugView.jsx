@@ -25,13 +25,13 @@ import Footer from '../components/template/Footer';
 /* +---------------------------------------------------------------------+ */
 
 export default function DebugView() {
-  return (
-	<>
-		<Header />
-		<div className="min-h-[79vh] md:min-h-[88vh] p-5">
-			<DebugComponent/>
-		</div>
-		<Footer />
-	</>
-  );
+	return (
+		<>
+			<Header />
+			<div className="min-h-[79vh] md:min-h-[88vh] w-full max-w-full min-w-0 px-1 py-3 md:p-5">
+				<DebugComponent />
+			</div>
+			<Footer />
+		</>
+	);
 }

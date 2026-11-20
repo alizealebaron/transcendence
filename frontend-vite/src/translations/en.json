@@ -4,11 +4,12 @@
 	"loading": "Loading...",
 	"error": "An error occurred, oops...",
 	"modify": "Change",
-  "delete": "Delete",
-  "copy": "Copy",
+    "delete": "Delete",
+    "copy": "Copy",
 	"save": "Save",
-  "submit": "Submit",
-  "create": "Create"
+    "submit": "Submit",
+    "create": "Create",
+    "reset": "Reset"
   },
   "header": { "login": "Log in", "register": "Sign in" },
   "navigation": {
@@ -125,6 +126,11 @@
       "back": "Team list",
       "validate": "Validate",
       "clear_all": "Clear all"
+    },
+    "table": {
+        "name": "Name",
+        "types": "Types",
+        "abilities": "Abilities"
     }
   },
   "privacy": {
