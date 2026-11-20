@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/19 09:59:49 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/19 11:06:23 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/20 15:45:49 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -44,6 +44,9 @@ export function useTeamDraft(initialTeam)
 
     // isFull permettra de bloquer mes potits boutons de sauvegarde et tout
 	const isFull = draft.pokemons.length >= MAX_POKEMON;
+
+	// Permet de verifier si la team va être full ou pas
+	const count = draft.pokemons.length;
 
     // === Déclarations des fonctions === //
 
@@ -85,5 +88,5 @@ export function useTeamDraft(initialTeam)
 		setBaseline(JSON.stringify(draft));
 	}, [draft]);
 
-	return { draft, isDirty, isFull, setName, addPokemon, updatePokemon, removePokemon, clearAll, markSaved };
+	return { draft, isDirty, isFull, count, setName, addPokemon, updatePokemon, removePokemon, clearAll, markSaved };
 }

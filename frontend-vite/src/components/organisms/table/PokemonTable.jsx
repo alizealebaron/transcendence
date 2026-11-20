@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/19 16:44:32 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/20 13:36:50 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/20 14:40:44 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -144,7 +144,7 @@ const normalize = (str) => str.toLowerCase();
 /* |                             Organisme                               | */
 /* +---------------------------------------------------------------------+ */
 
-const PokemonTable = ({ pokemons, onClick, mode, onClose }) => {
+const PokemonTable = ({ pokemons, handleClick, mode, onClose }) => {
 
 	// == Hook de traduction == //
 	const { t } = useTranslation();
@@ -256,7 +256,7 @@ const PokemonTable = ({ pokemons, onClick, mode, onClose }) => {
 					</thead>
 					<tbody>
 						{table.getRowModel().rows.map((row) => (
-							<tr key={row.id} className="bg-blue4 text-whit1">
+							<tr key={row.id} className="bg-blue4 text-whit1 cursor-pointer" onClick={() => handleClick(row.original)}>
 								{row.getAllCells().map((cell) => (
 									<td
 										key={cell.id}

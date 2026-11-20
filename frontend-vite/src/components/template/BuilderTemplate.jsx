@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/17 05:28:07 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/20 14:17:01 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/20 15:46:29 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -48,12 +48,22 @@ export default function BuilderTemplate({data, pokemons})
 	const { t } = useTranslation();
 
 	// == Hook de gestion du brouillon == //
-	const { draft, isDirty, setName, addPokemon, updatePokemon, removePokemon, clearAll } = useTeamDraft(data.team);
+	const { draft, isDirty, isFull, count, setName, addPokemon, updatePokemon, removePokemon, clearAll } = useTeamDraft(data.team);
 
 	// Gestion du Tableau Pokémon
 	const [isTableOpen, setIsTableOpen] = useState(false);
 	const closeTable = useCallback(() => setIsTableOpen(false), []);
 	const toggleTable = useCallback(() => setIsTableOpen(prev => !prev), []);
+
+	const handleClick = (data) => {
+		const temp_data = {
+			pkm_id: data.pkm_id,
+			pkm_name: data.pkm_name,
+			types: data.types.map((item) => item.type.type_name)
+		}
+		addPokemon(temp_data);
+		if (count + 1 >= 6) closeTable();
+	}
 
 	// == Return de la vrai vue la vrai là == //
 	return (
@@ -72,7 +82,7 @@ export default function BuilderTemplate({data, pokemons})
 					/>
 				))}
 			</div>
-			<PokemonTable pokemons={pokemons} mode={isTableOpen} onClose={closeTable}/>
+			<PokemonTable pokemons={pokemons} mode={isTableOpen} onClose={closeTable} handleClick={handleClick}/>
 		</>
 	);
 }
