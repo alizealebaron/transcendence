@@ -108,6 +108,7 @@
     "visitor_help": "As visitors, you cannot register your teams. However, you can use the teambuilder as needed.",
     "create_team": "Create a new team",
     "search_placeholder": "Team name...",
+    "search_pokemon": "Search a pokemon...",
     "team": {
       "title": "Your team",
       "name": "Team name",

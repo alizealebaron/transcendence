@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/16 19:11:05 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/19 10:47:28 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/20 14:16:41 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -24,6 +24,7 @@ import Footer from '../components/template/Footer';
 import { useParams } from "react-router";
 import { useGetATeam } from '../hooks/api/useTeam';
 import { Navigate, useLocation } from "react-router";
+import { useGetAllPokemon } from '../hooks/api/usePokemon';
 
 /* +---------------------------------------------------------------------+ */
 /* |                               View                                  | */
@@ -36,6 +37,7 @@ export default function BuilderView()
 
 	// == Hook d'appel à l'API == //
 	const { data, isLoading, error } = useGetATeam(teamId);
+    const getAllMons = useGetAllPokemon();
 
 	// == Hook de localisation == //
 	const location = useLocation();
@@ -45,12 +47,20 @@ export default function BuilderView()
 		return <Navigate to="/" replace state={{ from: location }} />;
 	}
 
+    const pokemons = getAllMons.data?.pkmList;
+	const isPageLoading = isLoading || getAllMons.isLoading || !pokemons;
+
 	return (
 		<>
 			<Header />
 				<div className="min-h-[79vh] md:min-h-[88vh] p-5">
-                    {isLoading && (<p>Chargement…</p>)}
-                    {!isLoading && (<BuilderTemplate data={data}/>)}
+                    {getAllMons.error ? (
+					    <p>Erreur : {getAllMons.error.message}</p>
+                    ) : isPageLoading ? (
+                        <p>Chargement…</p>
+                    ) : (
+                        <BuilderTemplate data={data} pokemons={pokemons} />
+                    )}
 				</div>
 			<Footer />
 		</>

@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/09/30 17:34:05 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/19 14:44:50 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/20 14:07:32 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -157,5 +157,4 @@
 /* +---------------------------------------------------------------------+ */
 
 .type_badge { @apply px-1.5 py-0.5 text-[10px] sm:px-3 sm:py-1 sm:text-base rounded text-blue0 font-bold whitespace-nowrap }
-
 .type_badge_little { @apply px-1 py-0.5 text-[9px] sm:px-2 sm:py-0.5 sm:text-xs rounded text-blue0 font-bold }

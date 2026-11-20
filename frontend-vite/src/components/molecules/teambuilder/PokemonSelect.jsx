@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/18 11:21:02 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/19 14:43:56 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/20 14:07:42 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -32,10 +32,10 @@ import { capitalizeFirst } from '../../../utils/utils'
 /* |                              Molecule                               | */
 /* +---------------------------------------------------------------------+ */
 
-const UndefinedInfo = () => {
+const UndefinedInfo = ({showTable}) => {
 
 	return (
-		<div className='pokemon_card flex justify-center items-center min-h-28'>
+		<div className='pokemon_card flex justify-center items-center min-h-28' onClick={() => showTable()}>
 			<FaCirclePlus />
 		</div>
 	);
@@ -62,15 +62,15 @@ const PokemonInfo = ({pkm, index, removePokemon}) => {
 			</div>
 			<Text text={capitalizeFirst(pkm.pkm_name)} class_css="font-bold"/>
 			<div className='flex flex-nowrap items-center justify-center gap-1 sm:gap-2 mt-1 max-w-full'>
-				<TypeBadge type={pkm.types[0]} class_css="type_badge"/>
-				{pkm.types[1] && (<TypeBadge type={pkm.types[1]} class_css="type_badge"/>)}
+				<TypeBadge type={pkm.types[0]} class_css="type_badge_little"/>
+				{pkm.types[1] && (<TypeBadge type={pkm.types[1]} class_css="type_badge_little"/>)}
 			</div>
 		</div>
 	);
 }
 
-const PokemonSelect = ({pkm, index, removePokemon}) => {
-	return (pkm ? <PokemonInfo pkm={pkm} index={index} removePokemon={removePokemon}/> : <UndefinedInfo />);
+const PokemonSelect = ({pkm, index, removePokemon, showTable}) => {
+	return (pkm ? <PokemonInfo pkm={pkm} index={index} removePokemon={removePokemon}/> : <UndefinedInfo showTable={showTable}/>);
 };
  
 export default PokemonSelect;

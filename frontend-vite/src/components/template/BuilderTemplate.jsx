@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/17 05:28:07 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/19 16:43:01 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/20 14:17:01 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -35,38 +35,44 @@ import { FaPencilAlt } from "react-icons/fa";
 import { useModifyTeamName } from '../../hooks/api/useTeam';
 import { useTranslation } from 'react-i18next';
 import { useTeamDraft } from '../../hooks/teambuilder/useTeamDraft';
+import PokemonTable from '../organisms/table/PokemonTable';
 
 /* +---------------------------------------------------------------------+ */
 /* |                              Template                               | */
 /* +---------------------------------------------------------------------+ */
 
 // Pour le bien être des développeurs et des potentiels lecteurs de ce code, ce components sera découpés en diverses parties s'autogérant
-export default function BuilderTemplate({data}) 
+export default function BuilderTemplate({data, pokemons}) 
 {
 	// == Hook de traduction == //
 	const { t } = useTranslation();
 
-    // == Hook de gestion du brouillon == //
-    const { draft, isDirty, setName, addPokemon, updatePokemon, removePokemon, clearAll } = useTeamDraft(data.team);
+	// == Hook de gestion du brouillon == //
+	const { draft, isDirty, setName, addPokemon, updatePokemon, removePokemon, clearAll } = useTeamDraft(data.team);
 
-    console.log(draft);
+	// Gestion du Tableau Pokémon
+	const [isTableOpen, setIsTableOpen] = useState(false);
+	const closeTable = useCallback(() => setIsTableOpen(false), []);
+	const toggleTable = useCallback(() => setIsTableOpen(prev => !prev), []);
 
 	// == Return de la vrai vue la vrai là == //
 	return (
 		<>
-            <ButtonBar t={t} clearAll={clearAll}/>
+			<ButtonBar t={t} clearAll={clearAll}/>
 			<TeamName name={draft.team_name} setName={setName}/>
 
-			<div className='mx-auto mt-7 grid grid-cols-3 gap-2 md:gap-5 md:grid-cols-6'>
+			<div className='mx-auto mt-7 mb-5 grid grid-cols-3 gap-2 md:gap-5 md:grid-cols-6'>
 				{Array.from({ length: 6 }, (_, i) => (
 					<PokemonSelect 
-                        key={i} 
-                        pkm={draft.pokemons[i] ?? null}
-                        index={i}
-                        removePokemon={removePokemon}
-                    />
+						key={i} 
+						pkm={draft.pokemons[i] ?? null}
+						index={i}
+						removePokemon={removePokemon}
+						showTable={toggleTable}
+					/>
 				))}
 			</div>
+			<PokemonTable pokemons={pokemons} mode={isTableOpen} onClose={closeTable}/>
 		</>
 	);
 }
@@ -77,14 +83,14 @@ export default function BuilderTemplate({data})
 
 const ButtonBar = ({t, clearAll}) => {
 
-    return (
-        <div className='flex justify-between'>
+	return (
+		<div className='flex justify-between'>
 			<Link to={`/teambuilder`} className='btn-simple'><><IoArrowBack /> <span className="hidden md:inline">{t("teambuilder.builder_button.back")}</span></></Link>
 			<div className='flex items-center gap-2'>
 				<LinkButton
 					label={<><FaCircleXmark className='size-4'/> <span className="hidden md:inline">{t("teambuilder.builder_button.clear_all")}</span></>}
 					class_css="btn-icone md:btn btn-red"
-                    onclick={() => clearAll()}
+					onclick={() => clearAll()}
 				/>
 				<LinkButton
 					label={<><LuImport /> <span className="hidden md:inline">Showdown</span></>}
@@ -100,7 +106,7 @@ const ButtonBar = ({t, clearAll}) => {
 				/>
 			</div>
 		</div>
-    );
+	);
 
 }
 
@@ -125,13 +131,13 @@ const TeamName = ({name, setName}) => {
 	};
 
 	const handleSave = () => {
-        const newValue = inputValue.trim();
+		const newValue = inputValue.trim();
 
-        // On ne remplace le nom que s'il a changé et n'est pas vide
-        if (newValue && newValue !== name) setName(newValue);
+		// On ne remplace le nom que s'il a changé et n'est pas vide
+		if (newValue && newValue !== name) setName(newValue);
 
-        setIsEditing(false);
-    };
+		setIsEditing(false);
+	};
 
 	// Components
 	if (isEditing) 
