@@ -6,12 +6,13 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/18 10:15:38 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/21 16:34:21 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/21 17:37:17 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
 import result from "./return_result.js"
 import { isProvided } from "./validators.js"
+import prisma from "../lib/prisma.js"
 
 export const TEAM_SIZE = 6
 
@@ -149,8 +150,12 @@ export async function checkTeamValidity(userId, teamId) {
         return result(false, 500, "Error during team validity lookup.")
     }
 
+    if (checkTeamValidity === null) {
+        return result(false, 200, "Team not found.")
+    }
+
     if (!checkTeamValidity.team_is_valid) {
-        return result(false, 400, "Team is not valid.")
+        return result(false, 409, "Team is not valid.")
     }
 
     return result(true, 200, "Team is valid.")
