@@ -6,9 +6,11 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/19 12:56:46 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/19 12:56:52 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/21 13:51:21 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
+
+import { isProvided } from "./validators.js"
 
 export function checkPokemonComplete(pokemon) {
     const problems = []
