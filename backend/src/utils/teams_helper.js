@@ -6,14 +6,14 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/18 10:15:38 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/18 16:08:16 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/21 16:34:21 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
 import result from "./return_result.js"
 import { isProvided } from "./validators.js"
 
-const TEAM_SIZE = 6
+export const TEAM_SIZE = 6
 
 export function checkPokemonsBody(pokemons, minItems) {
     if (!Array.isArray(pokemons)) {
@@ -130,4 +130,28 @@ function slotError(slot, message) {
     const response = result(false, 400, "Pokemon validation failed.")
     response.errors = {[slot]: [message]}
     return response
+}
+
+export async function checkTeamValidity(userId, teamId) {
+    let checkTeamValidity
+    try {
+        checkTeamValidity = await prisma.team.findFirst({
+            where: {
+                user_id: userId,
+                team_id: teamId
+            },
+            select: {
+                team_is_valid: true
+            }
+        })
+    } catch (e) {
+        console.log(e)
+        return result(false, 500, "Error during team validity lookup.")
+    }
+
+    if (!checkTeamValidity.team_is_valid) {
+        return result(false, 400, "Team is not valid.")
+    }
+
+    return result(true, 200, "Team is valid.")
 }
