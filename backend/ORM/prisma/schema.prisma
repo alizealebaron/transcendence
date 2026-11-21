@@ -106,8 +106,8 @@ model pokemon_object {
 model pokemon_nature {
   nat_id        Int                         @id @default(autoincrement())
   nat_name      String                      @db.VarChar(50)
-  nat_up        String                      @db.VarChar(50)
-  nat_down      String                      @db.VarChar(50)
+  nat_up        String?                     @db.VarChar(50)
+  nat_down      String?                     @db.VarChar(50)
   modifications pokemon_modification[]
 }
 
