@@ -132,31 +132,3 @@ function slotError(slot, message) {
     response.errors = {[slot]: [message]}
     return response
 }
-
-export async function checkTeamValidity(userId, teamId) {
-    let checkTeamValidity
-    try {
-        checkTeamValidity = await prisma.team.findFirst({
-            where: {
-                user_id: userId,
-                team_id: teamId
-            },
-            select: {
-                team_is_valid: true
-            }
-        })
-    } catch (e) {
-        console.log(e)
-        return result(false, 500, "Error during team validity lookup.")
-    }
-
-    if (checkTeamValidity === null) {
-        return result(false, 200, "Team not found.")
-    }
-
-    if (!checkTeamValidity.team_is_valid) {
-        return result(false, 409, "Team is not valid.")
-    }
-
-    return result(true, 200, "Team is valid.")
-}

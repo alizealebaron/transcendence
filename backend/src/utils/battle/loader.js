@@ -130,6 +130,10 @@ export async function loadTeam(userId, teamId) {
         return result(false, 404, "Team not found.")
     }
 
+    if (!team.team_is_valid) {
+        return result(false, 409, "Team is not valid.")
+    }
+
     const response = result(true, 200, "Team loaded.")
     response.battleTeam = team.modifications.map(buildBattlePokemon)
     return response
