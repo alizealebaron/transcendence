@@ -15,7 +15,7 @@
 /* +---------------------------------------------------------------------+ */
 
 import React, { useState } from "react";
-import { useGetAllPokemon } from '../../hooks/api/usePokemon';
+import { useGetAllPokemon, useGetAPokemon } from '../../hooks/api/usePokemon';
 import PokemonLine from '../organisms/line/PokemonLine';
 import PokemonTable from "../organisms/table/PokemonTable";
 
@@ -25,37 +25,13 @@ import PokemonTable from "../organisms/table/PokemonTable";
 
 const DebugComponent = () => {
 
-	const { data, error, isLoading } = useGetAllPokemon();
+	const { data, error, loading, refetch } = useGetAPokemon(303);
 
-	if (isLoading) return <p>Chargement…</p>;
+	if (loading) return <p>Chargement…</p>;
 	if (error) return <p>Erreur {error.status} : {error.message}</p>;
 
-	return <PokemonTable pokemons={data.pkmList} />;
-
+	return (<div><pre>{JSON.stringify(data, null, 2)}</pre></div>);
 };
-
-// const DebugComponent = () => {
-
-//     // const { data, error, isLoading } = useGetMe();
-
-//     const { data, error, isLoading } = useGetAllPokemon();
-//     if (isLoading) return <p>Chargement…</p>;
-//     if (error) return <p>Erreur {error.status} : {error.message}</p>;
-
-//     // return (<div><pre>{JSON.stringify(data, null, 2)}</pre></div>);
-
-//     return (
-//         <div>
-//             <table>
-                
-//             </table>
-//             {data.pkmList.map((pokemon) => (
-//                 <PokemonLine pokemon={pokemon}/>
-//             ))}
-//         </div>
-//     );
-
-// };
 
 export default DebugComponent;
 

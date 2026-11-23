@@ -41,16 +41,19 @@ const UndefinedInfo = ({showTable}) => {
 	);
 }
 
-const PokemonInfo = ({pkm, index, removePokemon}) => {
+const PokemonInfo = ({pkm, index, removePokemon, showPkmInfo}) => {
 
 	return (
-		<div className='pokemon_card grid grid-cols-1 place-items-center'>
+		<div className='pokemon_card grid grid-cols-1 place-items-center' onClick={() => showPkmInfo(index)}>
 			<LinkButton
-                label={<RxCross2 />}
-                ariaLabel="Fermer"
-                class_css="close_cross"
-				onclick={() => removePokemon(index)}
-            />
+				label={<RxCross2 />}
+				ariaLabel="Fermer"
+				class_css="close_cross"
+				onclick={(e) => {
+					e.stopPropagation();
+					removePokemon(index);
+				}}
+			/>
 			<div className="relative w-fit">
 				<PokemonImage num_pkm={pkm.pkm_id} side="front" />
 				{pkm.obj_name && (
@@ -69,8 +72,8 @@ const PokemonInfo = ({pkm, index, removePokemon}) => {
 	);
 }
 
-const PokemonSelect = ({pkm, index, removePokemon, showTable}) => {
-	return (pkm ? <PokemonInfo pkm={pkm} index={index} removePokemon={removePokemon}/> : <UndefinedInfo showTable={showTable}/>);
+const PokemonSelect = ({pkm, index, removePokemon, showTable, showPkmInfo}) => {
+	return (pkm ? <PokemonInfo pkm={pkm} index={index} removePokemon={removePokemon} showPkmInfo={showPkmInfo}/> : <UndefinedInfo showTable={showTable}/>);
 };
  
 export default PokemonSelect;

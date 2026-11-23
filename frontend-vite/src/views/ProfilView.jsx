@@ -43,7 +43,7 @@ export default function ProfilView() {
 	return (
 		<>
 			<Header />
-			<div className="py-8 px-3 min-h-[79vh] md:min-h-[87vh]">
+			<div className="py-8 px-3 min-h-[80vh] md:min-h-[87vh]">
 				{isLoading && (<p className='text-center'>Chargement…</p>)}
 				{error && (<p className='text-center'>Erreur {error.status} : {error.message}</p>)}
 				{!error && !isLoading && (<UserProfil user={user}/>)}

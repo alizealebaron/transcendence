@@ -132,6 +132,10 @@
         "name": "Name",
         "types": "Types",
         "abilities": "Abilities"
+    },
+    "info": {
+        "hidden_ability": "Hidden",
+        "item": "Item"
     }
   },
   "privacy": {

@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/19 09:59:49 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/20 15:45:49 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/23 15:45:42 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -64,11 +64,9 @@ export function useTeamDraft(initialTeam)
 
 	// Modification d'un Pokémon existant (set, objet, talent, attaques…)
 	const updatePokemon = useCallback((index, pkm) => {
-		setDraft((d) => ({
-			...d,
-			pokemons: d.pokemons.map((p, i) => (i === index ? pkm : p)),
-		}));
-	}, []);
+        console.log('2. updatePokemon', index, pkm);
+        setDraft((d) => ({ ...d, pokemons: d.pokemons.map((p, i) => (i === index ? pkm : p)) }));
+    }, []);
 
 	// Suppression : les suivants se décalent automatiquement
 	const removePokemon = useCallback((index) => {

@@ -32,6 +32,8 @@ export const useLogout = () => {
 			await queryClient.cancelQueries({ queryKey: userKeys.me() });
 			// On réinitialise le cache des données à propos de la commande /me
 			queryClient.setQueryData(userKeys.me(), null);
+            // On clear toutes les données en cache
+            queryClient.clear()
 		},
 	});
 };

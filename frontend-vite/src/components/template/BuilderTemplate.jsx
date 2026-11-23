@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/17 05:28:07 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/20 15:46:29 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/23 17:08:57 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -15,16 +15,21 @@
 /* +---------------------------------------------------------------------+ */
 
 // React
-import React, { useState, useCallback, useMemo } from 'react';
+import React, { useState, useCallback } from 'react';
 import { Link } from "react-router";
 
 // Components
 import LinkButton from '../atoms/button/LinkButton';
 import Subtitle from '../atoms/text/Subtitle';
 import PokemonSelect from '../molecules/teambuilder/PokemonSelect';
+import PokemonTable from '../organisms/table/PokemonTable';
+import Text from '../atoms/text/Text';
+import TypeBadge from '../atoms/text/TypeBadge';
+import AnimatedPokemonImage from '../atoms/image/AnimatedPokemonImage';
+import AbilitiesLine from '../molecules/pokemon/AbilitiesLine';
 
 // Icones
-import { FaCircleXmark } from "react-icons/fa6"; 
+import { FaCircleXmark } from "react-icons/fa6";
 import { LuImport } from "react-icons/lu";
 import { IoIosSave } from "react-icons/io";
 import { FaCircleCheck } from "react-icons/fa6";
@@ -35,14 +40,18 @@ import { FaPencilAlt } from "react-icons/fa";
 import { useModifyTeamName } from '../../hooks/api/useTeam';
 import { useTranslation } from 'react-i18next';
 import { useTeamDraft } from '../../hooks/teambuilder/useTeamDraft';
-import PokemonTable from '../organisms/table/PokemonTable';
+import { useGetAPokemon } from '../../hooks/api/usePokemon';
+import { useGetAllItems } from '../../hooks/api/useItem';
+
+// Functions utils
+import { capitalizeFirst } from '../../utils/utils';
 
 /* +---------------------------------------------------------------------+ */
 /* |                              Template                               | */
 /* +---------------------------------------------------------------------+ */
 
 // Pour le bien être des développeurs et des potentiels lecteurs de ce code, ce components sera découpés en diverses parties s'autogérant
-export default function BuilderTemplate({data, pokemons}) 
+export default function BuilderTemplate({data, pokemons})
 {
 	// == Hook de traduction == //
 	const { t } = useTranslation();
@@ -53,8 +62,12 @@ export default function BuilderTemplate({data, pokemons})
 	// Gestion du Tableau Pokémon
 	const [isTableOpen, setIsTableOpen] = useState(false);
 	const closeTable = useCallback(() => setIsTableOpen(false), []);
-	const toggleTable = useCallback(() => setIsTableOpen(prev => !prev), []);
 
+	// Gestion des infos de Pokémon
+	const [isInfoOpen, setIsInfoOpen] = useState(null);
+	const closeInfo = useCallback(() => setIsInfoOpen(null), []);
+
+	// Méthode pour ajouter un pokémon au brouillon
 	const handleClick = (data) => {
 		const temp_data = {
 			pkm_id: data.pkm_id,
@@ -62,7 +75,41 @@ export default function BuilderTemplate({data, pokemons})
 			types: data.types.map((item) => item.type.type_name)
 		}
 		addPokemon(temp_data);
+        window.scrollTo({ top: 0, behavior: "smooth" });
 		if (count + 1 >= 6) closeTable();
+	}
+
+	// Méthode pour afficher / fermer le tableau des pokemons
+	const toggleTable = () => {
+		if (isTableOpen)
+		{
+			closeTable()
+		}
+		else
+		{
+			closeInfo()
+			setIsTableOpen(true)
+		}
+	}
+
+	// Méthode pour afficher / fermer les informations des pokémons
+	const toggleInfo = (num_pkm) => {
+
+		if (isInfoOpen == num_pkm)
+		{
+			closeInfo()
+		}
+		else
+		{
+			closeTable()
+			setIsInfoOpen(num_pkm)
+		}
+	}
+
+	// Méthode pour gérer la suppression d'un pokemon
+	const handleRemovePkm = (index) => {
+		closeInfo()
+		removePokemon(index);
 	}
 
 	// == Return de la vrai vue la vrai là == //
@@ -73,16 +120,18 @@ export default function BuilderTemplate({data, pokemons})
 
 			<div className='mx-auto mt-7 mb-5 grid grid-cols-3 gap-2 md:gap-5 md:grid-cols-6'>
 				{Array.from({ length: 6 }, (_, i) => (
-					<PokemonSelect 
-						key={i} 
+					<PokemonSelect
+						key={i}
 						pkm={draft.pokemons[i] ?? null}
 						index={i}
-						removePokemon={removePokemon}
+						removePokemon={handleRemovePkm}
 						showTable={toggleTable}
+						showPkmInfo={toggleInfo}
 					/>
 				))}
 			</div>
 			<PokemonTable pokemons={pokemons} mode={isTableOpen} onClose={closeTable} handleClick={handleClick}/>
+			<PokemonInfo t={t} index={isInfoOpen} draft={draft} onClose={closeInfo} updatePokemon={updatePokemon}/>
 		</>
 	);
 }
@@ -91,7 +140,84 @@ export default function BuilderTemplate({data, pokemons})
 /* |                           Sous components                           | */
 /* +---------------------------------------------------------------------+ */
 
+const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
+
+	// Récupération des constantes
+	const pkm_draft = draft.pokemons[index] ?? null;
+	const num_pkm = pkm_draft?.pkm_id ?? null;
+
+	// Appel des hooks avant les premiers retours
+	const { data, error, isPending } = useGetAPokemon(num_pkm);
+
+	// Aucun slot sélectionné / slot vide : rien à afficher
+	if (index == null || !pkm_draft) return null;
+	if (isPending) return null;
+	if (error) return <p>{error.message}</p>;
+
+	const pkm_data = data.pokemon;
+	// console.log(pkm_draft);
+	// console.log(pkm_data);
+
+	// Méthodes de modification du brouillon
+	const handleAbilities = (abi_id, abi_name) => {
+		console.log('1. handleAbilities', { abi_id, abi_name, index });
+		updatePokemon(index, { ...pkm_draft, abi_id, abi_name });
+	};
+
+	// Talents normaux d'abord, talent caché en dernier (même logique que PokemonTable)
+	const abilities = [...(pkm_data.abilities ?? [])].sort((a, b) => a.is_hidden - b.is_hidden);
+
+	return (
+		<div className='bg-blue4 rounded border-2 border-blue3 p-4'>
+
+			{/* Infos de base */}
+			<div className='flex gap-4'>
+				<AnimatedPokemonImage pkm_name={pkm_data.pkm_name} class_css="" />
+				<div className='flex flex-col gap-2 justify-center min-w-0'>
+					<Text text={capitalizeFirst(pkm_data.pkm_name)} class_css="font-bold text-xl" />
+					<div className='flex gap-1 sm:gap-2'>
+						{pkm_draft.types.map((type) => (
+							<TypeBadge key={type} type={type} class_css="type_badge" />
+						))}
+					</div>
+					<Text text={`#${pkm_data.pkm_num} - ${capitalizeFirst(pkm_data.pkm_name)}`} class_css="text-sm opacity-70" />
+				</div>
+			</div>
+
+			<hr className='my-4 border-blue3' />
+
+			{/* Talents possibles */}
+			<h3 className='font-bold text-sm opacity-70 mb-2'>{t('teambuilder.table.abilities')}</h3>
+			<ul className='grid gap-2'>
+				{abilities.map(({ abi_id, abi, is_hidden }) => (
+					<AbilitiesLine
+						key={abi_id}
+						abi={abi}
+						is_hidden={is_hidden}
+						is_selected={abi_id === pkm_draft.abi_id}
+						onClick={() => handleAbilities(abi_id, abi.abi_name)}
+					/>
+				))}
+			</ul>
+
+			<h3 className='font-bold text-sm opacity-70 mt-4 mb-2'>{t('teambuilder.info.item')}</h3>
+			
+		</div>
+	);
+}
+
 const ButtonBar = ({t, clearAll}) => {
+
+    // const handleSave = (data) => {
+	// 	const temp_data = {
+	// 		pkm_id: data.pkm_id,
+	// 		pkm_name: data.pkm_name,
+	// 		types: data.types.map((item) => item.type.type_name)
+	// 	}
+	// 	addPokemon(temp_data);
+    //     window.scrollTo({ top: 0, behavior: "smooth" });
+	// 	if (count + 1 >= 6) closeTable();
+	// }
 
 	return (
 		<div className='flex justify-between'>
@@ -150,7 +276,7 @@ const TeamName = ({name, setName}) => {
 	};
 
 	// Components
-	if (isEditing) 
+	if (isEditing)
 	{
 		return (
 			<div className='flex gap-2 items-center justify-center mt-5'>
@@ -162,7 +288,7 @@ const TeamName = ({name, setName}) => {
 					autoFocus
 					className='input input-blue p-1'
 				/>
-				
+
 				<LinkButton
 					label={<><IoIosSave/></>}
 					class_css="btn-potiron btn-yell"

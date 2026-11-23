@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/14 09:39:43 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/19 12:58:19 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/23 16:40:23 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -40,6 +40,11 @@ export const teamKeys = {
 
 export const pokemonKeys = {
 	all: ["pokemons"],
-	lists: () => [...teamKeys.all, "list"],
-	detail: (id) => [...teamKeys.all, "detail", id],
+	lists: () => [...pokemonKeys.all, "list"],
+	detail: (id) => [...pokemonKeys.all, "detail", id],
+};
+
+export const itemKeys = {
+	all: ["items"],
+	lists: () => [...itemKeys.all, "list"]
 };
