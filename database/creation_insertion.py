@@ -3,10 +3,10 @@
 #                                                      :::      ::::::::    #
 #  creation_insertion.py                             :+:      :+:    :+:    #
 #                                                  +:+ +:+         +:+      #
-#  By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+         #
+#  By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/10/03 17:28:57 by alebaron        #+#    #+#               #
-#  Updated: 2026/11/20 11:05:28 by alebaron        ###   ########.fr        #
+#  Updated: 2026/11/24 12:10:51 by rruiz           ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -523,7 +523,7 @@ def get_objects(file: TextIOWrapper, session: requests.Session, cache: dict):
     # La liste des objets 
     for entree in LST_ITEMS:
         d = api_get(session, cache, f'item/{entree}')
-        
+
         item_id = d['id']
         name = texte(d['name'])
 
@@ -544,6 +544,13 @@ def get_objects(file: TextIOWrapper, session: requests.Session, cache: dict):
         attributes = texte(json.dumps(attributes_list))
         
         category = texte(d['category']['name'])
+
+        if item_id == 2105:
+            desc = texte('Held: Fairy-Type moves from holder do 20% more damage.')
+            fling_power = 10
+            fling_effect = "NULL"
+            attributes = texte('["holdable", "holdable-active"]')
+            category = texte('type-enhancement')
 
         lignes.append(
             f"({item_id}, {name}, {desc}, {fling_power}, {fling_effect}, {attributes}, {category})"
