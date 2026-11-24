@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/05 09:25:44 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/19 14:16:41 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/24 11:04:54 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -49,6 +49,7 @@ import getTeam from './routes/pokemon/team/get.js'
 import renameTeam from './routes/pokemon/team/rename.js'
 import getPokemonInfo from './routes/pokemon/get_info.js'
 import getObjectList from './routes/obj_list.js'
+import getNatureList from './routes/nat_list.js'
 
 import putPokemons from './routes/pokemon/team/put_pokemon.js'
 import validateTeam from './routes/pokemon/team/validate.js'
@@ -86,6 +87,8 @@ async function buildServer() {
     server.register(getPokemonInfo, {prefix: "/api/pokemon/get"})
     // GET /api/object/list pour recup la liste de tous les objets dispo.
     server.register(getObjectList, {prefix: "/api/object/list"})
+    // GET /api/nature/list pour recup la liste de toutes les natures dispo.
+    server.register(getNatureList, {prefix: "/api/nature/list"})
 
     // Ajoute un champ 'user' à chaque requête, initialisé à null.
     server.decorateRequest('user', null)

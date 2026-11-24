@@ -1,0 +1,78 @@
+/* *********************************************************************** */
+/*                                                                         */
+/*                                                     :::      ::::::::   */
+/* damage.js                                         :+:      :+:    :+:   */
+/*                                                 +:+ +:+         +:+     */
+/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/*                                             +#+#+#+#+#+   +#+           */
+/* Created: 2026/11/20 16:47:39 by rruiz           #+#    #+#              */
+/* Updated: 2026/11/21 13:36:47 by rruiz           ###   ########.fr       */
+/*                                                                         */
+/* *********************************************************************** */
+
+import { LEVEL } from "./stats.js"
+import { getWeaknessMultiplier } from "./type_charts.js"
+
+function getRoll(rng) {
+    return 85 + Math.floor(rng() * 16)
+}
+
+// Arrondi comme dans les jeux Pokémon (arrondit à l'inférieur sur .5 exactement, sinon au plus proche)
+function round(value) {
+    return value % 1 > 0.5 ? Math.ceil(value) : Math.floor(value);
+}
+
+export function calculateDamage(attacker, move, defender, options = {}) {
+    const {
+        rng = Math.random,
+        roll = getRoll(rng),
+        isCrit = false,
+        isBurned = attacker.status === 'burn'
+    } = options
+
+    if (move.category === "status" || !move.power) {
+        return {outcome: 'non-damaging', amount: 0}
+    }
+
+    let isPhysical
+    if (move.category === 'physical'){
+        isPhysical = true
+    } else {
+        isPhysical = false
+    }
+
+    const atkStat = isPhysical ? attacker.stats.atk : attacker.stats.spatk
+	const defStat = isPhysical ? defender.stats.def : defender.stats.spdef
+
+    const effectiveness = getWeaknessMultiplier(move.type, defender.types)
+    if (effectiveness === 0) {
+        return {outcome: 'immune', amount: 0}
+    }
+
+    let stab
+    if (attacker.types.includes(move.type)) {
+        stab = 1.5
+    } else {
+        stab = 1
+    }
+
+    const levelFactor = Math.floor((2 * LEVEL) / 5 + 2)
+    let damage = Math.floor(Math.floor((levelFactor * move.power * atkStat) / defStat) / 50) + 2
+
+    // Ordre de l'application des mult: crit -> le roll -> STAB -> efficacité -> brulure comme dans Champions.
+    if (isCrit) {
+        damage = round(damage * 1.5)
+    }
+    damage = Math.floor((damage * roll) / 100)
+
+    if (stab !== 1) {
+        damage = round(damage * stab)
+    }
+    damage = Math.floor(damage * effectiveness)
+
+    if (isPhysical && isBurned) {
+        damage = round(damage * 0.5)
+    }
+
+    return {outcome: 'damage', amount: Math.max(1, damage), effectiveness: effectiveness, isCrit: isCrit}
+}

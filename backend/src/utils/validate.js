@@ -6,11 +6,12 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/19 12:56:46 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/21 13:51:21 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/21 16:34:34 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
 import { isProvided } from "./validators.js"
+import { TEAM_SIZE } from "./teams_helper.js"
 
 export function checkPokemonComplete(pokemon) {
     const problems = []
