@@ -6,7 +6,7 @@
 #  By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/10/03 17:28:57 by alebaron        #+#    #+#               #
-#  Updated: 2026/11/18 15:12:46 by rruiz           ###   ########.fr        #
+#  Updated: 2026/11/24 12:07:35 by rruiz           ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -523,7 +523,7 @@ def get_objects(file: TextIOWrapper, session: requests.Session, cache: dict):
     # La liste des objets 
     for entree in LST_ITEMS:
         d = api_get(session, cache, f'item/{entree}')
-        
+
         item_id = d['id']
         name = texte(d['name'])
 
@@ -544,6 +544,13 @@ def get_objects(file: TextIOWrapper, session: requests.Session, cache: dict):
         attributes = texte(json.dumps(attributes_list))
         
         category = texte(d['category']['name'])
+
+        if item_id == 2105:
+            desc = texte('Held: Fairy-Type moves from holder do 20% more damage.')
+            fling_power = 10
+            fling_effect = "NULL"
+            attributes = texte('["holdable", "holdable-active"]')
+            category = texte('type-enhancement')
 
         lignes.append(
             f"({item_id}, {name}, {desc}, {fling_power}, {fling_effect}, {attributes}, {category})"
@@ -567,16 +574,16 @@ if __name__ == "__main__":
         with requests.Session() as session, open(INSERT_FILE, "w", encoding="utf-8") as f:
             f.write("USE showdown;\n\n")
 
-            get_types(f, session, cache)
-            get_natures(f, session, cache)
-            get_ability(f, session, cache)
-            get_pokemons(f, session, cache)
-            get_attack(f, session, cache)
+            # get_types(f, session, cache)
+            # get_natures(f, session, cache)
+            # get_ability(f, session, cache)
+            # get_pokemons(f, session, cache)
+            # get_attack(f, session, cache)
             get_objects(f, session, cache)
 
-            get_pokemon_type(f, session, cache)
-            get_pokemon_ability(f, session, cache)
-            get_pokemon_attacks(f, session, cache)
+            # get_pokemon_type(f, session, cache)
+            # get_pokemon_ability(f, session, cache)
+            # get_pokemon_attacks(f, session, cache)
 
         print(f"[\033[32mSUCCESS\033[0m]\033[1mᕙ( •̀ ᗜ •́ )ᕗ\033[0m Completed parsing ! Check {INSERT_FILE} !")
 
