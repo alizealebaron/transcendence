@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/12 11:24:30 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/19 17:02:50 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/24 14:30:41 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -15,9 +15,9 @@
 /* +---------------------------------------------------------------------+ */
 
 import React, { useState } from "react";
-import { useGetAllPokemon, useGetAPokemon } from '../../hooks/api/usePokemon';
-import PokemonLine from '../organisms/line/PokemonLine';
-import PokemonTable from "../organisms/table/PokemonTable";
+import { useGetAllItems } from "../../hooks/api/useItem";
+import { useGetAllNatures } from "../../hooks/api/useNature";
+import { useGetAPokemon } from "../../hooks/api/usePokemon";
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
@@ -25,7 +25,8 @@ import PokemonTable from "../organisms/table/PokemonTable";
 
 const DebugComponent = () => {
 
-	const { data, error, loading, refetch } = useGetAPokemon(303);
+	const { data, error, loading, refetch } = useGetAPokemon(3);
+    
 
 	if (loading) return <p>Chargement…</p>;
 	if (error) return <p>Erreur {error.status} : {error.message}</p>;

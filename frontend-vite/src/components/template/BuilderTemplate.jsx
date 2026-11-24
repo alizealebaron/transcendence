@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/17 05:28:07 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/23 17:08:57 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/24 14:52:19 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -27,6 +27,7 @@ import Text from '../atoms/text/Text';
 import TypeBadge from '../atoms/text/TypeBadge';
 import AnimatedPokemonImage from '../atoms/image/AnimatedPokemonImage';
 import AbilitiesLine from '../molecules/pokemon/AbilitiesLine';
+import ItemsModal from '../organisms/modal/ItemsModal';
 
 // Icones
 import { FaCircleXmark } from "react-icons/fa6";
@@ -35,6 +36,7 @@ import { IoIosSave } from "react-icons/io";
 import { FaCircleCheck } from "react-icons/fa6";
 import { IoArrowBack } from "react-icons/io5";
 import { FaPencilAlt } from "react-icons/fa";
+import { RxCross2 } from "react-icons/rx";
 
 // Hooks
 import { useModifyTeamName } from '../../hooks/api/useTeam';
@@ -44,7 +46,10 @@ import { useGetAPokemon } from '../../hooks/api/usePokemon';
 import { useGetAllItems } from '../../hooks/api/useItem';
 
 // Functions utils
-import { capitalizeFirst } from '../../utils/utils';
+import { capitalizeAndSpace, capitalizeFirst } from '../../utils/utils';
+import ObjectImage from '../atoms/image/ObjectImage';
+import NatureSelect from '../molecules/pokemon/NatureSelect';
+import MoveLine from '../molecules/pokemon/MoveLine';
 
 /* +---------------------------------------------------------------------+ */
 /* |                              Template                               | */
@@ -72,10 +77,13 @@ export default function BuilderTemplate({data, pokemons})
 		const temp_data = {
 			pkm_id: data.pkm_id,
 			pkm_name: data.pkm_name,
+			nat_id: 1,
+			nat_name: 'hardy',
+			attacks: [],
 			types: data.types.map((item) => item.type.type_name)
 		}
 		addPokemon(temp_data);
-        window.scrollTo({ top: 0, behavior: "smooth" });
+		window.scrollTo({ top: 0, behavior: "smooth" });
 		if (count + 1 >= 6) closeTable();
 	}
 
@@ -149,20 +157,40 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 	// Appel des hooks avant les premiers retours
 	const { data, error, isPending } = useGetAPokemon(num_pkm);
 
+	// Gestion de la modal des items
+	const [isItemModalOpen, setisItemModalOpen] = useState(false);
+	const closeItemModal = useCallback(() => setisItemModalOpen(false), []);
+
 	// Aucun slot sélectionné / slot vide : rien à afficher
 	if (index == null || !pkm_draft) return null;
 	if (isPending) return null;
 	if (error) return <p>{error.message}</p>;
 
 	const pkm_data = data.pokemon;
-	// console.log(pkm_draft);
+	console.log(pkm_draft);
 	// console.log(pkm_data);
 
 	// Méthodes de modification du brouillon
 	const handleAbilities = (abi_id, abi_name) => {
-		console.log('1. handleAbilities', { abi_id, abi_name, index });
 		updatePokemon(index, { ...pkm_draft, abi_id, abi_name });
 	};
+
+	const handleItems = (obj_id, obj_name) => {
+		// console.log('1. handleItems', { obj_id, obj_name, index });
+		updatePokemon(index, { ...pkm_draft, obj_id, obj_name });
+		closeItemModal();
+	};
+
+	const handleNature = (nat_id, nat_name) => {
+		console.log('1. handleNature', { nat_id, nat_name, index });
+		updatePokemon(index, { ...pkm_draft, nat_id, nat_name });
+	};
+
+	const removeItem = () => {
+		const obj_id = null;
+		const obj_name = null;
+		updatePokemon(index, { ...pkm_draft, obj_id, obj_name });
+	}
 
 	// Talents normaux d'abord, talent caché en dernier (même logique que PokemonTable)
 	const abilities = [...(pkm_data.abilities ?? [])].sort((a, b) => a.is_hidden - b.is_hidden);
@@ -201,21 +229,57 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 			</ul>
 
 			<h3 className='font-bold text-sm opacity-70 mt-4 mb-2'>{t('teambuilder.info.item')}</h3>
-			
+			<div className='abi_line' onClick={() => setisItemModalOpen((open) => !open)}>
+				{pkm_draft.obj_id ? (
+					<div className='flex items-center justify-between gap-2 w-full'>
+						<div className='flex items-center gap-2'>
+							<ObjectImage obj_name={pkm_draft.obj_name} class_css="w-5"/>
+							{capitalizeAndSpace(pkm_draft.obj_name)}
+						</div>
+						<LinkButton
+							label={<RxCross2 />}
+							ariaLabel="Fermer"
+							class_css="text-xl hover:text-error"
+							onclick={(e) => {
+								e.stopPropagation();
+								removeItem();
+							}}
+						/>
+					</div>
+				) : (
+					<>
+						{t('teambuilder.info.select_item_placeholder')}
+					</>
+				)}
+			</div>
+			<ItemsModal mode={isItemModalOpen} onClose={closeItemModal} onSelect={handleItems}/>
+
+			<h3 className='font-bold text-sm opacity-70 mt-4 mb-2'>{t('teambuilder.info.nature')}</h3>
+			<NatureSelect nature_selected={pkm_draft.nat_id} onChange={handleNature}/>
+
+			<h3 className='font-bold text-sm opacity-70 mt-4 mb-2'>{t('teambuilder.info.moves')}</h3>
+			{Array.from({ length: 4 }, (_, i) => (
+				<MoveLine
+					key={i}
+					move_id={pkm_draft.attacks[i] ?? null}
+					pkm_id={pkm_draft.pkm_id}
+					index={i}
+				/>
+			))}
 		</div>
 	);
 }
 
 const ButtonBar = ({t, clearAll}) => {
 
-    // const handleSave = (data) => {
+	// const handleSave = (data) => {
 	// 	const temp_data = {
 	// 		pkm_id: data.pkm_id,
 	// 		pkm_name: data.pkm_name,
 	// 		types: data.types.map((item) => item.type.type_name)
 	// 	}
 	// 	addPokemon(temp_data);
-    //     window.scrollTo({ top: 0, behavior: "smooth" });
+	//     window.scrollTo({ top: 0, behavior: "smooth" });
 	// 	if (count + 1 >= 6) closeTable();
 	// }
 

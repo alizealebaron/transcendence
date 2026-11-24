@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/19 16:44:32 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/20 14:40:44 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/24 16:07:56 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -35,7 +35,7 @@ import SearchBar from '../../molecules/search/SearchBar';
 import TypeBadge from '../../atoms/text/TypeBadge';
 
 // Utils
-import { capitalizeFirst } from '../../../utils/utils';
+import { capitalizeAndSpace, capitalizeFirst } from '../../../utils/utils';
 
 // Hooks
 import { useTranslation } from 'react-i18next';
@@ -96,7 +96,7 @@ const getColumns = (t) => [
 		sortFn: 'text',
 		cell: (info) => {
 			const p = info.row.original;
-			return <PokemonName pkm_name={capitalizeFirst(p.pkm_name)} pkm_num={p.pkm_id} class_css="pkm_name" />;
+			return <PokemonName pkm_name={capitalizeAndSpace(p.pkm_name)} pkm_num={p.pkm_id} class_css="pkm_name" />;
 		},
 	},
 	{
@@ -162,7 +162,7 @@ const PokemonTable = ({ pokemons, handleClick, mode, onClose }) => {
 		const normalizedQuery = normalize(query);
 
 		return lst_pokemon
-			.filter((pkm) => normalize(pkm.pkm_name).startsWith(normalizedQuery))
+			.filter((pkm) => normalize(pkm.pkm_name).includes(normalizedQuery))
 			.sort((a, b) => a.pkm_name.localeCompare(b.pkm_name));
 	}, [pokemons, query]);
 
@@ -203,9 +203,10 @@ const PokemonTable = ({ pokemons, handleClick, mode, onClose }) => {
 			<div className="grid grid-cols-1 md:flex md:flex-wrap md:items-center md:justify-between gap-2">
 
 				<SearchBar
-				placeholder={t("teambuilder.search_pokemon")}
-				class_css="search-bar search-bar-full search-bar-yell md:w-8/10"
-				setInput={setInput}
+					placeholder={t("teambuilder.search_pokemon")}
+					class_css="search-bar search-bar-full search-bar-yell md:w-8/10"
+					setInput={setInput}
+					autofocus={true}
 				/>
 		
 				<div className='grid grid-cols-3 place-items-center md:flex md:items-center gap-3'>

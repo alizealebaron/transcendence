@@ -64,7 +64,6 @@ export function useTeamDraft(initialTeam)
 
 	// Modification d'un Pokémon existant (set, objet, talent, attaques…)
 	const updatePokemon = useCallback((index, pkm) => {
-        console.log('2. updatePokemon', index, pkm);
         setDraft((d) => ({ ...d, pokemons: d.pokemons.map((p, i) => (i === index ? pkm : p)) }));
     }, []);
 

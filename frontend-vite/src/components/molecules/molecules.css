@@ -84,3 +84,5 @@
 .abi_line:hover { @apply brightness-90 cursor-pointer}
 
 .abi_selected { @apply border-yell4 bg-blue2}
+
+.abi_line_darker { @apply border-blue3 bg-blue5 }

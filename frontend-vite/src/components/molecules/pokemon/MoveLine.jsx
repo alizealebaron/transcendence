@@ -1,12 +1,12 @@
 /* *********************************************************************** */
 /*                                                                         */
 /*                                                     :::      ::::::::   */
-/* ItemsSelect.jsx                                   :+:      :+:    :+:   */
+/* MoveLine.jsx                                      :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
-/* Created: 2026/11/23 17:08:34 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/23 17:13:21 by alebaron        ###   ########.fr       */
+/* Created: 2026/11/24 12:28:26 by alebaron        #+#    #+#              */
+/* Updated: 2026/11/24 14:41:35 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -18,33 +18,36 @@ import React from 'react';
 import '../molecules.css';
 import { capitalizeFirst } from '../../../utils/utils';
 import { useTranslation } from 'react-i18next';
-import { useGetAllItems } from '../../../hooks/api/useItem';
 
 /* +---------------------------------------------------------------------+ */
 /* |                              Molecule                               | */
 /* +---------------------------------------------------------------------+ */
 
-const ItemsSelect = ({id_item_selected}) => {
+const UndefinedMove = ({index}) => {
 
-	// Hook
-	const { t } = useTranslation();
-	const { data, error, isPending } = useGetAllItems();
+    const { t } = useTranslation();
 
-	// Traitement du loading
-	if (isPending) { return (<div className='abi_line'>{t('common.loading')}</div>) }
-
-	// Retour du composant
-	return (
-		<li className={css} onClick={onClick}>
-			<span className='font-bold'>{capitalizeFirst(abi.abi_name)}</span>
-			{is_hidden && (
-				<span className='rounded bg-blue3 px-1.5 text-xs'>{t('teambuilder.info.hidden_ability')}</span>
-			)}
-			{abi.abi_description && (
-				<span className='opacity-80'>{abi.abi_description}</span>
-			)}
-		</li>
-	);
+    return (
+        <div className='abi_line my-1'>
+            Move {(index + 1)}
+        </div>
+    );
 };
 
-export default ItemsSelect;
+const InfoMove = ({index}) => {
+
+    const { t } = useTranslation();
+
+    return (
+        <div className='abi_line my-1'>
+            Move ouai ouai ouai
+        </div>
+    );
+    
+};
+
+const MoveLine = ({index, move_id, pkm_id}) => {
+	return (move_id ? <InfoMove move_id={move_id} index={index} pkm_id={pkm_id}/> : <UndefinedMove index={index}/>);
+};
+ 
+export default MoveLine;

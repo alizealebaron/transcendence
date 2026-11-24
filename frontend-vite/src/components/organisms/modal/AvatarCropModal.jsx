@@ -26,7 +26,7 @@ import { useTranslation } from 'react-i18next';
 /* |                             Organisme                               | */
 /* +---------------------------------------------------------------------+ */
 
-// La zone ronde du Cropper sert de preview : ce qui est dans le cercle = ton futur avatar
+// La zone ronde du Cropper sert de preview : ce qui est dans le cercle = le futur avatar
 const AvatarCropModal = ({ imageSrc, onCancel, onConfirm, isPending }) => {
 
 	const { t } = useTranslation();

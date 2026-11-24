@@ -19,3 +19,15 @@ export function capitalizeFirst(str)
 	if (!str) return "";
 	return str.charAt(0).toUpperCase() + str.slice(1);
 }
+
+export function capitalizeAndSpace(str) 
+{
+	if (!str) return "";
+	return capitalizeFirst(str.replaceAll("-", " "));
+}
+
+export function normalize(str) 
+{
+	if (!str) return "";
+	return str.toLowerCase().replaceAll("-", " ");
+}
