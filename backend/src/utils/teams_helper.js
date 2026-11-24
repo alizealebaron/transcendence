@@ -6,14 +6,15 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/18 10:15:38 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/18 16:08:16 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/21 17:37:17 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
 import result from "./return_result.js"
 import { isProvided } from "./validators.js"
+import prisma from "../lib/prisma.js"
 
-const TEAM_SIZE = 6
+export const TEAM_SIZE = 6
 
 export function checkPokemonsBody(pokemons, minItems) {
     if (!Array.isArray(pokemons)) {

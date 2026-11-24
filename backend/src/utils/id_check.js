@@ -3,10 +3,10 @@
 /*                                                     :::      ::::::::   */
 /* id_check.js                                       :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/16 10:10:44 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/10 09:57:54 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/21 14:04:03 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -15,7 +15,7 @@ import result from "./return_result.js"
 import {isValidId} from "./validators.js"
 
 export async function idCheck(id) {
-    // Verification de si friendId est bien un int.
+    // Verification de si id est bien un int.
     if (!Number.isInteger(id)) {
         return result(false, 400, "Id must be a integer.")
     }
