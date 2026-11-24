@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/17 05:28:07 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/24 14:52:19 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/24 17:23:27 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -15,7 +15,7 @@
 /* +---------------------------------------------------------------------+ */
 
 // React
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useMemo } from 'react';
 import { Link } from "react-router";
 
 // Components
@@ -28,6 +28,9 @@ import TypeBadge from '../atoms/text/TypeBadge';
 import AnimatedPokemonImage from '../atoms/image/AnimatedPokemonImage';
 import AbilitiesLine from '../molecules/pokemon/AbilitiesLine';
 import ItemsModal from '../organisms/modal/ItemsModal';
+import ObjectImage from '../atoms/image/ObjectImage';
+import NatureSelect from '../molecules/pokemon/NatureSelect';
+import MoveLine from '../molecules/pokemon/MoveLine';
 
 // Icones
 import { FaCircleXmark } from "react-icons/fa6";
@@ -47,9 +50,7 @@ import { useGetAllItems } from '../../hooks/api/useItem';
 
 // Functions utils
 import { capitalizeAndSpace, capitalizeFirst } from '../../utils/utils';
-import ObjectImage from '../atoms/image/ObjectImage';
-import NatureSelect from '../molecules/pokemon/NatureSelect';
-import MoveLine from '../molecules/pokemon/MoveLine';
+
 
 /* +---------------------------------------------------------------------+ */
 /* |                              Template                               | */
@@ -161,6 +162,12 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 	const [isItemModalOpen, setisItemModalOpen] = useState(false);
 	const closeItemModal = useCallback(() => setisItemModalOpen(false), []);
 
+	// Gestion des attaques et création d'une map pour optimiser les recherches
+	const movesById = useMemo(() => {
+		const attacks = data?.pokemon?.attacks ?? [];
+		return new Map(attacks.map(({ atk_id, atk }) => [atk_id, atk]));
+	}, [data]);
+
 	// Aucun slot sélectionné / slot vide : rien à afficher
 	if (index == null || !pkm_draft) return null;
 	if (isPending) return null;
@@ -190,6 +197,12 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 		const obj_id = null;
 		const obj_name = null;
 		updatePokemon(index, { ...pkm_draft, obj_id, obj_name });
+	}
+
+	const removeMove = (index_atk) => {
+		console.log(`1. removeMove : ${index_atk}`)
+		const attacks = pkm_draft.attacks.filter((_, i) => i !== index_atk);
+		updatePokemon(index, { ...pkm_draft, attacks });
 	}
 
 	// Talents normaux d'abord, talent caché en dernier (même logique que PokemonTable)
@@ -258,14 +271,17 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 			<NatureSelect nature_selected={pkm_draft.nat_id} onChange={handleNature}/>
 
 			<h3 className='font-bold text-sm opacity-70 mt-4 mb-2'>{t('teambuilder.info.moves')}</h3>
-			{Array.from({ length: 4 }, (_, i) => (
-				<MoveLine
-					key={i}
-					move_id={pkm_draft.attacks[i] ?? null}
-					pkm_id={pkm_draft.pkm_id}
-					index={i}
-				/>
-			))}
+			{Array.from({ length: 4 }, (_, i) => {
+				const move_id = pkm_draft.attacks[i]?.atk_id ?? null;
+				return (
+					<MoveLine
+						key={i}
+						index={i}
+						move={move_id != null ? movesById.get(move_id) ?? null : null}
+						deleteMove={removeMove}
+					/>
+				);
+			})}
 		</div>
 	);
 }

@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/19 09:59:49 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/23 15:45:42 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/24 17:17:10 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -23,6 +23,8 @@ import { useTranslation } from 'react-i18next';
 
 export const MAX_POKEMON = 6;
 
+// Vérification que les données sont bonnes
+// Si 7e pokemon on le SUPPRIME (KABOOOOOM) mais normalement le front s'en occupe parceque je suis la goat
 const normalize = (team) => ({
 	team_name: team?.team_name ?? "New Team",
 	pokemons: (team?.pokemons ?? []).slice(0, MAX_POKEMON),
@@ -32,6 +34,10 @@ const normalize = (team) => ({
 /* |                               Hooks                                 | */
 /* +---------------------------------------------------------------------+ */
 
+// En gros, c'est un hook pour rendre ma vie plus simple
+// Il permet d'initialiser un brouillon selon la team initial et ensuite on fait que modifier le brouillon
+// On peut ajouter, supprimer, modifier des pokémons et il me dit aussi si y'a plus de place etc
+// La légende raconte aussi qu'il fait le chocolat chaud mais j'ai pas encore de preuve
 export function useTeamDraft(initialTeam) 
 {
     // === Déclarations des constantes === //
@@ -46,6 +52,7 @@ export function useTeamDraft(initialTeam)
 	const isFull = draft.pokemons.length >= MAX_POKEMON;
 
 	// Permet de verifier si la team va être full ou pas
+	// C'est un peu comme isFull mais j'en avais besoin pour autre chose c:
 	const count = draft.pokemons.length;
 
     // === Déclarations des fonctions === //
@@ -75,7 +82,7 @@ export function useTeamDraft(initialTeam)
 		}));
 	}, []);
 
-    // Tout est dans le nom hein, ça supprime tout !
+    // Tout est dans le nom hein, ça supprime tout ! KABOOOOOOOOOOOOOOOOM PEW PEW PEW PEW BRRRRRRRRRR !
 	const clearAll = useCallback(() => {
 		setDraft((d) => ({ ...d, pokemons: [] }));
 	}, []);
