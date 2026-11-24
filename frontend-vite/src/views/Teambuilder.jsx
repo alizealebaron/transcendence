@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/06 14:00:47 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/10 15:16:31 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/19 10:42:37 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -22,7 +22,7 @@ import TeambuilderSelection from '../components/template/TeambuilderSelection';
 import Subtitle from '../components/atoms/text/Subtitle';
 
 /* Récupération des hooks */
-import { useSession } from '../hooks/useSession';
+import { useSession } from '../hooks/api/useSession';
 import { useTranslation } from 'react-i18next';
 
 /* +---------------------------------------------------------------------+ */
@@ -37,7 +37,7 @@ export default function TeambuilderView() {
 	return (
 		<>
 			<Header />
-			<div className="min-h-[79vh] md:min-h-[88vh] p-5 text-center">
+			<div className="flex flex-col min-h-[79vh] md:min-h-[88vh] p-5 text-center">
 
 				<Subtitle text={t("teambuilder.title")} class_css="subtitle mt-1 mb-6" />
 

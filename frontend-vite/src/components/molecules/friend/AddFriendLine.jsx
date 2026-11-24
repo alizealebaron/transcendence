@@ -22,8 +22,8 @@ import BorderedAvatar from '../image/BorderedAvatar';
 
 import { FaUserFriends } from "react-icons/fa";
 import { useTranslation } from 'react-i18next';
-import { useSession } from '../../../hooks/useSession';
-import { useSendFriendRequest } from '../../../hooks/useFriend';
+import { useSession } from '../../../hooks/api/useSession';
+import { useSendFriendRequest } from '../../../hooks/api/useFriend';
 
 /* +---------------------------------------------------------------------+ */
 /* |                              Molecule                               | */

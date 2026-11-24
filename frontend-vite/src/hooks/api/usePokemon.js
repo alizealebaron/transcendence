@@ -1,12 +1,12 @@
 /* *********************************************************************** */
 /*                                                                         */
 /*                                                     :::      ::::::::   */
-/* useTeam.js                                        :+:      :+:    :+:   */
+/* usePokemon.js                                     :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
-/* Created: 2026/11/10 12:46:06 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/10 12:47:20 by alebaron        ###   ########.fr       */
+/* Created: 2026/11/19 12:57:54 by alebaron        #+#    #+#              */
+/* Updated: 2026/11/19 13:01:07 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -14,18 +14,25 @@
 /* |                            Importations                             | */
 /* +---------------------------------------------------------------------+ */
 
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import * as teamService from "../services/teamService";
-import { teamKeys } from "./queryKeys";
+import { useQuery } from "@tanstack/react-query";
+import * as pokemonService from "../../services/pokemonService";
+import { pokemonKeys } from "./queryKeys";
 
 /* +---------------------------------------------------------------------+ */
 /* |                               Hooks                                 | */
 /* +---------------------------------------------------------------------+ */
 
-// === Queries ===
+/* === Queries === */
 
-export const useGetMyTeam = () => useQuery(
+export const useGetAllPokemon = () => useQuery(
 {
-    queryKey: teamKeys.lists(),
-    queryFn: ({ signal }) => teamService.getMyTeam(signal),
+    queryKey: pokemonKeys.lists(),
+    queryFn: ({ signal }) => pokemonService.getAllPokemon(signal),
+});
+
+export const useGetAPokemon = (id) =>
+    useQuery({
+        queryKey: pokemonKeys.detail(id),
+        queryFn: ({ signal }) => pokemonService.getAPokemon(id, signal),
+        enabled: !!id,
 });

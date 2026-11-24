@@ -24,7 +24,7 @@ import { BiSolidErrorCircle } from "react-icons/bi";
 import { FaCheckCircle } from "react-icons/fa";
 
 import { useTranslation } from 'react-i18next';
-import { useUpdateUser } from '../../../hooks/useUser';
+import { useUpdateUser } from '../../../hooks/api/useUser';
 
 /* +---------------------------------------------------------------------+ */
 /* |                              Molecule                               | */

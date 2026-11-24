@@ -22,24 +22,19 @@ import { IoIosSave } from "react-icons/io";
 import { BiSolidErrorCircle } from "react-icons/bi";
 
 import { useTranslation } from 'react-i18next';
-import { useUpdateUser } from '../../../hooks/useUser';
+import { useUpdateUser } from '../../../hooks/api/useUser';
 
 /* +---------------------------------------------------------------------+ */
 /* |                              Molecule                               | */
 /* +---------------------------------------------------------------------+ */
 
 const SettingsSelect = ({ text, savedValue, draftValue, setDraft, field, onSaved, children }) => {
+
 	const [isEditing, setIsEditing] = useState(false);
 	const { mutate, error, isPending, reset } = useUpdateUser();
 	const { t } = useTranslation();
 
 	const startEditing = () => setIsEditing(true);
-
-	const cancelEditing = () => {
-		setDraft(savedValue); // on revient à la valeur de la DB
-		reset();
-		setIsEditing(false);
-	};
 
 	const save = () => {
 		mutate(

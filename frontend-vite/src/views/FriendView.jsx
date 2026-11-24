@@ -1,18 +1,18 @@
-/* ************************************************************************ */
-/*      _  _     ____                     ,~~.                              */
-/*     | || |   |___  \             ,   (  ^ )>                             */
-/*     | || |_    __) |             )\~~'   (       _      _      _         */
-/*     |__   _|  / __/             (  .__)   )    >(.)__ <(^)__ =(o)__      */
-/*        |_|   |_____| .fr         \_.____,*      (___/  (___/  (___/      */
-/*                                                                          */
-/* ************************************************************************ */
-/* name   : FriendView.jsx                                                  */
-/* author : alebaron <alebaron@student.42.fr>                               */
-/*                                                                          */
-/* creation : Invalid date        by -----------                            */
-/* update   : 2026/11/01 15:13:23 by alebaron                               */
-/* ************************************************************************ */
+/* *********************************************************************** */
+/*                                                                         */
+/*                                                     :::      ::::::::   */
+/* FriendView.jsx                                    :+:      :+:    :+:   */
+/*                                                 +:+ +:+         +:+     */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
+/*                                             +#+#+#+#+#+   +#+           */
+/* Created: 2026/11/13 12:42:40 by alebaron        #+#    #+#              */
+/* Updated: 2026/11/18 14:05:47 by alebaron        ###   ########.fr       */
+/*                                                                         */
+/* *********************************************************************** */
 
+/* +---------------------------------------------------------------------+ */
+/* |                            Importations                             | */
+/* +---------------------------------------------------------------------+ */
 
 import React, { useState, useMemo } from 'react';
 
@@ -28,10 +28,10 @@ import FriendCard from '../components/molecules/friend/FriendCard';
 import Text from '../components/atoms/text/Text';
 
 import { useTranslation } from 'react-i18next';
-import { useGetUsers } from '../hooks/useUser';
-import { useSession } from '../hooks/useSession';
-import { useAcceptFriendRequest, useDeleteFriend, useFriendRequests, useFriends } from '../hooks/useFriend';
-import useDebounce from '../hooks/useDebounce';
+import { useGetUsers } from '../hooks/api/useUser';
+import { useSession } from '../hooks/api/useSession';
+import { useAcceptFriendRequest, useDeleteFriend, useFriendRequests, useFriends } from '../hooks/api/useFriend';
+import useDebounce from '../hooks/utils/useDebounce';
 
 /* +---------------------------------------------------------------------+ */
 /* |                               View                                  | */
@@ -46,6 +46,7 @@ const normalize = (str) => str.toLowerCase();
 const MAX_SEARCH_RESULTS = 5;
 
 // Bon, cette page est littéralement imbuvable en terme de code alors j'ai essayé de la commentée et de l'aérer au plus possible
+// Ok j'ai clairement des PTSD quand je dois retourner ici pour lire du code alors déso par avance
 export default function FriendView() 
 {
 	// Déclarations des hooks de sessions et de traduction
@@ -83,13 +84,13 @@ export default function FriendView()
 		return friendRequests.data.requestList.filter(req => req.statut === "INVITE_RECEIVED");
 	}, [friendRequests.data?.requestList]);
 
-	// Filtre les requêtes envoyées par soi à d'autres gens pour genre devenir (ous savez, le truc que les normy ils font)
+	// Filtre les requêtes envoyées par soi à d'autres gens pour genre devenir ami (vous savez, le truc que les normy ils font)
 	const filteredSendRequests = useMemo(() => {
 		if (!friendRequests.data?.requestList) return [];
 		return friendRequests.data.requestList.filter(req => req.statut === "PENDING");
 	}, [friendRequests.data?.requestList]);
 
-	// Ensemble des ids des amis (Set => recherche en O(1))
+	// Ensemble des ids des amis (Set => recherche en O(1) <= c'est de la complexité algorithmiques)
 	const friendIds = useMemo(() => {
 		const list = lstFriends.data?.friendList ?? [];
 		return new Set(list.map(({ user_1: user }) => user.user_id));
@@ -189,7 +190,6 @@ function FriendRequests({ isLoading, error, requestList })
 	if (!requestList) return null;
 
 	const handleAccept = (user) => {
-		
 		acceptFriend.mutate(user.user_id);
 	};
 

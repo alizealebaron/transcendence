@@ -1,12 +1,12 @@
 /* *********************************************************************** */
 /*                                                                         */
 /*                                                     :::      ::::::::   */
-/* useLogin.js                                       :+:      :+:    :+:   */
+/* ObjectImage.jsx                                   :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
-/* Created: 2026/10/15 15:53:34 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/16 12:05:00 by alebaron       ###   ########.fr       */
+/* Created: 2026/11/18 16:05:40 by alebaron        #+#    #+#              */
+/* Updated: 2026/11/18 16:06:59 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -14,24 +14,19 @@
 /* |                            Importations                             | */
 /* +---------------------------------------------------------------------+ */
 
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import * as loginService from "../services/loginService";
-import { userKeys } from "./queryKeys";
+import React from 'react';
+import '../atoms.css';
+import Image from './Image';
 
 /* +---------------------------------------------------------------------+ */
-/* |                               Hooks                                 | */
+/* |                               Atoms                                 | */
 /* +---------------------------------------------------------------------+ */
 
-/* === POST === */
+const url = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/";
 
-export const useLogin = () => {
-	const queryClient = useQueryClient();
-
-	return useMutation({
-		mutationFn: (data) => loginService.postLogin(data),
-		onSuccess: (response) => {
-			queryClient.setQueryData(userKeys.me(), response.user);
-		},
-	});
-
+const ObjectImage = ({class_css, obj_name}) => {
+    return <Image class_css={class_css} img = {url + obj_name + ".png"} alt={"Object image " + obj_name}/>
 };
+ 
+export default ObjectImage;
+

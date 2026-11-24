@@ -23,7 +23,7 @@ import { FaTrash } from "react-icons/fa";
 import '../organisms.css';
 
 import { useTranslation } from 'react-i18next';
-import { useDeleteUser } from '../../../hooks/useUser';
+import { useDeleteUser } from '../../../hooks/api/useUser';
 
 
 /* +---------------------------------------------------------------------+ */

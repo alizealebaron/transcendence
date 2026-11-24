@@ -16,7 +16,7 @@
 
 import React from 'react';
 import Navigation from '../molecules/header/Navigation';
-import { useSession } from '../../hooks/useSession';
+import { useSession } from '../../hooks/api/useSession';
 import StartBattle from '../organisms/home/StartBattle';
 
 /* +---------------------------------------------------------------------+ */

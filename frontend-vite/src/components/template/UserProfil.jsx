@@ -27,8 +27,8 @@ import ChangeImageButton from '../molecules/image/ChangeImageButton';
 import AvatarCropModal from '../organisms/modal/AvatarCropModal';
 
 import { useTranslation } from 'react-i18next';
-import { useSession } from '../../hooks/useSession';
-import { useUploadAvatar } from "../../hooks/useUser";
+import { useSession } from '../../hooks/api/useSession';
+import { useUploadAvatar } from "../../hooks/api/useUser";
 import { getCroppedFile } from '../../utils/cropImage';
 
 /* +---------------------------------------------------------------------+ */

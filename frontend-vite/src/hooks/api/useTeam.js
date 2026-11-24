@@ -1,0 +1,86 @@
+/* *********************************************************************** */
+/*                                                                         */
+/*                                                     :::      ::::::::   */
+/* useTeam.js                                        :+:      :+:    :+:   */
+/*                                                 +:+ +:+         +:+     */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
+/*                                             +#+#+#+#+#+   +#+           */
+/* Created: 2026/11/10 12:46:06 by alebaron        #+#    #+#              */
+/* Updated: 2026/11/18 14:35:27 by alebaron        ###   ########.fr       */
+/*                                                                         */
+/* *********************************************************************** */
+
+/* +---------------------------------------------------------------------+ */
+/* |                            Importations                             | */
+/* +---------------------------------------------------------------------+ */
+
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import * as teamService from "../../services/teamService";
+import { teamKeys } from "./queryKeys";
+
+/* +---------------------------------------------------------------------+ */
+/* |                               Hooks                                 | */
+/* +---------------------------------------------------------------------+ */
+
+/* === Queries === */
+
+export const useGetMyTeam = () => useQuery(
+{
+	queryKey: teamKeys.lists(),
+	queryFn: ({ signal }) => teamService.getMyTeam(signal),
+});
+
+export const useGetATeam = (id) =>
+	useQuery({
+		queryKey: teamKeys.detail(id),
+		queryFn: ({ signal }) => teamService.getATeam(id, signal),
+		enabled: !!id,
+});
+
+/* === Mutation === */
+
+/* == POST == */
+
+export const useCreateTeam = () => {
+
+	const queryClient = useQueryClient();
+
+	return useMutation(
+	{
+		mutationFn: (data) => teamService.createTeam(data),
+		onSuccess: () => {
+			queryClient.invalidateQueries({ queryKey: teamKeys.lists() });
+		},
+	});
+
+};
+
+/* == PATCH == */
+
+export const useModifyTeamName = () => {
+
+	const queryClient = useQueryClient();
+
+	return useMutation({
+		mutationFn: ({ id, data }) => teamService.modifyTeamName(id, data),
+		onSuccess: () => {
+			queryClient.invalidateQueries({ queryKey: teamKeys.all });
+		},
+	});
+};
+
+/* == DELETE == */
+
+export const useDeleteTeam = () => {
+
+	const queryClient = useQueryClient();
+
+	return useMutation({
+		mutationFn: (data) => teamService.deleteTeam(data),
+		onSuccess: () => {
+			// On invalide les données déjà existantes
+			queryClient.invalidateQueries({ queryKey: teamKeys.lists() });
+		},
+	});
+
+};

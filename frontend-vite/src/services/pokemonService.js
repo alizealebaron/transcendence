@@ -1,12 +1,12 @@
 /* *********************************************************************** */
 /*                                                                         */
 /*                                                     :::      ::::::::   */
-/* useChatAdapter.js                                 :+:      :+:    :+:   */
+/* pokemonService.js                                 :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
-/* Created: 2026/11/05 10:56:09 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/05 20:21:00 by alebaron        ###   ########.fr       */
+/* Created: 2026/11/19 12:55:17 by alebaron        #+#    #+#              */
+/* Updated: 2026/11/19 14:23:16 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -14,18 +14,14 @@
 /* |                            Importations                             | */
 /* +---------------------------------------------------------------------+ */
 
-import { useMemo } from 'react';
-import { createChatAdapter } from '../adapters/chatAdapter';
+import { api } from "../adapters/api";
 
 /* +---------------------------------------------------------------------+ */
-/* |                               Hooks                                 | */
+/* |                              Services                               | */
 /* +---------------------------------------------------------------------+ */
 
-// Passerelle entre mon adapter et mes components
-export function useChatAdapter(currentUser, onActivity, getActiveConversationId)
-{
-	return useMemo (
-		() => createChatAdapter(currentUser, { onActivity, getActiveConversationId }),
-		[currentUser.id, onActivity, getActiveConversationId],
-	);
-}
+const resource = "pokemon";
+
+// === Queries ===
+export const getAllPokemon = (signal) => api.get(`${resource}/list`, { signal });
+export const getAPokemon = (id, signal) => api.get(`${resource}/get/${id}`, { signal });

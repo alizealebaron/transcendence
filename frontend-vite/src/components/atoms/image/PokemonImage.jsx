@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/09 16:41:57 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/09 16:45:45 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/19 13:44:25 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -25,7 +25,7 @@ import Image from './Image';
 const front_url = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/';
 const back_url = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/';
 
-const PokemonImage = ({class_css, num_pkm, side}) => {
+const PokemonImage = ({class_css, num_pkm, side = "front"}) => {
     const url = side == "front" ? front_url : back_url;
     return <Image class_css={class_css} img = {url + num_pkm + ".png"} alt={"Image Pokemon " + num_pkm}/>
 };

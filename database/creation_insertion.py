@@ -6,7 +6,7 @@
 #  By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/10/03 17:28:57 by alebaron        #+#    #+#               #
-#  Updated: 2026/11/24 12:07:35 by rruiz           ###   ########.fr        #
+#  Updated: 2026/11/24 12:10:51 by rruiz           ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -34,7 +34,7 @@ LST_POKEMON = [
     184, 189, 196, 197, 242, 243, 244, 245, 254, 257, 260, 282, 303,
     319, 323, 337, 338, 340, 373, 376, 382, 383, 385, 389, 392,
     395, 405, 407, 429, 445, 448, 460, 468, 469, 470, 471, 472,
-    474, 475, 477, 488, 491, 497, 500, 503, "samurott-hisui",
+    474, 475, 477, 488, 491, 497, 500, 503, "samurott-hisui", 547,
     571, "zoroark-hisui", 579, 609, 637, 643, 644, 652, 655, 658,
     700, 713, "avalugg-hisui", 716, 717, 724, "decidueye-hisui",
     727, 730, 738, "lycanroc-midday", "lycanroc-midnight", "lycanroc-dusk",
@@ -574,16 +574,16 @@ if __name__ == "__main__":
         with requests.Session() as session, open(INSERT_FILE, "w", encoding="utf-8") as f:
             f.write("USE showdown;\n\n")
 
-            # get_types(f, session, cache)
-            # get_natures(f, session, cache)
-            # get_ability(f, session, cache)
-            # get_pokemons(f, session, cache)
-            # get_attack(f, session, cache)
+            get_types(f, session, cache)
+            get_natures(f, session, cache)
+            get_ability(f, session, cache)
+            get_pokemons(f, session, cache)
+            get_attack(f, session, cache)
             get_objects(f, session, cache)
 
-            # get_pokemon_type(f, session, cache)
-            # get_pokemon_ability(f, session, cache)
-            # get_pokemon_attacks(f, session, cache)
+            get_pokemon_type(f, session, cache)
+            get_pokemon_ability(f, session, cache)
+            get_pokemon_attacks(f, session, cache)
 
         print(f"[\033[32mSUCCESS\033[0m]\033[1mᕙ( •̀ ᗜ •́ )ᕗ\033[0m Completed parsing ! Check {INSERT_FILE} !")
 

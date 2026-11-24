@@ -3,10 +3,10 @@
 /*                                                     :::      ::::::::   */
 /* index.js                                          :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/01 17:15:04 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/03 09:17:00 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/17 05:21:04 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -17,7 +17,8 @@
 import React from 'react';
 import ReactDOM from "react-dom/client";
 import reportWebVitals from './reportWebVitals';
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { RouterProvider } from "react-router/dom";
+import { createBrowserRouter } from "react-router";
 
 import './translations';
 

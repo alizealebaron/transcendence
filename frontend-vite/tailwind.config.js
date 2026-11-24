@@ -12,18 +12,22 @@ module.exports = {
     extend: {
       colors: {
 
-        'blue0':     '#000712',
-        'blue1':     '#000E24',
-        'blue2':     '#001C4A',
-        'blue3':     '#00296B',
-        'blue4':     '#003F88',
-        'blue5':     '#00509D',
-        'whit1':     '#F0F5FA',
-        'yell1':     '#FFD500',
-        'yell2':     '#FDC500',
-        'yell3':     '#EDA600',
-        'yell4':     '#DC9A00',
-		    'yell5':     '#B88100',
+        'blue0' :     '#000712',
+        'blue1' :     '#000E24',
+        'blue2' :     '#001C4A',
+        'blue3' :     '#00296B',
+        'blue4' :     '#003F88',
+        'blue5' :     '#00509D',
+        'whit1' :     '#F0F5FA',
+        'yell1' :     '#FFD500',
+        'yell2' :     '#FDC500',
+        'yell3' :     '#EDA600',
+        'yell4' :     '#DC9A00',
+		    'yell5' :     '#B88100',
+        'error' :     '#AA0E28',
+        'error1':     '#970C23',
+        'green' :     '#0e8c1e',
+        'green1':     '#0a7d19',
         
         // === type bg ===
         'bug':       '#F0FDD5',
@@ -45,17 +49,32 @@ module.exports = {
         'steel':     '#E5EBFA',
         'water':     '#CFECFF',
 
-		'error': '#AA0E28',
-		'error1':'#970C23',
-    'green': '#0e8c1e',
-    'green1': '#0a7d19',
+        // === type badge === //
+        'badge-bug':       '#A6B91A',
+        'badge-dark':      '#705746',
+        'badge-dragon':    '#6F35FC',
+        'badge-electric':  '#F7D02C',
+        'badge-fairy':     '#D685AD',
+        'badge-fighting':  '#C22E28',
+        'badge-fire':      '#EE8130',
+        'badge-flying':    '#A98FF3',
+        'badge-ghost':     '#735797',
+        'badge-grass':     '#7AC74C',
+        'badge-ground':    '#E2BF65',
+        'badge-ice':       '#96D9D6',
+        'badge-normal':    '#A8A77A',
+        'badge-poison':    '#A33EA1',
+        'badge-psychic':   '#F95587',
+        'badge-rock':      '#B6A136',
+        'badge-steel':     '#B7B7CE',
+        'badge-water':     '#6390F0',
 
       },
       fontFamily: {
         stormgust: ["stormgust", "sans-serif"],
         zt_nature: ["zt_nature", "sans-serif"],
         helpme: ["helpme", "sans-serif"],
-		made_tommy: ["made_tommy", "sans-serif"]
+		    made_tommy: ["made_tommy", "sans-serif"]
       },
       keyframes: {
         'fade-in':  { from: { opacity: 0 }, to: { opacity: 1 } },

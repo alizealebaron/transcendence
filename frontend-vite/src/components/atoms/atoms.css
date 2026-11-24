@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/09/30 17:34:05 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/10 17:21:12 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/19 14:44:50 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -21,20 +21,25 @@
 /* |                               Buttons                               | */
 /* +---------------------------------------------------------------------+ */
 
-.btn { @apply flex items-center justify-center gap-3 font-bold py-1 px-3 rounded; }
-
+.btn { @apply flex items-center justify-center gap-2 font-bold py-1 px-3 rounded; }
+.btn-icone { @apply flex items-center justify-center gap-2 font-bold py-2 px-2 rounded; }
 .big-btn { @apply text-2xl py-2 px-4 rounded;}
+.btn-search { @apply flex items-center justify-center gap-2 font-bold py-2.5 px-3 rounded; }
+.btn-simple { @apply flex items-center justify-center gap-2 font-bold hover:underline;}
 
 .btn-blue { @apply bg-blue3 text-white; }
 .btn-blue:hover { @apply bg-blue2; }
 
+.btn-blue-light { @apply bg-blue4 text-white; }
+.btn-blue-light:hover { @apply bg-blue3; }
+
 .btn-red { @apply bg-error text-white; }
 .btn-red:hover { @apply bg-error1; }
 
-.btn-yell { @apply bg-yell3 text-blue1; }
-.btn-yell:hover { @apply bg-yell4; }
+.btn-yell { @apply bg-yellow-600 text-white; }
+.btn-yell:hover { @apply bg-yellow-700; }
 
-.btn-green { @apply bg-green text-blue1; }
+.btn-green { @apply bg-green text-whit1; }
 .btn-green:hover { @apply bg-green1; }
 
 .btn-whit { @apply bg-slate-100 text-blue1 rounded p-1 border-2 border-slate-500}
@@ -146,3 +151,11 @@
 .atoms-text-blue {
 	@apply text-blue-400
 }
+
+/* +---------------------------------------------------------------------+ */
+/* |                             Type Badge                              | */
+/* +---------------------------------------------------------------------+ */
+
+.type_badge { @apply px-1.5 py-0.5 text-[10px] sm:px-3 sm:py-1 sm:text-base rounded text-blue0 font-bold whitespace-nowrap }
+
+.type_badge_little { @apply px-1 py-0.5 text-[9px] sm:px-2 sm:py-0.5 sm:text-xs rounded text-blue0 font-bold }

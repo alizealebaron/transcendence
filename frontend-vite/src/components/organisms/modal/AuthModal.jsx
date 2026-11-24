@@ -23,8 +23,8 @@ import '../organisms.css';
 
 import { useTranslation } from 'react-i18next';
 
-import { useCreateUser } from "../../../hooks/useUser";
-import { useLogin } from "../../../hooks/useLogin";
+import { useCreateUser } from "../../../hooks/api/useUser";
+import { useLogin } from "../../../hooks/api/useLogin";
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */

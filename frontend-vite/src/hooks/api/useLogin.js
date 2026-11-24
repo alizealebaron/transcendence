@@ -1,12 +1,12 @@
 /* *********************************************************************** */
 /*                                                                         */
 /*                                                     :::      ::::::::   */
-/* useLogout.js                                      :+:      :+:    :+:   */
+/* useLogin.js                                       :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
-/* Created: 2026/10/16 16:51:00 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/16 16:55:51 by alebaron        ###   ########.fr       */
+/* Created: 2026/10/15 15:53:34 by alebaron        #+#    #+#              */
+/* Updated: 2026/10/16 12:05:00 by alebaron       ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -15,23 +15,23 @@
 /* +---------------------------------------------------------------------+ */
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import * as logoutService from "../services/logoutService";
+import * as loginService from "../../services/loginService";
 import { userKeys } from "./queryKeys";
 
 /* +---------------------------------------------------------------------+ */
 /* |                               Hooks                                 | */
 /* +---------------------------------------------------------------------+ */
 
-export const useLogout = () => {
+/* === POST === */
+
+export const useLogin = () => {
 	const queryClient = useQueryClient();
 
 	return useMutation({
-		mutationFn: logoutService.postLogout,
-		onSuccess: async () => {
-			// On bloque les queries qui pourraient être en parrallèle (même si bon normalement c'est ok)
-			await queryClient.cancelQueries({ queryKey: userKeys.me() });
-			// On réinitialise le cache des données à propos de la commande /me
-			queryClient.setQueryData(userKeys.me(), null);
+		mutationFn: (data) => loginService.postLogin(data),
+		onSuccess: (response) => {
+			queryClient.setQueryData(userKeys.me(), response.user);
 		},
 	});
+
 };

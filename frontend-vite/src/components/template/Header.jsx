@@ -34,7 +34,7 @@ import BurgerNavigation from '../organisms/home/BurgerNavigation';
 import { IoIosChatboxes } from "react-icons/io";
 
 // Hooks
-import { useSession } from '../../hooks/useSession';
+import { useSession } from '../../hooks/api/useSession';
 import ChatModal from '../organisms/modal/ChatModal';
 
 /* +---------------------------------------------------------------------+ */

@@ -18,8 +18,8 @@ import '../organisms.css';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import LinkButton from '../../atoms/button/LinkButton';
-import { useSession } from '../../../hooks/useSession';
-import { useLogout } from '../../../hooks/useLogout';
+import { useSession } from '../../../hooks/api/useSession';
+import { useLogout } from '../../../hooks/api/useLogout';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
