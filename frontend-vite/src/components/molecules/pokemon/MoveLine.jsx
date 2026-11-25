@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/24 12:28:26 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/24 17:34:51 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/25 13:32:42 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -27,23 +27,29 @@ import { RxCross2 } from "react-icons/rx";
 /* |                              Molecule                               | */
 /* +---------------------------------------------------------------------+ */
 
-const UndefinedMove = ({index}) => {
+const UndefinedMove = ({index, onClick}) => {
 
 	const { t } = useTranslation();
 
 	return (
-		<div className="flex flex-wrap items-center gap-2 rounded border hover:brightness-90 hover:cursor-pointer border-blue3 bg-blue5 px-3 py-5 text-sm my-1">
+		<div 
+			className="flex flex-wrap items-center gap-2 rounded border hover:brightness-90 hover:cursor-pointer border-blue3 bg-blue5 px-3 py-5 text-sm my-1"
+			onClick={() => onClick(index)}
+		>
 			Move {(index + 1)}
 		</div>
 	);
 };
 
-const InfoMove = ({index, move, deleteMove}) => {
+const InfoMove = ({index, move, deleteMove, onClick}) => {
 
 	const { t } = useTranslation();
 
 	return (
-		<div className="relative flex items-center justify-between gap-3 rounded border hover:brightness-90 hover:cursor-pointer border-blue3 bg-blue5 px-3 py-2 text-sm my-1">
+		<div 
+			className="relative flex items-center justify-between gap-3 rounded border hover:brightness-90 hover:cursor-pointer border-blue3 bg-blue5 px-3 py-2 text-sm my-1"
+			onClick={() => onClick(index)}
+		>
 
 			{/* Bloc principal : ligne du titre + description en dessous */}
 			<div className="flex flex-col gap-1">
@@ -70,8 +76,8 @@ const InfoMove = ({index, move, deleteMove}) => {
 	
 };
 
-const MoveLine = ({index, move, deleteMove}) => {
-	return (move ? <InfoMove move={move} index={index} deleteMove={deleteMove}/> : <UndefinedMove index={index}/>);
+const MoveLine = ({index, move, deleteMove, onClick}) => {
+	return (move ? <InfoMove move={move} index={index} deleteMove={deleteMove} onClick={onClick}/> : <UndefinedMove index={index} onClick={onClick}/>);
 };
  
 export default MoveLine;

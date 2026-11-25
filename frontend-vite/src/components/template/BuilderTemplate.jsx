@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/17 05:28:07 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/24 17:23:27 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/25 15:15:26 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -50,6 +50,8 @@ import { useGetAllItems } from '../../hooks/api/useItem';
 
 // Functions utils
 import { capitalizeAndSpace, capitalizeFirst } from '../../utils/utils';
+import MoveModal from '../organisms/modal/MoveModal';
+import StatRangeSelect from '../molecules/pokemon/StatRangeSelect';
 
 
 /* +---------------------------------------------------------------------+ */
@@ -162,6 +164,18 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 	const [isItemModalOpen, setisItemModalOpen] = useState(false);
 	const closeItemModal = useCallback(() => setisItemModalOpen(false), []);
 
+	// Gestion de la modal des items
+	const [isMoveModalOpen, setisMoveModalOpen] = useState(null);
+	const closeMoveModal = useCallback(() => setisMoveModalOpen(null), []);
+
+	// Gestion des statistiques
+	const [HPValue, setHPValue] = useState(0);
+	const [AtkValue, setAtkValue] = useState(0);
+	const [DefValue, setDefValue] = useState(0);
+	const [AtkSpeValue, setAtkSpeValue] = useState(0);
+	const [DefSpeValue, setDefSpeValue] = useState(0);
+	const [SpdValue, setSpdValue] = useState(0);
+
 	// Gestion des attaques et création d'une map pour optimiser les recherches
 	const movesById = useMemo(() => {
 		const attacks = data?.pokemon?.attacks ?? [];
@@ -174,8 +188,6 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 	if (error) return <p>{error.message}</p>;
 
 	const pkm_data = data.pokemon;
-	console.log(pkm_draft);
-	// console.log(pkm_data);
 
 	// Méthodes de modification du brouillon
 	const handleAbilities = (abi_id, abi_name) => {
@@ -200,8 +212,19 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 	}
 
 	const removeMove = (index_atk) => {
-		console.log(`1. removeMove : ${index_atk}`)
 		const attacks = pkm_draft.attacks.filter((_, i) => i !== index_atk);
+		updatePokemon(index, { ...pkm_draft, attacks });
+	}
+
+	const addMove = (data, index_atk) => {
+
+		const attacks = pkm_draft.attacks;
+		attacks[index_atk] = {
+			"atk_id": data.atk_id,
+			"atk_slot": index_atk + 1,
+			"atk_name": data.atk_name,
+		};
+
 		updatePokemon(index, { ...pkm_draft, attacks });
 	}
 
@@ -279,9 +302,19 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 						index={i}
 						move={move_id != null ? movesById.get(move_id) ?? null : null}
 						deleteMove={removeMove}
+						onClick={setisMoveModalOpen}
 					/>
 				);
 			})}
+			<MoveModal mode={isMoveModalOpen} onClose={closeMoveModal} attacks={pkm_data.attacks} onSelect={addMove}/>
+
+			<h3 className='font-bold text-sm opacity-70 mt-4 mb-2'>{t('teambuilder.info.ev')}</h3>
+			<StatRangeSelect stat_name="HP" stat_value={HPValue} setStatValue={setHPValue}/>
+			<StatRangeSelect stat_name="Attack" stat_value={AtkValue} setStatValue={setAtkValue}/>
+			<StatRangeSelect stat_name="Defense" stat_value={DefValue} setStatValue={setDefValue}/>
+			<StatRangeSelect stat_name="Sp. Atk" stat_value={AtkSpeValue} setStatValue={setAtkSpeValue}/>
+			<StatRangeSelect stat_name="Sp. Def" stat_value={DefSpeValue} setStatValue={setDefSpeValue}/>
+			<StatRangeSelect stat_name="Speed" stat_value={SpdValue} setStatValue={setSpdValue}/>
 		</div>
 	);
 }

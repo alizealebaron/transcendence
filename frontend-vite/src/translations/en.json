@@ -139,9 +139,12 @@
         "item": "Item",
         "nature": "Nature",
         "moves": "Moves",
+        "ev": "Stat Points (EV)",
         "select_item": "Select an item",
+        "select_move": "Select a move",
         "select_item_placeholder": "Select item...",
-        "search_item": "Search an item..."
+        "search_item": "Search an item...",
+        "search_move": "Search a move..."
     }
   },
   "privacy": {

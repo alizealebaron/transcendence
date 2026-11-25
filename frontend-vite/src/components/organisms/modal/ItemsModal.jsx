@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/23 17:08:34 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/24 16:04:29 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/25 12:15:13 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -67,7 +67,7 @@ const ItemsModal = ({ mode, onClose, onSelect }) => {
 
 	// Retour du composant
 	return (
-		<Modal isOpen onClose={closeAndReset} title={t('teambuilder.create_team')}>
+		<Modal isOpen onClose={closeAndReset} title={t('teambuilder.info.select_item')} taille='max-w-2xl'>
 
 			<h2 className="mb-4 text-center text-xl">{t('teambuilder.info.select_item')}</h2>
 
