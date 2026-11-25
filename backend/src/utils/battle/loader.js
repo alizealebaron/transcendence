@@ -6,14 +6,13 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/21 13:39:48 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/21 17:34:15 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/23 13:19:37 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
 import prisma from "../../lib/prisma.js"
 import { idCheck, teamIdCheck } from "../id_check.js"
 import result from "../return_result.js"
-import { checkTeamValidity } from "../teams_helper.js"
 import { buildBattlePokemon } from "./builder.js"
 
 export async function loadTeam(userId, teamId) {
@@ -25,11 +24,6 @@ export async function loadTeam(userId, teamId) {
     const teamCheck = await teamIdCheck(userId, teamId)
     if (!teamCheck.ok) {
         return teamCheck
-    }
-
-    const teamIsValid = await checkTeamValidity(userId, teamId)
-    if (!teamIsValid.ok) {
-        return teamIsValid
     }
 
     let team
