@@ -6,7 +6,7 @@
 #  By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/10/03 17:28:57 by alebaron        #+#    #+#               #
-#  Updated: 2026/11/24 12:10:51 by rruiz           ###   ########.fr        #
+#  Updated: 2026/11/25 15:11:37 by rruiz           ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -52,6 +52,103 @@ LST_ITEMS = [
     596, 595, 597, 668, 601, 602, 599, 592, 669, 603, 731, 593, 594, 598,
     247, 197, 274, 211, 250, 249, 245, 612, 264
 ]
+
+MOVE_NO_DESC = {
+    827: "50% chance to sleep, poison, or paralyze target.", # dire-claw
+    828: "100% chance to raise the user's Defense by 1.", # psyshield-bash
+    829: "Switches user's Attack and Defense stats.", # power-shift
+    830: "Sets Stealth Rock on the target's side.", # stone-axe
+    831: "30% chance to lower the foe(s) Attack by 1.", # springtide-storm
+    832: "100% chance to raise the user's Sp. Atk by 1.", # mystical-power
+    833: "Lasts 2-3 turns. Confuses the user afterwards.", # raging-fury
+    834: "Has 33% recoil.", # wave-crash
+    835: "User loses 50% max HP.", # chloroblast
+    836: "30% chance to make the target flinch.", # mountain-gale
+    837: "Raises the user's Attack, Defense, Speed by 1.", # victory-dance
+    838: "Lowers the user's Defense and Sp. Def by 1.", # headlong-rush
+    839: "50% psn. 2× power if target already poisoned.", # barb-barrage
+    840: "100% chance to raise user Speed by 1. High crit.", # esper-wing
+    841: "100% chance to lower the target's Attack by 1.", # bitter-malice
+    842: "Raises the user's Defense by 2.", # shelter
+    843: "High crit. Target: 50% -1 Defense, 30% flinch.", # triple-arrows
+    844: "30% burn. 2× power if target is already statused.", # infernal-parade
+    845: "Sets a layer of Spikes on the opposing side.", # ceaseless-edge
+    846: "30% to lower foe(s) Speed by 1. Rain: can't miss.", # bleakwind-storm
+    847: "20% chance to paralyze foe(s). Rain: can't miss.", # wildbolt-storm
+    848: "20% chance to burn foe(s). Can't miss in rain.", # sandsear-storm
+    849: "User and allies: healed 1/4 max HP, status cured.", # lunar-blessing
+    850: "Cures user's status, raises Sp. Atk, Sp. Def by 1.", # take-heart
+    851: "If Terastallized: Phys. if Atk > SpA, type = Tera.", # tera-blast
+    852: "Protects from damaging attacks. Contact: -1 Spe.", # silk-trap
+    853: "30% confusion. User loses 50% max HP if miss.", # axe-kick
+    854: "+50 power for each time a party member fainted.", # last-respects
+    855: "100% chance to lower the target's Sp. Def by 2.", # lumina-crash
+    856: "Curly|Droopy|Stretchy eaten: +1 Atk|Def|Spe.", # order-up
+    857: "Usually goes first.", # jet-punch
+    858: "Raises target's Atk by 2 and lowers its Def by 2.", # spicy-extract
+    859: "Lowers the user's Speed by 2.", # spin-out
+    860: "Hits 10 times. Each hit can miss.", # population-bomb
+    861: "Ends the effects of terrain.", # ice-spinner
+    862: "User takes sure-hit 2× damage until its next turn.", # glaive-rush
+    863: "Revives a fainted Pokemon to 50% HP.", # revival-blessing
+    864: "Deals 1/8 max HP each turn; 1/4 on Steel, Water.", # salt-cure
+    865: "Hits 3 times.", # triple-dive
+    866: "Poisons foes, frees user from hazards/bind/leech.", # mortal-spin
+    867: "User and ally's Abilities become target's Ability.", # doodle
+    868: "+2 Attack, Sp. Atk, Speed for 1/2 user's max HP.", # fillet-away
+    869: "This move does not check accuracy.", # kowtow-cleave
+    870: "Always results in a critical hit; no accuracy check.", # flower-trick
+    871: "100% chance to raise the user's Sp. Atk by 1.", # torch-song
+    872: "100% chance to raise the user's Speed by 1.", # aqua-step
+    873: "Destroys screens. Type depends on user's form.", # raging-bull
+    874: "Lowers the user's Sp. Atk by 1. Hits foe(s).", # make-it-rain
+    875: "During Electric Terrain: 1.5× power.", # psyblade
+    876: "During Sun: 1.5× damage instead of half.", # hydro-steam
+    877: "Does damage equal to 1/2 target's current HP.", # ruination
+    878: "Deals 1.3333× damage with supereffective hits.", # collision-course
+    879: "Deals 1.3333× damage with supereffective hits.", # electro-drift
+    880: "User takes 1/2 its max HP to pass a substitute.", # shed-tail
+    881: "Starts Snow. User switches out.", # chilly-reception
+    882: "User +1 Atk, Spe. Clears all substitutes/hazards.", # tidy-up
+    883: "For 5 turns, snow falls. Ice: 1.5× Def.", # snowscape
+    884: "100% chance to lower the target's Speed by 1.", # pounce
+    885: "100% chance to raise the user's Speed by 1.", # trailblaze
+    886: "100% chance to lower the target's Attack by 1.", # chilling-water
+    887: "Bypasses protection without breaking it.", # hyper-drill
+    888: "Hits 2 times in one turn.", # twin-beam
+    889: "+50 power for each time user was hit. Max 6 hits.", # rage-fist
+    890: "Lowers the user's Defense and Sp. Def by 1.", # armor-cannon
+    891: "User recovers 50% of the damage dealt.", # bitter-blade
+    892: "User's Electric type: typeless; must be Electric.", # double-shock
+    893: "Cannot be selected the turn after it's used.", # gigaton-hammer
+    894: "If hit by an attack, returns 1.5× damage.", # comeuppance
+    895: "High critical hit ratio.", # aqua-cutter
+    896: "30% chance to burn the target.", # blazing-torque
+    897: "10% chance to cause the target to fall asleep.", # wicked-torque
+    898: "30% chance to poison the target.", # noxious-torque
+    899: "Has a 30% chance to paralyze the target.", # combat-torque
+    900: "30% chance to confuse the target.", # magical-torque
+    901: "Cannot be selected the turn after it's used.", # blood-moon
+    902: "20% burn. Recovers 50% dmg dealt. Thaws foe(s).", # matcha-gotcha
+    903: "Target's Speed is lowered by 1 stage for 3 turns.", # syrup-bomb
+    904: "High critical hit ratio. Type depends on user's form.", # ivy-cudgel
+    905: "Raises Sp. Atk by 1, hits turn 2. Rain: no charge.", # electro-shot
+    906: "Terapagos-Stellar: Stellar type, hits both foes.", # tera-starstorm
+    907: "Has a 30% chance this move's power is doubled.", # fickle-beam
+    908: "Protects from damaging attacks. Contact: burn.", # burning-bulwark
+    909: "Usually goes first. Fails if target is not attacking.", # thunderclap
+    910: "Bypasses protection without breaking it.", # mighty-cleave
+    911: "Hits twice. This move does not check accuracy.", # tachyon-cutter
+    912: "More power the more HP the target has left.", # hard-press
+    913: "Ally: Crit ratio +1, or +2 if ally is Dragon type.", # dragon-cheer
+    914: "100% confuse target that had a stat rise this turn.", # alluring-voice
+    915: "Power doubles if the user's last move failed.", # temper-flare
+    916: "User is hurt by 50% of its max HP if it misses.", # supercell-slam
+    917: "For 2 turns, the target is prevented from healing.", # psychic-noise
+    918: "100% flinch. Fails unless target using priority attack.", # upper-hand
+    919: "50% chance to badly poison the target." # malignant-chain
+}
+
 
 DICT_TYPE = dict()
 
@@ -366,6 +463,9 @@ def get_attack(file: TextIOWrapper, session: requests.Session, cache: dict):
 
         # desc: description du move de max 300 char
         desc = texte(get_description(d))
+
+        if atk_id in MOVE_NO_DESC.keys():
+            desc = texte(MOVE_NO_DESC[atk_id])
 
         # liste de pokemon pouvant apprendre l'attaque
         learned_by_pokemon = d['learned_by_pokemon']
