@@ -1,0 +1,64 @@
+/* *********************************************************************** */
+/*                                                                         */
+/*                                                     :::      ::::::::   */
+/* create_battle.js                                  :+:      :+:    :+:   */
+/*                                                 +:+ +:+         +:+     */
+/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/*                                             +#+#+#+#+#+   +#+           */
+/* Created: 2026/11/23 09:53:01 by rruiz           #+#    #+#              */
+/* Updated: 2026/11/24 10:04:52 by rruiz           ###   ########.fr       */
+/*                                                                         */
+/* *********************************************************************** */
+
+import result from "../return_result.js"
+import { TURN_PHASE } from "./constant.js"
+
+export function createBattle(batId, user1Id, team1, user2Id, team2) {
+    if (user1Id === user2Id) {
+        return result(false, 400, "You cannot fight against yourself.")
+    }
+
+    if (!Array.isArray(team1) || !Array.isArray(team2)) {
+        return result(false, 400, "A team is not valid, team must be a list of pokemon.")
+    }
+
+    if (team1.length !== 6 || team2.length !== 6) {
+        return result(false, 409, "A team is not valid.")
+    }
+
+// Note pour + tard possiblement: si un jour on réutilise une équipe déjà chargée pour deux combats, elles partageraient leurs PV.
+// Pour eviter ça, on devras possiblement les cloner (structuredClone(obj)).
+
+    const battle = {
+        batId: batId,
+        turn: 1,
+        phase: TURN_PHASE.waitingActions,
+        winner: null,
+        deadline: null,
+        players: [
+            {
+                userId: user1Id,
+                team: team1,
+                activeIndex: 0,
+                action: null,
+                mustSwitch: false,
+                disconnectedAt: null
+            },
+            {
+                userId: user2Id,
+                team: team2,
+                activeIndex: 0,
+                action: null,
+                mustSwitch: false,
+                disconnectedAt: null
+            }
+        ],
+
+        log: []
+    }
+
+    const response = result(true, 200, "Battle created.")
+    response.battle = battle
+    return response
+}
+
