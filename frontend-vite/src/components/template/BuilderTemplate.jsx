@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/17 05:28:07 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/25 15:15:26 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/25 17:18:53 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -46,13 +46,18 @@ import { useModifyTeamName } from '../../hooks/api/useTeam';
 import { useTranslation } from 'react-i18next';
 import { useTeamDraft } from '../../hooks/teambuilder/useTeamDraft';
 import { useGetAPokemon } from '../../hooks/api/usePokemon';
-import { useGetAllItems } from '../../hooks/api/useItem';
 
 // Functions utils
 import { capitalizeAndSpace, capitalizeFirst } from '../../utils/utils';
 import MoveModal from '../organisms/modal/MoveModal';
 import StatRangeSelect from '../molecules/pokemon/StatRangeSelect';
 
+/* +---------------------------------------------------------------------+ */
+/* |                             Constantes                              | */
+/* +---------------------------------------------------------------------+ */
+
+const MAX_EV_PER_STAT = 32;
+const MAX_EV_TOTAL = 66;
 
 /* +---------------------------------------------------------------------+ */
 /* |                              Template                               | */
@@ -83,6 +88,14 @@ export default function BuilderTemplate({data, pokemons})
 			nat_id: 1,
 			nat_name: 'hardy',
 			attacks: [],
+			evs: {
+				"atk"  : 0,
+				"def"  : 0,
+				"pv"   : 0,
+				"spatk": 0,
+				"spd"  : 0,
+				"spdef": 0,
+			},
 			types: data.types.map((item) => item.type.type_name)
 		}
 		addPokemon(temp_data);
@@ -168,14 +181,6 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 	const [isMoveModalOpen, setisMoveModalOpen] = useState(null);
 	const closeMoveModal = useCallback(() => setisMoveModalOpen(null), []);
 
-	// Gestion des statistiques
-	const [HPValue, setHPValue] = useState(0);
-	const [AtkValue, setAtkValue] = useState(0);
-	const [DefValue, setDefValue] = useState(0);
-	const [AtkSpeValue, setAtkSpeValue] = useState(0);
-	const [DefSpeValue, setDefSpeValue] = useState(0);
-	const [SpdValue, setSpdValue] = useState(0);
-
 	// Gestion des attaques et création d'une map pour optimiser les recherches
 	const movesById = useMemo(() => {
 		const attacks = data?.pokemon?.attacks ?? [];
@@ -188,6 +193,14 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 	if (error) return <p>{error.message}</p>;
 
 	const pkm_data = data.pokemon;
+
+	// Calculs des evs restantes
+	const totalEvs = Object.values(pkm_draft.evs).reduce((sum, v) => sum + v, 0);
+	const remainingEvs = MAX_EV_TOTAL - totalEvs;
+
+	// // Debug
+	// console.log(pkm_draft);
+	// console.log(pkm_data);
 
 	// Méthodes de modification du brouillon
 	const handleAbilities = (abi_id, abi_name) => {
@@ -227,6 +240,21 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 
 		updatePokemon(index, { ...pkm_draft, attacks });
 	}
+
+	const handleEv = (stat, value) => {
+		const current = pkm_draft.evs[stat];
+
+		// On ne peut pas dépasser 32 sur la stat, ni dépasser ce qu'il reste dans le cumul
+		const allowed = Math.min(MAX_EV_PER_STAT, current + remainingEvs);
+		const next = Math.max(0, Math.min(value, allowed));
+
+		if (next === current) return;
+
+		updatePokemon(index, {
+			...pkm_draft,
+			evs: { ...pkm_draft.evs, [stat]: next },
+		});
+	};
 
 	// Talents normaux d'abord, talent caché en dernier (même logique que PokemonTable)
 	const abilities = [...(pkm_data.abilities ?? [])].sort((a, b) => a.is_hidden - b.is_hidden);
@@ -308,13 +336,19 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 			})}
 			<MoveModal mode={isMoveModalOpen} onClose={closeMoveModal} attacks={pkm_data.attacks} onSelect={addMove}/>
 
-			<h3 className='font-bold text-sm opacity-70 mt-4 mb-2'>{t('teambuilder.info.ev')}</h3>
-			<StatRangeSelect stat_name="HP" stat_value={HPValue} setStatValue={setHPValue}/>
-			<StatRangeSelect stat_name="Attack" stat_value={AtkValue} setStatValue={setAtkValue}/>
-			<StatRangeSelect stat_name="Defense" stat_value={DefValue} setStatValue={setDefValue}/>
-			<StatRangeSelect stat_name="Sp. Atk" stat_value={AtkSpeValue} setStatValue={setAtkSpeValue}/>
-			<StatRangeSelect stat_name="Sp. Def" stat_value={DefSpeValue} setStatValue={setDefSpeValue}/>
-			<StatRangeSelect stat_name="Speed" stat_value={SpdValue} setStatValue={setSpdValue}/>
+			<div className='flex items-center justify-between'>
+				<h3 className='font-bold text-sm opacity-70 mt-4 mb-2'>{t('teambuilder.info.ev')}</h3>
+				<p className={`text-sm mt-4 mb-2 ${remainingEvs === 0 ? 'text-yell2' : ''}`}>
+					EV: {totalEvs}/{MAX_EV_TOTAL} ({remainingEvs} left)
+				</p>
+			</div>
+
+			<StatRangeSelect stat_name="HP"      stat_value={pkm_draft.evs.pv}    setStatValue={(v) => handleEv('pv', v)} />
+			<StatRangeSelect stat_name="Attack"  stat_value={pkm_draft.evs.atk}   setStatValue={(v) => handleEv('atk', v)} />
+			<StatRangeSelect stat_name="Defense" stat_value={pkm_draft.evs.def}   setStatValue={(v) => handleEv('def', v)} />
+			<StatRangeSelect stat_name="Sp. Atk" stat_value={pkm_draft.evs.spatk} setStatValue={(v) => handleEv('spatk', v)} />
+			<StatRangeSelect stat_name="Sp. Def" stat_value={pkm_draft.evs.spdef} setStatValue={(v) => handleEv('spdef', v)} />
+			<StatRangeSelect stat_name="Speed"   stat_value={pkm_draft.evs.spd}   setStatValue={(v) => handleEv('spd', v)} />
 		</div>
 	);
 }
