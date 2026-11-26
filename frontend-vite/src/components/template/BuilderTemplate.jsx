@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/17 05:28:07 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/25 17:18:53 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/26 17:14:32 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -51,6 +51,7 @@ import { useGetAPokemon } from '../../hooks/api/usePokemon';
 import { capitalizeAndSpace, capitalizeFirst } from '../../utils/utils';
 import MoveModal from '../organisms/modal/MoveModal';
 import StatRangeSelect from '../molecules/pokemon/StatRangeSelect';
+import GenderSelect from '../molecules/pokemon/GenderSelect';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Constantes                              | */
@@ -86,9 +87,13 @@ export default function BuilderTemplate({data, pokemons})
 
 	// Méthode pour ajouter un pokémon au brouillon
 	const handleClick = (data) => {
+
+		const gender = JSON.parse(data.pkm_gender);
+
 		const temp_data = {
 			pkm_id: data.pkm_id,
 			pkm_name: data.pkm_name,
+			pkm_gender: gender[0],
 			nat_id: 1,
 			nat_name: 'hardy',
 			attacks: [],
@@ -280,6 +285,7 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 						))}
 					</div>
 					<Text text={`#${pkm_data.pkm_num} - ${capitalizeFirst(pkm_data.pkm_name)}`} class_css="text-sm opacity-70" />
+					<GenderSelect gender={JSON.parse(pkm_data.pkm_gender)}/>
 				</div>
 			</div>
 
