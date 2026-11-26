@@ -1,0 +1,163 @@
+/* *********************************************************************** */
+/*                                                                         */
+/*                                                     :::      ::::::::   */
+/* player.js                                         :+:      :+:    :+:   */
+/*                                                 +:+ +:+         +:+     */
+/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/*                                             +#+#+#+#+#+   +#+           */
+/* Created: 2026/11/25 13:34:06 by rruiz           #+#    #+#              */
+/* Updated: 2026/11/25 17:47:58 by rruiz           ###   ########.fr       */
+/*                                                                         */
+/* *********************************************************************** */
+
+import result from "../return_result.js"
+import { EVENTS } from "./constant.js"
+
+// Vue d'un joueur donc c'est pokemon et des infos basiques sur la team adverse.
+export function buildPlayerView(battle, userId) {
+    let player
+    let opponent
+    if (userId === battle.players[0].userId){
+        player = battle.players[0]
+        opponent = battle.players[1]
+    } else if (userId === battle.players[1].userId){
+        player = battle.players[1]
+        opponent = battle.players[0]
+    } else {
+        return result(false, 403, "Player not in battle.")
+    }
+
+    const playerView = {
+        batId: battle.batId,
+        turn: battle.turn,
+        phase: battle.phase,
+        deadline: battle.deadline,
+        winner: battle.winner,
+        you: {
+            userId: player.userId,
+            team: player.team.map(buildOwnPokemon),
+            activeIndex: player.activeIndex,
+            mustSwitch: player.mustSwitch,
+            action: player.action === null ? null : { ...player.action }
+        },
+        opponent: {
+            userId: opponent.userId,
+            ...buildOpponentTeam(opponent),
+            hasPlayed: opponent.action !== null
+        }
+    }
+
+    const response = result(true, 200, "Player view.")
+    response.view = playerView
+    return response
+}
+
+// Équipe complète d'un joueur.
+function buildOwnPokemon(pokemon) {
+    return {
+        id: pokemon.id ?? null,
+        pkmId: pokemon.pkmId ?? null,
+        name: pokemon.name ?? null,
+        slot: pokemon.slot ?? null,
+
+        types: [...(pokemon.types ?? [])],
+        stats: { ...(pokemon.stats ?? {}) },
+
+        maxHp: pokemon.maxHp ?? 0,
+        hp: pokemon.hp ?? 0,
+        percentHp: pokemon.maxHp > 0 ? pokemon.hp * 100 / pokemon.maxHp : 0,
+
+        status: pokemon.status ?? null,
+        isFainted: pokemon.isFainted ?? false,
+
+        moves: (pokemon.moves ?? []).map((move) => ({ ...move })),
+
+        ability: pokemon.ability ?? null,
+        item: pokemon.item ?? null,
+        gender: pokemon.gender ?? null
+    }
+}
+
+// Version publique d'un Pokémon adverse : nom, types, PV en %, statut, KO. Sans attaques, stats, talent ni objet.
+function buildPublicPokemon(pokemon) {
+    return {
+        name: pokemon.name,
+        types: [...(pokemon.types ?? [])],
+        percentHp: pokemon.maxHp > 0 ? pokemon.hp * 100 / pokemon.maxHp : 0,
+        status: pokemon.status,
+        isFainted: pokemon.isFainted ?? false
+    }
+}
+
+// Liste des 6 adverses : le Pokémon actif en détail public, les autres ont seulement nom + isFainted.
+function buildOpponentTeam(opponent) {
+    let oppoTeam = {activeIndex: opponent.activeIndex, team: []}
+    for (const [index, pokemon] of opponent.team.entries()) {
+        let actualPkm = {}
+
+        if (oppoTeam.activeIndex === index) {
+            actualPkm = buildPublicPokemon(pokemon)
+        } else {
+            actualPkm.name = pokemon.name ?? null
+            actualPkm.isFainted = pokemon.isFainted ?? false
+            actualPkm.percentHp = pokemon.maxHp > 0 ? pokemon.hp * 100 / pokemon.maxHp : 0
+        }
+
+        oppoTeam.team.push(actualPkm)
+    }
+
+    return oppoTeam
+}
+
+// Pourcentage de PV affiché à l'adversaire : entier, 1 % minimum tant qu'il est vivant.
+function toPercent(hp, maxHp) {
+    if (maxHp <= 0 || hp <= 0) {
+        return 0
+    }
+
+    return Math.max(1, Math.round(hp * 100 / maxHp))
+}
+
+// Événements du tour tels que les voit un joueur donné.
+// Son propre Pokémon garde les PV exacts, celui de l'adversaire est réduit en pourcentages.
+export function buildEventsView(events, userId) {
+    if (!Array.isArray(events)) {
+        return []
+    }
+
+    return events.map((event) => buildEventView(event, userId))
+}
+
+function buildEventView(event, userId) {
+    const viewEvent = {...event}
+
+    if (event.type === EVENTS.win) {
+        delete viewEvent.victory
+        viewEvent.winner = event.victory ?? null
+    }
+
+    const isDamageEvent = event.type === EVENTS.move && typeof event.hpAfter === "number"
+    if (!isDamageEvent) {
+        return viewEvent
+    }
+
+    const hpLost = event.hpBefore - event.hpAfter
+    const targetIsViewer = event.targetUserId === userId
+
+    if (targetIsViewer) {
+        viewEvent.amount = hpLost
+        return viewEvent
+    }
+
+    const percentBefore = toPercent(event.hpBefore, event.maxHp)
+    const percentAfter = toPercent(event.hpAfter, event.maxHp)
+
+    delete viewEvent.amount
+    delete viewEvent.hpBefore
+    delete viewEvent.hpAfter
+    delete viewEvent.maxHp
+    viewEvent.percentAfter = percentAfter
+    viewEvent.amountPercent = percentBefore - percentAfter
+
+    return viewEvent
+}
