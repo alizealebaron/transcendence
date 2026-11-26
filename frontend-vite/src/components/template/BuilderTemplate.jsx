@@ -220,7 +220,7 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 	};
 
 	const handleNature = (nat_id, nat_name) => {
-		console.log('1. handleNature', { nat_id, nat_name, index });
+		// console.log('1. handleNature', { nat_id, nat_name, index });
 		updatePokemon(index, { ...pkm_draft, nat_id, nat_name });
 	};
 
@@ -237,15 +237,16 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 
 	const addMove = (data, index_atk) => {
 
-		const attacks = pkm_draft.attacks;
+		// Nouvelle référence du tableau attaques
+		const attacks = [...pkm_draft.attacks];
 		attacks[index_atk] = {
-			"atk_id": data.atk_id,
-			"atk_slot": index_atk + 1,
-			"atk_name": data.atk_name,
+			atk_id: data.atk_id,
+			atk_slot: index_atk + 1,
+			atk_name: data.atk_name,
 		};
 
 		updatePokemon(index, { ...pkm_draft, attacks });
-	}
+	};
 
 	const handleEv = (stat, value) => {
 		const current = pkm_draft.evs[stat];
@@ -340,7 +341,7 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 					/>
 				);
 			})}
-			<MoveModal mode={isMoveModalOpen} onClose={closeMoveModal} attacks={pkm_data.attacks} onSelect={addMove}/>
+			<MoveModal mode={isMoveModalOpen} onClose={closeMoveModal} attacks={pkm_data.attacks} onSelect={addMove} move_learn={pkm_draft.attacks}/>
 
 			<div className='flex items-center justify-between'>
 				<h3 className='font-bold text-sm opacity-70 mt-4 mb-2'>{t('teambuilder.info.ev')}</h3>

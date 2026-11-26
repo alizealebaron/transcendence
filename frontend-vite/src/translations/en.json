@@ -144,7 +144,8 @@
         "select_move": "Select a move",
         "select_item_placeholder": "Select item...",
         "search_item": "Search an item...",
-        "search_move": "Search a move..."
+        "search_move": "Search a move...",
+		"already_learned": "Move already learn"
     }
   },
   "privacy": {
