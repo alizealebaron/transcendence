@@ -144,13 +144,12 @@ const normalize = (str) => str.toLowerCase();
 /* |                             Organisme                               | */
 /* +---------------------------------------------------------------------+ */
 
-const PokemonTable = ({ pokemons, handleClick, mode, onClose }) => {
+const PokemonTable = ({ pokemons, handleClick, mode, input, setInput }) => {
 
 	// == Hook de traduction == //
 	const { t } = useTranslation();
 
 	// Déclaration des hooks de recherche
-	const [input, setInput] = useState("");
 	const debouncedInput = useDebounce(input, 500);
 	const query = debouncedInput.trim();
 

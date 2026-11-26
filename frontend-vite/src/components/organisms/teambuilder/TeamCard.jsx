@@ -56,6 +56,8 @@ const TeamCard = ({ team, showSnackbar }) => {
 		);
 	};
 
+	console.log(team);
+
 	// === Composant à return ===
 	return (
 		<div className="w-full md:w-7/10 bg-blue1 text-whit1 p-4 rounded grid col-1 gap-5 m-auto my-5">

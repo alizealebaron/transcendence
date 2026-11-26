@@ -32,6 +32,7 @@ import { IoMdAddCircleOutline } from "react-icons/io";
 import { useTranslation } from 'react-i18next';
 import { useGetMyTeam } from '../../hooks/api/useTeam';
 import useDebounce from '../../hooks/utils/useDebounce';
+import { useLocation } from 'react-router';
 
 
 /* +---------------------------------------------------------------------+ */
@@ -46,7 +47,8 @@ const normalize = (str) => str.toLowerCase();
 
 // Page vue par les visiteurs
 const TeambuilderVisitor = () => {
-
+	
+	// == Hook de traduction == //
 	const { t } = useTranslation();
 
 	return (
@@ -57,6 +59,7 @@ const TeambuilderVisitor = () => {
 			<LinkButton
 				label={<><IoMdAddCircleOutline /> {t("teambuilder.create_team")}</>}
 				class_css="btn btn-yell w-60"
+				onclick={() => window.location.href='/builder/temp'}
 			/>
 		</div>
 	);

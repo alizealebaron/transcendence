@@ -70,7 +70,7 @@ export default function BuilderTemplate({data, pokemons})
 	const { t } = useTranslation();
 
 	// == Hook de gestion du brouillon == //
-	const { draft, isDirty, isFull, count, setName, addPokemon, updatePokemon, removePokemon, clearAll } = useTeamDraft(data.team);
+	const { draft, isDirty, isFull, count, setName, addPokemon, updatePokemon, removePokemon, clearAll } = useTeamDraft(data?.team);
 
 	// Gestion du Tableau Pokémon
 	const [isTableOpen, setIsTableOpen] = useState(false);
@@ -79,6 +79,10 @@ export default function BuilderTemplate({data, pokemons})
 	// Gestion des infos de Pokémon
 	const [isInfoOpen, setIsInfoOpen] = useState(null);
 	const closeInfo = useCallback(() => setIsInfoOpen(null), []);
+
+	// Gestion de la recherche dans le tableau pokemon
+	// Obligée de le mettre ici parceque on peut pas l'effacer pour le remettre à 0 sinon
+	const [inputSearchPkmTable, setInputSearchPkmTable] = useState("");
 
 	// Méthode pour ajouter un pokémon au brouillon
 	const handleClick = (data) => {
@@ -107,12 +111,13 @@ export default function BuilderTemplate({data, pokemons})
 	const toggleTable = () => {
 		if (isTableOpen)
 		{
-			closeTable()
+			closeTable();
+			setInputSearchPkmTable("");
 		}
 		else
 		{
-			closeInfo()
-			setIsTableOpen(true)
+			closeInfo();
+			setIsTableOpen(true);
 		}
 	}
 
@@ -121,12 +126,13 @@ export default function BuilderTemplate({data, pokemons})
 
 		if (isInfoOpen == num_pkm)
 		{
-			closeInfo()
+			closeInfo();
 		}
 		else
 		{
-			closeTable()
-			setIsInfoOpen(num_pkm)
+			closeTable();
+			setInputSearchPkmTable("");
+			setIsInfoOpen(num_pkm);
 		}
 	}
 
@@ -139,8 +145,8 @@ export default function BuilderTemplate({data, pokemons})
 	// == Return de la vrai vue la vrai là == //
 	return (
 		<>
-			<ButtonBar t={t} clearAll={clearAll}/>
-			<TeamName name={draft.team_name} setName={setName}/>
+			<ButtonBar t={t} clearAll={clearAll} is_visitor={(data == null)}/>
+			<TeamName name={draft.team_name} setName={setName} is_visitor={(data == null)}/>
 
 			<div className='mx-auto mt-7 mb-5 grid grid-cols-3 gap-2 md:gap-5 md:grid-cols-6'>
 				{Array.from({ length: 6 }, (_, i) => (
@@ -154,7 +160,7 @@ export default function BuilderTemplate({data, pokemons})
 					/>
 				))}
 			</div>
-			<PokemonTable pokemons={pokemons} mode={isTableOpen} onClose={closeTable} handleClick={handleClick}/>
+			<PokemonTable pokemons={pokemons} mode={isTableOpen} handleClick={handleClick} input={inputSearchPkmTable} setInput={setInputSearchPkmTable}/>
 			<PokemonInfo t={t} index={isInfoOpen} draft={draft} onClose={closeInfo} updatePokemon={updatePokemon}/>
 		</>
 	);
@@ -266,7 +272,7 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 			<div className='flex gap-4'>
 				<AnimatedPokemonImage pkm_name={pkm_data.pkm_name} class_css="" />
 				<div className='flex flex-col gap-2 justify-center min-w-0'>
-					<Text text={capitalizeFirst(pkm_data.pkm_name)} class_css="font-bold text-xl" />
+					<Text text={capitalizeAndSpace(pkm_data.pkm_name)} class_css="font-bold text-xl" />
 					<div className='flex gap-1 sm:gap-2'>
 						{pkm_draft.types.map((type) => (
 							<TypeBadge key={type} type={type} class_css="type_badge" />
@@ -353,7 +359,7 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 	);
 }
 
-const ButtonBar = ({t, clearAll}) => {
+const ButtonBar = ({t, clearAll, is_visitor}) => {
 
 	// const handleSave = (data) => {
 	// 	const temp_data = {
@@ -383,10 +389,10 @@ const ButtonBar = ({t, clearAll}) => {
 					label={<><FaCircleCheck className='size-4'/> <span className="hidden md:inline">{t("teambuilder.builder_button.validate")}</span></>}
 					class_css="btn-icone md:btn btn-blue-light"
 				/>
-				<LinkButton
+				{!is_visitor && (<LinkButton
 					label={<><IoIosSave /> <span className="hidden md:inline">{t("common.save")}</span></>}
 					class_css="btn-icone md:btn btn-yell"
-				/>
+				/>)}
 			</div>
 		</div>
 	);
@@ -394,7 +400,7 @@ const ButtonBar = ({t, clearAll}) => {
 }
 
 // Affichage et gestion du changement de nom d'ékip
-const TeamName = ({name, setName}) => {
+const TeamName = ({name, setName, is_visitor}) => {
 
 	// Hooks
 	const [isEditing, setIsEditing] = useState(false);
@@ -449,11 +455,11 @@ const TeamName = ({name, setName}) => {
 		return (
 			<div className='flex gap-2 items-center justify-center mt-5'>
 				<Subtitle text={name} class_css='subtitle'/>
-				<LinkButton
+				{!is_visitor && (<LinkButton
 					label={<><FaPencilAlt /></>}
 					class_css="btn-potiron btn-yell"
 					onclick={() => setIsEditing(true)}
-				/>
+				/>)}
 			</div>
 		);
 	}
