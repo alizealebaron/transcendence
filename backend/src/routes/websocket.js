@@ -6,12 +6,13 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/29 21:49:17 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/29 23:53:32 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/26 14:07:52 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
 import { addSocket, removeSocket, getSockets, getOnlineUsers, getUserCount } from "../utils/connections.js"
 import { sendChatMessage, getRoomHistory } from "../utils/chat.js"
+import { sendPacket, sendToUsers, errorPacket } from "../utils/send.js"
 
 const HEARTBEAT_INTERVAL = 30000 // 30 s
 
@@ -19,41 +20,6 @@ const HEARTBEAT_INTERVAL = 30000 // 30 s
 // Toutes les 30 s, chaque client encore vivant repond 'pong' et reste isAlive = true.
 // S'il n'a pas repondu au ping precedent, on le coupe avec terminate().
 // La fermeture declenche ensuite 'close' -> removeSocket() nettoie la Map des connexions.
-
-// Construit un objet pour les erreurs.
-function errorPacket(code, status) {
-	return {type: "ERROR", code: code, status: status}
-}
-
-// envoie du packet vers le socket en question.
-function sendPacket(socket, packet) {
-	if (socket.readyState !== socket.OPEN) {
-		return
-	}
-
-	try {
-		socket.send(JSON.stringify(packet))
-	} catch (e) {
-		console.error('Error while sending packet: ', e)
-	}
-}
-
-// Envoie le packet a tous les sockets du user, sauf au socket exclu si fourni.
-function sendToUser(userId, packet, excludedSocket = null) {
-	const sockets = getSockets(userId)
-	for (const socket of sockets) {
-		if (socket !== excludedSocket) {
-			sendPacket(socket, packet)
-		}
-	}
-}
-
-// Envoie le packet à tous les sockets de tous les users, sauf au socket exclu si fourni.
-function sendToUsers(userIds, packet, excludedSocket = null) {
-	for (const userId of userIds) {
-		sendToUser(userId, packet, excludedSocket)
-	}
-}
 
 // Envoie un message a tous les utilisateurs connectes, sauf au socket expediteur.
 function broadcast(packet, sender = null) {
