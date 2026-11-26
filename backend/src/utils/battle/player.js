@@ -133,7 +133,7 @@ function buildEventView(event, userId) {
 
     if (event.type === EVENTS.win) {
         delete viewEvent.victory
-        viewEvent.winner = event.victory ?? null
+        viewEvent.winner = event.victory.userId
     }
 
     const isDamageEvent = event.type === EVENTS.move && typeof event.hpAfter === "number"
