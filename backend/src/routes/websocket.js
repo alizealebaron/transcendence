@@ -6,13 +6,14 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/29 21:49:17 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/26 14:07:52 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/26 14:48:37 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
 import { addSocket, removeSocket, getSockets, getOnlineUsers, getUserCount } from "../utils/connections.js"
 import { sendChatMessage, getRoomHistory } from "../utils/chat.js"
 import { sendPacket, sendToUsers, errorPacket } from "../utils/send.js"
+import { handleBattleActionPacket, handleBattleStatePacket, sendBattleState } from "./battle/battle_packets.js"
 
 const HEARTBEAT_INTERVAL = 30000 // 30 s
 
@@ -66,7 +67,9 @@ async function handleHistoryPacket(socket, packet) {
 // Dico pour associer les types de packets a leur fonction de handle.
 const packetHandlers = new Map([
 	["MESSAGE", handleMessagePacket],
-	["HISTORY", handleHistoryPacket]
+	["HISTORY", handleHistoryPacket],
+	["BATTLE_ACTION", handleBattleActionPacket],
+	["BATTLE_STATE", handleBattleStatePacket]
 ])
 
 // Parse le message reçu, vérifie qu'il soit valide et l'envoie au bon handler.
@@ -134,10 +137,16 @@ async function websocket(server) {
 		// Ajoute le socket aux connexions. true = premiere connexion de cet utilisateur.
 		const firstSocket = addSocket(userId, socket)
 
+		sendBattleState(userId)
+
+		// Peut etre le passer en packet ?
+		// sendPacket(socket, {type: "WELCOME", userCount: getUserCount(), message: `Welcome! ${getUserCount()} users online.`})
 		socket.send(`Welcome! ${getUserCount()} users online.`)
 
 		// Previent les autres seulement quand l'utilisateur passe en ligne.
 		if (firstSocket) {
+			// Peut etre le passer en packet ?
+			// broadcast({type: "USER_JOINED", userName: userName, userCount: getUserCount(), message: `${userName} joined. ${getUserCount()} users online.`}, socket)
 			broadcast(`${userName} joined. ${getUserCount()} users online.`, socket)
 		}
 
@@ -160,6 +169,8 @@ async function websocket(server) {
 		socket.on('close', () => {
 			const disconnected = removeSocket(userId, socket)
 			if (disconnected) {
+				// Peut etre le passer en packet ?
+				// broadcast({type: "USER_LEFT", userName: userName, userCount: getUserCount(), message: `${userName} left. ${getUserCount()} users online.`})
 				broadcast(`${userName} left. ${getUserCount()} users online.`)
 			}
 		})

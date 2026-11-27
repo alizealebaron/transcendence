@@ -31,7 +31,6 @@ export function createBattle(id, user1Id, team1, user2Id, team2) {
 
     const battle = {
         id: id,
-        batId: null,
         turn: 1,
         phase: TURN_PHASE.waitingActions,
         winner: null,
