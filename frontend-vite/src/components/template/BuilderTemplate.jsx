@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/17 05:28:07 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/27 15:05:59 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/27 16:55:50 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -42,7 +42,7 @@ import { FaPencilAlt } from "react-icons/fa";
 import { RxCross2 } from "react-icons/rx";
 
 // Hooks
-import { useModifyTeamName } from '../../hooks/api/useTeam';
+import { useModifyTeamName, useValidateTeam } from '../../hooks/api/useTeam';
 import { useTranslation } from 'react-i18next';
 import { useTeamDraft } from '../../hooks/teambuilder/useTeamDraft';
 import { useGetAPokemon } from '../../hooks/api/usePokemon';
@@ -67,13 +67,16 @@ const MAX_EV_TOTAL = 66;
 /* +---------------------------------------------------------------------+ */
 
 // Pour le bien être des développeurs et des potentiels lecteurs de ce code, ce components sera découpés en diverses parties s'autogérant
-export default function BuilderTemplate({data, pokemons})
+export default function BuilderTemplate({data, pokemons, team_id})
 {
 	// == Hook de traduction == //
 	const { t } = useTranslation();
 
 	// == Hook de gestion du brouillon == //
-	const { draft, isDirty, isFull, count, setName, addPokemon, updatePokemon, removePokemon, clearAll } = useTeamDraft(data?.team);
+	const { draft, isDirty, isFull, count, setName, addPokemon, updatePokemon, formateDraft, removePokemon, clearAll } = useTeamDraft(data?.team);
+
+	// Hook d'appel à l'api
+	const hookValidateTeam = useValidateTeam();
 
 	// Gestion du Tableau Pokémon
 	const [isTableOpen, setIsTableOpen] = useState(false);
@@ -114,6 +117,23 @@ export default function BuilderTemplate({data, pokemons})
 		if (count + 1 >= 6) closeTable();
 	}
 
+	// Méthode pour valider une équipe
+	const handleValidate = () => {
+		const formattedDraft = formateDraft();
+		
+		hookValidateTeam.mutate(
+			{
+				id: team_id,
+				data: formattedDraft
+			},
+			{
+				onSuccess: () => {
+					console.log("Il est passé par ici !");
+				},
+			}
+		)
+	}
+
 	// Méthode pour afficher / fermer le tableau des pokemons
 	const toggleTable = () => {
 		if (isTableOpen)
@@ -152,7 +172,7 @@ export default function BuilderTemplate({data, pokemons})
 	// == Return de la vrai vue la vrai là == //
 	return (
 		<>
-			<ButtonBar t={t} clearAll={clearAll} is_visitor={(data == null)}/>
+			<ButtonBar t={t} clearAll={clearAll} is_visitor={(data == null)} validate={handleValidate}/>
 			<TeamName name={draft.team_name} setName={setName} is_visitor={(data == null)}/>
 
 			<div className='mx-auto mt-7 mb-5 grid grid-cols-3 gap-2 md:gap-5 md:grid-cols-6'>
@@ -216,7 +236,7 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 	const remainingEvs = MAX_EV_TOTAL - totalEvs;
 
 	// // Debug
-	// console.log(pkm_draft);
+	console.log(pkm_draft);
 	// console.log(pkm_data);
 	// console.log(nature);
 
@@ -387,45 +407,46 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 	);
 }
 
-const ButtonBar = ({t, clearAll, is_visitor}) => {
+	const ButtonBar = ({t, clearAll, validate, is_visitor}) => {
 
-	// const handleSave = (data) => {
-	// 	const temp_data = {
-	// 		pkm_id: data.pkm_id,
-	// 		pkm_name: data.pkm_name,
-	// 		types: data.types.map((item) => item.type.type_name)
-	// 	}
-	// 	addPokemon(temp_data);
-	//     window.scrollTo({ top: 0, behavior: "smooth" });
-	// 	if (count + 1 >= 6) closeTable();
-	// }
+		// const handleSave = (data) => {
+		// 	const temp_data = {
+		// 		pkm_id: data.pkm_id,
+		// 		pkm_name: data.pkm_name,
+		// 		types: data.types.map((item) => item.type.type_name)
+		// 	}
+		// 	addPokemon(temp_data);
+		//     window.scrollTo({ top: 0, behavior: "smooth" });
+		// 	if (count + 1 >= 6) closeTable();
+		// }
 
-	return (
-		<div className='flex justify-between'>
-			<Link to={`/teambuilder`} className='btn-simple'><><IoArrowBack /> <span className="hidden md:inline">{t("teambuilder.builder_button.back")}</span></></Link>
-			<div className='flex items-center gap-2'>
-				<LinkButton
-					label={<><FaCircleXmark className='size-4'/> <span className="hidden md:inline">{t("teambuilder.builder_button.clear_all")}</span></>}
-					class_css="btn-icone md:btn btn-red"
-					onclick={() => clearAll()}
-				/>
-				<LinkButton
-					label={<><LuImport /> <span className="hidden md:inline">Showdown</span></>}
-					class_css="btn-icone md:btn btn-blue-light"
-				/>
-				<LinkButton
-					label={<><FaCircleCheck className='size-4'/> <span className="hidden md:inline">{t("teambuilder.builder_button.validate")}</span></>}
-					class_css="btn-icone md:btn btn-blue-light"
-				/>
-				{!is_visitor && (<LinkButton
-					label={<><IoIosSave /> <span className="hidden md:inline">{t("common.save")}</span></>}
-					class_css="btn-icone md:btn btn-yell"
-				/>)}
+		return (
+			<div className='flex justify-between'>
+				<Link to={`/teambuilder`} className='btn-simple'><><IoArrowBack /> <span className="hidden md:inline">{t("teambuilder.builder_button.back")}</span></></Link>
+				<div className='flex items-center gap-2'>
+					<LinkButton
+						label={<><FaCircleXmark className='size-4'/> <span className="hidden md:inline">{t("teambuilder.builder_button.clear_all")}</span></>}
+						class_css="btn-icone md:btn btn-red"
+						onclick={() => clearAll()}
+					/>
+					<LinkButton
+						label={<><LuImport /> <span className="hidden md:inline">Showdown</span></>}
+						class_css="btn-icone md:btn btn-blue-light"
+					/>
+					{!is_visitor && (<LinkButton
+						label={<><FaCircleCheck className='size-4'/> <span className="hidden md:inline">{t("teambuilder.builder_button.validate")}</span></>}
+						class_css="btn-icone md:btn btn-blue-light"
+						onclick={() => validate()}
+					/>)}
+					{!is_visitor && (<LinkButton
+						label={<><IoIosSave /> <span className="hidden md:inline">{t("common.save")}</span></>}
+						class_css="btn-icone md:btn btn-yell"
+					/>)}
+				</div>
 			</div>
-		</div>
-	);
+		);
 
-}
+	}
 
 // Affichage et gestion du changement de nom d'ékip
 const TeamName = ({name, setName, is_visitor}) => {

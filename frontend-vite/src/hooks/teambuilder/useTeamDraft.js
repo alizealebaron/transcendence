@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/19 09:59:49 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/24 17:17:10 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/27 16:29:58 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -92,5 +92,35 @@ export function useTeamDraft(initialTeam)
 		setBaseline(JSON.stringify(draft));
 	}, [draft]);
 
-	return { draft, isDirty, isFull, count, setName, addPokemon, updatePokemon, removePokemon, clearAll, markSaved };
+	// Permet de récupérer le draft au format attendu par le back
+	const formateDraft = () => {
+	
+		let lst_pkm = [];
+
+		for (let i = 0; i < draft.pokemons.length; i++) 
+		{
+			const pkm = draft.pokemons[i];
+
+			const formatted_pkm = {
+				"pkm_id": pkm.pkm_id,
+				"gender": pkm.pkm_gender,
+				"nat_id": pkm.nat_id,
+				"obj_id": pkm.obj_id,
+				"abi_id": pkm.abi_id,
+				"evs": pkm.evs,
+				"attacks": []
+			}
+			
+			for (let j = 0; j < pkm.attacks.length; j++) {
+				const attack = pkm.attacks[j];
+				formatted_pkm.attacks.push(attack.atk_id);
+			}
+
+			lst_pkm.push(formatted_pkm)
+		}
+
+		return lst_pkm;
+	}
+
+	return { draft, isDirty, isFull, count, setName, addPokemon, updatePokemon, removePokemon, formateDraft, clearAll, markSaved };
 }
