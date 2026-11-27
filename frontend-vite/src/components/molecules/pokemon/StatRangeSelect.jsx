@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/25 14:26:53 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/25 16:50:36 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/27 13:08:25 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -16,8 +16,6 @@
 
 import React from 'react';
 import '../molecules.css';
-import Text from '../../atoms/text/Text';
-import Label from '../../atoms/text/Label';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Constantes                              | */

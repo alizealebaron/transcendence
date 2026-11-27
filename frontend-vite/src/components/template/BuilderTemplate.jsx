@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/17 05:28:07 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/26 17:14:32 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/27 15:05:59 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -52,6 +52,8 @@ import { capitalizeAndSpace, capitalizeFirst } from '../../utils/utils';
 import MoveModal from '../organisms/modal/MoveModal';
 import StatRangeSelect from '../molecules/pokemon/StatRangeSelect';
 import GenderSelect from '../molecules/pokemon/GenderSelect';
+import StatInfoLine from '../molecules/pokemon/StatInfoLine';
+import { useGetAllNatures } from '../../hooks/api/useNature';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Constantes                              | */
@@ -183,6 +185,7 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 
 	// Appel des hooks avant les premiers retours
 	const { data, error, isPending } = useGetAPokemon(num_pkm);
+	const hookuseGetAllNatures = useGetAllNatures();
 
 	// Gestion de la modal des items
 	const [isItemModalOpen, setisItemModalOpen] = useState(false);
@@ -200,10 +203,13 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 
 	// Aucun slot sélectionné / slot vide : rien à afficher
 	if (index == null || !pkm_draft) return null;
-	if (isPending) return null;
+	if (isPending || hookuseGetAllNatures.isPending) return null;
 	if (error) return <p>{error.message}</p>;
+	if (hookuseGetAllNatures.error) return <p>{hookuseGetAllNatures.error.message}</p>;
 
 	const pkm_data = data.pokemon;
+	const lst_nature = hookuseGetAllNatures.data.natList;
+	const nature = lst_nature.find((n) => String(n.nat_id) == pkm_draft.nat_id);
 
 	// Calculs des evs restantes
 	const totalEvs = Object.values(pkm_draft.evs).reduce((sum, v) => sum + v, 0);
@@ -212,6 +218,7 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 	// // Debug
 	// console.log(pkm_draft);
 	// console.log(pkm_data);
+	// console.log(nature);
 
 	// Méthodes de modification du brouillon
 	const handleAbilities = (abi_id, abi_name) => {
@@ -227,6 +234,11 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 	const handleNature = (nat_id, nat_name) => {
 		// console.log('1. handleNature', { nat_id, nat_name, index });
 		updatePokemon(index, { ...pkm_draft, nat_id, nat_name });
+	};
+
+	const handleGender = (pkm_gender) => {
+		// console.log('1. handleNature', { nat_id, nat_name, index });
+		updatePokemon(index, { ...pkm_draft, pkm_gender });
 	};
 
 	const removeItem = () => {
@@ -285,7 +297,7 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 						))}
 					</div>
 					<Text text={`#${pkm_data.pkm_num} - ${capitalizeFirst(pkm_data.pkm_name)}`} class_css="text-sm opacity-70" />
-					<GenderSelect gender={JSON.parse(pkm_data.pkm_gender)}/>
+					<GenderSelect gender={JSON.parse(pkm_data.pkm_gender)} actual_gender={pkm_draft.pkm_gender} handleChange={handleGender}/>
 				</div>
 			</div>
 
@@ -332,7 +344,7 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 			<ItemsModal mode={isItemModalOpen} onClose={closeItemModal} onSelect={handleItems}/>
 
 			<h3 className='font-bold text-sm opacity-70 mt-4 mb-2'>{t('teambuilder.info.nature')}</h3>
-			<NatureSelect nature_selected={pkm_draft.nat_id} onChange={handleNature}/>
+			<NatureSelect nature_selected={pkm_draft.nat_id} onChange={handleNature} lst_nature={lst_nature}/>
 
 			<h3 className='font-bold text-sm opacity-70 mt-4 mb-2'>{t('teambuilder.info.moves')}</h3>
 			{Array.from({ length: 4 }, (_, i) => {
@@ -348,6 +360,15 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 				);
 			})}
 			<MoveModal mode={isMoveModalOpen} onClose={closeMoveModal} attacks={pkm_data.attacks} onSelect={addMove} move_learn={pkm_draft.attacks}/>
+
+			<h3 className='font-bold text-sm opacity-70 mt-4 mb-2'>{t('teambuilder.info.stats')}</h3>
+
+			<StatInfoLine stat_name="HP" baseStat={pkm_data.pkm_pv} evStat={pkm_draft.evs.pv} nature={nature}/>
+			<StatInfoLine stat_name="attack" baseStat={pkm_data.pkm_atk} evStat={pkm_draft.evs.atk} nature={nature}/>
+			<StatInfoLine stat_name="defense" baseStat={pkm_data.pkm_def} evStat={pkm_draft.evs.def} nature={nature}/>
+			<StatInfoLine stat_name="attack-special" baseStat={pkm_data.pkm_spatk} evStat={pkm_draft.evs.spatk} nature={nature}/>
+			<StatInfoLine stat_name="defense-special" baseStat={pkm_data.pkm_spdef} evStat={pkm_draft.evs.spdef} nature={nature}/>
+			<StatInfoLine stat_name="speed" baseStat={pkm_data.pkm_spd} evStat={pkm_draft.evs.spd} nature={nature}/>
 
 			<div className='flex items-center justify-between'>
 				<h3 className='font-bold text-sm opacity-70 mt-4 mb-2'>{t('teambuilder.info.ev')}</h3>

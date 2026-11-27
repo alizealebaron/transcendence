@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/24 10:57:05 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/24 12:23:54 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/27 13:32:29 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -16,29 +16,19 @@
 
 import React from 'react';
 import '../molecules.css';
-import { useGetAllNatures } from '../../../hooks/api/useNature';
-import { useTranslation } from 'react-i18next';
 import { capitalizeFirst } from '../../../utils/utils';
 
 /* +---------------------------------------------------------------------+ */
 /* |                              Molecule                               | */
 /* +---------------------------------------------------------------------+ */
 
-const NatureSelect = ({nature_selected, onChange}) => {
-	
-	// Récupération des données
-	const { data, error, isPending } = useGetAllNatures();
-	const { t } = useTranslation();
-
-	// Traitement du loading
-	if (isPending) { return (<div className='abi_line'>{t('common.loading')}</div>) }
-	if (error) { return (<div className='abi_line'>{t('common.error')}</div>) }
+const NatureSelect = ({nature_selected, onChange, lst_nature}) => {
 
 	// Fonction de changement de valeur
 	const handleChange = (e) => {
 
 		// e.target.value est toujours une string : on compare en string
-		const nature = data.natList.find(
+		const nature = lst_nature.find(
 			(n) => String(n.nat_id) === e.target.value
 		);
 
@@ -56,7 +46,7 @@ const NatureSelect = ({nature_selected, onChange}) => {
 			aria-label="Nature switch"
 			className="abi_line w-full"
 		>
-			{data.natList.map((nature) => (
+			{lst_nature.map((nature) => (
 				<option value={nature.nat_id} key={nature.nat_id}>
 					{capitalizeFirst(nature.nat_name)} {printStat(nature)}
 				</option>
