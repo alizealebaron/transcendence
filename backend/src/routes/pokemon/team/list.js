@@ -26,12 +26,16 @@ async function getTeams(userId) {
                 team_is_valid: true,
                 modifications: {
                     select: {
+                        pkm_slot: true,
                         pkm: {
                             select: {
                                 pkm_id: true,
                                 pkm_name: true
                             }
                         }
+                    },
+                    orderBy: {
+                        pkm_slot: "asc"
                     }
                 }
             }
@@ -44,7 +48,10 @@ async function getTeams(userId) {
         team_id: team.team_id,
         team_name: team.team_name,
         team_is_valid: team.team_is_valid,
-        pokemons: team.modifications.map((mod) => mod.pkm),
+        pokemons: team.modifications.map((mod) => ({
+            ...mod.pkm,
+            pkm_slot: mod.pkm_slot
+        })),
         pokemons_count: team.modifications.length
     }))
 

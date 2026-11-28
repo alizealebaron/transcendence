@@ -185,6 +185,7 @@ function executeMove(battle, action, rng, events) {
             userId: action.player.userId,
             attacker: attacker.name,
             target: defender.name,
+            targetUserId: otherPlayer.userId,
             move: move.name,
             miss: true
         })
@@ -197,6 +198,7 @@ function executeMove(battle, action, rng, events) {
     // On recupere les degats et tout ce qu'il implique
     const { outcome, amount, effectiveness, isCrit: crit } = calculateDamage(attacker, move, defender, { rng, isCrit })
 
+    const hpBefore = defender.hp
     if (outcome === "damage") {
         defender.hp = Math.max(0, defender.hp - amount)
     }
@@ -207,9 +209,13 @@ function executeMove(battle, action, rng, events) {
         userId: action.player.userId,
         attacker: attacker.name,
         target: defender.name,
+        targetUserId: otherPlayer.userId,
         move: move.name,
         outcome,
         amount,
+        hpBefore,
+        hpAfter: defender.hp,
+        maxHp: defender.maxHp,
         effectiveness: effectiveness ?? null,
         isCrit: crit
     })
