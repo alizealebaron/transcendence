@@ -23,7 +23,7 @@ export default async function validateDraft(server) {
 
         const bodyCheck = checkPokemonsBody(pokemons, 0)
         if (!bodyCheck.ok) {
-            return bodyCheck
+            return reply.code(bodyCheck.code).send({isError: false, code: bodyCheck.code, status: bodyCheck.status})
         }
 
         for (const [index, pokemon] of teamDraft.pokemons.entries()) {
