@@ -46,7 +46,8 @@ const normalize = (str) => str.toLowerCase();
 
 // Page vue par les visiteurs
 const TeambuilderVisitor = () => {
-
+	
+	// == Hook de traduction == //
 	const { t } = useTranslation();
 
 	return (
@@ -57,6 +58,7 @@ const TeambuilderVisitor = () => {
 			<LinkButton
 				label={<><IoMdAddCircleOutline /> {t("teambuilder.create_team")}</>}
 				class_css="btn btn-yell w-60"
+				onclick={() => window.location.href='/builder/temp'}
 			/>
 		</div>
 	);

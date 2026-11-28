@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/16 19:11:05 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/20 14:16:41 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/27 16:53:33 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -59,7 +59,7 @@ export default function BuilderView()
                     ) : isPageLoading ? (
                         <p>Chargement…</p>
                     ) : (
-                        <BuilderTemplate data={data} pokemons={pokemons} />
+                        <BuilderTemplate data={data} pokemons={pokemons} team_id={teamId}/>
                     )}
 				</div>
 			<Footer />

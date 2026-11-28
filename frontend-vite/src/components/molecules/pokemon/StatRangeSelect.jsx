@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/25 14:26:53 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/25 16:15:03 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/27 13:08:25 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -16,8 +16,6 @@
 
 import React from 'react';
 import '../molecules.css';
-import Text from '../../atoms/text/Text';
-import Label from '../../atoms/text/Label';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Constantes                              | */
@@ -31,10 +29,21 @@ const MAX = 32;
 /* +---------------------------------------------------------------------+ */
 
 const StatRangeSelect = ({ stat_name, stat_value, setStatValue }) => {
+
 	const handleChange = (e) => {
 		const n = Number(e.target.value);
 		setStatValue(Math.min(MAX, Math.max(MIN, n)));
 	};
+	
+	const pct = ((stat_value - MIN) / (MAX - MIN)) * 100;
+
+	// Compense la largeur du thumb (w-5 = 20px) pour que le remplissage
+	// s'arrête au centre du curseur et pas à côté
+	// Les navigateurs comme chrome peuvent pas gérer le remplissage de la barre donc on est obligé de faire comme ça
+	// Y'a aussi safari mais on s'en fout de lui
+	// C'est assez moche tbh et les calculs sont chiants à trouver
+	const THUMB = 20;
+	const fill = `calc(${pct}% + ${(0.5 - pct / 100) * THUMB}px)`;
 
 	return (
 		<div className="flex items-center gap-4 py-2">
@@ -43,6 +52,7 @@ const StatRangeSelect = ({ stat_name, stat_value, setStatValue }) => {
 				{stat_name}
 			</label>
 
+			{/* Tema la taille de l'input, c'est bad long on dirait un lundi */}
 			<input
 				type="range"
 				id={stat_name}
@@ -50,7 +60,9 @@ const StatRangeSelect = ({ stat_name, stat_value, setStatValue }) => {
 				max={MAX}
 				value={stat_value}
 				onChange={handleChange}
-				className="flex-1 h-1.5 appearance-none rounded-full bg-blue2 cursor-pointer
+				style={{ '--fill': fill }}
+				className="flex-1 h-1.5 appearance-none rounded-full cursor-pointer
+					bg-[linear-gradient(to_right,theme(colors.blue1)_var(--fill),theme(colors.blue3)_var(--fill))]
 					[&::-webkit-slider-thumb]:appearance-none
 					[&::-webkit-slider-thumb]:h-5
 					[&::-webkit-slider-thumb]:w-5
@@ -60,7 +72,8 @@ const StatRangeSelect = ({ stat_name, stat_value, setStatValue }) => {
 					[&::-moz-range-thumb]:w-5
 					[&::-moz-range-thumb]:rounded-full
 					[&::-moz-range-thumb]:border-0
-					[&::-moz-range-thumb]:bg-white"/>
+					[&::-moz-range-thumb]:bg-white"
+			/>
 
 			<input
 				type="number"

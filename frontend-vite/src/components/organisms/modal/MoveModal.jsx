@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/25 09:48:33 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/25 13:52:48 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/28 12:32:02 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -39,6 +39,7 @@ import { capitalizeAndSpace, capitalizeFirst, normalize } from '../../../utils/u
 import { useTranslation } from 'react-i18next';
 import useDebounce from '../../../hooks/utils/useDebounce';
 import Text from "../../atoms/text/Text";
+import LinkButton from "../../atoms/button/LinkButton";
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Constantes                              | */
@@ -129,13 +130,14 @@ const columns = columnHelper.columns(
 /* +---------------------------------------------------------------------+ */
 
 /*
-** mode     : false || index de l'attaque à modifier (Me permet d'éviter une autre variable)
-** onClose  : ferme la modal
-** onSelect : Sélectionne le move et l'enregistre si tout se passe bien
-** attacks  : Récupération des attaques disponible pour le pokémon (évite un enième appel api)
+** mode       : false || index de l'attaque à modifier (Me permet d'éviter une autre variable)
+** onClose    : ferme la modal
+** onSelect   : Sélectionne le move et l'enregistre si tout se passe bien
+** attacks    : Récupération des attaques disponible pour le pokémon (évite un enième appel api)
+** move_learn : Liste des attaques déjà apprises par le pokémon pour éviter les doublons
 */
 
-const MoveModal = ({ mode, onClose, onSelect, attacks }) => {
+const MoveModal = ({ mode, onClose, onSelect, attacks, move_learn }) => {
 
 	// === Déclaration des hooks === //
 
@@ -153,6 +155,12 @@ const MoveModal = ({ mode, onClose, onSelect, attacks }) => {
 
 	// Reformate la data récupérée {atk: atk_id, atk {...} devient simplement atk}
 	const data = useMemo(() => attacks.map((a) => a.atk), [attacks]);
+
+	// Ids des attaques déjà dans le set (Set = recherche en O(1)
+	const learnedIds = useMemo(
+		() => new Set((move_learn ?? []).filter(Boolean).map((m) => m.atk_id)),
+		[move_learn]
+	);
 
 	const columnFilters = useMemo(() => {
 		const filters = [];
@@ -264,27 +272,43 @@ const MoveModal = ({ mode, onClose, onSelect, attacks }) => {
 							</tr>
 						)}
 
-						{rows.map((row) => (
-							<tr
-								key={row.id}
-								onClick={() => {
-									onSelect(row.original, mode);
-									closeAndReset();
-								}}
-								className="cursor-pointer transition-colors hover:bg-white/5"
-							>
-								{row.getVisibleCells().map((cell) => (
-									<td
-										key={cell.id}
-										className={`px-4 py-3 ${
-											NUMERIC_COLS.includes(cell.column.id) ? "text-right tabular-nums" : ""
-										}`}
-									>
-										{flexRender(cell.column.columnDef.cell, cell.getContext())}
-									</td>
-								))}
-							</tr>
-						))}
+						{rows.map((row) => {
+							const isLearned = learnedIds.has(row.original.atk_id);
+
+							return (
+								<tr
+									key={row.id}
+									aria-disabled={isLearned}
+									title={isLearned ? t("teambuilder.info.already_learned") : undefined}
+									className={`transition-colors ${
+										isLearned
+											? "cursor-not-allowed opacity-40 grayscale"
+											: "cursor-pointer hover:bg-white/5"
+									}`}
+									onClick={() => {
+										if (isLearned) return; // blocage de la sélection
+										onSelect(row.original, mode);
+										closeAndReset();
+									}}
+								>
+									{row.getVisibleCells().map((cell) => (
+										<td
+											key={cell.id}
+											className={`px-4 py-3 ${
+												NUMERIC_COLS.includes(cell.column.id) ? "text-right tabular-nums" : ""
+											}`}
+										>
+											{flexRender(cell.column.columnDef.cell, cell.getContext())}
+											{isLearned && cell.column.id === "atk_name" && (
+												<span className="mt-1 inline-block rounded bg-white/10 px-2 py-0.5 text-[10px] uppercase text-gray-300">
+													{t("teambuilder.info.already_learned")}
+												</span>
+											)}
+										</td>
+									))}
+								</tr>
+							);
+						})}
 					</tbody>
 				</table>
 			</div>
@@ -293,85 +317,3 @@ const MoveModal = ({ mode, onClose, onSelect, attacks }) => {
 };
 
 export default MoveModal;
-
-// Ancienne version, toute moche mdr
-// const MoveModal = ({ mode, onClose, onSelect, attacks }) => {
-
-// 	// // Hook
-// 	const { t } = useTranslation();
-
-// 	// Déclaration des hooks de recherche
-// 	const [input, setInput] = useState("");
-// 	const debouncedInput = useDebounce(input, 500);
-// 	const query = debouncedInput.trim().toLowerCase();
-	
-// 	// Filtre puis trie les résultats quand `data` ou la recherche change
-// 	const results = useMemo(() => {
-// 		if (!query) return attacks;
-
-// 		const normalizedQuery = normalize(query);
-
-// 		return attacks
-// 			.filter((atk) => normalize(atk.atk_name).includes(normalizedQuery))
-// 			.sort((a, b) => a.atk_name.localeCompare(b.atk_name));
-// 	}, [attacks, query]);
-
-// 	// Reset et ferme la modal
-// 	const closeAndReset = () => {
-// 		setInput("");
-// 		onClose();
-// 	}
-
-// 	// Traitement de la non modal après les hooks car règle de react
-// 	if (!mode) return null;
-
-// 	console.log(results);
-
-// 	// Retour du composant
-// 	return (
-// 		<Modal isOpen onClose={closeAndReset} title={t('teambuilder.info.select_move')} taille='max-w-2xl'>
-
-// 			<h2 className="mb-4 text-center text-xl">{t('teambuilder.info.select_move')}</h2>
-
-// 			<SearchBar
-// 				placeholder={t("teambuilder.info.search_move")}
-// 				class_css="search-bar search-bar-yell"
-// 				setInput={setInput}
-// 				autofocus={true}
-// 			/>
-
-// 			{/* Liste scrollable  */}
-// 			<ul className="mt-4 max-h-[60vh] overflow-y-auto rounded-lg bg-blue2 divide-y divide-white/10">
-// 				{results.length === 0 && (
-// 					<li className="p-4 text-center text-sm text-gray-400">
-// 						{t('common.no_result')}
-// 					</li>
-// 				)}
-
-// 				{results.map((atk) => (
-// 					<li key={atk.atk.atk_id}>
-// 						<button
-// 							type="button"
-// 							// onClick={() => onSelect(item.obj_id, item.obj_name)}
-// 							className="flex w-full items-center gap-4 px-4 py-3 text-left transition-colors hover:bg-white/5"
-// 						>
-// 							<div className="min-w-0 flex-1">
-// 								<span className="font-bold text-white">
-// 									{capitalizeAndSpace(atk.atk.atk_name)}
-// 									<TypeBadge type={atk.atk.type.type_name} class_css="type_badge_little"/>
-// 									<MoveTypeImage category={atk.atk.atk_category} />
-// 								</span>
-// 								<p className="text-xs text-gray-400">
-// 									{atk.atk.atk_description}
-// 								</p>
-// 							</div>
-// 						</button>
-// 					</li>
-// 				))}
-// 			</ul> 
-
-// 		</Modal>
-// 	);
-// };
-
-// export default MoveModal;

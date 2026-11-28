@@ -21,14 +21,16 @@
 /* |                               Buttons                               | */
 /* +---------------------------------------------------------------------+ */
 
-.btn { @apply flex items-center justify-center gap-2 font-bold py-1 px-3 rounded; }
-.btn-icone { @apply flex items-center justify-center gap-2 font-bold py-2 px-2 rounded; }
-.big-btn { @apply text-2xl py-2 px-4 rounded;}
-.btn-search { @apply flex items-center justify-center gap-2 font-bold py-2.5 px-3 rounded; }
-.btn-simple { @apply flex items-center justify-center gap-2 font-bold hover:underline;}
+.btn { @apply flex items-center justify-center gap-2 font-bold py-1 px-3 rounded cursor-pointer; }
+.btn-icone { @apply flex items-center justify-center gap-2 font-bold py-2 px-2 rounded cursor-pointer; }
+.big-btn { @apply text-2xl py-2 px-4 rounded cursor-pointer;}
+.btn-search { @apply flex items-center justify-center gap-2 font-bold py-2.5 px-3 rounded cursor-pointer; }
+.btn-simple { @apply flex items-center justify-center gap-2 font-bold hover:underline cursor-pointer;}
+
+.btn:disabled, .btn-icone:disabled { @apply opacity-50 cursor-auto; }
 
 .btn-blue { @apply bg-blue3 text-white; }
-.btn-blue:hover { @apply bg-blue2; }
+.btn-blue:hover { @apply bg-blue2; }	
 
 .btn-blue-light { @apply bg-blue4 text-white; }
 .btn-blue-light:hover { @apply bg-blue3; }
@@ -50,7 +52,7 @@
 
 /* En fait, c'est un bouton petit et rond, et c'était halloween y'a pas longtemps donc "potiron" */
 /* On me dit dans l'oreillette que c'est les citrouilles à halloween mais bon le potiron c'est super bon (surtout dans la soupe) donc je laisse comme ça */
-.btn-potiron { @apply rounded-full p-2}
+.btn-potiron { @apply rounded-full p-2 cursor-pointer; }
 
 /* +---------------------------------------------------------------------+ */
 /* |                                Input                                | */
