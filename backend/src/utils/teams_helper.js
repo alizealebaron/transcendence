@@ -44,7 +44,7 @@ export function checkPokemonsBody(pokemons, minItems) {
     }
 
     if (ids.size !== pokemons.length) {
-        return result(false, 409, "The same pokemon appears twice in the body.")
+        return result(false, 409, "The same pokemon appears twice in the team.")
     }
 
     return result(true, 200, "pokemons body is valid.")
