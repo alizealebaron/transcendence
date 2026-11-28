@@ -11,6 +11,7 @@
 /* *********************************************************************** */
 
 import { checkTeamComplete } from "../../../utils/validate.js"
+import { checkPokemonsBody } from "../../../utils/teams_helper.js"
 
 export default async function validateDraft(server) {
     server.post('/', async (request, reply) => {
@@ -18,6 +19,11 @@ export default async function validateDraft(server) {
 
         if (teamDraft.pokemons === undefined) {
             return reply.code(400).send({isError: false, code: 400, status: "No team to validate."})
+        }
+
+        const bodyCheck = checkPokemonsBody(pokemons, 0)
+        if (!bodyCheck.ok) {
+            return reply.code(bodyCheck.code).send({isError: false, code: bodyCheck.code, status: bodyCheck.status})
         }
 
         for (const [index, pokemon] of teamDraft.pokemons.entries()) {

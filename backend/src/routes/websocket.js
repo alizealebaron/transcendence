@@ -137,11 +137,11 @@ async function websocket(server) {
 		// Ajoute le socket aux connexions. true = premiere connexion de cet utilisateur.
 		const firstSocket = addSocket(userId, socket)
 
-		sendBattleState(userId)
-
 		// Peut etre le passer en packet ?
 		// sendPacket(socket, {type: "WELCOME", userCount: getUserCount(), message: `Welcome! ${getUserCount()} users online.`})
 		socket.send(`Welcome! ${getUserCount()} users online.`)
+
+		sendBattleState(userId)
 
 		// Previent les autres seulement quand l'utilisateur passe en ligne.
 		if (firstSocket) {
