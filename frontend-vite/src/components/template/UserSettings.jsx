@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/01 15:16:22 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/09 13:33:45 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/28 18:03:19 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -21,6 +21,8 @@ import SettingsInput from '../molecules/settings/SettingsInput';
 import SettingsSelect from '../molecules/settings/SettingsSelect';
 import LanguageSwitcher from '../molecules/input/LanguageSwitcher';
 import LinkButton from '../atoms/button/LinkButton';
+import Snackbar from '../molecules/snackbar/Snackbar';
+import Alert from '@mui/material/Alert';
 
 import { FaUser } from "react-icons/fa";
 import { MdOutlineAlternateEmail } from "react-icons/md";
@@ -45,13 +47,28 @@ const UserSettings = ({user}) => {
 	const [isModalOpen, setisModalOpen] = useState(false);
 	const closeModal = useCallback(() => setisModalOpen(false), []);
 
+	// == Gestion de la snackbar == //
+	const [snackbar, setSnackbar] = useState({
+		open: false,
+		severity: "success",
+		message: "",
+	});
+	
+	const showSnackbar = (severity, message) => {
+		setSnackbar({ open: true, severity, message });
+	};
+	
+	const closeSnackbar = () => {
+		setSnackbar((prev) => ({ ...prev, open: false }));
+	};
+
 	return (
 		<div className="gris grid-cols-1 place-items-center">
 			<SettingsCard title={t('settings.username')} icone={<FaUser />}>
-				<SettingsInput placeholder={user.user_name} user={user} text={t('settings.current_username')} value={user.user_name} field="user_name"/>
+				<SettingsInput placeholder={user.user_name} user={user} text={t('settings.current_username')} value={user.user_name} field="user_name" showSnackbar={showSnackbar}/>
 			</SettingsCard>
 			<SettingsCard title={t('settings.email')} icone={<MdOutlineAlternateEmail />}>
-				<SettingsInput placeholder={user.user_email} user={user} text={t('settings.current_email')} value={user.user_email} field="user_email"/>
+				<SettingsInput placeholder={user.user_email} user={user} text={t('settings.current_email')} value={user.user_email} field="user_email" showSnackbar={showSnackbar}/>
 			</SettingsCard>
 			<SettingsCard title={t('settings.language')} icone={<IoLanguage />}>
 				<SettingsSelect
@@ -61,6 +78,7 @@ const UserSettings = ({user}) => {
 					setDraft={setLanguageDraft}
 					field="user_language"
 					onSaved={(lang) => i18n.changeLanguage(lang.toLowerCase())}
+					showSnackbar={showSnackbar}
 				>
 					<LanguageSwitcher
 						class_css="select select-blue"
@@ -70,7 +88,7 @@ const UserSettings = ({user}) => {
 				</SettingsSelect>
 			</SettingsCard>
 			<SettingsCard title={t('settings.password')} icone={<RiLockPasswordFill />}>
-				<SettingsPassword text={t('settings.current_password')} field="user_password" />
+				<SettingsPassword text={t('settings.current_password')} field="user_password" showSnackbar={showSnackbar}/>
 			</SettingsCard>
 
 			<LinkButton 
@@ -81,6 +99,18 @@ const UserSettings = ({user}) => {
 			/>
 
 			<DeleteAccountModal mode={isModalOpen} onClose={closeModal}></DeleteAccountModal>
+
+			{/* Affichage de notifications concernant les update de team */}
+			<Snackbar open={snackbar.open} onClose={closeSnackbar}>
+				<Alert
+					onClose={closeSnackbar}
+					severity={snackbar.severity}
+					variant="filled"
+					sx={{ width: '100%' }}
+				>
+					{snackbar.message}
+				</Alert>
+			</Snackbar>
 		</div>
 	);
 

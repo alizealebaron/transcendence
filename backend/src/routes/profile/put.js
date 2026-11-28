@@ -3,10 +3,10 @@
 /*                                                     :::      ::::::::   */
 /* put.js                                            :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/09 12:49:00 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/02 15:56:56 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/28 17:52:31 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -77,7 +77,7 @@ async function buildChanges(userId, body) {
 
         try {
             const emailTaken = await prisma.user_showdown.findUnique({
-                where: {user_email: email},
+                where: {user_email: body.user_email},
                 select: {user_id: true},
             })
 

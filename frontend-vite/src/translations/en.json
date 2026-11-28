@@ -100,8 +100,9 @@
 		"current_password": "You can't see your current password, but you can still change it.",
 		"succespassword": "Password successfully changed !",
 		"error": {
-		"default": "Unexepected Error, please try an another value."
+			"default": "Unexepected Error, please try an another value."
 		},
+		"success": "Your information has been successfully updated.",
 		"delete_account": "Delete my account",
 		"confirm_delete": "Confirm the closure of your account"
 	},

@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/02 09:47:35 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/02 11:00:21 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/28 18:03:52 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -30,7 +30,7 @@ import { useUpdateUser } from '../../../hooks/api/useUser';
 /* |                              Molecule                               | */
 /* +---------------------------------------------------------------------+ */
 
-const SettingsPassword = ({ text, field }) => {
+const SettingsPassword = ({ text, field, showSnackbar }) => {
 
 	const value = "";
 
@@ -100,7 +100,7 @@ const SettingsPassword = ({ text, field }) => {
 				// sinon l'utilisateur perd sa saisie et ne voit pas l'erreur
 				onSuccess: () => {
 					setIsEditing(false),
-					setSuccesMessage(t("settings.succespassword"))
+					showSnackbar("success", t("settings.success"));
 					setFormError(null);
 				},
 			}

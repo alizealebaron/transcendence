@@ -3,10 +3,10 @@
 /*                                                     :::      ::::::::   */
 /* SettingsInput.jsx                                 :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/30 16:42:55 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/30 16:55:43 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/28 17:45:43 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -28,7 +28,7 @@ import { useUpdateUser } from '../../../hooks/api/useUser';
 /* |                              Molecule                               | */
 /* +---------------------------------------------------------------------+ */
 
-const SettingsInput = ({ text, value, field }) => {
+const SettingsInput = ({ text, value, field, showSnackbar }) => {
 
 	// Mise en place des variables
 	const [isEditing, setIsEditing] = useState(false);
@@ -67,7 +67,10 @@ const SettingsInput = ({ text, value, field }) => {
 			{
 				// On ne quitte le mode édition qu'en cas de succès,
 				// sinon l'utilisateur perd sa saisie et ne voit pas l'erreur
-				onSuccess: () => setIsEditing(false),
+				onSuccess: () => {
+					setIsEditing(false);
+					showSnackbar("success", t("settings.success"));
+				}
 			}
 		);
 	};

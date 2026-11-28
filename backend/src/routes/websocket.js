@@ -3,10 +3,10 @@
 /*                                                     :::      ::::::::   */
 /* websocket.js                                      :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/29 21:49:17 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/26 14:48:37 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/28 18:00:38 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -138,16 +138,16 @@ async function websocket(server) {
 		const firstSocket = addSocket(userId, socket)
 
 		// Peut etre le passer en packet ?
-		// sendPacket(socket, {type: "WELCOME", userCount: getUserCount(), message: `Welcome! ${getUserCount()} users online.`})
-		socket.send(`Welcome! ${getUserCount()} users online.`)
+		sendPacket(socket, {type: "WELCOME", userCount: getUserCount(), message: `Welcome! ${getUserCount()} users online.`})
+		// socket.send(`Welcome! ${getUserCount()} users online.`)
 
 		sendBattleState(userId)
 
 		// Previent les autres seulement quand l'utilisateur passe en ligne.
 		if (firstSocket) {
 			// Peut etre le passer en packet ?
-			// broadcast({type: "USER_JOINED", userName: userName, userCount: getUserCount(), message: `${userName} joined. ${getUserCount()} users online.`}, socket)
-			broadcast(`${userName} joined. ${getUserCount()} users online.`, socket)
+			broadcast({type: "USER_JOINED", userName: userName, userCount: getUserCount(), message: `${userName} joined. ${getUserCount()} users online.`}, socket)
+			// broadcast(`${userName} joined. ${getUserCount()} users online.`, socket)
 		}
 
 		// Reponse au ping du heartbeat : le client est toujours vivant.
@@ -170,8 +170,8 @@ async function websocket(server) {
 			const disconnected = removeSocket(userId, socket)
 			if (disconnected) {
 				// Peut etre le passer en packet ?
-				// broadcast({type: "USER_LEFT", userName: userName, userCount: getUserCount(), message: `${userName} left. ${getUserCount()} users online.`})
-				broadcast(`${userName} left. ${getUserCount()} users online.`)
+				broadcast({type: "USER_LEFT", userName: userName, userCount: getUserCount(), message: `${userName} left. ${getUserCount()} users online.`})
+				// broadcast(`${userName} left. ${getUserCount()} users online.`)
 			}
 		})
 	})
