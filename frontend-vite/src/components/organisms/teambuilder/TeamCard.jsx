@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/09 17:56:56 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/17 05:19:22 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/28 14:32:54 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -65,7 +65,6 @@ const TeamCard = ({ team, showSnackbar }) => {
 			<TeamDisplay lst_num_pkm={team.pokemons} class_css="team_display"/>
 			
 			<div className='flex items-center justify-center gap-10'>
-				<LinkButton label={<FaCopy />} class_css="btn-icone btn-blue" ariaLabel={t("common.copy")}/>
 				<Link to={`/builder/${team.team_id}`} className='btn-icone btn-yell'><FaPencilAlt /></Link>
 				<LinkButton label={<FaTrash />} class_css="btn-icone btn-red" ariaLabel={t("common.delete")} onclick={() => handleDelete(team.team_id)}/>
 			</div>
