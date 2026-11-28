@@ -10,7 +10,7 @@
 /*                                                                         */
 /* *********************************************************************** */
 
-import { getBattleByUser, handleAction } from "../../utils/battle/battle.js"
+import { getBattleByUser, handleAction, removeBattle } from "../../utils/battle/battle.js"
 import { buildStatePackets, buildUpdatePackets } from "../../utils/battle/packets.js"
 import { errorPacket, sendPacket, sendToUser } from "../../utils/send.js"
 
@@ -36,18 +36,19 @@ export async function handleBattleActionPacket(socket, packet) {
     sendBattlePackets(buildUpdatePackets(handled.battle, handled.events))
 
     if (handled.finished) {
-        // djwaldkja
+        // djwaldkja (en gros, ici on va faire la requete prisma pour register la battle dans la db.)
+        removeBattle(handled.battle.id)
     }
 }
 
-export async function handleBattleStatePacket(socket, packet) {
+export async function handleBattleStatePacket(socket) {
     const foundBattle = getBattleByUser(socket.user_id)
     if (!foundBattle.ok) {
         sendPacket(socket, errorPacket(foundBattle.code, foundBattle.status))
         return
     }
 
-    sendBattlePackets(buildStatePackets(foundBattle.battle))
+    sendStateToSocket(socket, foundBattle.battle)
 }
 
 function sendBattlePackets(packets) {
@@ -56,11 +57,20 @@ function sendBattlePackets(packets) {
     }
 }
 
-export function sendBattleState(userId) {
-    const foundBattle = getBattleByUser(userId)
+export function sendBattleState(socket) {
+    const foundBattle = getBattleByUser(socket.user_id)
     if (!foundBattle.ok) {
         return
     }
 
-    sendBattlePackets(buildStatePackets(foundBattle.battle))
+    sendStateToSocket(socket, foundBattle.battle)
+}
+
+function sendStateToSocket(socket, battle) {
+    const packet = buildStatePacketFor(battle, socket.user_id)
+    if (packet === null) {
+        return
+    }
+
+    sendPacket(socket, packet)
 }
