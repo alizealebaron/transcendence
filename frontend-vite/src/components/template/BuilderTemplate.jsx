@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/17 05:28:07 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/28 12:32:51 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/28 14:25:17 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -57,6 +57,7 @@ import { useGetAllNatures } from '../../hooks/api/useNature';
 // Functions utils
 import { capitalizeAndSpace, capitalizeFirst } from '../../utils/utils';
 import ValidationModal from '../organisms/modal/ValidationModal';
+import ShowdownModal from '../organisms/modal/ShowdownModal';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Constantes                              | */
@@ -78,7 +79,8 @@ export default function BuilderTemplate({data, pokemons, team_id})
 	const { t } = useTranslation();
 
 	// == Hook de gestion du brouillon == //
-	const { draft, isDirty, count, setName, addPokemon, updatePokemon, formateDraft, removePokemon, clearAll, markSaved } = useTeamDraft(data?.team);
+	// La ligne est bad longue, aussi longue qu'un lundi ou que rruiz qui bouh bouh bouh pour dire qu'il est pas parisien alors qu'il l'est clairement
+	const { draft, isDirty, count, setName, addPokemon, updatePokemon, formateDraft, showdownFormattedDraft, removePokemon, clearAll, markSaved } = useTeamDraft(data?.team);
 
 	// Hook d'appel à l'api
 	const hookValidateTeam = useValidateTeam();
@@ -96,6 +98,10 @@ export default function BuilderTemplate({data, pokemons, team_id})
 	// Gestion de la modal de validation
 	const [isValidModalOpen, setIsValidModalOpen] = useState(false);
 	const closeValidModal = useCallback(() => setIsValidModalOpen(false), []);
+
+	// Gestion de la modal de d'exportation et d'importation
+	const [isShowdownModalOpen, setIsShowdownModalOpen] = useState(false);
+	const closeShowdownModal = useCallback(() => setIsShowdownModalOpen(false), []);
 
 	// Gestion de la recherche dans le tableau pokemon
 	// Obligée de le mettre ici parceque on peut pas l'effacer pour le remettre à 0 sinon
@@ -120,11 +126,14 @@ export default function BuilderTemplate({data, pokemons, team_id})
 	const handleClick = (data) => {
 
 		const gender = JSON.parse(data.pkm_gender);
+		const abi = data.abilities[0].abi;
 
 		const temp_data = {
 			pkm_id: data.pkm_id,
 			pkm_name: data.pkm_name,
 			pkm_gender: gender[0],
+			abi_id: abi.abi_id,
+			abi_name: abi.abi_name,
 			nat_id: 1,
 			nat_name: 'hardy',
 			attacks: [],
@@ -227,7 +236,7 @@ export default function BuilderTemplate({data, pokemons, team_id})
 	// == Return de la vrai vue la vrai là == //
 	return (
 		<>
-			<ButtonBar t={t} clearAll={clearAll} is_visitor={(data == null)} validate={handleValidate} isDirty={isDirty} save={handleSave}/>
+			<ButtonBar t={t} clearAll={clearAll} is_visitor={(data == null)} validate={handleValidate} showdown={setIsShowdownModalOpen} isDirty={isDirty} save={handleSave}/>
 			<TeamName name={draft.team_name} setName={setName} is_visitor={(data == null)}/>
 
 			<div className='mx-auto mt-7 mb-5 grid grid-cols-3 gap-2 md:gap-5 md:grid-cols-6'>
@@ -258,6 +267,7 @@ export default function BuilderTemplate({data, pokemons, team_id})
 			</Snackbar>
 
 			<ValidationModal mode={isValidModalOpen} onClose={closeValidModal}/>
+			<ShowdownModal mode={isShowdownModalOpen} onClose={closeShowdownModal} exportShowdown={showdownFormattedDraft()}/>
 		</>
 	);
 }
@@ -305,7 +315,7 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 	const remainingEvs = MAX_EV_TOTAL - totalEvs;
 
 	// // Debug
-	// console.log(pkm_draft);
+	console.log(pkm_draft);
 	// console.log(pkm_data);
 	// console.log(nature);
 
@@ -474,7 +484,7 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 	);
 }
 
-const ButtonBar = ({t, clearAll, validate, is_visitor, save, isDirty}) => {
+const ButtonBar = ({t, clearAll, validate, is_visitor, save, showdown, isDirty}) => {
 
 	return (
 		<div className='flex justify-between'>
@@ -488,6 +498,7 @@ const ButtonBar = ({t, clearAll, validate, is_visitor, save, isDirty}) => {
 				<LinkButton
 					label={<><LuImport /> <span className="hidden md:inline">Showdown</span></>}
 					class_css="btn-icone md:btn btn-blue-light"
+					onclick={() => showdown("export")}
 				/>
 				{!is_visitor && (<LinkButton
 					label={<><FaCircleCheck className='size-4'/> <span className="hidden md:inline">{t("teambuilder.builder_button.validate")}</span></>}

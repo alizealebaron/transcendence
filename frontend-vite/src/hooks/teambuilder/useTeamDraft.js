@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/19 09:59:49 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/28 12:39:28 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/28 14:19:28 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -16,6 +16,7 @@
 
 import { useState, useCallback } from "react";
 import { useTranslation } from 'react-i18next';
+import { capitalizeFirst, capitalizeWordsAndSpace, capitalizeWordsKeepDash } from "../../utils/utils";
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Constante                               | */
@@ -29,6 +30,16 @@ const normalize = (team) => ({
 	team_name: team?.team_name ?? "New Team",
 	pokemons: (team?.pokemons ?? []).slice(0, MAX_POKEMON),
 });
+
+// Nécessaire pour la traduction showdown
+const EV_LABELS = {
+	pv: "HP",
+	atk: "Atk",
+	def: "Def",
+	spatk: "SpA",
+	spdef: "SpD",
+	spd: "Spe"
+};
 
 /* +---------------------------------------------------------------------+ */
 /* |                               Hooks                                 | */
@@ -124,5 +135,55 @@ export function useTeamDraft(initialTeam)
 		return lst_pkm;
 	}
 
-	return { draft, isDirty, isFull, count, setName, addPokemon, updatePokemon, removePokemon, formateDraft, clearAll, markSaved };
+	// Permet de récupérer le draft au format attendu par showdown
+	const showdownFormattedDraft = () => {
+	
+		let showdownFormat = [];
+
+		for (let i = 0; i < draft.pokemons.length; i++) 
+		{
+			const pkm = draft.pokemons[i];
+			let formatted_pkm = "";
+			
+			// Brut force du pseudo de urshifu :D
+			if (pkm.pkm_name == "urshifu-single-strike") { formatted_pkm += `Urshifu`; }
+			else { formatted_pkm += `${capitalizeWordsKeepDash(pkm.pkm_name)}`; }
+
+			// Gestion des objets si présents
+			if (pkm?.obj_id) {
+				formatted_pkm += ` @ ${capitalizeWordsAndSpace(pkm.obj_name)}`
+			}
+
+			// Ajout de l'ability
+			formatted_pkm += `\nAbility: ${capitalizeWordsAndSpace(pkm.abi_name)}`
+
+			// Ajout du niveau
+			formatted_pkm += `\nLevel: 50`
+
+			// Ajout des Evs
+			const parts = Object.entries(pkm.evs).filter(([, value]) => value > 0).map(([stat, value]) => `${value} ${EV_LABELS[stat] ?? stat}`);
+			if (parts.length != 0) 
+			{
+				formatted_pkm += "\nEVs: " + parts.join(" / ");
+			}
+			
+			// Ajout de la nature
+			formatted_pkm += `\n${capitalizeFirst(pkm.nat_name)} Nature`
+
+			// Ajout des attaques
+			if (pkm?.attacks)
+			{
+				formatted_pkm += [...pkm.attacks]
+					.sort((a, b) => a.atk_slot - b.atk_slot)
+					.map((move) => `- ${capitalizeWordsAndSpace(move.atk_name)}`)
+					.join("\n");
+			}
+			
+			showdownFormat.push(formatted_pkm);
+		}
+
+		return showdownFormat.join("\n\n");
+	}
+
+	return { draft, isDirty, isFull, count, setName, addPokemon, updatePokemon, removePokemon, showdownFormattedDraft, formateDraft, clearAll, markSaved };
 }

@@ -1,226 +1,228 @@
 {
-  "common": { 
-	"close": "Close",
-	"loading": "Loading...",
-	"error": "An error occurred, oops...",
-	"modify": "Change",
-    "delete": "Delete",
-    "copy": "Copy",
-	"save": "Save",
-    "submit": "Submit",
-    "create": "Create",
-    "reset": "Reset",
-    "no_result": "No results",
-	"just_error": "Error"
-  },
-  "header": { "login": "Log in", "register": "Sign in" },
-  "navigation": {
-    "leaderboard": "Leaderboard",
-    "searchUser": "Search Player",
-    "spectate": "Spectate",
-    "teambuilder": "Teambuilder",
-	"profil": "Profil",
-	"settings": "Settings",
-	"logout": "Log out",
-	"friend": "Friends"
-  },
-  "auth": {
-    "loginTitle": "Log in !",
-    "registerTitle": "Sign in !",
-    "pseudo": "Username",
-    "email": "Mail",
-    "password": "Password",
-    "confirmPassword": "Confirm password",
-    "notRegistered": "Not registered ? ",
-    "alreadyRegistered": "Already registered ? ",
-    "btnLogin": "Login",
-    "btnSignin": "Sign in",
-	"errors": {
-		"name_already_exists": "This username is already used.",
-		"email_already_exists": "This email is already used.",
-		"big_name": "Invalid username, must be at most 30 characters.",
-		"password": {
-			"lowercase": "Invalid password, must contain at least 1 lowercase letter.",
-			"uppercase": "Invalid password, must contain at least 1 uppercase letter.",
-			"number": "Invalid password, must contain at least 1 number.",
-			"too_short": "Invalid password, password is too short, must be at least 8 characters.",
-			"mismatch": "Confirmation password doesn't match.",
-			"wrong_charac": "Password must contain only letters, numbers and hyphens."
+	"common": { 
+		"close": "Close",
+		"loading": "Loading...",
+		"error": "An error occurred, oops...",
+		"modify": "Change",
+		"delete": "Delete",
+		"copy": "Copy",
+		"save": "Save",
+		"submit": "Submit",
+		"create": "Create",
+		"reset": "Reset",
+		"no_result": "No results",
+		"just_error": "Error",
+		"copied": "Copied"
+	},
+	"header": { "login": "Log in", "register": "Sign in" },
+	"navigation": {
+		"leaderboard": "Leaderboard",
+		"searchUser": "Search Player",
+		"spectate": "Spectate",
+		"teambuilder": "Teambuilder",
+		"profil": "Profil",
+		"settings": "Settings",
+		"logout": "Log out",
+		"friend": "Friends"
+	},
+	"auth": {
+		"loginTitle": "Log in !",
+		"registerTitle": "Sign in !",
+		"pseudo": "Username",
+		"email": "Mail",
+		"password": "Password",
+		"confirmPassword": "Confirm password",
+		"notRegistered": "Not registered ? ",
+		"alreadyRegistered": "Already registered ? ",
+		"btnLogin": "Login",
+		"btnSignin": "Sign in",
+		"errors": {
+			"name_already_exists": "This username is already used.",
+			"email_already_exists": "This email is already used.",
+			"big_name": "Invalid username, must be at most 30 characters.",
+			"password": {
+				"lowercase": "Invalid password, must contain at least 1 lowercase letter.",
+				"uppercase": "Invalid password, must contain at least 1 uppercase letter.",
+				"number": "Invalid password, must contain at least 1 number.",
+				"too_short": "Invalid password, password is too short, must be at least 8 characters.",
+				"mismatch": "Confirmation password doesn't match.",
+				"wrong_charac": "Password must contain only letters, numbers and hyphens."
+			},
+			"invalid_connexion": "Invalid username or password.",
+		"invalid_password": "Invalid password.",
+			"connexion_issues": "Can't connect to the Database",
+			"default": "Unexepected Error"
+		}
+	},
+	"footer": {
+		"disclaimer": "Ft_showdown© No rights reserved",
+		"credit": "Credits",
+		"policy": "Privacy Policy",
+		"terms": "Terms of service"
+	},
+	"profil": {
+		"win": "Wins",
+		"loose": "Loses",
+		"winrate": "Winrate",
+		"addfriend": "Add as friend",
+		"error": {
+		"unsupported_format": "Unsupported format",
+		"big_image": "Image is too large (2 MB max)"
 		},
-		"invalid_connexion": "Invalid username or password.",
-    "invalid_password": "Invalid password.",
-		"connexion_issues": "Can't connect to the Database",
-		"default": "Unexepected Error"
+		"crop": {
+		"title": "Your avatar",
+		"zoom": "Zoom",
+		"cancel": "Cancel",
+		"confirm": "Save"
+		}
+	},
+	"friends": {
+		"search_text": "Search for a friend",
+		"search_placeholder": "Username...",
+		"no_result": "No results.",
+		"request_received": "Friend requests received",
+		"accept": "Accept",
+		"lstFriends": "Your friends",
+		"delete": "Delete",
+		"invite_pending": "Pending request...",
+		"already_friend": "Already Friend",
+		"request_already_send": "Request already send",
+		"request_send": "Friend requests send"
+	},
+	"settings": {
+		"username": "Your username",
+		"email": "Your email",
+		"language": "Your language",
+		"password": "Your Password",
+		"current_username": "Your current username",
+		"current_email": "Your current email",
+		"current_language": "Your current language",
+		"current_password": "You can't see your current password, but you can still change it.",
+		"succespassword": "Password successfully changed !",
+		"error": {
+		"default": "Unexepected Error, please try an another value."
+		},
+		"delete_account": "Delete my account",
+		"confirm_delete": "Confirm the closure of your account"
+	},
+	"teambuilder": {
+		"title": "My teams",
+		"no_team": "If you don't have a team yet, start by creating one !",
+		"visitor_help": "As visitors, you cannot register your teams. However, you can use the teambuilder as needed.",
+		"create_team": "Create a new team",
+		"search_placeholder": "Team name...",
+		"search_pokemon": "Search a pokemon...",
+		"validation_title": "Validation Summary",
+		"showdown_export_title": "Showdown Paste",
+		"team": {
+		"title": "Your team",
+		"name": "Team name",
+		"empty": "Your team is empty, add some Pokémon !",
+		"new_team": "New Team"
+		},
+		"success": {
+		"delete": "Your team has successfully been deleted.",
+		"create": "Your team has successfully been created.",
+		"modify_team": "Your team has been successfully saved.",
+		"modify_teamname": "Team name has been successfully saved."
+		},
+		"error": {
+		"delete": "An error occurred while removing your team. Please try again later.",
+		"name_already_use": "That team name is already used."
+		},
+		"builder_button": {
+		"back": "Team list",
+		"validate": "Validate",
+		"clear_all": "Clear all"
+		},
+		"table": {
+			"name": "Name",
+			"types": "Types",
+			"abilities": "Abilities"
+		},
+		"info": {
+			"hidden_ability": "Hidden",
+			"item": "Item",
+			"nature": "Nature",
+			"moves": "Moves",
+			"ev": "Stat Points (SP)",
+			"stats": "Stats (Lv. 50)",
+			"select_item": "Select an item",
+			"select_move": "Select a move",
+			"select_item_placeholder": "Select item...",
+			"search_item": "Search an item...",
+			"search_move": "Search a move...",
+			"already_learned": "Move already learn"
+		},
+		"validation": {
+			"invalid": "Your team is invalid",
+			"errors_count": "error(s) found",
+			"summary_slot": "Error on slot",
+			"error_team": "Global error",
+			"ok": "Your team is valid, you can use it to fight !"
+		}
+	},
+	"privacy": {
+		"title": "Privacy policy",
+		"updated": "Last updated: October 9, 2026",
+		"intro": "This notice explains what information Ft_showdown processes when you use the service, why it is used, and how to make a privacy request. It reflects the features and code currently present in the project.",
+		"sections": [
+		{
+			"title": "Information processed",
+			"paragraphs": [
+			"When an account is created, the service processes a username, email address, password (stored as a bcrypt hash), selected language, and avatar identifier. The account database also contains a session token when a user signs in.",
+			"The game features can associate an account with teams, team settings, match results, and statistics. Chat messages, their author, room, and timestamp can also be stored. Server and connection logs may include technical request details and an IP address."
+			]
+		},
+		{
+			"title": "How information is used",
+			"paragraphs": [
+			"Account information is used to create and authenticate accounts, maintain sessions, provide game features, and support communication between users. Technical logs are used to operate, secure, and troubleshoot the service.",
+			"The project does not currently configure analytics or marketing tools, and it does not request phone numbers or send SMS messages."
+			]
+		},
+		{
+			"title": "Storage and retention",
+			"paragraphs": [
+			"Account, game, and chat data are stored in the service database. Passwords are hashed before storage; this does not mean that all other stored information is encrypted.",
+			"The project does not define an automatic retention period or self-service account deletion. Data should be kept only as long as needed for the purposes above and applicable obligations. You can contact us to request access, correction, or deletion; requests may be subject to identity checks and legal retention requirements."
+			]
+		},
+		{
+			"title": "Browser storage and cookies",
+			"paragraphs": [
+			"The language feature may save your selected language in your browser's local storage. The frontend code reviewed for this notice does not configure advertising or analytics cookies. Your browser and hosting infrastructure may process technical data as part of delivering the service."
+			]
+		},
+		{
+			"title": "Sharing and transfers",
+			"paragraphs": [
+			"Information is available to the service components and infrastructure providers needed to run the application. We do not describe any sale of personal information or sharing for third-party marketing in the project code reviewed.",
+			"Infrastructure may be located in a different country. Applicable safeguards depend on the hosting and deployment providers actually used."
+			]
+		},
+		{
+			"title": "Your choices and rights",
+			"paragraphs": [
+			"Depending on the law that applies to you, you may have rights to access, correct, erase, restrict, object to, or obtain a copy of your personal information, and to complain to a data protection authority. Contact us to make a request."
+			]
+		},
+		{
+			"title": "Children",
+			"paragraphs": [
+			"The service is not designed to collect information from children. If you believe a child has provided personal information, contact us so that the request can be reviewed."
+			]
+		},
+		{
+			"title": "Changes and contact",
+			"paragraphs": [
+			"We may update this notice when the service or its data practices change. The date above indicates the latest stated update."
+			],
+			"bullets": [
+			"Privacy requests: contact@ft_showdown.42.com"
+			]
+		}
+		],
+		"contact": "For privacy questions or requests, contact the address above."
 	}
-  },
-  "footer": {
-    "disclaimer": "Ft_showdown© No rights reserved",
-    "credit": "Credits",
-    "policy": "Privacy Policy",
-    "terms": "Terms of service"
-  },
-  "profil": {
-    "win": "Wins",
-    "loose": "Loses",
-    "winrate": "Winrate",
-    "addfriend": "Add as friend",
-    "error": {
-      "unsupported_format": "Unsupported format",
-      "big_image": "Image is too large (2 MB max)"
-    },
-    "crop": {
-      "title": "Your avatar",
-      "zoom": "Zoom",
-      "cancel": "Cancel",
-      "confirm": "Save"
-    }
-  },
-  "friends": {
-	"search_text": "Search for a friend",
-	"search_placeholder": "Username...",
-	"no_result": "No results.",
-	"request_received": "Friend requests received",
-	"accept": "Accept",
-	"lstFriends": "Your friends",
-	"delete": "Delete",
-	"invite_pending": "Pending request...",
-	"already_friend": "Already Friend",
-	"request_already_send": "Request already send",
-	"request_send": "Friend requests send"
-  },
-  "settings": {
-    "username": "Your username",
-    "email": "Your email",
-    "language": "Your language",
-    "password": "Your Password",
-      "current_username": "Your current username",
-      "current_email": "Your current email",
-      "current_language": "Your current language",
-    "current_password": "You can't see your current password, but you can still change it.",
-    "succespassword": "Password successfully changed !",
-    "error": {
-      "default": "Unexepected Error, please try an another value."
-    },
-    "delete_account": "Delete my account",
-    "confirm_delete": "Confirm the closure of your account"
-  },
-  "teambuilder": {
-    "title": "My teams",
-    "no_team": "If you don't have a team yet, start by creating one !",
-    "visitor_help": "As visitors, you cannot register your teams. However, you can use the teambuilder as needed.",
-    "create_team": "Create a new team",
-    "search_placeholder": "Team name...",
-    "search_pokemon": "Search a pokemon...",
-	"validation_title": "Validation Summary",
-    "team": {
-      "title": "Your team",
-      "name": "Team name",
-      "empty": "Your team is empty, add some Pokémon !",
-      "new_team": "New Team"
-    },
-    "success": {
-      "delete": "Your team has successfully been deleted.",
-      "create": "Your team has successfully been created.",
-	  "modify_team": "Your team has been successfully saved.",
-	  "modify_teamname": "Team name has been successfully saved."
-    },
-    "error": {
-      "delete": "An error occurred while removing your team. Please try again later.",
-      "name_already_use": "That team name is already used."
-    },
-    "builder_button": {
-      "back": "Team list",
-      "validate": "Validate",
-      "clear_all": "Clear all"
-    },
-    "table": {
-        "name": "Name",
-        "types": "Types",
-        "abilities": "Abilities"
-    },
-    "info": {
-        "hidden_ability": "Hidden",
-        "item": "Item",
-        "nature": "Nature",
-        "moves": "Moves",
-        "ev": "Stat Points (SP)",
-		"stats": "Stats (Lv. 50)",
-        "select_item": "Select an item",
-        "select_move": "Select a move",
-        "select_item_placeholder": "Select item...",
-        "search_item": "Search an item...",
-        "search_move": "Search a move...",
-		"already_learned": "Move already learn"
-    },
-	"validation": {
-		"invalid": "Your team is invalid",
-		"errors_count": "error(s) found",
-		"summary_slot": "Error on slot",
-		"error_team": "Global error",
-		"ok": "Your team is valid, you can use it to fight !"
-	}
-  },
-  "privacy": {
-    "title": "Privacy policy",
-    "updated": "Last updated: October 9, 2026",
-    "intro": "This notice explains what information Ft_showdown processes when you use the service, why it is used, and how to make a privacy request. It reflects the features and code currently present in the project.",
-    "sections": [
-      {
-        "title": "Information processed",
-        "paragraphs": [
-          "When an account is created, the service processes a username, email address, password (stored as a bcrypt hash), selected language, and avatar identifier. The account database also contains a session token when a user signs in.",
-          "The game features can associate an account with teams, team settings, match results, and statistics. Chat messages, their author, room, and timestamp can also be stored. Server and connection logs may include technical request details and an IP address."
-        ]
-      },
-      {
-        "title": "How information is used",
-        "paragraphs": [
-          "Account information is used to create and authenticate accounts, maintain sessions, provide game features, and support communication between users. Technical logs are used to operate, secure, and troubleshoot the service.",
-          "The project does not currently configure analytics or marketing tools, and it does not request phone numbers or send SMS messages."
-        ]
-      },
-      {
-        "title": "Storage and retention",
-        "paragraphs": [
-          "Account, game, and chat data are stored in the service database. Passwords are hashed before storage; this does not mean that all other stored information is encrypted.",
-          "The project does not define an automatic retention period or self-service account deletion. Data should be kept only as long as needed for the purposes above and applicable obligations. You can contact us to request access, correction, or deletion; requests may be subject to identity checks and legal retention requirements."
-        ]
-      },
-      {
-        "title": "Browser storage and cookies",
-        "paragraphs": [
-          "The language feature may save your selected language in your browser's local storage. The frontend code reviewed for this notice does not configure advertising or analytics cookies. Your browser and hosting infrastructure may process technical data as part of delivering the service."
-        ]
-      },
-      {
-        "title": "Sharing and transfers",
-        "paragraphs": [
-          "Information is available to the service components and infrastructure providers needed to run the application. We do not describe any sale of personal information or sharing for third-party marketing in the project code reviewed.",
-          "Infrastructure may be located in a different country. Applicable safeguards depend on the hosting and deployment providers actually used."
-        ]
-      },
-      {
-        "title": "Your choices and rights",
-        "paragraphs": [
-          "Depending on the law that applies to you, you may have rights to access, correct, erase, restrict, object to, or obtain a copy of your personal information, and to complain to a data protection authority. Contact us to make a request."
-        ]
-      },
-      {
-        "title": "Children",
-        "paragraphs": [
-          "The service is not designed to collect information from children. If you believe a child has provided personal information, contact us so that the request can be reviewed."
-        ]
-      },
-      {
-        "title": "Changes and contact",
-        "paragraphs": [
-          "We may update this notice when the service or its data practices change. The date above indicates the latest stated update."
-        ],
-        "bullets": [
-          "Privacy requests: contact@ft_showdown.42.com"
-        ]
-      }
-    ],
-    "contact": "For privacy questions or requests, contact the address above."
-  }
 }
