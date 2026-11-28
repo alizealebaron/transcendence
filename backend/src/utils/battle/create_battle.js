@@ -6,14 +6,14 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/23 09:53:01 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/24 10:04:52 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/25 13:20:15 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
 import result from "../return_result.js"
 import { TURN_PHASE } from "./constant.js"
 
-export function createBattle(batId, user1Id, team1, user2Id, team2) {
+export function createBattle(id, user1Id, team1, user2Id, team2) {
     if (user1Id === user2Id) {
         return result(false, 400, "You cannot fight against yourself.")
     }
@@ -30,7 +30,7 @@ export function createBattle(batId, user1Id, team1, user2Id, team2) {
 // Pour eviter ça, on devras possiblement les cloner (structuredClone(obj)).
 
     const battle = {
-        batId: batId,
+        id: id,
         turn: 1,
         phase: TURN_PHASE.waitingActions,
         winner: null,

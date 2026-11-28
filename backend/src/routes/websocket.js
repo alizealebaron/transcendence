@@ -6,12 +6,14 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/29 21:49:17 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/29 23:53:32 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/26 14:48:37 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
 import { addSocket, removeSocket, getSockets, getOnlineUsers, getUserCount } from "../utils/connections.js"
 import { sendChatMessage, getRoomHistory } from "../utils/chat.js"
+import { sendPacket, sendToUsers, errorPacket } from "../utils/send.js"
+import { handleBattleActionPacket, handleBattleStatePacket, sendBattleState } from "./battle/battle_packets.js"
 
 const HEARTBEAT_INTERVAL = 30000 // 30 s
 
@@ -19,41 +21,6 @@ const HEARTBEAT_INTERVAL = 30000 // 30 s
 // Toutes les 30 s, chaque client encore vivant repond 'pong' et reste isAlive = true.
 // S'il n'a pas repondu au ping precedent, on le coupe avec terminate().
 // La fermeture declenche ensuite 'close' -> removeSocket() nettoie la Map des connexions.
-
-// Construit un objet pour les erreurs.
-function errorPacket(code, status) {
-	return {type: "ERROR", code: code, status: status}
-}
-
-// envoie du packet vers le socket en question.
-function sendPacket(socket, packet) {
-	if (socket.readyState !== socket.OPEN) {
-		return
-	}
-
-	try {
-		socket.send(JSON.stringify(packet))
-	} catch (e) {
-		console.error('Error while sending packet: ', e)
-	}
-}
-
-// Envoie le packet a tous les sockets du user, sauf au socket exclu si fourni.
-function sendToUser(userId, packet, excludedSocket = null) {
-	const sockets = getSockets(userId)
-	for (const socket of sockets) {
-		if (socket !== excludedSocket) {
-			sendPacket(socket, packet)
-		}
-	}
-}
-
-// Envoie le packet à tous les sockets de tous les users, sauf au socket exclu si fourni.
-function sendToUsers(userIds, packet, excludedSocket = null) {
-	for (const userId of userIds) {
-		sendToUser(userId, packet, excludedSocket)
-	}
-}
 
 // Envoie un message a tous les utilisateurs connectes, sauf au socket expediteur.
 function broadcast(packet, sender = null) {
@@ -100,7 +67,9 @@ async function handleHistoryPacket(socket, packet) {
 // Dico pour associer les types de packets a leur fonction de handle.
 const packetHandlers = new Map([
 	["MESSAGE", handleMessagePacket],
-	["HISTORY", handleHistoryPacket]
+	["HISTORY", handleHistoryPacket],
+	["BATTLE_ACTION", handleBattleActionPacket],
+	["BATTLE_STATE", handleBattleStatePacket]
 ])
 
 // Parse le message reçu, vérifie qu'il soit valide et l'envoie au bon handler.
@@ -168,10 +137,16 @@ async function websocket(server) {
 		// Ajoute le socket aux connexions. true = premiere connexion de cet utilisateur.
 		const firstSocket = addSocket(userId, socket)
 
+		sendBattleState(userId)
+
+		// Peut etre le passer en packet ?
+		// sendPacket(socket, {type: "WELCOME", userCount: getUserCount(), message: `Welcome! ${getUserCount()} users online.`})
 		socket.send(`Welcome! ${getUserCount()} users online.`)
 
 		// Previent les autres seulement quand l'utilisateur passe en ligne.
 		if (firstSocket) {
+			// Peut etre le passer en packet ?
+			// broadcast({type: "USER_JOINED", userName: userName, userCount: getUserCount(), message: `${userName} joined. ${getUserCount()} users online.`}, socket)
 			broadcast(`${userName} joined. ${getUserCount()} users online.`, socket)
 		}
 
@@ -194,6 +169,8 @@ async function websocket(server) {
 		socket.on('close', () => {
 			const disconnected = removeSocket(userId, socket)
 			if (disconnected) {
+				// Peut etre le passer en packet ?
+				// broadcast({type: "USER_LEFT", userName: userName, userCount: getUserCount(), message: `${userName} left. ${getUserCount()} users online.`})
 				broadcast(`${userName} left. ${getUserCount()} users online.`)
 			}
 		})
