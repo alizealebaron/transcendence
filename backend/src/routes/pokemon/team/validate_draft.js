@@ -1,12 +1,12 @@
 /* *********************************************************************** */
 /*                                                                         */
 /*                                                     :::      ::::::::   */
-/* validate.js                                       :+:      :+:    :+:   */
+/* validate_draft.js                                 :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/17 04:36:08 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/19 12:57:11 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/28 13:15:55 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -23,7 +23,11 @@ export default async function validateDraft(server) {
 
         const bodyCheck = checkPokemonsBody(teamDraft.pokemons, 6)
         if (!bodyCheck.ok) {
-            return reply.code(bodyCheck.code).send({isError: false, code: bodyCheck.code, status: bodyCheck.status})
+            const response = {isError: false, code: 200, status: "Team checked."}
+            response.team_is_valid = false
+            response.team_errors = [bodyCheck.status]
+            response.errors = []
+            return response
         }
 
         for (const [index, pokemon] of teamDraft.pokemons.entries()) {
