@@ -141,7 +141,7 @@ async function websocket(server) {
 		// sendPacket(socket, {type: "WELCOME", userCount: getUserCount(), message: `Welcome! ${getUserCount()} users online.`})
 		socket.send(`Welcome! ${getUserCount()} users online.`)
 
-		sendBattleState(userId)
+		sendBattleState(socket)
 
 		// Previent les autres seulement quand l'utilisateur passe en ligne.
 		if (firstSocket) {

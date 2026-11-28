@@ -67,7 +67,7 @@ export function sendBattleState(socket) {
 }
 
 function sendStateToSocket(socket, battle) {
-    const packet = buildStatePacketFor(battle, socket.user_id)
+    const packet = buildStatePackets(battle, socket.user_id)
     if (packet === null) {
         return
     }
