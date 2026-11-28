@@ -10,7 +10,8 @@
     "submit": "Submit",
     "create": "Create",
     "reset": "Reset",
-    "no_result": "No results"
+    "no_result": "No results",
+	"just_error": "Error"
   },
   "header": { "login": "Log in", "register": "Sign in" },
   "navigation": {
@@ -110,6 +111,7 @@
     "create_team": "Create a new team",
     "search_placeholder": "Team name...",
     "search_pokemon": "Search a pokemon...",
+	"validation_title": "Validation Summary",
     "team": {
       "title": "Your team",
       "name": "Team name",
@@ -118,7 +120,9 @@
     },
     "success": {
       "delete": "Your team has successfully been deleted.",
-      "create": "Your team has successfully been created."
+      "create": "Your team has successfully been created.",
+	  "modify_team": "Your team has been successfully saved.",
+	  "modify_teamname": "Team name has been successfully saved."
     },
     "error": {
       "delete": "An error occurred while removing your team. Please try again later.",
@@ -147,7 +151,14 @@
         "search_item": "Search an item...",
         "search_move": "Search a move...",
 		"already_learned": "Move already learn"
-    }
+    },
+	"validation": {
+		"invalid": "Your team is invalid",
+		"errors_count": "error(s) found",
+		"summary_slot": "Error on slot",
+		"error_team": "Global error",
+		"ok": "Your team is valid, you can use it to fight !"
+	}
   },
   "privacy": {
     "title": "Privacy policy",

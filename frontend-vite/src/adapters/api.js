@@ -57,7 +57,7 @@ async function request(method, endpoint, { body, params, signal } = {})
 
 	if (!response.ok) 
 	{
-		throw new ApiError(response.status, data?.message ?? response.statusText, data);
+		throw new ApiError(response.status, data?.status ?? response.statusText, data);
 	}
 
 	return data;

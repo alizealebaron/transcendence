@@ -60,7 +60,21 @@ export const useValidateTeam = () => {
 	const queryClient = useQueryClient();
 
 	return useMutation({
-		mutationFn: ({ id, data }) => teamService.validateTeam(id, data),
+		mutationFn: ({ data }) => teamService.validateTeam(data),
+		onSuccess: () => {
+			queryClient.invalidateQueries({ queryKey: teamKeys.all });
+		},
+	});
+};
+
+/* == PUT == */
+
+export const useModifyTeam = () => {
+
+	const queryClient = useQueryClient();
+
+	return useMutation({
+		mutationFn: ({ id, data }) => teamService.modifyTeam(id, data),
 		onSuccess: () => {
 			queryClient.invalidateQueries({ queryKey: teamKeys.all });
 		},

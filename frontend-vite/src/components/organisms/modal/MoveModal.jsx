@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/25 09:48:33 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/25 13:52:48 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/28 12:32:02 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -156,9 +156,9 @@ const MoveModal = ({ mode, onClose, onSelect, attacks, move_learn }) => {
 	// Reformate la data récupérée {atk: atk_id, atk {...} devient simplement atk}
 	const data = useMemo(() => attacks.map((a) => a.atk), [attacks]);
 
-	// Ids des attaques déjà dans le set (Set = recherche en O(1))
+	// Ids des attaques déjà dans le set (Set = recherche en O(1)
 	const learnedIds = useMemo(
-		() => new Set((move_learn ?? []).map((m) => m.atk_id)),
+		() => new Set((move_learn ?? []).filter(Boolean).map((m) => m.atk_id)),
 		[move_learn]
 	);
 

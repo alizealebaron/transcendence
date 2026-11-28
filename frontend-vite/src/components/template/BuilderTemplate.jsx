@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/17 05:28:07 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/27 16:55:50 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/28 12:32:51 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -31,6 +31,12 @@ import ItemsModal from '../organisms/modal/ItemsModal';
 import ObjectImage from '../atoms/image/ObjectImage';
 import NatureSelect from '../molecules/pokemon/NatureSelect';
 import MoveLine from '../molecules/pokemon/MoveLine';
+import MoveModal from '../organisms/modal/MoveModal';
+import StatRangeSelect from '../molecules/pokemon/StatRangeSelect';
+import GenderSelect from '../molecules/pokemon/GenderSelect';
+import StatInfoLine from '../molecules/pokemon/StatInfoLine';
+import Snackbar from '../molecules/snackbar/Snackbar';
+import Alert from '@mui/material/Alert';
 
 // Icones
 import { FaCircleXmark } from "react-icons/fa6";
@@ -42,18 +48,15 @@ import { FaPencilAlt } from "react-icons/fa";
 import { RxCross2 } from "react-icons/rx";
 
 // Hooks
-import { useModifyTeamName, useValidateTeam } from '../../hooks/api/useTeam';
+import { useModifyTeam, useModifyTeamName, useValidateTeam } from '../../hooks/api/useTeam';
 import { useTranslation } from 'react-i18next';
 import { useTeamDraft } from '../../hooks/teambuilder/useTeamDraft';
 import { useGetAPokemon } from '../../hooks/api/usePokemon';
+import { useGetAllNatures } from '../../hooks/api/useNature';
 
 // Functions utils
 import { capitalizeAndSpace, capitalizeFirst } from '../../utils/utils';
-import MoveModal from '../organisms/modal/MoveModal';
-import StatRangeSelect from '../molecules/pokemon/StatRangeSelect';
-import GenderSelect from '../molecules/pokemon/GenderSelect';
-import StatInfoLine from '../molecules/pokemon/StatInfoLine';
-import { useGetAllNatures } from '../../hooks/api/useNature';
+import ValidationModal from '../organisms/modal/ValidationModal';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Constantes                              | */
@@ -67,16 +70,20 @@ const MAX_EV_TOTAL = 66;
 /* +---------------------------------------------------------------------+ */
 
 // Pour le bien être des développeurs et des potentiels lecteurs de ce code, ce components sera découpés en diverses parties s'autogérant
+// Bon j'ai peut-être menti, le code est vraiment pas très beau à lire, mais promis, j'ai fait de mon mieux
+// J'ai essayé si fort, et je suis allée si loin, mais à la fin, ça n'a pas vraiment d'importance.
 export default function BuilderTemplate({data, pokemons, team_id})
 {
 	// == Hook de traduction == //
 	const { t } = useTranslation();
 
 	// == Hook de gestion du brouillon == //
-	const { draft, isDirty, isFull, count, setName, addPokemon, updatePokemon, formateDraft, removePokemon, clearAll } = useTeamDraft(data?.team);
+	const { draft, isDirty, count, setName, addPokemon, updatePokemon, formateDraft, removePokemon, clearAll, markSaved } = useTeamDraft(data?.team);
 
 	// Hook d'appel à l'api
 	const hookValidateTeam = useValidateTeam();
+	const hookSaveTeam = useModifyTeam();
+	const hookSaveTeamName = useModifyTeamName();
 
 	// Gestion du Tableau Pokémon
 	const [isTableOpen, setIsTableOpen] = useState(false);
@@ -86,9 +93,28 @@ export default function BuilderTemplate({data, pokemons, team_id})
 	const [isInfoOpen, setIsInfoOpen] = useState(null);
 	const closeInfo = useCallback(() => setIsInfoOpen(null), []);
 
+	// Gestion de la modal de validation
+	const [isValidModalOpen, setIsValidModalOpen] = useState(false);
+	const closeValidModal = useCallback(() => setIsValidModalOpen(false), []);
+
 	// Gestion de la recherche dans le tableau pokemon
 	// Obligée de le mettre ici parceque on peut pas l'effacer pour le remettre à 0 sinon
 	const [inputSearchPkmTable, setInputSearchPkmTable] = useState("");
+
+	// == Gestion de la snackbar == //
+	const [snackbar, setSnackbar] = useState({
+		open: false,
+		severity: "success",
+		message: "",
+	});
+
+	const showSnackbar = (severity, message) => {
+		setSnackbar({ open: true, severity, message });
+	};
+
+	const closeSnackbar = () => {
+		setSnackbar((prev) => ({ ...prev, open: false }));
+	};
 
 	// Méthode pour ajouter un pokémon au brouillon
 	const handleClick = (data) => {
@@ -123,16 +149,45 @@ export default function BuilderTemplate({data, pokemons, team_id})
 		
 		hookValidateTeam.mutate(
 			{
-				id: team_id,
-				data: formattedDraft
+				data: {"pokemons": formattedDraft}
 			},
 			{
-				onSuccess: () => {
-					console.log("Il est passé par ici !");
+				onSuccess: (data) => {
+					setIsValidModalOpen(data);
 				},
 			}
 		)
 	}
+
+	// Méthode pour sauvegarder une équipe
+	const handleSave = async () => {
+
+		// Un tableau de truc qui faut faire
+		const trucafaire = [];
+
+		// Si on a des modifications, on a des trucs à faire
+		if (isDirty) 
+		{
+			trucafaire.push(hookSaveTeam.mutateAsync({ id: team_id, data: { pokemons: formateDraft() } }));
+		}
+		if (data.team.team_name !== draft.team_name) {
+			trucafaire.push(hookSaveTeamName.mutateAsync({ id: team_id, data: { team_name: draft.team_name } }));
+		}
+		if (trucafaire.length === 0) return;
+
+		// On doit attendre qu'on ait finit tous nos trucs à faire pour avoir nos résultats
+		const results = await Promise.allSettled(trucafaire);
+		const errors = results.filter((r) => r.status === "rejected");
+
+		// Selon nos résultats on affiche une réussite ou pas
+		if (errors.length === 0) {
+			markSaved();
+			showSnackbar("success", t("teambuilder.success.modify_team"));
+		} else {
+			const msg = errors.map((e) => e.reason?.message).join(" / ");
+			showSnackbar("error", `${t("common.just_error")}: ${msg}`);
+		}
+	};
 
 	// Méthode pour afficher / fermer le tableau des pokemons
 	const toggleTable = () => {
@@ -172,7 +227,7 @@ export default function BuilderTemplate({data, pokemons, team_id})
 	// == Return de la vrai vue la vrai là == //
 	return (
 		<>
-			<ButtonBar t={t} clearAll={clearAll} is_visitor={(data == null)} validate={handleValidate}/>
+			<ButtonBar t={t} clearAll={clearAll} is_visitor={(data == null)} validate={handleValidate} isDirty={isDirty} save={handleSave}/>
 			<TeamName name={draft.team_name} setName={setName} is_visitor={(data == null)}/>
 
 			<div className='mx-auto mt-7 mb-5 grid grid-cols-3 gap-2 md:gap-5 md:grid-cols-6'>
@@ -189,6 +244,20 @@ export default function BuilderTemplate({data, pokemons, team_id})
 			</div>
 			<PokemonTable pokemons={pokemons} mode={isTableOpen} handleClick={handleClick} input={inputSearchPkmTable} setInput={setInputSearchPkmTable}/>
 			<PokemonInfo t={t} index={isInfoOpen} draft={draft} onClose={closeInfo} updatePokemon={updatePokemon}/>
+
+			{/* Affichage de notifications concernant les update de team */}
+			<Snackbar open={snackbar.open} onClose={closeSnackbar}>
+				<Alert
+					onClose={closeSnackbar}
+					severity={snackbar.severity}
+					variant="filled"
+					sx={{ width: '100%' }}
+				>
+					{snackbar.message}
+				</Alert>
+			</Snackbar>
+
+			<ValidationModal mode={isValidModalOpen} onClose={closeValidModal}/>
 		</>
 	);
 }
@@ -236,7 +305,7 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 	const remainingEvs = MAX_EV_TOTAL - totalEvs;
 
 	// // Debug
-	console.log(pkm_draft);
+	// console.log(pkm_draft);
 	// console.log(pkm_data);
 	// console.log(nature);
 
@@ -267,21 +336,19 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 		updatePokemon(index, { ...pkm_draft, obj_id, obj_name });
 	}
 
-	const removeMove = (index_atk) => {
-		const attacks = pkm_draft.attacks.filter((_, i) => i !== index_atk);
-		updatePokemon(index, { ...pkm_draft, attacks });
-	}
-
 	const addMove = (data, index_atk) => {
-
-		// Nouvelle référence du tableau attaques
-		const attacks = [...pkm_draft.attacks];
+		const attacks = Array.from({ length: 4 }, (_, i) => pkm_draft.attacks[i] ?? null);
 		attacks[index_atk] = {
 			atk_id: data.atk_id,
 			atk_slot: index_atk + 1,
 			atk_name: data.atk_name,
 		};
+		updatePokemon(index, { ...pkm_draft, attacks });
+	};
 
+	const removeMove = (index_atk) => {
+		const attacks = Array.from({ length: 4 }, (_, i) => pkm_draft.attacks[i] ?? null);
+		attacks[index_atk] = null;
 		updatePokemon(index, { ...pkm_draft, attacks });
 	};
 
@@ -407,46 +474,37 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 	);
 }
 
-	const ButtonBar = ({t, clearAll, validate, is_visitor}) => {
+const ButtonBar = ({t, clearAll, validate, is_visitor, save, isDirty}) => {
 
-		// const handleSave = (data) => {
-		// 	const temp_data = {
-		// 		pkm_id: data.pkm_id,
-		// 		pkm_name: data.pkm_name,
-		// 		types: data.types.map((item) => item.type.type_name)
-		// 	}
-		// 	addPokemon(temp_data);
-		//     window.scrollTo({ top: 0, behavior: "smooth" });
-		// 	if (count + 1 >= 6) closeTable();
-		// }
-
-		return (
-			<div className='flex justify-between'>
-				<Link to={`/teambuilder`} className='btn-simple'><><IoArrowBack /> <span className="hidden md:inline">{t("teambuilder.builder_button.back")}</span></></Link>
-				<div className='flex items-center gap-2'>
-					<LinkButton
-						label={<><FaCircleXmark className='size-4'/> <span className="hidden md:inline">{t("teambuilder.builder_button.clear_all")}</span></>}
-						class_css="btn-icone md:btn btn-red"
-						onclick={() => clearAll()}
-					/>
-					<LinkButton
-						label={<><LuImport /> <span className="hidden md:inline">Showdown</span></>}
-						class_css="btn-icone md:btn btn-blue-light"
-					/>
-					{!is_visitor && (<LinkButton
-						label={<><FaCircleCheck className='size-4'/> <span className="hidden md:inline">{t("teambuilder.builder_button.validate")}</span></>}
-						class_css="btn-icone md:btn btn-blue-light"
-						onclick={() => validate()}
-					/>)}
-					{!is_visitor && (<LinkButton
-						label={<><IoIosSave /> <span className="hidden md:inline">{t("common.save")}</span></>}
-						class_css="btn-icone md:btn btn-yell"
-					/>)}
-				</div>
+	return (
+		<div className='flex justify-between'>
+			<Link to={`/teambuilder`} className='btn-simple'><><IoArrowBack /> <span className="hidden md:inline">{t("teambuilder.builder_button.back")}</span></></Link>
+			<div className='flex items-center gap-2'>
+				<LinkButton
+					label={<><FaCircleXmark className='size-4'/> <span className="hidden md:inline">{t("teambuilder.builder_button.clear_all")}</span></>}
+					class_css="btn-icone md:btn btn-red"
+					onclick={() => clearAll()}
+				/>
+				<LinkButton
+					label={<><LuImport /> <span className="hidden md:inline">Showdown</span></>}
+					class_css="btn-icone md:btn btn-blue-light"
+				/>
+				{!is_visitor && (<LinkButton
+					label={<><FaCircleCheck className='size-4'/> <span className="hidden md:inline">{t("teambuilder.builder_button.validate")}</span></>}
+					class_css="btn-icone md:btn btn-blue-light"
+					onclick={() => validate()}
+				/>)}
+				{!is_visitor && (<LinkButton
+					label={<><IoIosSave /> <span className="hidden md:inline">{t("common.save")}</span></>}
+					class_css="btn-icone md:btn btn-yell"
+					disabled={!isDirty}
+					onclick={() => save()}
+				/>)}
 			</div>
-		);
+		</div>
+	);
 
-	}
+}
 
 // Affichage et gestion du changement de nom d'ékip
 const TeamName = ({name, setName, is_visitor}) => {

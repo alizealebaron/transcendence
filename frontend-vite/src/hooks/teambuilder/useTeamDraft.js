@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/19 09:59:49 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/27 16:29:58 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/28 12:39:28 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -113,7 +113,9 @@ export function useTeamDraft(initialTeam)
 			
 			for (let j = 0; j < pkm.attacks.length; j++) {
 				const attack = pkm.attacks[j];
-				formatted_pkm.attacks.push(attack.atk_id);
+				if (attack != null) {
+					formatted_pkm.attacks.push(attack.atk_id);
+				}
 			}
 
 			lst_pkm.push(formatted_pkm)
