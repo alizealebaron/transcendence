@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/17 05:28:07 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/28 14:25:17 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/30 17:43:30 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -385,7 +385,7 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 
 			{/* Infos de base */}
 			<div className='flex gap-4'>
-				<AnimatedPokemonImage pkm_name={pkm_data.pkm_name} class_css="" />
+				<AnimatedPokemonImage pkm_name={pkm_data.pkm_name} fallback_num={pkm_data.pkm_id} class_css="" />
 				<div className='flex flex-col gap-2 justify-center min-w-0'>
 					<Text text={capitalizeAndSpace(pkm_data.pkm_name)} class_css="font-bold text-xl" />
 					<div className='flex gap-1 sm:gap-2'>

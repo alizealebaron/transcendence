@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/19 09:59:49 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/28 14:19:28 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/30 17:55:20 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -173,12 +173,12 @@ export function useTeamDraft(initialTeam)
 			// Ajout des attaques
 			if (pkm?.attacks)
 			{
-				formatted_pkm += [...pkm.attacks]
-					.sort((a, b) => a.atk_slot - b.atk_slot)
+				formatted_pkm += pkm.attacks
+					.filter((move) => move?.atk_name)
 					.map((move) => `- ${capitalizeWordsAndSpace(move.atk_name)}`)
 					.join("\n");
 			}
-			
+				
 			showdownFormat.push(formatted_pkm);
 		}
 
