@@ -23,7 +23,8 @@
 		"profil": "Profil",
 		"settings": "Settings",
 		"logout": "Log out",
-		"friend": "Friends"
+		"friend": "Friends",
+		"search_player": "Search a player"
 	},
 	"auth": {
 		"loginTitle": "Log in !",
@@ -74,7 +75,9 @@
 		"zoom": "Zoom",
 		"cancel": "Cancel",
 		"confirm": "Save"
-		}
+		},
+		"see_profil": "View profile",
+		"search_phrase": "Try typing something to find a user."
 	},
 	"friends": {
 		"search_text": "Search for a friend",

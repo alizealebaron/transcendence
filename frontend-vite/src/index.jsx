@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/01 17:15:04 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/17 05:12:15 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/30 14:04:59 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -56,7 +56,7 @@ const router = createBrowserRouter([
 	{ path: "/privacypolicy", element: <PrivacyView /> },
 	{ path: "/leaderboard", element: <LeaderboardView /> },
 	{ path: "/debug", element: <DebugView /> },
-	{ path: "/profil/*", element: <ProfilView /> },
+	{ path: "/profile/*", element: <ProfilView /> },
 	{ path: "/teambuilder", element: <TeambuilderView /> },
 	{ path: "/builder/:teamId", element: <BuilderView /> },
 

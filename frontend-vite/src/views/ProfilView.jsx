@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/21 11:14:05 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/01 15:24:01 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/30 14:08:00 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -31,7 +31,7 @@ import { useGetUser } from '../hooks/api/useUser';
 export default function ProfilView() {
 
 	const location = useLocation();
-	const name = location.pathname.split("/profil/")[1];
+	const name = location.pathname.split("/profile/")[1];
 	const { data, error, isLoading, refetch } = useGetUser(name);
 
 	let user = null;
