@@ -13,7 +13,9 @@
 import { addSocket, removeSocket, getSockets, getOnlineUsers, getUserCount } from "../utils/connections.js"
 import { sendChatMessage, getRoomHistory } from "../utils/chat.js"
 import { sendPacket, sendToUsers, errorPacket } from "../utils/send.js"
-import { handleBattleActionPacket, handleBattleStatePacket, sendBattleState } from "./battle/battle_packets.js"
+import { handleBattleActionPacket, handleBattleStatePacket, sendBattleState, handleBattleForfeit } from "./battle/battle_packets.js"
+import { getIncoming, isExpired } from "../utils/battle/challenge/challenge.js"
+import { handleChallengePackets, cancelChallengesOf, handleChallengeAccept, handleChallengeCancel, handleChallengeDecline, buildChallengeReceived} from "./battle/challenge_packets.js"
 
 const HEARTBEAT_INTERVAL = 30000 // 30 s
 
@@ -69,7 +71,12 @@ const packetHandlers = new Map([
 	["MESSAGE", handleMessagePacket],
 	["HISTORY", handleHistoryPacket],
 	["BATTLE_ACTION", handleBattleActionPacket],
-	["BATTLE_STATE", handleBattleStatePacket]
+	["BATTLE_STATE", handleBattleStatePacket],
+	["CHALLENGE_SEND", handleChallengePackets],
+	["CHALLENGE_CANCEL", handleChallengeCancel],
+	["CHALLENGE_DECLINE", handleChallengeDecline],
+	["CHALLENGE_ACCEPT", handleChallengeAccept],
+	["BATTLE_FORFEIT", handleBattleForfeit]
 ])
 
 // Parse le message reçu, vérifie qu'il soit valide et l'envoie au bon handler.
@@ -143,6 +150,15 @@ async function websocket(server) {
 
 		sendBattleState(socket)
 
+		// Rejoue les challenge reçus valides apres une reconnexion.
+		for (const challenge of getIncoming(userId)) {
+			if (isExpired(challenge)) {
+				continue
+			}
+
+			sendPacket(socket, buildChallengeReceived(challenge))
+		}
+
 		// Previent les autres seulement quand l'utilisateur passe en ligne.
 		if (firstSocket) {
 			// Peut etre le passer en packet ?
@@ -169,6 +185,8 @@ async function websocket(server) {
 		socket.on('close', () => {
 			const disconnected = removeSocket(userId, socket)
 			if (disconnected) {
+				cancelChallengesOf(userId)
+
 				// Peut etre le passer en packet ?
 				// broadcast({type: "USER_LEFT", userName: userName, userCount: getUserCount(), message: `${userName} left. ${getUserCount()} users online.`})
 				broadcast(`${userName} left. ${getUserCount()} users online.`)

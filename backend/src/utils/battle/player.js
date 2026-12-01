@@ -28,7 +28,7 @@ export function buildPlayerView(battle, userId) {
     }
 
     const playerView = {
-        batId: battle.batId,
+        batId: battle.id,
         turn: battle.turn,
         phase: battle.phase,
         deadline: battle.deadline,

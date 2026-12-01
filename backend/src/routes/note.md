@@ -151,3 +151,12 @@ curl -k -b cookie.txt -w "\n" -X GET https://ft_showdown.42.localhost/api/pokemo
 ```
 curl -k -b cookie.txt -w "\n" -X POST https://ft_showdown.42.localhost/api/teams/pokemons/add/<id> -H "Content-Type: application/json" -d '{"team_name": <nom de l'ekip>}'
 ```
+
+
+# CHALLENGE WS
+
+{"type":"CHALLENGE_SEND","to":<playerId>,"teamId":<teamId>}
+{"type":"CHALLENGE_CANCEL","challengeId":"<challengeId>"}
+{"type":"CHALLENGE_DECLINE","challengeId":"<challengeId>"}
+{"type":"CHALLENGE_ACCEPT","challengeId":"<challengeId>","teamId":<teamId>}
+{"type":"BATTLE_FORFEIT"}`

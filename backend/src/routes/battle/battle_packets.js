@@ -10,7 +10,7 @@
 /*                                                                         */
 /* *********************************************************************** */
 
-import { getBattleByUser, handleAction, removeBattle } from "../../utils/battle/battle.js"
+import { getBattleByUser, handleAction, removeBattle, finishBattle } from "../../utils/battle/battle.js"
 import { buildStatePackets, buildUpdatePackets } from "../../utils/battle/packets.js"
 import { errorPacket, sendPacket, sendToUser } from "../../utils/send.js"
 
@@ -67,10 +67,37 @@ export function sendBattleState(socket) {
 }
 
 function sendStateToSocket(socket, battle) {
-    const packet = buildStatePackets(battle, socket.user_id)
-    if (packet === null) {
+    const packets = buildStatePackets(battle)
+    const entry = packets.find((packet) => packet.userId === socket.user_id)
+    if (entry === undefined) {
         return
     }
 
-    sendPacket(socket, packet)
+    sendPacket(socket, entry.packet)
+}
+
+export function handleBattleForfeit(socket) {
+    const foundBattle = getBattleByUser(socket.user_id)
+    if (!foundBattle.ok) {
+        sendPacket(socket, errorPacket(foundBattle.code, foundBattle.status))
+        return
+    }
+
+    let oppo
+    if (socket.user_id === foundBattle.battle.players[0].userId) {
+        oppo = foundBattle.battle.players[1]
+    } else {
+        oppo = foundBattle.battle.players[0]
+    }
+
+    endBattle(foundBattle.battle, oppo, "forfeit")
+}
+
+export function endBattle(battle, winnerPlayer, reason) {
+    const events = finishBattle(battle, winnerPlayer, reason)
+    if (events.length === 0) return
+
+    sendBattlePackets(buildUpdatePackets(battle, events))
+
+    removeBattle(battle.id)
 }

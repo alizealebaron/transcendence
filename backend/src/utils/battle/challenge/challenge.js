@@ -15,6 +15,8 @@ import { randomUUID } from "node:crypto"
 const challenges =  new Map()
 // 1min
 const CHALLENGE_DEADLINE = 60000 * 1
+// // 5min, a mettre + tard la pour les test le temps est court mais pas trop
+// const CHALLENGE_DEADLINE = 60000 * 5
 
 export function createChallenge(fromId, toId, fromTeamId, now = Date.now()) {
     if (getOutgoing(fromId) !== undefined) {
@@ -69,21 +71,7 @@ export function removeChallenge(challengeId) {
         return undefined
     }
 
+    clearTimeout(challenge.timeout)
     challenges.delete(challengeId)
     return challenge
-}
-
-export function removeChallengesOf(userId) {
-    const removed = []
-    for (const challenge of challenges.values()) {
-        if (challenge.fromId === userId || challenge.toId === userId) {
-            removed.push(challenge)
-        }
-    }
-
-    for (const challenge of removed) {
-        challenges.delete(challenge.challengeId)
-    }
-
-    return removed
 }

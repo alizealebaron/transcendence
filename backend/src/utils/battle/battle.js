@@ -13,7 +13,7 @@
 import result from "../return_result.js"
 import { submitAction } from "./submit_action.js"
 import { resolveBattle } from "./resolve_turn.js"
-import { TURN_PHASE } from "./constant.js"
+import { EVENTS, TURN_PHASE } from "./constant.js"
 
 const battleMap =  new Map()
 const userBattle =  new Map()
@@ -125,4 +125,24 @@ export function handleAction(userId, choice, rng = Math.random) {
     response.resolved = true
     response.finished = battle.phase === TURN_PHASE.finished
     return response
+}
+
+export function finishBattle(battle, winnerPlayer, reason) {
+    if (battle.phase === TURN_PHASE.finished) {
+        return []
+    }
+
+    battle.phase = TURN_PHASE.finished
+    battle.winner = winnerPlayer.userId
+
+    for (const player of battle.players) {
+        player.action = null
+    }
+
+    return [{
+        turn: battle.turn,
+        type: EVENTS.win,
+        victory: winnerPlayer,
+        reason: reason
+    }]
 }
