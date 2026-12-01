@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/01 17:15:04 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/30 14:04:59 by alebaron        ###   ########.fr       */
+/* Updated: 2026/12/01 13:29:06 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -36,6 +36,8 @@ import BattleView from './views/BattleView';
 import SettingsView from './views/SettingsView';
 import TeambuilderView from './views/Teambuilder';
 import BuilderView from './views/BuilderView';
+import TermsOfService from './views/TermsOfService';
+import CreditsView from './views/CreditsView';
 
 // Liaison avec l'API
 import { QueryClient, QueryClientProvider, QueryCache, MutationCache } from "@tanstack/react-query";
@@ -54,6 +56,8 @@ const router = createBrowserRouter([
 	// Route accessible pour tout le monde ! Yepee :D
 	{ path: "/", element: <HomeView /> },
 	{ path: "/privacypolicy", element: <PrivacyView /> },
+	{ path: "/termsofservice", element: <TermsOfService /> },
+	{ path: "/credits", element: <CreditsView /> },
 	{ path: "/leaderboard", element: <LeaderboardView /> },
 	{ path: "/debug", element: <DebugView /> },
 	{ path: "/profile/*", element: <ProfilView /> },

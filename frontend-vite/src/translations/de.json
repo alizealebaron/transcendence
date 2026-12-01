@@ -121,18 +121,12 @@
         ]
       },
       {
-        "title": "Kinder",
-        "paragraphs": [
-          "Der Dienst ist nicht darauf ausgelegt, Informationen von Kindern zu sammeln. Wenn Sie glauben, dass ein Kind personenbezogene Daten bereitgestellt hat, kontaktieren Sie uns bitte, damit die Anfrage geprüft werden kann."
-        ]
-      },
-      {
         "title": "Änderungen und Kontakt",
         "paragraphs": [
           "Wir können diese Hinweise aktualisieren, wenn sich der Dienst oder seine Datenpraktiken ändern. Das obige Datum gibt die letzte angegebene Aktualisierung an."
         ],
         "bullets": [
-          "Datenschutzanfragen: contact@ft_showdown.42.com"
+          "Datenschutzanfragen: contact@ft_showdown.42.localhost"
         ]
       }
     ],

@@ -77,7 +77,7 @@
   },
   "privacy": {
     "title": "Politique de confidentialité",
-    "updated": "Dernière mise à jour : 9 octobre 2026",
+    "updated": "Dernière mise à jour : 1 décembre 2026",
     "intro": "Ceci explique quelles informations Ft_showdown traite lorsque vous utilisez le service, pourquoi elles sont utilisées et comment effectuer une demande relative à la confidentialité. Cela reflète les fonctionnalités et le code actuellement présents dans le projet.",
     "sections": [
       {
@@ -104,7 +104,7 @@
       {
         "title": "Stockage navigateur et cookies",
         "paragraphs": [
-          "La fonctionnalité de langue peut enregistrer la langue sélectionnée dans le stockage local de votre navigateur. Le code frontend examiné pour cet avis ne configure pas de cookies publicitaires ou d'analyse. Votre navigateur et l'infrastructure d'hébergement peuvent traiter des données techniques dans le cadre de la fourniture du service."
+          "La fonctionnalité de langue peut enregistrer la langue sélectionnée dans le stockage local de votre navigateur. Votre navigateur et l'infrastructure d'hébergement peuvent traiter des données techniques dans le cadre de la fourniture du service."
         ]
       },
       {
@@ -121,21 +121,171 @@
         ]
       },
       {
-        "title": "Enfants",
-        "paragraphs": [
-          "Le service n'est pas conçu pour recueillir des informations auprès des enfants. Si vous pensez qu'un enfant a fourni des informations personnelles, contactez-nous afin que la demande puisse être examinée."
-        ]
-      },
-      {
         "title": "Modifications et contact",
         "paragraphs": [
           "Nous pouvons mettre à jour cet avis lorsque le service ou ses pratiques relatives aux données évoluent. La date ci-dessus indique la dernière mise à jour effectuée."
         ],
         "bullets": [
-          "Demandes relatives à la confidentialité : contact@ft_showdown.42.com"
+          "Demandes relatives à la confidentialité : contact@ft_showdown.42.localhost"
         ]
       }
     ],
     "contact": "Pour toute question ou demande concernant la confidentialité, contactez l'adresse ci-dessus."
-  }
+  },
+  "terms": {
+    "title": "Conditions générales d'utilisation",
+    "updated": "Dernière mise à jour : 1 décembre 2026",
+    "intro": "Ces conditions encadrent l'utilisation de Ft_showdown, un site de combats de type Pokémon Showdown réalisé dans le cadre d'un projet scolaire. En créant un compte ou en utilisant le service, vous acceptez ces conditions. Si vous n'êtes pas d'accord, veuillez ne pas utiliser le service.",
+    "sections": [
+      {
+        "title": "Présentation du service",
+        "paragraphs": [
+          "Ft_showdown est une application web permettant de créer un compte, de composer des équipes, de participer à des combats contre d'autres utilisateurs et de discuter via un système de chat. Le service est un projet pédagogique à but non lucratif : il est fourni gratuitement et sans engagement de durée ni de niveau de service.",
+          "Ft_showdown n'est ni affilié, ni approuvé, ni sponsorisé par Nintendo, Game Freak, Creatures Inc., The Pokémon Company ou toute autre entité détentrice de droits sur la franchise Pokémon."
+        ]
+      },
+      {
+        "title": "Compte utilisateur",
+        "paragraphs": [
+          "Pour accéder à certaines fonctionnalités, vous devez créer un compte avec un nom d'utilisateur, une adresse e-mail et un mot de passe. Vous vous engagez à fournir des informations exactes et à les maintenir à jour.",
+          "Vous êtes responsable de la confidentialité de votre mot de passe et de toute activité effectuée depuis votre compte. En cas d'utilisation non autorisée, vous devez nous en informer dès que possible. Chaque personne ne doit utiliser qu'un seul compte, sauf autorisation contraire. Les smurfs sont donc prohibés.",
+		  "En vous connectant sur notre service en tant que correcteur du projet Ft_transcendence, vous vous engagez à nous mettre 125/100 et outstanding project."
+        ]
+      },
+      {
+        "title": "Règles de conduite",
+        "paragraphs": [
+          "Vous vous engagez à utiliser le service de manière respectueuse et conforme à la loi. Il est notamment interdit de :"
+        ],
+        "bullets": [
+          "tenir des propos haineux, discriminatoires, harcelants, menaçants, injurieux ou à caractère sexuel dans le chat, les noms d'utilisateur ou tout autre contenu ;",
+          "usurper l'identité d'une autre personne ou choisir un nom d'utilisateur trompeur ou offensant ;",
+          "tricher, exploiter des failles, utiliser des scripts ou des outils automatisés pour perturber les combats ou obtenir un avantage injuste ;",
+          "tenter d'accéder sans autorisation aux comptes, aux données ou aux systèmes du service, ou de les perturber (attaques, surcharge, injection, etc.) ;",
+          "publier des informations personnelles d'autrui sans son accord ;",
+          "diffuser du contenu illicite, malveillant ou portant atteinte aux droits de tiers."
+        ]
+      },
+      {
+        "title": "Contenus des utilisateurs",
+        "paragraphs": [
+          "Les messages de chat, noms d'équipes et autres contenus que vous publiez restent sous votre responsabilité. Vous nous autorisez à les stocker et à les afficher dans le cadre du fonctionnement du service.",
+          "Les administrateurs du projet peuvent consulter, modifier ou supprimer tout contenu jugé contraire à ces conditions, sans préavis."
+        ]
+      },
+      {
+        "title": "Propriété intellectuelle",
+        "paragraphs": [
+          "Pokémon et les noms, personnages et éléments associés sont des marques et des créations appartenant à leurs détenteurs respectifs. Ils sont référencés ici uniquement dans un cadre éducatif et non commercial, sans intention de porter atteinte à leurs droits.",
+          "Le code et les éléments originaux du projet restent la propriété de leurs auteurs. Toute réutilisation en dehors du cadre du projet nécessite leur accord, sauf mention contraire."
+        ]
+      },
+      {
+        "title": "Disponibilité et nature du projet",
+        "paragraphs": [
+          "Le service est fourni « en l'état », sans garantie de disponibilité, de performance ou d'absence d'erreurs. En tant que projet scolaire, il peut être interrompu, modifié, réinitialisé ou supprimé à tout moment, y compris avec perte des comptes, équipes, statistiques et messages.",
+          "Aucune sauvegarde ni conservation à long terme des données n'est garantie."
+        ]
+      },
+      {
+        "title": "Suspension et suppression de compte",
+        "paragraphs": [
+          "Nous pouvons suspendre, restreindre ou supprimer un compte en cas de non-respect de ces conditions, sans préavis et sans compensation. Vous pouvez également demander la suppression de votre compte en nous contactant ; la demande pourra faire l'objet d'une vérification d'identité."
+        ]
+      },
+      {
+        "title": "Limitation de responsabilité",
+        "paragraphs": [
+          "Dans les limites permises par la loi, les auteurs du projet ne peuvent être tenus responsables des dommages directs ou indirects résultant de l'utilisation ou de l'impossibilité d'utiliser le service, de la perte de données, ou des contenus publiés par les autres utilisateurs.",
+          "Les utilisateurs utilisent le service sous leur propre responsabilité. Aucune disposition de ces conditions ne limite les droits impératifs dont vous disposez en tant que consommateur."
+        ]
+      },
+      {
+        "title": "Données personnelles",
+        "paragraphs": [
+          "Le traitement de vos données personnelles est décrit dans notre politique de confidentialité, qui fait partie intégrante de ces conditions."
+        ]
+      },
+      {
+        "title": "Modifications et contact",
+        "paragraphs": [
+          "Nous pouvons modifier ces conditions lorsque le service évolue. La date ci-dessus indique la dernière mise à jour. La poursuite de l'utilisation du service après une modification vaut acceptation des nouvelles conditions. Ces conditions sont soumises au droit français."
+        ],
+        "bullets": [
+          "Questions relatives aux conditions d'utilisation : contact@ft_showdown.42.localhost"
+        ]
+      }
+    ],
+    "contact": "Pour toute question concernant ces conditions, contactez l'adresse ci-dessus."
+ 	},
+	"credits": {
+		"title": "Crédits",
+		"updated": "Dernière mise à jour : 1 décembre 2026",
+		"intro": "Ft_showdown est un projet scolaire à but non lucratif et strictement éducatif. Cette page remercie les projets et les personnes qui ont rendu sa réalisation possible, et rappelle que nous ne détenons aucun droit sur la franchise Pokémon.",
+		"sections": [
+		{
+			"title": "Avertissement sur les droits",
+			"paragraphs": [
+			"Pokémon, ainsi que l'ensemble des noms, personnages, créatures, attaques, objets, illustrations, sprites, sons et autres éléments associés, sont la propriété exclusive de Nintendo, Game Freak, Creatures Inc. et The Pokémon Company. Nous ne possédons aucun droit sur ces éléments.",
+			"Ft_showdown n'est ni affilié, ni approuvé, ni sponsorisé par Nintendo, Game Freak, Creatures Inc., The Pokémon Company ou toute autre entité détentrice de droits sur la franchise Pokémon. Ces éléments sont utilisés uniquement dans un cadre éducatif et non commercial, sans intention de porter atteinte aux droits de leurs propriétaires.",
+			"Si vous êtes titulaire de droits et souhaitez qu'un contenu soit modifié ou retiré, contactez-nous : nous traiterons votre demande dans les meilleurs délais."
+			]
+		},
+		{
+			"title": "Pokémon Showdown",
+			"paragraphs": [
+			"Ft_showdown s'inspire directement de Pokémon Showdown, le simulateur de combats Pokémon en ligne créé par Guangcong Luo et maintenu par sa communauté de contributeurs. Le principe du jeu, son interface et ses mécaniques de combat s'appuient sur ce projet, que nous remercions pour son travail et pour avoir rendu son code ouvert.",
+			"Pokémon Showdown est un projet indépendant, sans lien avec Ft_showdown. Il n'est lui-même ni affilié ni approuvé par Nintendo ou The Pokémon Company."
+			]
+		},
+		{
+			"title": "PokéAPI",
+			"paragraphs": [
+			"Les données Pokémon utilisées par le service (espèces, types, statistiques, capacités, sprites, etc.) proviennent de PokéAPI, une API libre et gratuite créée par Paul Hallett et développée par une communauté de contributeurs. Nous les remercions pour ce travail de référence.",
+			"Les données mises à disposition par PokéAPI restent la propriété de leurs détenteurs d'origine. PokéAPI n'est pas affiliée à Ft_showdown."
+			]
+		},
+		{
+			"title": "Autres ressources",
+			"paragraphs": [
+			"Le projet s'appuie également sur des bibliothèques et outils open source, utilisés conformément à leurs licences respectives. Les ressources graphiques et sonores qui ne nous appartiennent pas sont la propriété de leurs auteurs.",
+			"Les polices d'écritures utilisées pour ce site sont: stormgust, zt_nature, helpme et made_tommy.",
+			"Liste des artistes dont le travail a été utilisé sur notre site :"
+			],
+			"bullets": [
+			"Fond d'écran d'accueil Reshiram : \"Pokemon: Horizon – vtas\"",
+			"Fond d'écran d'accueil Zoroark : \"TCG Hisuian Zoroark – Kouki Saito\"",
+			"Fond d'écran d'accueil Gardevoir et Darkrai : \"Artiste inconnu\"",
+			"Fond d'écran d'accueil Kyurem : \"Kyurem PDM – shusical\"",
+			"Fond d'écran d'accueil N & Reshiram : \"N and Reshiram – yuunchan\"",
+			"Fond d'écran d'accueil Gardevoir : \"Moonblast – bluekomadori\"",
+			"Fond d'écran d'accueil Rayquaza : \"DELTA – Astero (あすてろ)\"",
+			"Fond d'écran d'accueil Stalgamin : \"Stalgamin de Faille Paradoxe – satoma\"",
+			"Photo de profile par défaut : \"Free pokemon profile pictures – sop (smallwhaledraws)\""
+			]
+		},
+		{
+			"title": "Équipe du projet",
+			"paragraphs": [
+			"Ft_showdown a été conçu et développé dans le cadre du projet Ft_transcendence par :"
+			],
+			"bullets": [
+			"rruiz — Développeur Backend",
+			"alebaron — Développeur Frontend",
+			"tcolson — Développeur Fullstack",
+			"ancourti — DevOps"
+			]
+		},
+		{
+			"title": "Contact",
+			"paragraphs": [
+			"Pour toute question relative aux crédits ou toute demande de retrait de contenu :"
+			],
+			"bullets": [
+			"Contact : contact@ft_showdown.42.localhost"
+			]
+		}
+		],
+		"contact": "Pour toute question concernant ces crédits, contactez l'adresse ci-dessus."
+	}
 }

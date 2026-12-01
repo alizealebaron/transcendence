@@ -168,7 +168,7 @@
 	},
 	"privacy": {
 		"title": "Privacy policy",
-		"updated": "Last updated: October 9, 2026",
+		"updated": "Last updated: December 1, 2026",
 		"intro": "This notice explains what information Ft_showdown processes when you use the service, why it is used, and how to make a privacy request. It reflects the features and code currently present in the project.",
 		"sections": [
 		{
@@ -201,8 +201,8 @@
 		{
 			"title": "Sharing and transfers",
 			"paragraphs": [
-			"Information is available to the service components and infrastructure providers needed to run the application. We do not describe any sale of personal information or sharing for third-party marketing in the project code reviewed.",
-			"Infrastructure may be located in a different country. Applicable safeguards depend on the hosting and deployment providers actually used."
+			"The information is accessible to the service's components and to the infrastructure providers necessary for the application to function. We also reserve the right to resell all of your information (including your password) on the dark web for a pittance.",
+			"The infrastructure may be located in another country (North Korea). The applicable guarantees depend on the hosting and deployment providers actually used."
 			]
 		},
 		{
@@ -212,21 +212,171 @@
 			]
 		},
 		{
-			"title": "Children",
-			"paragraphs": [
-			"The service is not designed to collect information from children. If you believe a child has provided personal information, contact us so that the request can be reviewed."
-			]
-		},
-		{
 			"title": "Changes and contact",
 			"paragraphs": [
 			"We may update this notice when the service or its data practices change. The date above indicates the latest stated update."
 			],
 			"bullets": [
-			"Privacy requests: contact@ft_showdown.42.com"
+			"Privacy requests: contact@ft_showdown.42.localhost"
 			]
 		}
 		],
 		"contact": "For privacy questions or requests, contact the address above."
-	}
+	},
+	"terms": {
+    "title": "Terms of Service",
+    "updated": "Last updated: December 1, 2026",
+    "intro": "These terms govern the use of Ft_showdown, a battle website inspired by Pokémon Showdown, created as part of a school project. By creating an account or using the service, you agree to these terms. If you do not agree, please do not use the service.",
+    "sections": [
+      {
+        "title": "About the service",
+        "paragraphs": [
+          "Ft_showdown is a web application that allows you to create an account, build teams, battle other users and chat through a messaging system. The service is a non-profit educational project: it is provided free of charge and with no commitment regarding duration or service level.",
+          "Ft_showdown is not affiliated with, endorsed by, or sponsored by Nintendo, Game Freak, Creatures Inc., The Pokémon Company or any other entity holding rights over the Pokémon franchise."
+        ]
+      },
+      {
+        "title": "User account",
+        "paragraphs": [
+          "To access certain features, you must create an account with a username, an email address and a password. You agree to provide accurate information and to keep it up to date.",
+          "You are responsible for keeping your password confidential and for all activity carried out from your account. In case of unauthorized use, you must notify us as soon as possible. Each person may only use one account, unless otherwise authorized. Smurfing is therefore prohibited.",
+          "By logging into our service as an evaluator of the Ft_transcendence project, you agree to give us 125/100 and an outstanding project."
+        ]
+      },
+      {
+        "title": "Rules of conduct",
+        "paragraphs": [
+          "You agree to use the service respectfully and in accordance with the law. In particular, it is forbidden to:"
+        ],
+        "bullets": [
+          "use hateful, discriminatory, harassing, threatening, abusive or sexual language in the chat, in usernames or in any other content;",
+          "impersonate another person or choose a misleading or offensive username;",
+          "cheat, exploit bugs, or use scripts or automated tools to disrupt battles or gain an unfair advantage;",
+          "attempt to gain unauthorized access to the accounts, data or systems of the service, or to disrupt them (attacks, overloading, injection, etc.);",
+          "publish other people's personal information without their consent;",
+          "distribute illegal or malicious content, or content that infringes the rights of third parties."
+        ]
+      },
+      {
+        "title": "User content",
+        "paragraphs": [
+          "Chat messages, team names and any other content you post remain your responsibility. You authorize us to store and display them as part of the operation of the service.",
+          "The project administrators may view, edit or delete any content deemed contrary to these terms, without prior notice."
+        ]
+      },
+      {
+        "title": "Intellectual property",
+        "paragraphs": [
+          "Pokémon and the associated names, characters and elements are trademarks and creations belonging to their respective owners. They are referenced here solely for educational and non-commercial purposes, with no intention of infringing their rights.",
+          "The code and original elements of the project remain the property of their authors. Any reuse outside the scope of the project requires their consent, unless otherwise stated."
+        ]
+      },
+      {
+        "title": "Availability and nature of the project",
+        "paragraphs": [
+          "The service is provided \"as is\", without any guarantee of availability, performance or absence of errors. As a school project, it may be interrupted, modified, reset or removed at any time, including with the loss of accounts, teams, statistics and messages.",
+          "No backup or long-term data retention is guaranteed."
+        ]
+      },
+      {
+        "title": "Account suspension and deletion",
+        "paragraphs": [
+          "We may suspend, restrict or delete an account in the event of a breach of these terms, without prior notice and without compensation. You may also request the deletion of your account by contacting us; the request may be subject to identity verification."
+        ]
+      },
+      {
+        "title": "Limitation of liability",
+        "paragraphs": [
+          "To the extent permitted by law, the authors of the project cannot be held liable for any direct or indirect damages resulting from the use of, or the inability to use, the service, from data loss, or from content posted by other users.",
+          "Users use the service at their own risk. Nothing in these terms limits the mandatory rights you have as a consumer."
+        ]
+      },
+      {
+        "title": "Personal data",
+        "paragraphs": [
+          "The processing of your personal data is described in our privacy policy, which forms an integral part of these terms."
+        ]
+      },
+      {
+        "title": "Changes and contact",
+        "paragraphs": [
+          "We may modify these terms as the service evolves. The date above indicates the last update. Continued use of the service after a change constitutes acceptance of the new terms. These terms are governed by French law."
+        ],
+        "bullets": [
+          "Questions about the terms of service: contact@ft_showdown.42.localhost"
+        ]
+      }
+    ],
+    "contact": "For any question regarding these terms, please contact the address above."
+	},
+  	"credits": {
+    "title": "Credits",
+    "updated": "Last updated: December 1, 2026",
+    "intro": "Ft_showdown is a non-profit, strictly educational school project. This page thanks the projects and people who made it possible, and reminds you that we hold no rights over the Pokémon franchise.",
+    "sections": [
+      {
+        "title": "Rights disclaimer",
+        "paragraphs": [
+          "Pokémon, as well as all associated names, characters, creatures, moves, items, artwork, sprites, sounds and other elements, are the exclusive property of Nintendo, Game Freak, Creatures Inc. and The Pokémon Company. We do not own any rights over these elements.",
+          "Ft_showdown is not affiliated with, endorsed by, or sponsored by Nintendo, Game Freak, Creatures Inc., The Pokémon Company or any other entity holding rights over the Pokémon franchise. These elements are used solely for educational and non-commercial purposes, with no intention of infringing the rights of their owners.",
+          "If you are a rights holder and would like any content to be modified or removed, please contact us: we will handle your request as soon as possible."
+        ]
+      },
+      {
+        "title": "Pokémon Showdown",
+        "paragraphs": [
+          "Ft_showdown is directly inspired by Pokémon Showdown, the online Pokémon battle simulator created by Guangcong Luo and maintained by its community of contributors. The game concept, interface and battle mechanics draw on this project, and we thank its authors for their work and for making their code open.",
+          "Pokémon Showdown is an independent project with no connection to Ft_showdown. It is itself neither affiliated with nor endorsed by Nintendo or The Pokémon Company."
+        ]
+      },
+      {
+        "title": "PokéAPI",
+        "paragraphs": [
+          "The Pokémon data used by the service (species, types, stats, abilities, etc.) comes from PokéAPI, a free and open API created by Paul Hallett and developed by a community of contributors. We thank them for this reference work.",
+          "The data provided by PokéAPI remains the property of its original owners. PokéAPI is not affiliated with Ft_showdown."
+        ]
+      },
+      {
+        "title": "Other resources",
+        "paragraphs": [
+          "The project also relies on open source libraries and tools, used in accordance with their respective licenses. Graphic and audio assets that do not belong to us are the property of their authors.",
+          "The fonts used on this site are: stormgust, zt_nature, helpme, and made_tommy.",
+          "List of artists whose work has been used on our site:"
+        ],
+		"bullets": [
+			"Reshiram home wallpaper: \"Pokemon: Horizon – vtas\"",
+			"Zoroark home wallpaper: \"TCG Hisuian Zoroark – Kouki Saito\"",
+			"Gardevoir and Darkrai home wallpaper: \"Unknown artist\"",
+			"Kyurem home wallpaper: \"Kyurem PDM – shusical\"",
+			"N & Reshiram home wallpaper: \"N and Reshiram – yuunchan\"",
+			"Gardevoir home wallpaper: \"Moonblast – bluekomadori\"",
+			"Rayquaza home wallpaper: \"DELTA – Astero (あすてろ)\"",
+			"Frigibax home wallpaper: \"Frigibax from Paradox Rift – satoma\"",
+			"Default profile picture: \"Free pokemon profile pictures – sop (smallwhaledraws)\""
+		]
+      },
+      {
+        "title": "Project team",
+        "paragraphs": [
+          "Ft_showdown was designed and developed as part of the Ft_transcendence project by:"
+        ],
+        "bullets": [
+			"rruiz — Backend Developer",
+			"alebaron — Frontend Developer",
+			"tcolson — Fullstack Developer",
+			"ancourti — DevOps Engineer"
+		]
+      },
+      {
+        "title": "Contact",
+        "paragraphs": [
+          "For any question about the credits or any content removal request:"
+        ],
+        "bullets": [
+          "Contact: contact@ft_showdown.42.localhost"
+        ]
+      }
+    ],
+    "contact": "For any question regarding these credits, please contact the address above."
+  }
 }
