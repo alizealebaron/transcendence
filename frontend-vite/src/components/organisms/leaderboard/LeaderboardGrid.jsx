@@ -26,7 +26,6 @@ import { useGetUsers } from "../../../hooks/api/useUser";
 /* +---------------------------------------------------------------------+ */
 
 import bg from "../../../assets/background/n.png";
-import MoonBall from '../../../assets/icones/Moon_Ball.png';
 
 const LeaderboardGrid = () => {
 
@@ -52,14 +51,15 @@ const LeaderboardGrid = () => {
 			<Subtitle class_css="font-stormgust bg-blue1 border-2 border-yell3 rounded py-2 px-4 text-6xl md:text-7xl text-whit1 block translate-y-5 text-center" text={t('navigation.leaderboard')}/>
 			<Podium user1={data?.users[0]} user2={data?.users[1]} user3={data?.users[2]}/>
 			<ol className="flex flex-col items-center cont-blue gap-3 divide-y divide-yell1 w-full lg:w-1/2">
-			{
+			{data?.users.length > 0 ? (
 				data?.users.map((user, index) => {
 					return <li key={user.user_name} className="big-btn btn-blue flex gap-3 w-full borderBottom-2 cursor-pointer" onClick={() => window.location.href=`/profile/${user?.user_name}`}>
-							<PlayerScore user={user} place={index + 1}/>
-							
-						</li>
+						<PlayerScore user={user} place={index + 1}/>
+					</li>
 				})
-			}
+			) : (
+				<p className="text-center p-2">{t("common.no_result")}</p>
+			)}
 			</ol>
 		</div>
 	</div>

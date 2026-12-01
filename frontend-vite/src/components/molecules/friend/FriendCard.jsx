@@ -29,7 +29,9 @@ const FriendCard = ({ user, children }) => {
         <div className="flex items-center justify-between gap-5 border-blue0 rounded border-2 bg-blue1 py-1 px-2">
             <div className="flex items-center gap-5">
                 <BorderedAvatar class_css="border-avatar border-avatar-blue w-12" user={user}/>
-                <Text class_css="w-25 md:w-60 font-bold" text={user.user_name}/>
+				<a href={"/profile/" + user.user_name}>
+                	<Text class_css="w-25 md:w-60 font-bold" text={user.user_name}/>
+				</a>
             </div>
             <div>
                 {children}
