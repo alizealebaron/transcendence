@@ -19,6 +19,7 @@ import React from 'react';
 
 // Hook
 import { useTranslation } from 'react-i18next';
+import BattleOption from '../organisms/battle/BattleOption';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Constantes                              | */
@@ -54,18 +55,18 @@ const BattleTemplate = () => {
 		<div className=" flex flex-col grow w-full md:grid md:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] md:grid-rows-[minmax(0,7fr)_minmax(0,3fr)]">
 
 			{/* Bagar div : 70% de large, 60% de haut (colonne de gauche, ligne du haut) */}
-			<div className="bg-purple-600 min-h-[35vh] md:min-h-0 md:col-start-1 md:row-start-1">
+			<div className="bg-red-600/30 min-h-[35vh] md:min-h-0 md:col-start-1 md:row-start-1">
 				Ecran de bagar
 			</div>
 
 			{/* Chat (MIAOU) div : 30% de large, 100% de haut (colonne de droite, sur les 2 lignes) */}
-			<div className="bg-pink-600 min-h-[20vh] md:min-h-0 md:col-start-2 md:row-start-1 md:row-span-2">
+			<div className="bg-pink-600/30 min-h-[20vh] md:min-h-0 md:col-start-2 md:row-start-1 md:row-span-2">
 				Ecran de chat
 			</div>
 
 			{/* Bouton div : 70% de large, 40% de haut (colonne de gauche, ligne du bas) */}
-			<div className="bg-green-600 min-h-[30vh] md:min-h-0 md:col-start-1 md:row-start-2">
-				Ecran de bouton
+			<div className="bg-green-600/30 min-h-[30vh] md:min-h-0 md:col-start-1 md:row-start-2">
+				<BattleOption />
 			</div>
 
 		</div>

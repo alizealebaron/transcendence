@@ -166,6 +166,11 @@
 			"ok": "Your team is valid, you can use it to fight !"
 		}
 	},
+	"battle": {
+		"options": {
+			"attacks": "Moves"
+		}
+	},
 	"privacy": {
 		"title": "Privacy policy",
 		"updated": "Last updated: December 1, 2026",
