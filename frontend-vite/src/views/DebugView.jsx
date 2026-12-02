@@ -26,12 +26,12 @@ import Footer from '../components/template/Footer';
 
 export default function DebugView() {
 	return (
-		<>
+		<div className="flex flex-col min-h-screen">
 			<Header />
-			<div className="min-h-[80vh] md:min-h-[88vh] w-full max-w-full min-w-0 px-1 py-3 md:p-5">
+			<div className="flex-1 px-1 py-3 md:p-5">
 				<DebugComponent />
 			</div>
 			<Footer />
-		</>
+		</div>
 	);
 }

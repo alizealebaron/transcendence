@@ -23,14 +23,15 @@ import Footer from '../components/template/Footer';
 /* |                               View                                  | */
 /* +---------------------------------------------------------------------+ */
 
-export default function CreditsView() {
+export default function CreditsView() 
+{
 	const { t } = useTranslation();
 	const sections = t('credits.sections', { returnObjects: true });
 
 	return (
 		<>
 			<Header />
-			<main className="min-h-screen bg-gradient-to-b from-blue0 via-blue1 to-blue0 px-4 py-8 text-whit1 sm:px-5 sm:py-12 text-justify">
+			<div className="min-h-screen bg-gradient-to-b from-blue0 via-blue1 to-blue0 px-4 py-8 text-whit1 sm:px-5 sm:py-12 text-justify">
 				<article className="mx-auto max-w-[80rem] rounded-2xl p-6 [overflow-wrap:anywhere] sm:p-10 sm:leading-[1.75]">
 					<h1 className="mb-3 text-center font-['stormgust',sans-serif] text-2xl text-yell3 sm:text-4xl">
 						{t('credits.title')}
@@ -72,7 +73,7 @@ export default function CreditsView() {
 						{t('credits.contact')}
 					</p>
 				</article>
-			</main>
+			</div>
 			<Footer />
 		</>
 	);

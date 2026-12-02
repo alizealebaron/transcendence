@@ -35,18 +35,18 @@ export default function SettingsView() {
 	const { data, error, isLoading } = useGetMe();
 
 	return (
-		<>
-		<Header />
-		<div className="min-h-[80vh] md:min-h-[88vh] p-5">
+		<div className="flex flex-col min-h-screen">
+			<Header />
+			<div className="flex-1 p-5">
 
-			<Subtitle text={t("navigation.settings")} class_css="subtitle mt-1 mb-6" />
+				<Subtitle text={t("navigation.settings")} class_css="subtitle mt-1 mb-6" />
 
-			{isLoading && (<p className='text-center'>Chargement…</p>)}
-			{error && (<p className='text-center'>Erreur {error.status} : {error.message}</p>)}
-			{!error && !isLoading && (<UserSettings user={data}/>)}
+				{isLoading && (<p className='text-center'>Chargement…</p>)}
+				{error && (<p className='text-center'>Erreur {error.status} : {error.message}</p>)}
+				{!error && !isLoading && (<UserSettings user={data}/>)}
 
+			</div>
+			<Footer />
 		</div>
-		<Footer />
-		</>
 	);
 }

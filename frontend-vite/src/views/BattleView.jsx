@@ -16,19 +16,21 @@
 
 import React from 'react';
 import Header from '../components/template/Header';
-import BattleFrame from '../components/organisms/fight/BattleFrame';
 import Footer from '../components/template/Footer';
+import BattleTemplate from '../components/template/BattleTemplate';
 
 /* +---------------------------------------------------------------------+ */
 /* |                               View                                  | */
 /* +---------------------------------------------------------------------+ */
 
 export default function BattleView() {
-  return (
-    <>
-      <Header />
-      <BattleFrame />
-      <Footer />
-    </>
-  );
+	return (
+		<div className="flex flex-col min-h-screen">
+			<Header />
+			<div className="flex-1 flex flex-col min-w-0">
+				<BattleTemplate />
+			</div>
+			<Footer />
+		</div>
+	);
 }

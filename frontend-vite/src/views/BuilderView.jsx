@@ -51,18 +51,18 @@ export default function BuilderView()
 	const isPageLoading = isLoading || getAllMons.isLoading || !pokemons;
 
 	return (
-		<>
+		<div className="flex flex-col min-h-screen">
 			<Header />
-				<div className="min-h-[80vh] md:min-h-[88vh] p-5">
-                    {getAllMons.error ? (
-					    <p>Erreur : {getAllMons.error.message}</p>
-                    ) : isPageLoading ? (
-                        <p>Chargement…</p>
-                    ) : (
-                        <BuilderTemplate data={data} pokemons={pokemons} team_id={teamId}/>
-                    )}
-				</div>
+			<div className="flex-1 p-5">
+                {getAllMons.error ? (
+				    <p>Erreur : {getAllMons.error.message}</p>
+                ) : isPageLoading ? (
+                    <p>Chargement…</p>
+                ) : (
+                    <BuilderTemplate data={data} pokemons={pokemons} team_id={teamId}/>
+                )}
+			</div>
 			<Footer />
-		</>
+		</div>
 	);
 }

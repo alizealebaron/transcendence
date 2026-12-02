@@ -23,12 +23,15 @@ import Footer from '../components/template/Footer';
 /* |                               View                                  | */
 /* +---------------------------------------------------------------------+ */
 
-export default function HomeView() {
-  return (
-    <>
-      <Header />
-      <EcureuilNavigation />
-      <Footer />
-    </>
-  );
+export default function HomeView() 
+{
+	return (
+		<div className="flex flex-col min-h-screen">
+			<Header />
+			<main className="flex flex-col flex-1">
+				<EcureuilNavigation />
+			</main>
+			<Footer />
+		</div>
+	);
 }

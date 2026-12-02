@@ -45,7 +45,7 @@ const LeaderboardGrid = () => {
 	});
 
 	return (
-	<div className="flex items-center justify-center min-h-[89vh] bg-cover bg-center bg-no-repeat"
+	<div className="flex-1 flex items-center justify-center bg-cover bg-center bg-no-repeat"
 		style={{ backgroundImage: `url(${bg})` }}>
 		<div className="flex flex-col justify-center items-center w-full p-5">
 			<Subtitle class_css="font-stormgust bg-blue1 border-2 border-yell3 rounded py-2 px-4 text-6xl md:text-7xl text-whit1 block translate-y-5 text-center" text={t('navigation.leaderboard')}/>

@@ -23,12 +23,15 @@ import Footer from '../components/template/Footer';
 /* |                               View                                  | */
 /* +---------------------------------------------------------------------+ */
 
-export default function Leaderboard() {
-  return (
-    <>
-      <Header />
-      <LeaderboardGrid />
-      <Footer />
-    </>
-  );
+export default function Leaderboard() 
+{
+	return (
+		<div className="flex flex-col min-h-screen">
+			<Header />
+			<main className="flex flex-col flex-1">
+				<LeaderboardGrid />
+			</main>
+			<Footer />
+		</div>
+	);
 }

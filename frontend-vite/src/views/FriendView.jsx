@@ -103,10 +103,10 @@ export default function FriendView()
 
 	// Return le composant de page principale
 	return (
-		<>
+		<div className='flex flex-col min-h-screen'>
 			<Header />
 
-			<div className="min-h-[80vh] md:min-h-[88vh] p-5">
+			<div className="flex-1 p-5">
 				<Subtitle text={t("navigation.friend")} class_css="subtitle mt-1 mb-6" />
 
 				<Text text={t("friends.search_text")} class_css="mb-1 uppercase" />
@@ -149,7 +149,7 @@ export default function FriendView()
 			</div>
 
 			<Footer />
-		</>
+		</div>
 	);
 }
 

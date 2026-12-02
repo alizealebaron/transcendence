@@ -35,9 +35,9 @@ export default function TeambuilderView() {
 	const { user, isLoading } = useSession();
 
 	return (
-		<>
+		<div className="flex flex-col min-h-screen">
 			<Header />
-			<div className="flex flex-col min-h-[80vh] md:min-h-[88vh] p-5 text-center">
+			<div className="flex-1 flex flex-col p-5 text-center">
 
 				<Subtitle text={t("teambuilder.title")} class_css="subtitle mt-1 mb-6" />
 
@@ -46,6 +46,6 @@ export default function TeambuilderView() {
 
 			</div>
 			<Footer />
-		</>
+		</div>
 	);
 }
