@@ -15,10 +15,11 @@
 /* +---------------------------------------------------------------------+ */
 
 // React
-import React from 'react';
+import React, { useId } from 'react';
 
 // Components
 import Text from '../../atoms/text/Text';
+import AttackButton from '../../atoms/button/AttackButton';
 
 // Hooks
 import { useTranslation } from 'react-i18next';
@@ -40,15 +41,17 @@ const BattleOption = ({is_waiting, lst_attacks, handleClickAttack, handleClickSw
 	// Récupération de la table de traduction
 	const { t } = useTranslation();
 
-    return (
-        <div className="m-3">
+	return (
+		<div className="m-3">
 			<Text text={t("battle.options.attacks")} class_css="text-center font-bold"/>
-			<div>
-				
+			<div className="grid grid-cols-2 gap-2 mt-3 md:flex md:flex-wrap md:items-center md:justify-center md:gap-15">
+				{lst_attacks.map((move) => (
+					<AttackButton key={move.atk_name} onClick={handleClickAttack} attack={move}/>
+				))}
 			</div>
-        </div>
-    );
-
+			<Text text={t("battle.options.team")} class_css="text-center font-bold my-3"/>
+		</div>
+	);
 };
 
 export default BattleOption;

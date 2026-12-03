@@ -168,7 +168,10 @@
 	},
 	"battle": {
 		"options": {
-			"attacks": "Moves"
+			"attacks": "Choose a move",
+			"team": "Switch with another pokemon",
+			"accuracy": "Accuracy",
+			"power": "Base Power"
 		}
 	},
 	"privacy": {

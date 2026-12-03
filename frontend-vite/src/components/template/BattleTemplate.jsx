@@ -27,20 +27,25 @@ import BattleOption from '../organisms/battle/BattleOption';
 
 // === Brute force en attendant la V1 === //
 
-class attack {
-	constructor(name, type, pp, power, categorie) {
-		this.name = name;
-		this.type = type;
-		this.pp = pp;
-		this.power = power;
-		this.categorie = categorie;
+class attack 
+{
+	constructor(name, type, pp, pp_restant, power, precision, category, description) 
+	{
+		this.atk_name = name;
+		this.atk_type = type;
+		this.atk_pp = pp;
+		this.atk_pp_restant = pp_restant;
+		this.atk_power = power;
+		this.atk_precision = precision;
+		this.atk_category = category;
+		this.atk_description = description;
 	}
 }
 
-var charge = new attack('charge', 'normal', '20', '40', 'physic')
-var surf = new attack('surf', 'water', '10', '60', 'special')
-var thunder = new attack('thunder', 'electric', '15', '70', 'special')
-var fire_punch = new attack('fire punch', 'fire', '10', '60', 'physic')
+const lst_attacks = [new attack('acrobatics', 'flying'  , '15', '15',   '55',  '100', 'physical' , "Has double power if the user has no held item."), 
+				     new attack('sunny-day' , 'fire'    ,  '5',  '4', 'NULL', 'NULL', 'status'   , "Changes the weather to sunny for five turns."),
+					 new attack('thunder'   , 'electric', '15', '15',  '110',   '70', 'special'  , "Has a chance to paralyze the target."),
+					 new attack('ice-punch' , 'ice'     , '15', '12',   '75',  '100', 'physical' , "Has a chance to freeze the target.")]
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
@@ -49,8 +54,17 @@ var fire_punch = new attack('fire punch', 'fire', '10', '60', 'physic')
 // Tout comme la BuilderView, cette entité risque d'être intankable, je vais donc essayer de la commenter le plus possible
 const BattleTemplate = () => {
 
+	// === Déclaration des hooks === //
 	const { t } = useTranslation();
 
+	// === Déclaration des méthodes de gestion de combat === //
+
+	// Gestion de la pression d'une attaque (choix d'utilisateur)
+	const handleClickAttack = (atk) => {
+		console.log(`Vous avez cliqué sur l'attaque ${atk.atk_name}`);
+	}
+
+	// === Return du component principal === //
 	return (
 		<div className=" flex flex-col grow w-full md:grid md:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] md:grid-rows-[minmax(0,7fr)_minmax(0,3fr)]">
 
@@ -66,7 +80,7 @@ const BattleTemplate = () => {
 
 			{/* Bouton div : 70% de large, 40% de haut (colonne de gauche, ligne du bas) */}
 			<div className="bg-green-600/30 min-h-[30vh] md:min-h-0 md:col-start-1 md:row-start-2">
-				<BattleOption />
+				<BattleOption lst_attacks={lst_attacks} handleClickAttack={handleClickAttack}/>
 			</div>
 
 		</div>
