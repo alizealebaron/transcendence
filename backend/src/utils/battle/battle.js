@@ -78,6 +78,13 @@ export function removeBattle(battleId) {
     const u1 = battle.players[0].userId
     const u2 = battle.players[1].userId
 
+    // Evite qu'un timer de deconnexion ne ressuscite un combat deja termine.
+    if (battle.disconnectTimer) {
+        clearTimeout(battle.disconnectTimer)
+        battle.disconnectTimer = null
+    }
+    battle.disconnectDeadline = null
+
     battleMap.delete(battleId)
     if (userBattle.get(u1) === battleId) {
         userBattle.delete(u1)
@@ -132,6 +139,10 @@ export function finishBattle(battle, winnerPlayer, reason) {
         return []
     }
 
+    if (!winnerPlayer || !Number.isInteger(winnerPlayer.userId)) {
+        return []
+    }
+
     battle.phase = TURN_PHASE.finished
     battle.winner = winnerPlayer.userId
 
@@ -139,10 +150,12 @@ export function finishBattle(battle, winnerPlayer, reason) {
         player.action = null
     }
 
-    return [{
+    const events = [{
         turn: battle.turn,
         type: EVENTS.win,
-        victory: winnerPlayer,
+        victory: winnerPlayer.userId,
         reason: reason
     }]
+    battle.log.push(...events)
+    return events
 }

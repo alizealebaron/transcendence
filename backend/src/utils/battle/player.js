@@ -133,7 +133,7 @@ function buildEventView(event, userId) {
 
     if (event.type === EVENTS.win) {
         delete viewEvent.victory
-        viewEvent.winner = event.victory.userId ?? null
+        viewEvent.winner = event.victory ?? null
     }
 
     // Calcul pv reelement perdus, pas ceux calculé, le total perdu peut etre differents du nombre de degats.

@@ -52,6 +52,26 @@ export function endChallenge(challengeId, packetType, reason) {
     return removed
 }
 
+function checkChallengeState(fromId, toId) {
+    if (isOnline(fromId) === false) {
+        return { code: 409, status: "You are offline." }
+    }
+
+    if (isOnline(toId) === false) {
+        return { code: 409, status: "User is offline." }
+    }
+
+    if (isInBattle(fromId) || isInBattle(toId)) {
+        return { code: 409, status: "A player is already in a battle." }
+    }
+
+    if (getOutgoing(fromId)) {
+        return { code: 409, status: "You already have a pending challenge." }
+    }
+
+    return null
+}
+
 export function cancelChallengesOf(userId, reason = "disconnected") {
     const outgoing = getOutgoing(userId)
     if (outgoing !== undefined) {
@@ -87,18 +107,9 @@ export async function handleChallengePackets(socket, packet) {
         return 
     }
 
-    if (isOnline(packet.to) === false) {
-        sendPacket(socket, errorPacket(409, "User is offline."))
-        return
-    }
-
-    if (isInBattle(fromId) || isInBattle(packet.to)) {
-        sendPacket(socket, errorPacket(409, "A player is already in a battle."))
-        return
-    }
-
-    if (getOutgoing(fromId)) {
-        sendPacket(socket, errorPacket(409, "You already have a pending challenge."))
+    let checkState = checkChallengeState(fromId, packet.to)
+    if (checkState !== null) {
+        sendPacket(socket, errorPacket(checkState.code, checkState.status))
         return
     }
 
@@ -108,18 +119,9 @@ export async function handleChallengePackets(socket, packet) {
         return
     }
 
-    if (isOnline(packet.to) === false) {
-        sendPacket(socket, errorPacket(409, "User is offline."))
-        return
-    }
-
-    if (isInBattle(fromId) || isInBattle(packet.to)) {
-        sendPacket(socket, errorPacket(409, "A player is already in a battle."))
-        return
-    }
-
-    if (getOutgoing(fromId)) {
-        sendPacket(socket, errorPacket(409, "You already have a pending challenge."))
+    checkState = checkChallengeState(fromId, packet.to)
+    if (checkState !== null) {
+        sendPacket(socket, errorPacket(checkState.code, checkState.status))
         return
     }
 

@@ -13,7 +13,7 @@
 import { addSocket, removeSocket, getSockets, getOnlineUsers, getUserCount } from "../utils/connections.js"
 import { sendChatMessage, getRoomHistory } from "../utils/chat.js"
 import { sendPacket, sendToUsers, errorPacket } from "../utils/send.js"
-import { handleBattleActionPacket, handleBattleStatePacket, sendBattleState, handleBattleForfeit } from "./battle/battle_packets.js"
+import { handleBattleActionPacket, handleBattleStatePacket, sendBattleState, handleBattleForfeit, handleBattleDisconnect, handleBattleReconnect } from "./battle/battle_packets.js"
 import { getIncoming, isExpired } from "../utils/battle/challenge/challenge.js"
 import { handleChallengePackets, cancelChallengesOf, handleChallengeAccept, handleChallengeCancel, handleChallengeDecline, buildChallengeReceived} from "./battle/challenge_packets.js"
 
@@ -144,6 +144,9 @@ async function websocket(server) {
 		// Ajoute le socket aux connexions. true = premiere connexion de cet utilisateur.
 		const firstSocket = addSocket(userId, socket)
 
+		// Si un combat etait en cours, annule le timer de deconnexion et previent l'adversaire.
+		handleBattleReconnect(socket)
+
 		// Peut etre le passer en packet ?
 		// sendPacket(socket, {type: "WELCOME", userCount: getUserCount(), message: `Welcome! ${getUserCount()} users online.`})
 		socket.send(`Welcome! ${getUserCount()} users online.`)
@@ -186,6 +189,7 @@ async function websocket(server) {
 			const disconnected = removeSocket(userId, socket)
 			if (disconnected) {
 				cancelChallengesOf(userId)
+				handleBattleDisconnect(userId)
 
 				// Peut etre le passer en packet ?
 				// broadcast({type: "USER_LEFT", userName: userName, userCount: getUserCount(), message: `${userName} left. ${getUserCount()} users online.`})
