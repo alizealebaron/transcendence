@@ -176,45 +176,13 @@ export function handleBattleDisconnect(userId) {
         return
     }
 
-    battle.disconnectDeadline = Date.now() + DISCONNECT_GRACE_MS
+    startDisconnectTimer(battle)
     sendToUser(opponent.userId, {
         type: "BATTLE_OPPONENT_DISCONNECTED",
         battleId: battle.id,
         userId: userId,
         deadline: battle.disconnectDeadline
     })
-
-    battle.disconnectTimer = setTimeout(async () => {
-        battle.disconnectTimer = null
-        battle.disconnectDeadline = null
-
-        const current = getBattleByUser(userId)
-        if (!current.ok || current.battle.id !== battle.id) {
-            return
-        }
-
-        const stillDisconnected = battle.players.filter(
-            (p) => p.disconnectedAt && !isOnline(p.userId)
-        )
-        if (stillDisconnected.length === 0) {
-            return
-        }
-
-        // Les deux joueurs sont partis : on libere le combat sans designer de vainqueur.
-        if (stillDisconnected.length === battle.players.length) {
-            removeBattle(battle.id)
-            return
-        }
-
-        const loser = stillDisconnected[0]
-        const winner = battle.players.find((p) => p.userId !== loser.userId)
-        if (winner === undefined) {
-            return
-        }
-
-        await endBattle(battle, winner, "disconnected")
-    }, DISCONNECT_GRACE_MS)
-    battle.disconnectTimer.unref?.()
 }
 
 export function handleBattleReconnect(socket) {
@@ -236,14 +204,17 @@ export function handleBattleReconnect(socket) {
         (p) => p.userId !== socket.user_id && p.disconnectedAt
     )
 
-    if (!otherDisconnected && battle.disconnectTimer) {
-        clearTimeout(battle.disconnectTimer)
-        battle.disconnectTimer = null
-        battle.disconnectDeadline = null
+    if (!wasDisconnected) {
+        if (!otherDisconnected) {
+            clearDisconnectTimer(battle)
+        }
+        return
     }
 
-    if (!wasDisconnected) {
-        return
+    if (otherDisconnected) {
+        startDisconnectTimer(battle)
+    } else {
+        clearDisconnectTimer(battle)
     }
 
     const opponent = battle.players.find((p) => p.userId !== socket.user_id)
@@ -253,5 +224,54 @@ export function handleBattleReconnect(socket) {
             battleId: battle.id,
             userId: socket.user_id
         })
+    }
+}
+
+function clearDisconnectTimer(battle) {
+    if (battle.disconnectTimer) {
+        clearTimeout(battle.disconnectTimer)
+        battle.disconnectTimer = null
+    }
+    battle.disconnectDeadline = null
+}
+
+function startDisconnectTimer(battle) {
+    clearDisconnectTimer(battle)
+    battle.disconnectDeadline = Date.now() + DISCONNECT_GRACE_MS
+
+    try {
+        battle.disconnectTimer = setTimeout(async () => {
+            battle.disconnectTimer = null
+            battle.disconnectDeadline = null
+
+            const stillDisconnected = battle.players.filter(
+                (p) => p.disconnectedAt && !isOnline(p.userId)
+            )
+            if (stillDisconnected.length === 0) {
+                return
+            }
+
+            const current = getBattleByUser(stillDisconnected[0].userId)
+            if (!current.ok || current.battle.id !== battle.id) {
+                return
+            }
+
+            // Les deux joueurs sont partis : on libere le combat sans designer de vainqueur.
+            if (stillDisconnected.length === battle.players.length) {
+                removeBattle(battle.id)
+                return
+            }
+
+            const loser = stillDisconnected[0]
+            const winner = battle.players.find((p) => p.userId !== loser.userId)
+            if (winner === undefined) {
+                return
+            }
+
+            await endBattle(battle, winner, "disconnected")
+        }, DISCONNECT_GRACE_MS)
+        battle.disconnectTimer.unref?.()
+    } catch (e) {
+        clearDisconnectTimer(battle)
     }
 }
