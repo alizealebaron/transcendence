@@ -30,7 +30,6 @@ export default function BattleView() {
 			<div className="flex-1 flex flex-col min-w-0">
 				<BattleTemplate />
 			</div>
-			<Footer />
 		</div>
 	);
 }

@@ -21,31 +21,11 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import BattleOption from '../organisms/battle/BattleOption';
 
-/* +---------------------------------------------------------------------+ */
-/* |                             Constantes                              | */
-/* +---------------------------------------------------------------------+ */
+// Icones
+import { GiCrossMark } from "react-icons/gi";
 
-// === Brute force en attendant la V1 === //
-
-class attack 
-{
-	constructor(name, type, pp, pp_restant, power, precision, category, description) 
-	{
-		this.atk_name = name;
-		this.atk_type = type;
-		this.atk_pp = pp;
-		this.atk_pp_restant = pp_restant;
-		this.atk_power = power;
-		this.atk_precision = precision;
-		this.atk_category = category;
-		this.atk_description = description;
-	}
-}
-
-const lst_attacks = [new attack('acrobatics', 'flying'  , '15', '15',   '55',  '100', 'physical' , "Has double power if the user has no held item."), 
-				     new attack('sunny-day' , 'fire'    ,  '5',  '4', 'NULL', 'NULL', 'status'   , "Changes the weather to sunny for five turns."),
-					 new attack('thunder'   , 'electric', '15', '15',  '110',   '70', 'special'  , "Has a chance to paralyze the target."),
-					 new attack('ice-punch' , 'ice'     , '15', '12',   '75',  '100', 'physical' , "Has a chance to freeze the target.")]
+// Debug
+import { lst_pokemons, lst_attacks } from './test_temp_data';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
@@ -64,23 +44,42 @@ const BattleTemplate = () => {
 		console.log(`Vous avez cliqué sur l'attaque ${atk.atk_name}`);
 	}
 
+	// Gestion de la pression d'une attaque (choix d'utilisateur)
+	const handleClickPokemon = (pkm) => {
+		console.log(`Vous avez cliqué sur le pokemon ${pkm.pkm_name}`);
+	}
+
+	// Gestion de la pression d'une attaque (choix d'utilisateur)
+	const handleClickForfeit = () => {
+		console.log(`Vous avez forfeit, nullos.`);
+	}
+
+
 	// === Return du component principal === //
 	return (
-		<div className=" flex flex-col grow w-full md:grid md:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] md:grid-rows-[minmax(0,7fr)_minmax(0,3fr)]">
+		<div className="flex flex-col grow w-full md:min-h-0 md:grid md:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] md:grid-rows-[minmax(0,1fr)_auto]">
 
-			{/* Bagar div : 70% de large, 60% de haut (colonne de gauche, ligne du haut) */}
-			<div className="bg-red-600/30 min-h-[35vh] md:min-h-0 md:col-start-1 md:row-start-1">
+			{/* Écran de bagarre : toute la largeur, prend la hauteur restante */}
+			<div className="bg-red-600/30 min-h-[30vh] md:min-h-0 md:col-start-1 md:row-start-1">
 				Ecran de bagar
 			</div>
 
-			{/* Chat (MIAOU) div : 30% de large, 100% de haut (colonne de droite, sur les 2 lignes) */}
-			<div className="bg-pink-600/30 min-h-[20vh] md:min-h-0 md:col-start-2 md:row-start-1 md:row-span-2">
+			{/* Chat : colonne de droite, sur les 2 lignes */}
+			<div className="bg-pink-600/30 min-h-[21vh] md:min-h-0 md:col-start-2 md:row-start-1 md:row-span-2">
 				Ecran de chat
 			</div>
 
-			{/* Bouton div : 70% de large, 40% de haut (colonne de gauche, ligne du bas) */}
-			<div className="bg-green-600/30 min-h-[30vh] md:min-h-0 md:col-start-1 md:row-start-2">
-				<BattleOption lst_attacks={lst_attacks} handleClickAttack={handleClickAttack}/>
+			{/* Boutons : hauteur automatique selon le contenu */}
+			<div className="min-h-[36vh] md:min-h-0 md:col-start-1 md:row-start-2 flex flex-col items-center gap-3 pb-3">
+				<BattleOption lst_attacks={lst_attacks} lst_pkms={lst_pokemons} handleClickAttack={handleClickAttack} handleClickSwitch={handleClickPokemon}/>
+				<button 
+					type="button"
+					onClick={() => handleClickForfeit()}
+					className="flex items-center gap-2 px-4 py-2 rounded bg-error text-blue0 border-2 border-error1 hover:brightness-90 hover:cursor-pointer"
+				>
+					<GiCrossMark />
+					<span>{t("battle.options.forfeit")}</span>
+				</button>
 			</div>
 
 		</div>

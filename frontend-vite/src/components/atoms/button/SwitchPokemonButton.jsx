@@ -1,0 +1,72 @@
+/* *********************************************************************** */
+/*                                                                         */
+/*                                                     :::      ::::::::   */
+/* SwitchPokemonButton.jsx                           :+:      :+:    :+:   */
+/*                                                 +:+ +:+         +:+     */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
+/*                                             +#+#+#+#+#+   +#+           */
+/* Created: 2026/12/03 23:48:31 by alebaron        #+#    #+#              */
+/* Updated: 2026/12/04 00:49:12 by alebaron        ###   ########.fr       */
+/*                                                                         */
+/* *********************************************************************** */
+
+/* +---------------------------------------------------------------------+ */
+/* |                            Importations                             | */
+/* +---------------------------------------------------------------------+ */
+
+import React, { useId } from 'react';
+import '../atoms.css';
+import Text from '../text/Text';
+import { capitalizeWordsAndSpace } from '../../../utils/utils';
+import { Tooltip } from 'react-tooltip';
+import { useTranslation } from 'react-i18next';
+import PokemonImage from '../image/PokemonImage';
+import TypeBadge from '../text/TypeBadge';
+
+/* +---------------------------------------------------------------------+ */
+/* |                               Atoms                                 | */
+/* +---------------------------------------------------------------------+ */
+
+const SwitchPokemonButton = ({pkm, onClick}) => {
+
+	// Récupération de l'ID du pokémon
+	const tooltipId = useId();
+
+	// Récupération de la table de traduction
+	const { t } = useTranslation();
+
+	return (
+		<>
+			<button
+				onClick={() => onClick(pkm)}
+				data-tooltip-id={tooltipId}
+				className={`flex items-center justify-center gap-2 bg-blue4 text-blue0 border-blue1 border-2 rounded p-1 px-2 md:px-3 cursor-pointer hover:brightness-90 w-40 h-full`}
+			>
+				<PokemonImage num_pkm={pkm.pkm_id} class_css={"w-8"}/>
+				<Text text={capitalizeWordsAndSpace(pkm.pkm_name)} class_css='text-center'/>
+			</button>
+
+			<Tooltip id={tooltipId} style={{ backgroundColor: "#000E24"}}>
+				<div style={{ display: 'flex', flexDirection: 'column' }}>
+					<span className='font-bold text-center'>{capitalizeWordsAndSpace(pkm.pkm_name)}</span>
+					<span className='flex items-center justify-center gap-2 my-1'>
+						{pkm.pkm_types.map((type) => (
+							<TypeBadge key={type} type={type} class_css="type_badge_little" />
+						))}
+					</span>
+					<hr className='my-1'/>
+					<span>HP: {pkm.pkm_hp}/{pkm.pkm_hp_max}</span>
+					<span>{t("battle.pkm_info.ability")}: {capitalizeWordsAndSpace(pkm.pkm_ability)} / {t("battle.pkm_info.item")}: {capitalizeWordsAndSpace(pkm.pkm_item)}</span>
+					<hr className='my-1'/>
+					<ul className='list-disc list-inside'>
+						{pkm.pkm_attacks.map((atk) => (
+							<li key={atk}>{capitalizeWordsAndSpace(atk.atk_name)}</li>
+						))}
+					</ul>
+				</div>
+			</Tooltip>
+		</>
+	);
+};
+
+export default SwitchPokemonButton;

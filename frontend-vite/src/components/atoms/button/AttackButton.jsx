@@ -76,11 +76,16 @@ const AttackButton = ({attack, onClick}) => {
 
 			<Tooltip id={tooltipId} style={{ backgroundColor: "#000E24"}}>
 				<div style={{ display: 'flex', flexDirection: 'column' }}>
-					<span className='text-center'>{capitalizeWordsAndSpace(attack.atk_name)}</span>
-					<TypeBadge type={attack.atk_type} class_css="type_badge_little text-center"/>
-					<MoveTypeImage category={attack.atk_category}/>
+					<span className='font-bold text-center'>{capitalizeWordsAndSpace(attack.atk_name)}</span>
+					<span className='flex items-center justify-center gap-2 my-1'>
+						<TypeBadge type={attack.atk_type} class_css="type_badge_little text-center"/>
+						<MoveTypeImage category={attack.atk_category} class_css={"w-10"}/>
+					</span>
+					<hr className='my-1'/>
 					{attack.atk_power != "NULL" && (<span>{t("battle.options.power")}: {attack.atk_power}</span>)}
 					{attack.atk_precision != "NULL" && (<span>{t("battle.options.accuracy")}: {attack.atk_precision}</span>)}
+					
+					{(attack.atk_power != "NULL" || attack.atk_precision != "NULL") && (<hr className='my-1'/>)}
 					<span className='text-center'>{attack.atk_description}</span>
 				</div>
 			</Tooltip>

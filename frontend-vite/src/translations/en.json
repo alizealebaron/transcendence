@@ -169,9 +169,14 @@
 	"battle": {
 		"options": {
 			"attacks": "Choose a move",
-			"team": "Switch with another pokemon",
+			"team": "Switch with another Pokémon",
 			"accuracy": "Accuracy",
-			"power": "Base Power"
+			"power": "Base Power",
+			"forfeit": "Forfeit"
+		},
+		"pkm_info": {
+			"ability": "Ability",
+			"item": "Item"
 		}
 	},
 	"privacy": {

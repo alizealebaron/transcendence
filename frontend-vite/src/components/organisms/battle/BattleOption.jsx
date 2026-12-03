@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/12/02 15:21:55 by alebaron        #+#    #+#              */
-/* Updated: 2026/12/02 16:54:26 by alebaron        ###   ########.fr       */
+/* Updated: 2026/12/04 00:40:18 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -23,6 +23,7 @@ import AttackButton from '../../atoms/button/AttackButton';
 
 // Hooks
 import { useTranslation } from 'react-i18next';
+import SwitchPokemonButton from '../../atoms/button/SwitchPokemonButton';
 
 /* +---------------------------------------------------------------------+ */
 /* |                              Molecule                               | */
@@ -36,7 +37,7 @@ import { useTranslation } from 'react-i18next';
 ** handleClickSwitch  : Méthode à appeler lorsque l'utilisateur clique sur un pokémon de son équipe
 ** handleClickForfeit : Méthode à appeler lorsque l'utilisateur clique sur le bouton pour forfeit
 */
-const BattleOption = ({is_waiting, lst_attacks, handleClickAttack, handleClickSwitch, handleClickForfeit}) => {
+const BattleOption = ({is_waiting, lst_attacks, lst_pkms, handleClickAttack, handleClickSwitch}) => {
 
 	// Récupération de la table de traduction
 	const { t } = useTranslation();
@@ -50,6 +51,11 @@ const BattleOption = ({is_waiting, lst_attacks, handleClickAttack, handleClickSw
 				))}
 			</div>
 			<Text text={t("battle.options.team")} class_css="text-center font-bold my-3"/>
+			<div className="grid grid-cols-2 gap-2 mt-3 md:flex md:flex-wrap md:items-center md:justify-center md:gap-15">
+				{lst_pkms.map((pkm) => (
+					<SwitchPokemonButton pkm={pkm} onClick={handleClickSwitch}/>
+				))}
+			</div>
 		</div>
 	);
 };
