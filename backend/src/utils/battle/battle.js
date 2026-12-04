@@ -13,7 +13,7 @@
 import result from "../return_result.js"
 import { submitAction } from "./submit_action.js"
 import { resolveBattle } from "./resolve_turn.js"
-import { TURN_PHASE } from "./constant.js"
+import { EVENTS, TURN_PHASE } from "./constant.js"
 
 const battleMap =  new Map()
 const userBattle =  new Map()
@@ -78,6 +78,13 @@ export function removeBattle(battleId) {
     const u1 = battle.players[0].userId
     const u2 = battle.players[1].userId
 
+    // Evite qu'un timer de deconnexion ne ressuscite un combat deja termine.
+    if (battle.disconnectTimer) {
+        clearTimeout(battle.disconnectTimer)
+        battle.disconnectTimer = null
+    }
+    battle.disconnectDeadline = null
+
     battleMap.delete(battleId)
     if (userBattle.get(u1) === battleId) {
         userBattle.delete(u1)
@@ -125,4 +132,30 @@ export function handleAction(userId, choice, rng = Math.random) {
     response.resolved = true
     response.finished = battle.phase === TURN_PHASE.finished
     return response
+}
+
+export function finishBattle(battle, winnerPlayer, reason) {
+    if (battle.phase === TURN_PHASE.finished) {
+        return []
+    }
+
+    if (!winnerPlayer || !Number.isInteger(winnerPlayer.userId)) {
+        return []
+    }
+
+    battle.phase = TURN_PHASE.finished
+    battle.winner = winnerPlayer.userId
+
+    for (const player of battle.players) {
+        player.action = null
+    }
+
+    const events = [{
+        turn: battle.turn,
+        type: EVENTS.win,
+        victory: winnerPlayer.userId,
+        reason: reason
+    }]
+    battle.log.push(...events)
+    return events
 }

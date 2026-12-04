@@ -159,6 +159,7 @@ CREATE TABLE pokemon_nature(
 CREATE TABLE battle(
    bat_id INT AUTO_INCREMENT,
    bat_date DATE,
+   bat_winner_id INT NOT NULL,
    PRIMARY KEY(bat_id)
 );
 
@@ -227,9 +228,9 @@ CREATE TABLE link_user_bat(
    user_id_looser INT,
    bat_id INT,
    PRIMARY KEY(user_id_winner, user_id_looser, bat_id),
-   FOREIGN KEY(user_id_winner) REFERENCES user_showdown(user_id),
-   FOREIGN KEY(user_id_looser) REFERENCES user_showdown(user_id),
-   FOREIGN KEY(bat_id) REFERENCES battle(bat_id)
+   FOREIGN KEY(user_id_winner) REFERENCES user_showdown(user_id) ON DELETE CASCADE,
+   FOREIGN KEY(user_id_looser) REFERENCES user_showdown(user_id) ON DELETE CASCADE,
+   FOREIGN KEY(bat_id) REFERENCES battle(bat_id) ON DELETE CASCADE
 );
 
 CREATE TABLE link_atk_mod(
