@@ -35,6 +35,8 @@ export function createBattle(id, user1Id, team1, user2Id, team2) {
         phase: TURN_PHASE.waitingActions,
         winner: null,
         deadline: null,
+        disconnectTimer: null,
+        disconnectDeadline: null,
         players: [
             {
                 userId: user1Id,

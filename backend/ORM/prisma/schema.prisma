@@ -139,16 +139,17 @@ model user_showdown {
   chat_messages     messages[]
   friends_added     link_user_friends[] @relation("UserFriendSource")
   friends_target    link_user_friends[] @relation("UserFriendTarget")
-  battles_started   link_user_bat[]     @relation("UserBattleSource")
-  battles_target    link_user_bat[]     @relation("UserBattleTarget")
+  battles_won       link_user_bat[]     @relation("UserBattleWinner")
+  battles_lost      link_user_bat[]     @relation("UserBattleLooser")
 }
 
 
 model battle {
-  bat_id    Int             @id @default(autoincrement())
-  bat_date  DateTime
-  chat      link_bat_chat?
-  users     link_user_bat[]
+  bat_id        Int             @id @default(autoincrement())
+  bat_date      DateTime
+  bat_winner_id Int
+  chat          link_bat_chat?
+  users         link_user_bat[]
 }
 
 model chat_room {
@@ -234,14 +235,14 @@ model link_user_friends {
 }
 
 model link_user_bat {
-  user_id   Int
-  user_id_1 Int
-  bat_id    Int
-  user      user_showdown @relation("UserBattleSource", fields: [user_id], references: [user_id], onDelete: Cascade)
-  users_1   user_showdown @relation("UserBattleTarget", fields: [user_id_1], references: [user_id], onDelete: Cascade)
-  battle    battle        @relation(fields: [bat_id], references: [bat_id], onDelete: Cascade)
+  user_id_winner    Int
+  user_id_looser    Int
+  bat_id            Int
+  user              user_showdown @relation("UserBattleWinner", fields: [user_id_winner], references: [user_id], onDelete: Cascade)
+  users_1           user_showdown @relation("UserBattleLooser", fields: [user_id_looser], references: [user_id], onDelete: Cascade)
+  battle            battle        @relation(fields: [bat_id], references: [bat_id], onDelete: Cascade)
 
-  @@id([user_id, user_id_1, bat_id])
+  @@id([user_id_winner, user_id_looser, bat_id])
 }
 
 model link_user_chat {

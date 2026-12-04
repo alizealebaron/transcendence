@@ -77,7 +77,7 @@ async function buildChanges(userId, body) {
 
         try {
             const emailTaken = await prisma.user_showdown.findUnique({
-                where: {user_email: email},
+                where: {user_email: body.user_email},
                 select: {user_id: true},
             })
 

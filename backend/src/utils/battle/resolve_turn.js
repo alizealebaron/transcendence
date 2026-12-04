@@ -272,7 +272,8 @@ function endOfTurn(battle, events) {
             events.push({
                 turn: battle.turn,
                 type: EVENTS.win,
-                victory: winner
+                victory: winner.userId,
+                reason: "ko"
             })
         }
     } else if (p1.mustSwitch || p2.mustSwitch) {

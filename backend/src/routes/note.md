@@ -112,6 +112,9 @@ curl -k -b cookie.txt -w "\n" -X DELETE https://ft_showdown.42.localhost/api/fri
 # WEBSOCKET
 ```
 npx wscat -c wss://ft_showdown.42.localhost/api/chat -H "Cookie: session_token=<token cookie>" --no-check
+    ou
+npx wscat -c wss://ft_showdown.42.localhost/api/chat -H "Cookie: session_token=$(awk '/session_token/{print $7}' <endroit ou est stocké le cookie>)" --no-check
+
 ```
 
 # TEAMS
@@ -150,4 +153,65 @@ curl -k -b cookie.txt -w "\n" -X GET https://ft_showdown.42.localhost/api/pokemo
 
 ```
 curl -k -b cookie.txt -w "\n" -X POST https://ft_showdown.42.localhost/api/teams/pokemons/add/<id> -H "Content-Type: application/json" -d '{"team_name": <nom de l'ekip>}'
+```
+
+
+# CHALLENGE
+
+### SEND
+```
+{"type":"CHALLENGE_SEND","to":<playerId>,"teamId":<teamId>}
+```
+
+### CANCEL DEMANDE
+```
+{"type":"CHALLENGE_CANCEL","challengeId":"<challengeId>"}
+```
+
+### DECLINE
+```
+{"type":"CHALLENGE_DECLINE","challengeId":"<challengeId>"}
+```
+
+### ACCEPT
+```
+{"type":"CHALLENGE_ACCEPT","challengeId":"<challengeId>","teamId":<teamId>}
+```
+
+# BATTLE
+
+### ATTACK
+```
+{"type":"BATTLE_ACTION","actionType":"move","slot":<atk_slot>}
+```
+
+### SWITCH
+```
+{"type":"BATTLE_ACTION","actionType":"switch","toIndex":<pkm_slot>}
+```
+
+### BATTLE_STATE
+```
+{"type":"BATTLE_STATE"}
+```
+
+### FORFEIT
+```
+{"type":"BATTLE_FORFEIT"}`
+```
+
+# PACKETS envoyés par le serveur
+```
+{"type":"CHALLENGE_SENT", ...}                  // Quand on envoie un challenge à quelqu'un.
+{"type":"CHALLENGE_RECEIVED", ...}              // Quand on reçoie un challenge d'un random.
+{"type":"CHALLENGE_ACCEPTED", ...}              // Quand le challenge à été accepté.
+{"type":"CHALLENGE_DECLINED", ...}              // Quand un challenge à été décliné.
+{"type":"CHALLENGE_CANCELLED", ...}             // Quand un challenge à été cancel par le fameux random.
+{"type":"CHALLENGE_EXPIRED", ...}               // Quand le challenge a expiré après X min et x secondes.
+{"type":"BATTLE_START", ...}                    // C'est l'heure du du-du-du-du-du-duel!
+{"type":"BATTLE_STATE", ...}                    // L'etat du combat de la vue du joueur. Envoyé quand il le demande le gourmand.
+{"type":"BATTLE_UPDATE", ...}                   // En gros c'est le tour qui vient de se passer.
+{"type":"BATTLE_OPPONENT_DISCONNECTED", ...}    // Quand l'oppo se deconnecte.
+{"type":"BATTLE_OPPONENT_RECONNECTED", ...}     // Quand l'oppo se re-connecte.
+{"type":"ERROR", ...}                           // Quand il y a une erreur wtf.
 ```
