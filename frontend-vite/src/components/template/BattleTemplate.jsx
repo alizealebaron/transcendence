@@ -62,7 +62,7 @@ const BattleTemplate = () => {
 
 			{/* Écran de bagarre : toute la largeur, prend la hauteur restante */}
 			<div className="flex flex-col bg-red-600/30 min-h-[30vh] md:min-h-0 md:col-start-1 md:row-start-1">
-				<FightFrame />
+				<FightFrame user={"You"} opponent={"Opponent"} user_team={lst_pokemons} opp_team={lst_pokemons}/>
 			</div>
 
 			{/* Chat : colonne de droite, sur les 2 lignes */}

@@ -16,16 +16,29 @@
 
 // React
 import React, { useId } from 'react';
+import Text from '../../atoms/text/Text';
+import you_trainer from "../../../assets/trainer/zinnia.png";
+import opp_trainer from "../../../assets/trainer/adaman.png";
+import Image from '../../atoms/image/Image';
+import PokemonImage from '../../atoms/image/PokemonImage';
 
 /* +---------------------------------------------------------------------+ */
 /* |                              Molecule                               | */
 /* +---------------------------------------------------------------------+ */
 
-const SidePlayerInfo = ({user}) => {
+const SidePlayerInfo = ({user_name, is_user, team}) => {
 
 	return (
-		<div className="bg-blue1 min-h-full w-[18%] opacity-60">
-			
+		<div className="bg-blue1/60 min-h-full w-[18%] flex items-center justify-center">
+			<div className='grid grid-cols-1 gap-5 place-items-center'>
+				<Text text={user_name} class_css={"text-center"}/>
+				<Image img={is_user ? you_trainer : opp_trainer}/>
+				<div className='grid grid-cols-3'>
+					{team.map((pkm) => (
+						<PokemonImage key={pkm.pkm_id} num_pkm={pkm.pkm_id} class_css={"w-15"}/>
+					))}
+				</div>
+			</div>
 		</div>
 	);
 };
