@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/18 10:15:38 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/21 17:37:17 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/28 13:22:02 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -26,7 +26,7 @@ export function checkPokemonsBody(pokemons, minItems) {
     }
 
     if (pokemons.length < minItems) {
-        return result(false, 400, "pokemons cannot be empty.")
+        return result(false, 400, `pokemons must contain at least ${minItems} pokemon.`)
     }
 
     const ids = new Set()
