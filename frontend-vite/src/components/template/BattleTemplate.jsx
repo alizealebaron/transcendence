@@ -26,6 +26,7 @@ import { GiCrossMark } from "react-icons/gi";
 
 // Debug
 import { lst_pokemons, lst_attacks } from './test_temp_data';
+import FightFrame from '../organisms/battle/FightFrame';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
@@ -60,8 +61,8 @@ const BattleTemplate = () => {
 		<div className="flex flex-col grow w-full md:min-h-0 md:grid md:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] md:grid-rows-[minmax(0,1fr)_auto]">
 
 			{/* Écran de bagarre : toute la largeur, prend la hauteur restante */}
-			<div className="bg-red-600/30 min-h-[30vh] md:min-h-0 md:col-start-1 md:row-start-1">
-				Ecran de bagar
+			<div className="flex flex-col bg-red-600/30 min-h-[30vh] md:min-h-0 md:col-start-1 md:row-start-1">
+				<FightFrame />
 			</div>
 
 			{/* Chat : colonne de droite, sur les 2 lignes */}

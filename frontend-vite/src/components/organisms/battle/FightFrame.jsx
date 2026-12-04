@@ -14,24 +14,54 @@
 /* |                            Importations                             | */
 /* +---------------------------------------------------------------------+ */
 
+// React
 import React from 'react';
+
+// Component
 import Image from '../../atoms/image/Image';
-import bg from "../../../assets/battle/background/battle-cave.png";
-import platform from "../../../assets/battle/platform/cave.png";
-import platform_opp from "../../../assets/battle/platform/cave_opp.png";
+
+// Image
+import bg from "../../../assets/battle/background/battle-default.png";
+import platform from "../../../assets/battle/platform/default.png";
+import platform_opp from "../../../assets/battle/platform/default_opp.png";
+import SidePlayerInfo from './SidePlayerInfo';
 
 /* +---------------------------------------------------------------------+ */
 /* |                              Molecule                               | */
 /* +---------------------------------------------------------------------+ */
 
-const FightFrame = ({class_css,}) => {
+const FightFrame = ({user, opponent, user_team, opp_team}) => {
+
     return (
-        <div className="flex items-center justify-center w-[55vh] md:w-[85vh] h-[26vh] md:h-[40vh] bg-size-[55vh] md:bg-size-[85vh] bg-center bg-no-repeat border-2 border-yell2 rounded"
-                style={{ backgroundImage: `url(${bg})` }}>
-        <Image img={platform} class_css='relative right-18 md:right-35 top-18 md:top-37 scale-75 md:scale-150'/>
-        <Image img={platform_opp} class_css='absolute right-10 md:right-60 md:top-65 scale-110 md:scale-200'/>
+        <div className="flex-1 flex bg-cover bg-center bg-no-repeat" style={{ backgroundImage: `url(${bg})` }}>
+
+			<SidePlayerInfo user={user}/>
+
+			<div className='relative w-[64%] overflow-hidden'>
+				{/* Plateforme adverse : en haut à droite */}
+                <div className="absolute top-[40%] right-[2%] w-[45%]">
+                    <img
+                        src={platform_opp}
+                        alt=""
+                        className="w-full h-auto [image-rendering:pixelated]"
+                    />
+                </div>
+
+                {/* Plateforme du joueur : en bas à gauche */}
+                <div className="absolute bottom-0 left-[2%] w-[55%]">
+                    <img
+                        src={platform}
+                        alt=""
+                        className="w-full h-auto [image-rendering:pixelated]"
+                    />
+                </div>
+			</div>
+
+			<SidePlayerInfo user={opponent}/>
+		
         </div>
     );
+
 };
 
 export default FightFrame;
