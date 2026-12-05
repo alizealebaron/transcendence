@@ -177,6 +177,9 @@
 		"pkm_info": {
 			"ability": "Ability",
 			"item": "Item"
+		},
+		"modal": {
+			"title": "Challenge"
 		}
 	},
 	"privacy": {

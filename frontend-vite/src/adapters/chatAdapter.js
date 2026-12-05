@@ -3,10 +3,10 @@
 /*                                                     :::      ::::::::   */
 /* chatAdapter.js                                    :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/05 10:47:25 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/12 14:00:49 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/05 09:03:35 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -130,7 +130,7 @@ export function createChatAdapter(
 				const message = fromServer(data, currentUser);
 				if (!message) return;
 				if (message.author.id === String(currentUser.id)) return; // écho de nos propres messages
-				// Met à jour la liste (tri + conversation créée à la volée), quelle que soit la conversation
+				// Met à jour la liste (tri), quelle que soit la conversation
 				onActivity?.({
 					conversationId: message.conversationId,
 					at: message.createdAt,
