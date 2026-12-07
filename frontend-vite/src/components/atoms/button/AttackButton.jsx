@@ -52,7 +52,7 @@ const TYPE_BG = {
 /* |                               Atoms                                 | */
 /* +---------------------------------------------------------------------+ */
 
-const AttackButton = ({attack, onClick}) => {
+const AttackButton = ({attack, onClick, disabled = false}) => {
 
 	const tooltipId = useId();
 
@@ -64,7 +64,8 @@ const AttackButton = ({attack, onClick}) => {
 			<div className={`rounded bg-linear-to-br ${attack.atk_type}-grad shadow-2xl p-1`} data-tooltip-id={tooltipId}>
 				<button
 					onClick={() => onClick(attack)}
-					className={`${TYPE_BG[attack?.atk_type]} text-blue0 rounded p-1 px-2 md:px-5 cursor-pointer hover:brightness-90 w-full h-full md:w-60`}
+					disabled={disabled}
+					className={`${TYPE_BG[attack?.atk_type]} text-blue0 rounded p-1 px-2 md:px-5 cursor-pointer enabled:hover:brightness-90 disabled:opacity-40 disabled:cursor-not-allowed w-full h-full md:w-60`}
 				>
 					<Text text={capitalizeWordsAndSpace(attack.atk_name)} class_css='text-center'/>
 					<span className='flex justify-between items-center gap-2 md:gap-5 opacity-80 mt-1'>

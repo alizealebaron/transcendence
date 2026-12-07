@@ -27,7 +27,7 @@ import TypeBadge from '../text/TypeBadge';
 /* |                               Atoms                                 | */
 /* +---------------------------------------------------------------------+ */
 
-const SwitchPokemonButton = ({pkm, onClick}) => {
+const SwitchPokemonButton = ({pkm, onClick, disabled = false}) => {
 
 	// Récupération de l'ID du pokémon
 	const tooltipId = useId();
@@ -39,8 +39,9 @@ const SwitchPokemonButton = ({pkm, onClick}) => {
 		<>
 			<button
 				onClick={() => onClick(pkm)}
+				disabled={disabled}
 				data-tooltip-id={tooltipId}
-				className={`flex items-center justify-center gap-2 bg-blue5 text-blue0 border-blue1 border-2 rounded p-1 px-2 md:px-3 cursor-pointer hover:brightness-90 w-40 h-full`}
+				className={`flex items-center justify-center gap-2 bg-blue5 text-blue0 border-blue1 border-2 rounded p-1 px-2 md:px-3 cursor-pointer enabled:hover:brightness-90 disabled:opacity-40 disabled:cursor-not-allowed w-40 h-full`}
 			>
 				<PokemonImage num_pkm={pkm.pkm_id} class_css={"w-8"}/>
 				<Text text={capitalizeWordsAndSpace(pkm.pkm_name)} class_css='text-center'/>
@@ -60,7 +61,7 @@ const SwitchPokemonButton = ({pkm, onClick}) => {
 					<hr className='my-1'/>
 					<ul className='list-disc list-inside'>
 						{pkm.pkm_attacks.map((atk) => (
-							<li key={atk}>{capitalizeWordsAndSpace(atk.atk_name)} <span className='text-xs brightness-90'>({atk.atk_pp_restant}/{atk.atk_pp})</span></li>
+							<li key={atk.atk_name}>{capitalizeWordsAndSpace(atk.atk_name)} <span className='text-xs brightness-90'>({atk.atk_pp_restant}/{atk.atk_pp})</span></li>
 						))}
 					</ul>
 				</div>

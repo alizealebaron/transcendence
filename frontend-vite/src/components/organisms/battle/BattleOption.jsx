@@ -37,23 +37,36 @@ import SwitchPokemonButton from '../../atoms/button/SwitchPokemonButton';
 ** handleClickSwitch  : Méthode à appeler lorsque l'utilisateur clique sur un pokémon de son équipe
 ** handleClickForfeit : Méthode à appeler lorsque l'utilisateur clique sur le bouton pour forfeit
 */
-const BattleOption = ({is_waiting, lst_attacks, lst_pkms, handleClickAttack, handleClickSwitch}) => {
+const BattleOption = ({is_waiting = false, must_switch = false, lst_attacks, lst_pkms, handleClickAttack, handleClickSwitch}) => {
 
 	// Récupération de la table de traduction
 	const { t } = useTranslation();
 
 	return (
 		<div className="m-3">
-			<Text text={t("battle.options.attacks")} class_css="text-center font-bold"/>
-			<div className="grid grid-cols-2 gap-2 mt-3 md:flex md:flex-wrap md:items-center md:justify-center md:gap-15">
-				{lst_attacks.map((move) => (
-					<AttackButton key={move.atk_name} onClick={handleClickAttack} attack={move}/>
-				))}
-			</div>
+			{/* Pokémon KO : on doit en envoyer un autre, les attaques n'ont pas de sens */}
+			{!must_switch && (<>
+				<Text text={t("battle.options.attacks")} class_css="text-center font-bold"/>
+				<div className="grid grid-cols-2 gap-2 mt-3 md:flex md:flex-wrap md:items-center md:justify-center md:gap-15">
+					{lst_attacks.map((move) => (
+						<AttackButton
+							key={move.atk_slot}
+							onClick={handleClickAttack}
+							attack={move}
+							disabled={is_waiting || Number(move.atk_pp_restant) <= 0}
+						/>
+					))}
+				</div>
+			</>)}
 			<Text text={t("battle.options.team")} class_css="text-center font-bold my-3"/>
 			<div className="grid grid-cols-2 gap-2 mt-3 md:flex md:flex-wrap md:items-center md:justify-center md:gap-15">
 				{lst_pkms.map((pkm) => (
-					<SwitchPokemonButton pkm={pkm} onClick={handleClickSwitch}/>
+					<SwitchPokemonButton
+						key={pkm.pkm_index}
+						pkm={pkm}
+						onClick={handleClickSwitch}
+						disabled={is_waiting || pkm.pkm_fainted || pkm.pkm_active}
+					/>
 				))}
 			</div>
 		</div>

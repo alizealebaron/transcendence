@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/30 12:13:04 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/30 14:14:28 by alebaron        ###   ########.fr       */
+/* Updated: 2026/12/07 13:15:35 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -38,7 +38,6 @@ const MAX_SEARCH_RESULTS = 6;
 ** mode     : false ou true
 ** onClose  : ferme la modal
 */
-
 const SearchPlayerModal = ({ mode, onClose }) => {
 
 	// Récupération de la table de traduction

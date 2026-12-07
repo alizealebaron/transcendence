@@ -15,17 +15,19 @@
 /* +---------------------------------------------------------------------+ */
 
 // React
-import React from 'react';
+import React, { useEffect } from 'react';
 
 // Hook
+import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import { useBattle } from '../../hooks/battle/BattleProvider';
+import { useBattleView } from '../../hooks/battle/useBattleView';
+import { useSession } from '../../hooks/api/useSession';
 import BattleOption from '../organisms/battle/BattleOption';
 
 // Icones
 import { GiCrossMark } from "react-icons/gi";
 
-// Debug
-import { lst_pokemons, lst_attacks } from './test_temp_data';
 import FightFrame from '../organisms/battle/FightFrame';
 
 /* +---------------------------------------------------------------------+ */
@@ -37,24 +39,59 @@ const BattleTemplate = () => {
 
 	// === Déclaration des hooks === //
 	const { t } = useTranslation();
+	const navigate = useNavigate();
+	const { user } = useSession();
+	const { connected, error, opponentConnected, sendAttack, sendSwitch, forfeit, refreshBattleState, leaveBattle, dismissError } = useBattle();
+	const battle = useBattleView(); // null tant qu'on n'a pas reçu de combat
+
+	// Dès que le socket est ouvert, on redemande l'état du combat (ex: F5 en plein combat)
+	useEffect(() => { if (connected) refreshBattleState(); }, [connected, refreshBattleState]);
 
 	// === Déclaration des méthodes de gestion de combat === //
 
-	// Gestion de la pression d'une attaque (choix d'utilisateur)
+	// atk_slot vient directement du serveur (1 à 4)
 	const handleClickAttack = (atk) => {
-		console.log(`Vous avez cliqué sur l'attaque ${atk.atk_name}`);
+		sendAttack(atk.atk_slot);
 	}
 
-	// Gestion de la pression d'une attaque (choix d'utilisateur)
+	// pkm_index = position du pokémon dans le tableau team = le toIndex attendu par le serveur
+	// TODO: À revoir avec le backend : toIndex part-il de 0 (comme activeIndex) ?
 	const handleClickPokemon = (pkm) => {
-		console.log(`Vous avez cliqué sur le pokemon ${pkm.pkm_name}`);
+		sendSwitch(pkm.pkm_index);
 	}
 
-	// Gestion de la pression d'une attaque (choix d'utilisateur)
+	// Gestion du forfait
 	const handleClickForfeit = () => {
-		console.log(`Vous avez forfeit, nullos.`);
+		forfeit();
 	}
 
+	// Fin de combat : on oublie le combat et on retourne au menu
+	const handleLeave = () => {
+		leaveBattle();
+		navigate('/');
+	}
+
+	// === Cas particuliers === //
+
+	// Le serveur répond 404 : aucun combat en cours pour nous -> inutile de rester ici.
+	// (effet et pas dans le rendu : on ne modifie pas un état pendant un rendu)
+	const noBattle = !battle && error?.code === 404;
+	useEffect(() => {
+		if (!noBattle) return;
+		dismissError();
+		navigate('/', { replace: true });
+	}, [noBattle, dismissError, navigate]);
+
+	if (noBattle) return null;
+	if (!battle) return <div className="m-auto">{t("common.loading")}</div>;
+
+	// Résultat affiché à la fin : victoire, défaite ou match nul (winner null)
+	const result = battle.winner == null ? "draw" : battle.winner === battle.me.userId ? "win" : "lose";
+	const resultLabel = {
+		win: t("battle.result.win"),
+		lose: t("battle.result.lose"),
+		draw: t("battle.result.draw"),
+	}[result];
 
 	// === Return du component principal === //
 	return (
@@ -62,7 +99,14 @@ const BattleTemplate = () => {
 
 			{/* Écran de bagarre : toute la largeur, prend la hauteur restante */}
 			<div className="flex flex-col bg-red-600/30 min-h-[30vh] md:min-h-0 md:col-start-1 md:row-start-1">
-				<FightFrame user={"You"} opponent={"Opponent"} user_team={lst_pokemons} opp_team={lst_pokemons}/>
+				<FightFrame
+					user={user?.user_name ?? "You"}
+					opponent={`${t("battle.player")} #${battle.opponent.userId}`}
+					user_team={battle.me.team}
+					opp_team={battle.opponent.team}
+					user_active={battle.me.active}
+					opp_active={battle.opponent.active}
+				/>
 			</div>
 
 			{/* Chat : colonne de droite, sur les 2 lignes */}
@@ -72,15 +116,47 @@ const BattleTemplate = () => {
 
 			{/* Boutons : hauteur automatique selon le contenu */}
 			<div className="min-h-[36vh] md:min-h-0 md:col-start-1 md:row-start-2 flex flex-col items-center gap-3 pb-3">
-				<BattleOption lst_attacks={lst_attacks} lst_pkms={lst_pokemons} handleClickAttack={handleClickAttack} handleClickSwitch={handleClickPokemon}/>
-				<button 
-					type="button"
-					onClick={() => handleClickForfeit()}
-					className="flex items-center gap-2 px-4 py-2 rounded bg-error text-blue0 border-2 border-error1 hover:brightness-90 hover:cursor-pointer"
-				>
-					<GiCrossMark />
-					<span>{t("battle.options.forfeit")}</span>
-				</button>
+
+				{/* Messages d'état */}
+				{!opponentConnected && <p className="text-center">{t("battle.opponent_disconnected", "Adversaire déconnecté, en attente de son retour...")}</p>}
+				{error && (
+					<p className="text-center text-error cursor-pointer" onClick={dismissError}>
+						{error.status}
+					</p>
+				)}
+
+				{battle.isFinished ? (
+					<>
+						<p className="text-xl font-bold">{resultLabel}</p>
+						<button
+							type="button"
+							onClick={handleLeave}
+							className="px-4 py-2 rounded bg-blue5 text-blue0 border-2 border-blue1 hover:brightness-90 hover:cursor-pointer"
+						>
+							{t("battle.options.leave", "Retour au menu")}
+						</button>
+					</>
+				) : (
+					<>
+						{battle.isWaiting && <p className="text-center">{t("battle.waiting", "En attente de l'adversaire...")}</p>}
+						<BattleOption
+							is_waiting={battle.isWaiting}
+							must_switch={battle.mustSwitch}
+							lst_attacks={battle.me.active?.pkm_attacks ?? []}
+							lst_pkms={battle.me.team}
+							handleClickAttack={handleClickAttack}
+							handleClickSwitch={handleClickPokemon}
+						/>
+						<button
+							type="button"
+							onClick={() => handleClickForfeit()}
+							className="flex items-center gap-2 px-4 py-2 rounded bg-error text-blue0 border-2 border-error1 hover:brightness-90 hover:cursor-pointer"
+						>
+							<GiCrossMark />
+							<span>{t("battle.options.forfeit")}</span>
+						</button>
+					</>
+				)}
 			</div>
 
 		</div>

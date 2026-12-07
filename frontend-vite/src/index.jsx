@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/01 17:15:04 by alebaron        #+#    #+#              */
-/* Updated: 2026/12/01 13:29:06 by alebaron        ###   ########.fr       */
+/* Updated: 2026/12/07 10:04:25 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -45,38 +45,44 @@ import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 
 // Protection des routes
 import ProtectedRoute from './components/ProtectedRoute';
+import RootLayout from './components/RootLayout';
 
 /* +---------------------------------------------------------------------+ */
 /* |                                Routes                               | */
 /* +---------------------------------------------------------------------+ */
 
 // Définition des routes
-const router = createBrowserRouter([
+// RootLayout enveloppe toutes les routes : c'est lui qui porte la connexion websocket de combat
+// Le but c'est d'avoir la même connexion sur toutes les pages
+const router = createBrowserRouter([{
+	element: <RootLayout />,
+	children: [
 
-	// Route accessible pour tout le monde ! Yepee :D
-	{ path: "/", element: <HomeView /> },
-	{ path: "/privacypolicy", element: <PrivacyView /> },
-	{ path: "/termsofservice", element: <TermsOfService /> },
-	{ path: "/credits", element: <CreditsView /> },
-	{ path: "/leaderboard", element: <LeaderboardView /> },
-	{ path: "/debug", element: <DebugView /> },
-	{ path: "/profile/*", element: <ProfilView /> },
-	{ path: "/teambuilder", element: <TeambuilderView /> },
-	{ path: "/builder/:teamId", element: <BuilderView /> },
+		// Route accessible pour tout le monde ! Yepee :D
+		{ path: "/", element: <HomeView /> },
+		{ path: "/privacypolicy", element: <PrivacyView /> },
+		{ path: "/termsofservice", element: <TermsOfService /> },
+		{ path: "/credits", element: <CreditsView /> },
+		{ path: "/leaderboard", element: <LeaderboardView /> },
+		{ path: "/debug", element: <DebugView /> },
+		{ path: "/profile/*", element: <ProfilView /> },
+		{ path: "/teambuilder", element: <TeambuilderView /> },
+		{ path: "/builder/:teamId", element: <BuilderView /> },
 
-	// Routes protégées : le parent n'a pas de path, il sert juste de garde
-	{
-		element: <ProtectedRoute />,
-		children: [
-			{ path: "/friends", element: <FriendView /> },
-			{ path: "/battle", element: <BattleView /> },
-			{ path: "/settings", element: <SettingsView /> },
-		],
-	},
+		// Routes protégées : le parent n'a pas de path, il sert juste de garde
+		{
+			element: <ProtectedRoute />,
+			children: [
+				{ path: "/friends", element: <FriendView /> },
+				{ path: "/battle", element: <BattleView /> },
+				{ path: "/settings", element: <SettingsView /> },
+			],
+		},
 
-	// Route par défaut pour les erreurs 404
-	{ path: "*", element: <ErrorView /> },
-]);
+		// Route par défaut pour les erreurs 404
+		{ path: "*", element: <ErrorView /> },
+	],
+}]);
 
 /* +---------------------------------------------------------------------+ */
 /* |                     Création des trucs de l'API                     | */

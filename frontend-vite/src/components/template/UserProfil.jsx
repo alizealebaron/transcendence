@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/21 17:40:01 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/07 14:35:22 by alebaron        ###   ########.fr       */
+/* Updated: 2026/12/07 13:14:57 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -30,6 +30,8 @@ import { useTranslation } from 'react-i18next';
 import { useSession } from '../../hooks/api/useSession';
 import { useUploadAvatar } from "../../hooks/api/useUser";
 import { getCroppedFile } from '../../utils/cropImage';
+
+import { GiSwordsEmblem } from "react-icons/gi";
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
@@ -134,6 +136,13 @@ const UserProfil = ({user}) => {
 			{/* { print_add_friend && (
                 <div className='flex flex-col items-center'>
 					<LinkButton label={t('profil.addfriend')} class_css="btn btn-yell text-center content-center"/>	
+				</div>
+            )} */}
+
+			{/* Affichage du bouton de BAGAR si les conditions sont requises*/}
+			{/* { print_add_friend && (
+                <div className='flex flex-col items-center'>
+					<LinkButton label={<><GiSwordsEmblem />{t('profil.challenge')}</>} class_css="btn btn-red text-center content-center"/>	
 				</div>
             )} */}
 

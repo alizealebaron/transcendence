@@ -35,7 +35,12 @@ const SidePlayerInfo = ({user_name, is_user, team}) => {
 				<Image img={is_user ? you_trainer : opp_trainer}/>
 				<div className='grid grid-cols-3'>
 					{team.map((pkm) => (
-						<PokemonImage key={pkm.pkm_id} num_pkm={pkm.pkm_id} class_css={"w-15"}/>
+						<PokemonImage
+							key={pkm.pkm_index ?? pkm.pkm_id}
+							num_pkm={pkm.pkm_id}
+							pkm_name={pkm.pkm_name}
+							class_css={`w-15 ${pkm.pkm_fainted ? "opacity-30 grayscale" : ""}`}
+						/>
 					))}
 				</div>
 			</div>
