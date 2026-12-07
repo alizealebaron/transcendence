@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/21 17:40:01 by alebaron        #+#    #+#              */
-/* Updated: 2026/12/07 13:14:57 by alebaron        ###   ########.fr       */
+/* Updated: 2026/12/07 17:47:13 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -14,7 +14,7 @@
 /* |                            Importations                             | */
 /* +---------------------------------------------------------------------+ */
 
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useCallback } from 'react';
 
 import Subtitle from '../atoms/text/Subtitle';
 import Text from '../atoms/text/Text';
@@ -24,6 +24,7 @@ import BorderedAvatar from '../molecules/image/BorderedAvatar';
 import StatBox from '../molecules/profile/StatBox';
 import ChangeImageButton from '../molecules/image/ChangeImageButton';
 
+import ChallengeUserModal from '../organisms/modal/ChallengeUserModal';
 import AvatarCropModal from '../organisms/modal/AvatarCropModal';
 
 import { useTranslation } from 'react-i18next';
@@ -61,6 +62,10 @@ const UserProfil = ({user}) => {
 	// Le fichier choisi et son URL temporaire pour la preview / le recadrage
 	const [pendingFile, setPendingFile] = useState(null);
 	const [previewUrl, setPreviewUrl] = useState(null);
+
+	// Gestion du de la modal de challenge
+	const [isChallengeModalOpen, setisChallengeModalOpen] = useState(false);
+	const closeChallengeModal = useCallback(() => setisChallengeModalOpen(false), []);
 
 	// On nettoie l'URL temporaire (sinon fuite mémoire) et on ferme la modale
 	const closeCrop = () => {
@@ -140,11 +145,15 @@ const UserProfil = ({user}) => {
             )} */}
 
 			{/* Affichage du bouton de BAGAR si les conditions sont requises*/}
-			{/* { print_add_friend && (
+			{ print_add_friend && (
                 <div className='flex flex-col items-center'>
-					<LinkButton label={<><GiSwordsEmblem />{t('profil.challenge')}</>} class_css="btn btn-red text-center content-center"/>	
+					<LinkButton 
+						label={<><GiSwordsEmblem />{t('profil.challenge')}</>} 
+						class_css="btn btn-red text-center content-center"
+						onclick={() => setisChallengeModalOpen(true)}
+					/>
 				</div>
-            )} */}
+            )}
 
 			<Text text={"Elo: "+ user.user_elo} class_css="text-center mt-5"/>
 			
@@ -153,6 +162,7 @@ const UserProfil = ({user}) => {
 				<StatBox stat={user.user_loose} text={t('profil.loose')} stat_css="atoms-text-red"/>
 			</div>
 			<StatBox stat={winrate + "%"} text={t('profil.winrate')} class_css="mx-3" stat_css="atoms-text-blue"/>
+			<ChallengeUserModal mode={isChallengeModalOpen} onClose={closeChallengeModal} user={user}/>
 		</>
 	);
 };

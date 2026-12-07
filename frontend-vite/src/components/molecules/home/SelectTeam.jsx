@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/20 16:15:35 by alebaron        #+#    #+#              */
-/* Updated: 2026/12/07 14:11:47 by alebaron        ###   ########.fr       */
+/* Updated: 2026/12/07 18:18:36 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -54,6 +54,7 @@ const SelectMyTeam = ({ data, selectedTeamId, onSelect }) => {
 	const teams = data?.teamList ?? [];
 	const [open, setOpen] = useState(false);
 	const ref = useRef(null);
+	const { t } = useTranslation();
 
 	const selected = teams.find((team) => team.team_id === selectedTeamId) ?? teams[0];
 
@@ -66,7 +67,17 @@ const SelectMyTeam = ({ data, selectedTeamId, onSelect }) => {
 		return () => document.removeEventListener('mousedown', handleClickOutside);
 	}, []);
 
-	if (!selected) return null;
+	if (!selected) return (
+		<button
+			type="button"
+			onClick={() => setOpen((o) => !o)}
+			className="flex w-full items-center justify-center px-8"
+		>
+			<div className="text-xs opacity-80 m-3">
+				{t('teambuilder.no_team')}
+			</div>
+		</button>
+	);
 
 	const handleSelect = (team) => {
 		onSelect?.(team);
@@ -81,13 +92,17 @@ const SelectMyTeam = ({ data, selectedTeamId, onSelect }) => {
 			<button
 				type="button"
 				onClick={() => setOpen((o) => !o)}
-				className="flex w-full items-center justify-between gap-2 px-2"
+				className="relative flex w-full items-center justify-center px-8"
 			>
-				<div className="flex flex-1 flex-col items-center">
+				<div className="flex flex-col items-center">
 					<span className="text-xs md:text-base mb-2 font-bold">{selected.team_name}</span>
 					<TeamPokemons pokemons={selected.pokemons} />
 				</div>
-				<span className={`transition-transform ${open ? 'rotate-180' : ''}`}>▾</span>
+
+				{/* Flèche hors du flux : elle ne décale plus le contenu */}
+				<span className="absolute inset-y-0 right-2 flex items-center">
+					<span className={`transition-transform ${open ? 'rotate-180' : ''}`}>▾</span>
+				</span>
 			</button>
 
 			{/* Menu déroulant avec scroll */}

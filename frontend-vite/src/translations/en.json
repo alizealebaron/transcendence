@@ -24,7 +24,8 @@
 		"settings": "Settings",
 		"logout": "Log out",
 		"friend": "Friends",
-		"search_player": "Search a player"
+		"search_player": "Search a player",
+		"find_opp": "Find a match"
 	},
 	"auth": {
 		"loginTitle": "Log in !",
@@ -112,7 +113,7 @@
 	},
 	"teambuilder": {
 			"title": "My teams",
-			"no_team": "If you don't have a team yet, start by creating one !",
+			"no_team": "You don't have a team yet, start by creating one !",
 			"visitor_help": "As visitors, you cannot register your teams. However, you can use the teambuilder as needed.",
 			"create_team": "Create a new team",
 			"search_placeholder": "Team name...",
@@ -180,7 +181,13 @@
 			"item": "Item"
 		},
 		"modal": {
-			"title": "Challenge"
+			"title": "Challenge",
+			"select_team": "Select a team",
+			"no_team": "You must choose a team",
+			"challenge": {
+				"waiting": "Waiting for a response",
+				"already_pending": "You already have a challenge in progress"
+			}
 		}
 	},
 	"privacy": {

@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/13 12:42:40 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/18 14:05:47 by alebaron        ###   ########.fr       */
+/* Updated: 2026/12/07 18:36:32 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -14,10 +14,11 @@
 /* |                            Importations                             | */
 /* +---------------------------------------------------------------------+ */
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useCallback } from 'react';
 
-import { FaCheck } from 'react-icons/fa';
+import { FaCheck, FaEye } from 'react-icons/fa';
 import { TiUserDelete } from "react-icons/ti";
+import { RiSwordFill } from "react-icons/ri";
 
 import Header from '../components/template/Header';
 import Footer from '../components/template/Footer';
@@ -32,6 +33,7 @@ import { useGetUsers } from '../hooks/api/useUser';
 import { useSession } from '../hooks/api/useSession';
 import { useAcceptFriendRequest, useDeleteFriend, useFriendRequests, useFriends } from '../hooks/api/useFriend';
 import useDebounce from '../hooks/utils/useDebounce';
+import ChallengeUserModal from '../components/organisms/modal/ChallengeUserModal';
 
 /* +---------------------------------------------------------------------+ */
 /* |                               View                                  | */
@@ -101,6 +103,10 @@ export default function FriendView()
 		return new Set(filteredSendRequests.map(({ user_1: user }) => user.user_id));
 	}, [filteredSendRequests]);
 
+	// Gestion du de la modal de challenge
+	const [isChallengeModalOpen, setisChallengeModalOpen] = useState(null);
+	const closeChallengeModal = useCallback(() => setisChallengeModalOpen(null), []);
+
 	// Return le composant de page principale
 	return (
 		<div className='flex flex-col min-h-screen'>
@@ -137,7 +143,10 @@ export default function FriendView()
 				)}
 
 				{/* Affichage des amis */}
-				<Friends {...lstFriends} />
+				<Friends
+					{...lstFriends}
+					open_modal={setisChallengeModalOpen}
+				/>
 
 				{/* Affichage des demandes en cours */}
 				{!friendRequests.isLoading && filteredSendRequests.length !== 0 && (
@@ -147,6 +156,7 @@ export default function FriendView()
 					/>
 				)}
 			</div>
+			{/* <ChallengeUserModal mode={isChallengeModalOpen} onClose={closeChallengeModal}/> */}
 
 			<Footer />
 		</div>
@@ -219,7 +229,7 @@ function FriendRequests({ isLoading, error, requestList })
 	);
 }
 
-function Friends({ data, isLoading, error }) 
+function Friends({ data, isLoading, error, open_modal }) 
 {
 	const { t } = useTranslation();
 	const deleteFriend = useDeleteFriend();
@@ -246,10 +256,17 @@ function Friends({ data, isLoading, error })
 				{users.length > 0 ? (
 					users.map(({ user_1: user }) => (
 						<FriendCard key={user.user_id} user={user}>
-							<button className="btn btn-red flex items-center gap-2 text-xs md:text-sm" onClick={() => handleDelete(user)} >
-								<TiUserDelete />
-								{t("friends.delete")}
-							</button>
+							<div className='flex items-center gap-2'>
+								<button className="btn-icone btn-blue flex items-center gap-2 text-xs md:text-sm" onClick={() => window.location.href=`/profile/${user.user_name}`} >
+									<FaEye />
+								</button>
+								{/* <button className="btn-icone btn-yell flex items-center gap-2 text-xs md:text-sm" onClick={() => open_modal(user)} >
+									<RiSwordFill />
+								</button> */}
+								<button className="btn-icone btn-red flex items-center gap-2 text-xs md:text-sm" onClick={() => handleDelete(user)} >
+									<TiUserDelete />
+								</button>
+							</div>
 						</FriendCard>
 					))
 				) : (

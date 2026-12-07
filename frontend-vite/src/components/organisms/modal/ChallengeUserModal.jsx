@@ -1,0 +1,177 @@
+/* *********************************************************************** */
+/*                                                                         */
+/*                                                     :::      ::::::::   */
+/* ChallengeUserModal.jsx                            :+:      :+:    :+:   */
+/*                                                 +:+ +:+         +:+     */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
+/*                                             +#+#+#+#+#+   +#+           */
+/* Created: 2026/12/07 17:19:30 by alebaron        #+#    #+#              */
+/* Updated: 2026/12/07 18:11:54 by alebaron        ###   ########.fr       */
+/*                                                                         */
+/* *********************************************************************** */
+
+/* +---------------------------------------------------------------------+ */
+/* |                            Importations                             | */
+/* +---------------------------------------------------------------------+ */
+
+import '../organisms.css';
+
+import React, { useEffect, useState } from 'react';
+
+import SelectTeam from '../../molecules/home/SelectTeam';
+import Modal from '../../molecules/modal/Modal';
+import LinkButton from '../../atoms/button/LinkButton';
+
+import { useTranslation } from 'react-i18next';
+import { useGetMyTeam } from '../../../hooks/api/useTeam';
+import { useBattle } from '../../../hooks/battle/BattleProvider';
+
+import { GiSwordsEmblem } from 'react-icons/gi';
+
+/* +---------------------------------------------------------------------+ */
+/* |                             Constantes                              | */
+/* +---------------------------------------------------------------------+ */
+
+// Texte affiché selon la `reason` envoyée par le serveur quand le défi se termine mal.
+// (la clé de traduction est battle.challenge.reason.<reason>, le texte ici sert de valeur par défaut)
+// "accepted" n'est pas listé : dans ce cas BATTLE_START arrive juste après et on change de page.
+const REASON_TEXT = {
+	declined: "Défi refusé.",
+	cancelled: "Défi annulé.",
+	expired: "Le défi a expiré.",
+	disconnected: "Le joueur s'est déconnecté.",
+	in_battle: "Ce joueur est déjà en combat.",
+	challenger_team_invalid: "Ton équipe n'est pas valide.",
+};
+
+/* +---------------------------------------------------------------------+ */
+/* |                             Organisme                               | */
+/* +---------------------------------------------------------------------+ */
+
+/*
+** mode     : false ou true
+** onClose  : ferme la modal
+** user     : le joueur qu'on défie (user_id, user_name...)
+*/
+const ChallengeUserModal = ({ mode, onClose, user }) => {
+
+	// Récupération de la table de traduction
+	const { t } = useTranslation();
+	const [formError, setFormError] = useState(null);
+
+	// === Données === //
+	// Même hook que dans SelectTeam
+	// Avec TanStack Query la requête est partagée via le cache, il n'y a pas de double appel réseau
+	const { data } = useGetMyTeam({ enabled: true });
+	const teams = data?.teamList ?? [];
+
+	// === Combat (websocket) === //
+	// Tout ce qui touche aux défis vient de la BattleProvider : on lit l'état, on appelle des actions.
+	const {
+		connected,
+		outgoingChallenge,
+		lastChallengeResult,
+		error,
+		sendChallenge,
+		cancelChallenge,
+		dismissChallengeResult,
+		dismissError,
+	} = useBattle();
+
+	// === État === //
+	// null = l'utilisateur n'a encore rien choisi
+	const [selectedTeamId, setSelectedTeamId] = useState(null);
+
+	// Team choisie, sinon la première de la liste (undefined tant que ça charge)
+	const selectedTeam = teams.find((team) => team.team_id === selectedTeamId) ?? teams[0];
+
+	// Le défi en cours (s'il y en a un) concerne-t-il CETTE personne ?
+	const isPendingForUser = outgoingChallenge?.toUserId === user.user_id;
+	const isPendingForOther = Boolean(outgoingChallenge) && !isPendingForUser;
+
+	// On vérifie toUserId : lastChallengeResult peut aussi être un défi qu'ELLE nous a envoyé.
+	const result = lastChallengeResult?.toUserId === user.user_id ? lastChallengeResult : null;
+	const resultText = result && REASON_TEXT[result.reason]
+		? t(`battle.challenge.reason.${result.reason}`, REASON_TEXT[result.reason])
+		: null;
+
+	// À chaque ouverture de la modal, on efface les anciens messages (sinon on revoit "Défi refusé" d'il y a 10 minutes)
+	useEffect(() => {
+		if (!mode) return;
+		dismissChallengeResult();
+		dismissError();
+		setFormError(null);
+	}, [mode, dismissChallengeResult, dismissError]);
+
+	// === Actions === //
+	const handleChallenge = () => {
+		// Vérification locale avant d'embêter le serveur
+		if (!selectedTeam) {
+			setFormError(t('battle.modal.no_team'));
+			return;
+		}
+		setFormError(null);
+		dismissChallengeResult();
+		dismissError();
+
+		// Pas de await ni de .then : l'envoi est "fire and forget".
+		// La réponse (CHALLENGE_SENT, ou une erreur) arrivera par le socket et mettra le state à jour,
+		// ce qui re-rendra ce composant tout seul.
+		sendChallenge(user.user_id, selectedTeam.team_id);
+	};
+
+	const handleCancel = () => {
+		cancelChallenge(outgoingChallenge.challengeId);
+	};
+
+	// Return si jamais on a aucun mode.
+	// Le return doit se faire après la déclaration des hooks !!!
+	// https://www.reddit.com/r/reactjs/comments/xnh3t5/how_to_troubleshoot_rendered_more_hooks_than/
+	if (!mode) return null;
+
+	// Un seul défi à la fois : on bloque le bouton tant qu'il y en a un en cours ou que le socket est coupé
+	const cannotSend = !connected || isPendingForUser || isPendingForOther || teams.length === 0;
+
+	return (
+		<Modal isOpen onClose={onClose} title={t('battle.modal.title')} taille="max-w-2xl">
+
+			<h2 className="my-4 text-center text-xl">{t('battle.modal.title')} {user.user_name}</h2>
+
+            <p className="my-1 text-md text-center opacity-80">{t('battle.modal.select_team')}</p>
+			<SelectTeam
+				selectedTeam={selectedTeam}
+				onSelect={(team) => setSelectedTeamId(team.team_id)}
+			/>
+
+			{/* Messages : erreur de formulaire, erreur serveur, ou résultat du dernier défi */}
+			<div className='mt-4 text-center min-h-6'>
+				{formError && <p className="text-error text-xs">{formError}</p>}
+				{error && <p className="text-error text-xs">{error.status}</p>}
+				{resultText && <p>{resultText}</p>}
+				{isPendingForUser && <p>{t('battle.challenge.waiting')}</p>}
+				{isPendingForOther && <p>{t('battle.challenge.already_pending')}</p>}
+			</div>
+
+			<div className='flex items-center justify-center gap-3 mt-3 px-10'>
+				<LinkButton
+					label={<><GiSwordsEmblem />{t('profil.challenge')}</>}
+					class_css="btn btn-red w-[50%] text-center content-center disabled:opacity-40 disabled:cursor-not-allowed"
+					onclick={handleChallenge}
+					disabled={cannotSend}
+				/>
+
+				{/* Annuler : seulement quand le défi en cours est pour cette personne */}
+				{isPendingForUser && (
+					<LinkButton
+						label={t('common.cancel')}
+						class_css="btn btn-blue text-center content-center"
+						onclick={handleCancel}
+					/>
+				)}
+			</div>
+
+		</Modal>
+	);
+};
+
+export default ChallengeUserModal;
