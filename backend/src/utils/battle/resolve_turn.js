@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/24 09:56:06 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/25 11:30:28 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/05 16:32:03 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -14,6 +14,15 @@ import result from "../return_result.js"
 import { ACTIONS, EVENTS, TURN_PHASE } from "./constant.js"
 import { orderActions } from "./order.js"
 import { calculateDamage } from "./damage.js"
+
+const STRUGGLE_MOVE = {
+    name: "struggle",
+    type: "normal",
+    power: 50,
+    category: "physical",
+    accuracy: null,
+    priority: 0
+}
 
 // Fonctionnement d'un tour
 export function resolveTurn(battle, rng = Math.random) {
@@ -35,7 +44,7 @@ export function resolveTurn(battle, rng = Math.random) {
         // Si l'action est un switch ou une attaque
         if (action.actionType === ACTIONS.switch) {
             executeSwitch(battle, action, events)
-        } else if (action.actionType === ACTIONS.move) {
+        } else if (action.actionType === ACTIONS.move || action.actionType === ACTIONS.struggle) {
             executeMove(battle, action, rng, events)
         }
     }
@@ -116,6 +125,8 @@ function buildActions(battle) {
             action.slot = choice.slot
             // Seule ligne que j'explique, on recupere l'attaque que le joueur veux faire
             action.move = activePkm.moves.find(m => m.slot === choice.slot)
+        } else if (choice.actionType === ACTIONS.struggle) {
+            action.move = STRUGGLE_MOVE
         } else {
             action.toIndex = choice.toIndex
             action.target = player.team[choice.toIndex]
@@ -175,8 +186,23 @@ function executeMove(battle, action, rng, events) {
         return
     }
 
-    // Si on attaque bah on perd un pp
-    move.pp -= 1
+    // Si la cible est deja KO (cas d'une action plus lente), on skip.
+    if (defender.isFainted) {
+        events.push({
+            turn: battle.turn,
+            type: EVENTS.skipped,
+            userId: action.player.userId,
+            attacker: attacker.name,
+            reason: "target_fainted"
+        })
+        return
+    }
+
+    // La Lutte n'a pas de PP a decompter.
+    if (action.actionType !== ACTIONS.struggle) {
+        // Si on attaque bah on perd un pp
+        move.pp -= 1
+    }
 
     if (move.accuracy !== null && (rng() * 100) > move.accuracy) {
         events.push({
@@ -203,6 +229,25 @@ function executeMove(battle, action, rng, events) {
         defender.hp = Math.max(0, defender.hp - amount)
     }
 
+    const damageDealt = hpBefore - defender.hp
+    const attackerHpBefore = attacker.hp
+    let heal = 0
+
+    if (action.actionType === ACTIONS.move && !attacker.isFainted) {
+        if (typeof move.atk_drain === "number" && move.atk_drain > 0 && damageDealt > 0) {
+            // Drain basé sur les PV réellement perdus.
+            heal = Math.max(1, Math.floor(damageDealt * (move.atk_drain / 100)))
+        } else if (typeof move.atk_healing === "number" && move.atk_healing > 0) {
+            // Soin en % des PV max.
+            heal = Math.floor(attacker.maxHp * (move.atk_healing / 100))
+        }
+
+        if (heal > 0) {
+            attacker.hp = Math.min(attacker.maxHp, attacker.hp + heal)
+            heal = attacker.hp - attackerHpBefore
+        }
+    }
+
     events.push({
         turn: battle.turn,
         type: EVENTS.move,
@@ -220,6 +265,20 @@ function executeMove(battle, action, rng, events) {
         isCrit: crit
     })
 
+    if (heal > 0) {
+        events.push({
+            turn: battle.turn,
+            type: EVENTS.heal,
+            userId: action.player.userId,
+            pokemon: attacker.name,
+            targetUserId: action.player.userId,
+            amount: heal,
+            hpBefore: attackerHpBefore,
+            hpAfter: attacker.hp,
+            maxHp: attacker.maxHp
+        })
+    }
+
     if (defender.hp <= 0 && !defender.isFainted) {
         defender.hp = 0
         defender.isFainted = true
@@ -231,6 +290,37 @@ function executeMove(battle, action, rng, events) {
             userId: otherPlayer.userId,
             pokemon: defender.name
         })
+    }
+
+    if (action.actionType === ACTIONS.struggle && !attacker.isFainted) {
+        const recoil = Math.max(1, Math.floor(attacker.maxHp / 4))
+        const recoilHpBefore = attacker.hp
+        attacker.hp = Math.max(0, attacker.hp - recoil)
+
+        events.push({
+            turn: battle.turn,
+            type: EVENTS.recoil,
+            userId: action.player.userId,
+            pokemon: attacker.name,
+            targetUserId: action.player.userId,
+            amount: recoilHpBefore - attacker.hp,
+            hpBefore: recoilHpBefore,
+            hpAfter: attacker.hp,
+            maxHp: attacker.maxHp
+        })
+
+        if (attacker.hp <= 0) {
+            attacker.hp = 0
+            attacker.isFainted = true
+            action.player.mustSwitch = true
+
+            events.push({
+                turn: battle.turn,
+                type: EVENTS.faint,
+                userId: action.player.userId,
+                pokemon: attacker.name
+            })
+        }
     }
 }
 

@@ -46,21 +46,32 @@ model pokemon_type {
 }
 
 model pokemon_attack {
-  atk_id          Int             @id @default(autoincrement())
-  atk_name        String          @db.VarChar(50)
-  atk_category    String          @db.VarChar(20)
-  atk_pp          Int             @db.TinyInt
-  atk_precision   Int             @db.TinyInt
-  atk_description String          @db.VarChar(100)
-  atk_effect      String          @db.VarChar(50)
-  atk_effect_prob Int?            @db.TinyInt
-  atk_priority    Int             @db.TinyInt @default(0)
-  atk_power       Int?            @db.SmallInt
-  atk_target      String?         @db.VarChar(30)
-  type_id         Int
-  type            pokemon_type    @relation(fields: [type_id], references: [type_id])
-  pokemons        link_atk_pkm[]
-  modifications   link_atk_mod[]
+  atk_id             Int             @id @default(autoincrement())
+  atk_name           String          @db.VarChar(50)
+  atk_category       String          @db.VarChar(20)
+  atk_pp             Int?            @db.TinyInt
+  atk_precision      Int?            @db.TinyInt
+  atk_description    String          @db.VarChar(300)
+  atk_effect_prob    Int?            @db.TinyInt
+  atk_priority       Int             @db.TinyInt @default(0)
+  atk_power          Int?            @db.SmallInt
+  atk_target         String?         @db.VarChar(30)
+  atk_ailment        String?         @db.VarChar(20)
+  atk_ailment_chance Int?            @db.TinyInt
+  atk_flinch_chance  Int?            @db.TinyInt
+  atk_drain          Int?            @db.TinyInt
+  atk_healing        Int?            @db.TinyInt
+  atk_crit_rate      Int?            @db.TinyInt
+  atk_min_hits       Int?            @db.TinyInt
+  atk_max_hits       Int?            @db.TinyInt
+  atk_min_turns      Int?            @db.TinyInt
+  atk_max_turns      Int?            @db.TinyInt
+  atk_stat_chance    Int?            @db.TinyInt
+  atk_stat_changes   String?         @db.VarChar(300)
+  type_id            Int
+  type               pokemon_type    @relation(fields: [type_id], references: [type_id])
+  pokemons           link_atk_pkm[]
+  modifications      link_atk_mod[]
 }
 
 model pokemon_modification {

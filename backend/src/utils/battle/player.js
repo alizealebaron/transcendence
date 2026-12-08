@@ -148,16 +148,18 @@ function buildEventView(event, userId) {
     }
 
     // Calcul pv reelement perdus, pas ceux calculé, le total perdu peut etre differents du nombre de degats.
-    const isDamageEvent = (event.type === EVENTS.move || event.type === EVENTS.recoil) && typeof event.hpAfter === "number"
-    if (!isDamageEvent) {
+    const isHpEvent = (event.type === EVENTS.move || event.type === EVENTS.recoil || event.type === EVENTS.heal) && typeof event.hpAfter === "number"
+    if (!isHpEvent) {
         return viewEvent
     }
 
-    const hpLost = event.hpBefore - event.hpAfter
+    const hpDelta = event.type === EVENTS.heal
+        ? event.hpAfter - event.hpBefore
+        : event.hpBefore - event.hpAfter
     const targetIsViewer = event.targetUserId === userId
 
     if (targetIsViewer) {
-        viewEvent.amount = hpLost
+        viewEvent.amount = hpDelta
         return viewEvent
     }
 
@@ -169,7 +171,9 @@ function buildEventView(event, userId) {
     delete viewEvent.hpAfter
     delete viewEvent.maxHp
     viewEvent.percentAfter = percentAfter
-    viewEvent.amountPercent = percentBefore - percentAfter
+    viewEvent.amountPercent = event.type === EVENTS.heal
+        ? percentAfter - percentBefore
+        : percentBefore - percentAfter
 
     return viewEvent
 }

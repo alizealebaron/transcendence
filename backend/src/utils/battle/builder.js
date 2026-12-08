@@ -66,7 +66,9 @@ export function buildBattlePokemon(data) {
             priority: attack.atk_priority ?? 0,
             pp: pp,
             maxPp: pp,
-            description: attack.atk_description ?? null
+            description: attack.atk_description ?? null,
+            atk_drain: attack.atk_drain ?? 0,
+            atk_healing: attack.atk_healing ?? 0
         }
     })
 
