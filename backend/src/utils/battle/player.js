@@ -6,12 +6,12 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/25 13:34:06 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/25 17:47:58 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/08 03:44:23 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
 import result from "../return_result.js"
-import { EVENTS } from "./constant.js"
+import { EVENTS, TURN_PHASE } from "./constant.js"
 
 // Vue d'un joueur donc c'est pokemon et des infos basiques sur la team adverse.
 export function buildPlayerView(battle, userId) {
@@ -27,6 +27,9 @@ export function buildPlayerView(battle, userId) {
         return result(false, 403, "Player not in battle.")
     }
 
+    const active = player.team[player.activeIndex]
+    const mustStruggle = battle.phase === TURN_PHASE.waitingActions && !active.isFainted && !active.moves.some((move) => move.pp > 0)
+
     const playerView = {
         batId: battle.id,
         turn: battle.turn,
@@ -38,6 +41,7 @@ export function buildPlayerView(battle, userId) {
             team: player.team.map(buildOwnPokemon),
             activeIndex: player.activeIndex,
             mustSwitch: player.mustSwitch,
+            mustStruggle,
             action: player.action === null ? null : { ...player.action }
         },
         opponent: {
@@ -70,7 +74,10 @@ function buildOwnPokemon(pokemon) {
         status: pokemon.status ?? null,
         isFainted: pokemon.isFainted ?? false,
 
-        moves: (pokemon.moves ?? []).map((move) => ({ ...move })),
+        moves: (pokemon.moves ?? []).map((move) => ({
+            ...move,
+            description: move.description ?? move.atk_description ?? null
+        })),
 
         ability: pokemon.ability ?? null,
         item: pokemon.item ?? null,
@@ -81,6 +88,8 @@ function buildOwnPokemon(pokemon) {
 // Version publique d'un Pokémon adverse : nom, types, PV en %, statut, KO. Sans attaques, stats, talent ni objet.
 function buildPublicPokemon(pokemon) {
     return {
+        id: pokemon.id ?? null,
+        pkmId: pokemon.pkmId ?? null,
         name: pokemon.name,
         types: [...(pokemon.types ?? [])],
         percentHp: pokemon.maxHp > 0 ? pokemon.hp * 100 / pokemon.maxHp : 0,
@@ -99,6 +108,8 @@ function buildOpponentTeam(opponent) {
             actualPkm = buildPublicPokemon(pokemon)
         } else {
             actualPkm.name = pokemon.name ?? null
+            actualPkm.id = pokemon.id ?? pokemon.pkm_mod_id ?? null
+            actualPkm.pkmId = pokemon.pkmId ?? null
             actualPkm.isFainted = pokemon.isFainted ?? false
             actualPkm.percentHp = pokemon.maxHp > 0 ? pokemon.hp * 100 / pokemon.maxHp : 0
         }
@@ -137,7 +148,7 @@ function buildEventView(event, userId) {
     }
 
     // Calcul pv reelement perdus, pas ceux calculé, le total perdu peut etre differents du nombre de degats.
-    const isDamageEvent = event.type === EVENTS.move && typeof event.hpAfter === "number"
+    const isDamageEvent = (event.type === EVENTS.move || event.type === EVENTS.recoil) && typeof event.hpAfter === "number"
     if (!isDamageEvent) {
         return viewEvent
     }

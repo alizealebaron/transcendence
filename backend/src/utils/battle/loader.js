@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/21 13:39:48 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/23 13:19:37 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/08 03:41:57 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -97,6 +97,7 @@ export async function loadTeam(userId, teamId) {
                                         atk_precision: true,
                                         atk_priority: true,
                                         atk_pp: true,
+                                        atk_description: true,
                                         type: {
                                             select: {
                                                 type_name: true
