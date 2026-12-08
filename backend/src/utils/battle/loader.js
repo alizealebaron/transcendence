@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/21 13:39:48 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/23 13:19:37 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/08 03:41:57 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -14,6 +14,7 @@ import prisma from "../../lib/prisma.js"
 import { idCheck, teamIdCheck } from "../id_check.js"
 import result from "../return_result.js"
 import { buildBattlePokemon } from "./builder.js"
+import { checkTeamComplete } from "../validate.js"
 
 export async function loadTeam(userId, teamId) {
     const userIdCheck = await idCheck(userId)
@@ -41,6 +42,7 @@ export async function loadTeam(userId, teamId) {
                         pkm_mod_id: true,
                         pkm_slot: true,
                         pkm_gender: true,
+                        abi_id: true,
                         pkm_ev_pv: true,
                         pkm_ev_atk: true,
                         pkm_ev_def: true,
@@ -97,6 +99,9 @@ export async function loadTeam(userId, teamId) {
                                         atk_precision: true,
                                         atk_priority: true,
                                         atk_pp: true,
+                                        atk_description: true,
+                                        atk_drain: true,
+                                        atk_healing: true,
                                         type: {
                                             select: {
                                                 type_name: true
@@ -124,7 +129,14 @@ export async function loadTeam(userId, teamId) {
         return result(false, 404, "Team not found.")
     }
 
-    if (!team.team_is_valid) {
+    const check = checkTeamComplete(team.modifications.map((pokemon) => ({
+        pkm_slot: pokemon.pkm_slot,
+        pkm_gender: pokemon.pkm_gender,
+        abi_id: pokemon.abi_id,
+        pkm: pokemon.pkm,
+        attacks: pokemon.attacks
+    })))
+    if (!check.isComplete) {
         return result(false, 409, "Team is not valid.")
     }
 

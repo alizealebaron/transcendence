@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/23 11:29:42 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/24 17:06:23 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/05 16:38:16 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -76,17 +76,37 @@ export function submitAction(battle, userId, action) {
         }
 
         const active = player.team[player.activeIndex]
+        
+        let hasUsableMove = false
+        for (const move of active.moves) {
+            if (move.pp > 0) {
+                hasUsableMove = true
+                break
+            }
+        }
+
         const move = active.moves.find((candidate) => candidate.slot === action.slot)
-        if (!move) {
-            return result(false, 400, "Invalid move slot.")
-        }
-        if (move.pp <= 0) {
-            // ACTUELLEMENT pas de struggle(Lutte) donc RIP si plus de pp.
-            return result(false, 400, "This move has no pp left.")
+        if (hasUsableMove) {
+            if (!move) {
+                return result(false, 400, "Invalid move slot.")
+            }
+            if (move.pp <= 0) {
+                return result(false, 400, "This move has no pp left.")
+            }
+    
+            player.action = { actionType: ACTIONS.move, slot: action.slot }
+        } else {
+            player.action = { actionType: ACTIONS.struggle }
         }
 
-        player.action = { actionType: ACTIONS.move, slot: action.slot }
+    } else if (action.actionType === ACTIONS.struggle) {
+        const active = player.team[player.activeIndex]
+        const hasUsableMove = active.moves.some((move) => move.pp > 0)
+        if (hasUsableMove) {
+            return result(false, 400, "Struggle is only allowed when no move has PP left.")
+        }
 
+        player.action = { actionType: ACTIONS.struggle }
     } else {
         // SWITCH
         const toIndex = action.toIndex
