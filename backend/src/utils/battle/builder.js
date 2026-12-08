@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/21 13:54:09 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/21 17:29:10 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/08 03:42:37 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -65,7 +65,8 @@ export function buildBattlePokemon(data) {
             accuracy: attack.atk_precision ?? null,
             priority: attack.atk_priority ?? 0,
             pp: pp,
-            maxPp: pp
+            maxPp: pp,
+            description: attack.atk_description ?? null
         }
     })
 

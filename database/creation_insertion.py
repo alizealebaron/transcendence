@@ -6,7 +6,7 @@
 #  By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/10/03 17:28:57 by alebaron        #+#    #+#               #
-#  Updated: 2026/11/25 15:11:37 by rruiz           ###   ########.fr        #
+#  Updated: 2026/12/05 15:46:01 by rruiz           ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -365,12 +365,22 @@ def get_meta(d):
     if len(d["stat_changes"]) > 0 and stat_chance == 0:
         stat_chance = 100
 
+    if d['id'] == 834: 
+        drain = -33
+    else: 
+        drain = meta.get("drain") or 0
+
+    if d['id'] == 10007:
+        healing = -50
+    else:
+        healing = meta.get("healing") or 0
+
     return {
         "ailment": texte(ailment),
         "ailment_chance": ailment_chance,
         "flinch_chance": meta.get("flinch_chance") or 0,
-        "drain": meta.get("drain") or 0,
-        "healing": meta.get("healing") or 0,
+        "drain": drain,
+        "healing": healing,
         "crit_rate": meta.get("crit_rate") or 0,
         "min_hits": valeur_ou_null(meta.get("min_hits")),
         "max_hits": valeur_ou_null(meta.get("max_hits")),
