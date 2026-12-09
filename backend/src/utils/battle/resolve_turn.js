@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/24 09:56:06 by rruiz           #+#    #+#              */
-/* Updated: 2026/12/05 16:32:03 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/09 12:52:38 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -234,10 +234,10 @@ function executeMove(battle, action, rng, events) {
     let heal = 0
 
     if (action.actionType === ACTIONS.move && !attacker.isFainted) {
-        if (typeof move.atk_drain === "number" && damageDealt > 0) {
+        if (typeof move.atk_drain === "number" && move.atk_drain !== 0 && damageDealt > 0) {
             // Drain basé sur les PV réellement perdus.
             heal = Math.floor(damageDealt * (move.atk_drain / 100))
-        } else if (typeof move.atk_healing === "number" && move.atk_healing > 0) {
+        } else if (typeof move.atk_healing === "number" && move.atk_healing !== 0) {
             // Soin en % des PV max.
             heal = Math.floor(attacker.maxHp * (move.atk_healing / 100))
         }
