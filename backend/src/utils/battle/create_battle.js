@@ -13,7 +13,7 @@
 import result from "../return_result.js"
 import { TURN_PHASE } from "./constant.js"
 
-export function createBattle(id, user1Id, team1, user2Id, team2) {
+export function createBattle(id, user1Id, team1, user2Id, team2, user1Name = null, user2Name = null) {
     if (user1Id === user2Id) {
         return result(false, 400, "You cannot fight against yourself.")
     }
@@ -40,6 +40,7 @@ export function createBattle(id, user1Id, team1, user2Id, team2) {
         players: [
             {
                 userId: user1Id,
+                name: user1Name,
                 team: team1,
                 activeIndex: 0,
                 action: null,
@@ -48,6 +49,7 @@ export function createBattle(id, user1Id, team1, user2Id, team2) {
             },
             {
                 userId: user2Id,
+                name: user2Name,
                 team: team2,
                 activeIndex: 0,
                 action: null,

@@ -6,14 +6,14 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/26 14:16:52 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/26 14:17:00 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/09 13:11:30 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
 import { getBattleByUser, handleAction, removeBattle, finishBattle } from "../../utils/battle/battle.js"
 import { buildStatePackets, buildUpdatePackets } from "../../utils/battle/packets.js"
 import { isOnline } from "../../utils/connections.js"
-import { errorPacket, sendPacket, sendToUser } from "../../utils/send.js"
+import { errorBattlePacket, sendPacket, sendToUser } from "../../utils/send.js"
 
 // Temps laisse a un joueur deconnecte pour revenir avant de perdre le combat.
 const DISCONNECT_GRACE_MS = 30_000
@@ -28,7 +28,7 @@ export async function handleBattleActionPacket(socket, packet) {
     
     const handled = handleAction(socket.user_id, choice)
     if (!handled.ok) {
-        sendPacket(socket, errorPacket(handled.code, handled.status))
+        sendPacket(socket, errorBattlePacket(handled.code, handled.status))
         return
     }
     
@@ -55,7 +55,7 @@ export async function handleBattleActionPacket(socket, packet) {
 export async function handleBattleStatePacket(socket) {
     const foundBattle = getBattleByUser(socket.user_id)
     if (!foundBattle.ok) {
-        sendPacket(socket, errorPacket(foundBattle.code, foundBattle.status))
+        sendPacket(socket, errorBattlePacket(foundBattle.code, foundBattle.status))
         return
     }
 
@@ -90,7 +90,7 @@ function sendStateToSocket(socket, battle) {
 export async function handleBattleForfeit(socket) {
     const foundBattle = getBattleByUser(socket.user_id)
     if (!foundBattle.ok) {
-        sendPacket(socket, errorPacket(foundBattle.code, foundBattle.status))
+        sendPacket(socket, errorBattlePacket(foundBattle.code, foundBattle.status))
         return
     }
 

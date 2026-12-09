@@ -6,7 +6,7 @@
 #  By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/10/03 17:28:57 by alebaron        #+#    #+#               #
-#  Updated: 2026/12/05 15:46:01 by rruiz           ###   ########.fr        #
+#  Updated: 2026/12/09 12:24:25 by rruiz           ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -370,10 +370,13 @@ def get_meta(d):
     else: 
         drain = meta.get("drain") or 0
 
-    if d['id'] == 10007:
-        healing = -50
-    else:
-        healing = meta.get("healing") or 0
+    match d['id']:
+        case 10007:
+            healing = -50
+        case 120 | 153:
+            healing = -100
+        case _:
+            healing = meta.get("healing") or 0
 
     return {
         "ailment": texte(ailment),

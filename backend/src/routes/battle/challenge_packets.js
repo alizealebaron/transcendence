@@ -6,11 +6,11 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/28 10:29:39 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/28 14:34:10 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/09 13:11:43 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
-import { errorPacket, sendPacket, sendToUser } from "../../utils/send.js"
+import { errorBattlePacket, sendPacket, sendToUser } from "../../utils/send.js"
 import { idCheck } from "../../utils/id_check.js"
 import getFriendRelation from "../../utils/get_relation.js"
 import { FriendStatut } from "../../../ORM/generated/prisma/index.js"
@@ -86,48 +86,48 @@ export function cancelChallengesOf(userId, reason = "disconnected") {
 export async function handleChallengePackets(socket, packet) {
     const fromId = socket.user_id
     if (!Number.isInteger(packet.to)) {
-        sendPacket(socket, errorPacket(400, "packet.to must be an integer"))
+        sendPacket(socket, errorBattlePacket(400, "packet.to must be an integer"))
         return
     }
 
     if (packet.to === fromId) {
-        sendPacket(socket, errorPacket(400, "You cannot challenge yourself."))
+        sendPacket(socket, errorBattlePacket(400, "You cannot challenge yourself."))
         return
     }
 
     const idToCheck = await idCheck(packet.to)
     if (!idToCheck.ok) {
-        sendPacket(socket, errorPacket(404, "User not found."))
+        sendPacket(socket, errorBattlePacket(404, "User not found."))
         return 
     }
 
     const relation = await getFriendRelation(fromId, packet.to)
     if (relation.requesterRelationState !== FriendStatut.FRIEND) {
-        sendPacket(socket, errorPacket(403, "You are not friends."))
+        sendPacket(socket, errorBattlePacket(403, "You are not friends."))
         return 
     }
 
     let checkState = checkChallengeState(fromId, packet.to)
     if (checkState !== null) {
-        sendPacket(socket, errorPacket(checkState.code, checkState.status))
+        sendPacket(socket, errorBattlePacket(checkState.code, checkState.status))
         return
     }
 
     const teamCheck = await teamCheckForChallenge(fromId, packet.teamId)
     if (!teamCheck.ok) {
-        sendPacket(socket, errorPacket(teamCheck.code, teamCheck.status))
+        sendPacket(socket, errorBattlePacket(teamCheck.code, teamCheck.status))
         return
     }
 
     checkState = checkChallengeState(fromId, packet.to)
     if (checkState !== null) {
-        sendPacket(socket, errorPacket(checkState.code, checkState.status))
+        sendPacket(socket, errorBattlePacket(checkState.code, checkState.status))
         return
     }
 
     const challenge = createChallenge(fromId, packet.to, packet.teamId)
     if (challenge === undefined) {
-        sendPacket(socket, errorPacket(409, "You already have a pending challenge."))
+        sendPacket(socket, errorBattlePacket(409, "You already have a pending challenge."))
         return
     }
 
@@ -157,23 +157,23 @@ export async function handleChallengePackets(socket, packet) {
 export async function handleChallengeCancel(socket, packet) {
     const challenge = getChallenge(packet.challengeId)
     if (challenge === undefined) {
-        sendPacket(socket, errorPacket(404, "Challenge not found."))
+        sendPacket(socket, errorBattlePacket(404, "Challenge not found."))
         return
     }
 
     if (isExpired(challenge)) {
-        sendPacket(socket, errorPacket(409, "Challenge expired."))
+        sendPacket(socket, errorBattlePacket(409, "Challenge expired."))
         return
     }
 
     if (challenge.fromId !== socket.user_id) {
-        sendPacket(socket, errorPacket(403, "Only the challenger can cancel a challenge."))
+        sendPacket(socket, errorBattlePacket(403, "Only the challenger can cancel a challenge."))
         return
     }
 
     const removed = endChallenge(challenge.challengeId, "CHALLENGE_CANCELLED", "cancelled")
     if (removed === undefined) {
-        sendPacket(socket, errorPacket(409, "Challenge no longer available."))
+        sendPacket(socket, errorBattlePacket(409, "Challenge no longer available."))
         return
     }
 }
@@ -181,23 +181,23 @@ export async function handleChallengeCancel(socket, packet) {
 export async function handleChallengeDecline(socket, packet) {
     const challenge = getChallenge(packet.challengeId)
     if (challenge === undefined) {
-        sendPacket(socket, errorPacket(404, "Challenge not found."))
+        sendPacket(socket, errorBattlePacket(404, "Challenge not found."))
         return
     }
 
     if (isExpired(challenge)) {
-        sendPacket(socket, errorPacket(409, "Challenge expired."))
+        sendPacket(socket, errorBattlePacket(409, "Challenge expired."))
         return
     }
 
     if (challenge.toId !== socket.user_id) {
-        sendPacket(socket, errorPacket(403, "Only the challenged player can decline."))
+        sendPacket(socket, errorBattlePacket(403, "Only the challenged player can decline."))
         return
     }
 
     const removed = endChallenge(challenge.challengeId, "CHALLENGE_DECLINED", "declined")
     if (removed === undefined) {
-        sendPacket(socket, errorPacket(409, "Challenge no longer available."))
+        sendPacket(socket, errorBattlePacket(409, "Challenge no longer available."))
         return
     }
 }
@@ -205,22 +205,22 @@ export async function handleChallengeDecline(socket, packet) {
 export async function handleChallengeAccept(socket, packet) {
     const challenge = getChallenge(packet.challengeId)
     if (challenge === undefined) {
-        sendPacket(socket, errorPacket(404, "Challenge not found."))
+        sendPacket(socket, errorBattlePacket(404, "Challenge not found."))
         return
     }
 
     if (isExpired(challenge)) {
-        sendPacket(socket, errorPacket(409, "Challenge expired."))
+        sendPacket(socket, errorBattlePacket(409, "Challenge expired."))
         return
     }
 
     if (challenge.toId !== socket.user_id) {
-        sendPacket(socket, errorPacket(403, "Only the challenged player can accept."))
+        sendPacket(socket, errorBattlePacket(403, "Only the challenged player can accept."))
         return
     }
 
     if (!Number.isInteger(packet.teamId)) {
-        sendPacket(socket, errorPacket(400, "packet.teamId must be an integer"))
+        sendPacket(socket, errorBattlePacket(400, "packet.teamId must be an integer"))
         return
     }
 
@@ -229,23 +229,23 @@ export async function handleChallengeAccept(socket, packet) {
         if (challengerTeam.code === 404 || challengerTeam.code === 409) {
             endChallenge(challenge.challengeId, "CHALLENGE_CANCELLED", "challenger_team_invalid")
         }
-        sendPacket(socket, errorPacket(challengerTeam.code, challengerTeam.status))
+        sendPacket(socket, errorBattlePacket(challengerTeam.code, challengerTeam.status))
         return
     }
 
     const challengedTeam = await loadTeam(challenge.toId, packet.teamId)
     if (!challengedTeam.ok) {
-        sendPacket(socket, errorPacket(challengedTeam.code, challengedTeam.status))
+        sendPacket(socket, errorBattlePacket(challengedTeam.code, challengedTeam.status))
         return
     }
 
     if (getChallenge(challenge.challengeId) === undefined) {
-        sendPacket(socket, errorPacket(409, "Challenge no longer available."))
+        sendPacket(socket, errorBattlePacket(409, "Challenge no longer available."))
         return
     }
 
     if (isInBattle(challenge.fromId) || isInBattle(challenge.toId)) {
-        sendPacket(socket, errorPacket(409, "A player is already in a battle."))
+        sendPacket(socket, errorBattlePacket(409, "A player is already in a battle."))
         return
     }
 
@@ -254,23 +254,25 @@ export async function handleChallengeAccept(socket, packet) {
         challenge.fromId,
         challengerTeam.battleTeam,
         challenge.toId,
-        challengedTeam.battleTeam
+        challengedTeam.battleTeam,
+        challenge.fromUsername,
+        socket.username
     )
     if (!created.ok) {
-        sendPacket(socket, errorPacket(created.code, created.status))
+        sendPacket(socket, errorBattlePacket(created.code, created.status))
         return
     }
 
     const registered = registerBattle(created.battle)
     if (!registered.ok) {
-        sendPacket(socket, errorPacket(registered.code, registered.status))
+        sendPacket(socket, errorBattlePacket(registered.code, registered.status))
         return
     }
 
     const removed = endChallenge(challenge.challengeId, "CHALLENGE_ACCEPTED", "accepted")
     if (removed === undefined) {
         removeBattle(created.battle.id)
-        sendPacket(socket, errorPacket(409, "Challenge no longer available."))
+        sendPacket(socket, errorBattlePacket(409, "Challenge no longer available."))
         return
     }
 
