@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/12/05 08:52:52 by alebaron        #+#    #+#              */
-/* Updated: 2026/12/09 12:43:28 by alebaron        ###   ########.fr       */
+/* Updated: 2026/12/09 17:10:21 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -48,6 +48,8 @@ const BattleModal = ({ mode, onClose }) => {
 
 	const {
 		incomingChallenges,
+		declineChallenge,
+		acceptChallenge,
 		error,
 	} = useBattle();
 
@@ -59,12 +61,17 @@ const BattleModal = ({ mode, onClose }) => {
 	if (!mode) return null;
 
     return (
-        <Modal isOpen onClose={onClose} title={t('battle.modal.title')} taille="max-w-3xl min-h-[70vh]">
+        <Modal isOpen onClose={onClose} title={t('battle.modal.title')} taille="max-w-5xl min-h-[70vh]">
 
             <h2 className="my-4 text-center text-xl">{t('battle.modal.challenge_received')}</h2>
 
 			{incomingChallenges.map((challenge) => (
-				<AcceptChallengeLine />
+				<AcceptChallengeLine 
+					key={challenge.challengeId}
+					challenge={challenge}
+					onAccept={acceptChallenge}
+					onDecline={declineChallenge}
+				/>
 			))}
 
 

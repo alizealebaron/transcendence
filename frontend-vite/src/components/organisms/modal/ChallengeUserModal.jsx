@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/12/07 17:19:30 by alebaron        #+#    #+#              */
-/* Updated: 2026/12/07 18:11:54 by alebaron        ###   ########.fr       */
+/* Updated: 2026/12/09 16:17:58 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -114,7 +114,7 @@ const ChallengeUserModal = ({ mode, onClose, user }) => {
 		dismissChallengeResult();
 		dismissError();
 
-		// Pas de await ni de .then : l'envoi est "fire and forget". https://www.youtube.com/watch?v=Xmr6iscmd1g
+		// Pas de await ni de .then : l'envoi est "fire and forget". https://www.youtube.com/watch?v=Xmr6iscmd1g FIRE AND FORGIVE ! DEUS VULT NON NOBISE DOMINE !
 		// La réponse (CHALLENGE_SENT, ou une erreur) arrivera par le socket et mettra le state à jour,
 		// ce qui re-rendra ce composant tout seul.
 		// console.log(`user: ${user.user_id}, team: ${selectedTeam.team_id}`)

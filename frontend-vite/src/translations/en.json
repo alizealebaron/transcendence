@@ -12,7 +12,8 @@
 		"reset": "Reset",
 		"no_result": "No results",
 		"just_error": "Error",
-		"copied": "Copied"
+		"copied": "Copied",
+		"cancel": "Cancel"
 	},
 	"header": { "login": "Log in", "register": "Sign in" },
 	"navigation": {
@@ -190,6 +191,22 @@
 				"waiting": "Waiting for a response",
 				"already_pending": "You already have a challenge in progress"
 			}
+		},
+		"challenge": {
+			"from": "From",
+			"waiting": "Waiting for a response...",
+			"reason": {
+				"declined": "Challenge declined.",
+				"cancelled": "Challenge canceled.",
+				"expired": "The challenge has expired.",
+				"disconnected": "The player has disconnected.",
+				"in_battle": "This player is already in battle.",
+				"challenger_team_invalid": "Your team is invalid."
+			}
+		},
+		"result": {
+			"win": "You win !",
+			"loose": "You try so hard, but in the end, you lost."
 		}
 	},
 	"privacy": {

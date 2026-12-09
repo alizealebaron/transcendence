@@ -3,10 +3,10 @@
 /*                                                     :::      ::::::::   */
 /* challenge.js                                      :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/28 10:27:36 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/28 13:29:32 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/09 16:10:02 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -14,9 +14,9 @@ import { randomUUID } from "node:crypto"
 
 const challenges =  new Map()
 // 1min
-const CHALLENGE_DEADLINE = 60000 * 1
+// const CHALLENGE_DEADLINE = 60000 * 1
 // // 5min, a mettre + tard la pour les test le temps est court mais pas trop
-// const CHALLENGE_DEADLINE = 60000 * 5
+const CHALLENGE_DEADLINE = 60000 * 5
 
 export function createChallenge(fromId, toId, fromTeamId, now = Date.now()) {
     if (getOutgoing(fromId) !== undefined) {
