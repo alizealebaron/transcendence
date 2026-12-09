@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/26 14:01:08 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/26 14:07:44 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/09 13:13:44 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -15,6 +15,14 @@ import { getSockets } from "./connections.js"
 // Construit un objet pour les erreurs.
 export function errorPacket(code, status) {
     return {type: "ERROR", code: code, status: status}
+}
+
+export function errorChatPacket(code, status) {
+    return {type: "CHAT_ERROR", code: code, status: status}
+}
+
+export function errorBattlePacket(code, status) {
+    return {type: "BATTLE_ERROR", code: code, status: status}
 }
 
 // envoie du packet vers le socket en question.

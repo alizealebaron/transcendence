@@ -6,13 +6,13 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/29 21:49:17 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/28 18:00:38 by alebaron        ###   ########.fr       */
+/* Updated: 2026/12/09 15:12:25 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
 import { addSocket, removeSocket, getSockets, getOnlineUsers, getUserCount } from "../utils/connections.js"
 import { sendChatMessage, getRoomHistory } from "../utils/chat.js"
-import { sendPacket, sendToUsers, errorPacket } from "../utils/send.js"
+import { sendPacket, sendToUsers, errorPacket, errorChatPacket } from "../utils/send.js"
 import { handleBattleActionPacket, handleBattleStatePacket, sendBattleState, handleBattleForfeit, handleBattleDisconnect, handleBattleReconnect } from "./battle/battle_packets.js"
 import { getIncoming, isExpired } from "../utils/battle/challenge/challenge.js"
 import { handleChallengePackets, cancelChallengesOf, handleChallengeAccept, handleChallengeCancel, handleChallengeDecline, buildChallengeReceived} from "./battle/challenge_packets.js"
@@ -41,7 +41,7 @@ function broadcast(packet, sender = null) {
 async function handleMessagePacket(socket, packet) {
 	const sent = await sendChatMessage(socket.user_id, packet)
 	if (!sent.ok) {
-		sendPacket(socket, errorPacket(sent.code, sent.status))
+		sendPacket(socket, errorChatPacket(sent.code, sent.status))
 		return
 	}
 
@@ -52,7 +52,7 @@ async function handleMessagePacket(socket, packet) {
 async function handleHistoryPacket(socket, packet) {
 	const history = await getRoomHistory(socket.user_id, packet)
 	if (!history.ok) {
-		sendPacket(socket, errorPacket(history.code, history.status))
+		sendPacket(socket, errorChatPacket(history.code, history.status))
 		return
 	}
 
