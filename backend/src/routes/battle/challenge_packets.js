@@ -254,7 +254,9 @@ export async function handleChallengeAccept(socket, packet) {
         challenge.fromId,
         challengerTeam.battleTeam,
         challenge.toId,
-        challengedTeam.battleTeam
+        challengedTeam.battleTeam,
+        challenge.fromUsername,
+        socket.username
     )
     if (!created.ok) {
         sendPacket(socket, errorBattlePacket(created.code, created.status))

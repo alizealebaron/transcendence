@@ -37,6 +37,7 @@ export function buildPlayerView(battle, userId) {
         deadline: battle.deadline,
         winner: battle.winner,
         you: {
+            username: player.name,
             userId: player.userId,
             team: player.team.map(buildOwnPokemon),
             activeIndex: player.activeIndex,
@@ -45,6 +46,7 @@ export function buildPlayerView(battle, userId) {
             action: player.action === null ? null : { ...player.action }
         },
         opponent: {
+            username: opponent.name,
             userId: opponent.userId,
             ...buildOpponentTeam(opponent),
             hasPlayed: opponent.action !== null
