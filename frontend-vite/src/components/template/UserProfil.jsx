@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/21 17:40:01 by alebaron        #+#    #+#              */
-/* Updated: 2026/12/07 17:47:13 by alebaron        ###   ########.fr       */
+/* Updated: 2026/12/09 15:09:10 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -31,8 +31,10 @@ import { useTranslation } from 'react-i18next';
 import { useSession } from '../../hooks/api/useSession';
 import { useUploadAvatar } from "../../hooks/api/useUser";
 import { getCroppedFile } from '../../utils/cropImage';
+import { useFriendRequests, useFriends, useSendFriendRequest } from '../../hooks/api/useFriend';
 
 import { GiSwordsEmblem } from "react-icons/gi";
+import { FaUserPlus, FaCheck } from "react-icons/fa";
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
@@ -43,11 +45,35 @@ const UserProfil = ({user}) => {
 	const { t } = useTranslation();
 	const session  = useSession();
 
+	// Ne peux être appelé que si utilisateur connecté ou raise une error
+	const hookuseGetFriend = useFriends();
+	const hookuseFriendRequest = useFriendRequests();
+	const hooksendFriendRequest = useSendFriendRequest();
+
 	const winrate = user.user_win + user.user_loose == 0 ? 0 : Math.round((user.user_win / (user.user_loose + user.user_win)) * 100);
 
 	// Pour avoir accès à l'option pour ajouter en ami il faut: être connecté, ne pas être le même user, ne pas déjà avoir le user en ami
 	// On ne peut pas s'ajouter en ami soi-même sinon c'est un peu de la schizophrénie et c'est une maladie. (Pas fou).
-	const print_add_friend = session.isAuthenticated && (session.user.user_name != user.user_name);		
+
+	// Pour avoir l'accès pour envoyer la bagar à quelqu'un faut déjà être son ami donc on peut pas se bagarrer soi même car on peut pas devenir son propre ami
+	const friendList = hookuseGetFriend.data?.friendList ?? [];
+	const requestList = hookuseFriendRequest.data?.requestList ?? [];
+
+	const isOwnProfile = session.isAuthenticated && session.user.user_name == user.user_name;
+
+	// "FRIEND" | "PENDING" | "INVITE_RECEIVED" | "NONE"
+	let relation = "NONE";
+	if (friendList.some((f) => f.user_1.user_id == user.user_id && f.statut == "FRIEND")) {
+		relation = "FRIEND";
+	} else {
+		const req = requestList.find((r) => r.user_1.user_id == user.user_id);
+		if (req) relation = req.statut;
+	}
+	
+	const canInteract = session.isAuthenticated && !isOwnProfile;
+	const print_add_friend = canInteract && relation == "NONE";
+	const print_challenge_btn = canInteract && relation == "FRIEND";
+
 
 	// Bon là c'est la partie pour gérer l'upload d'image
 	// Déjà on définit les valeurs max, on fait le traitement ici pour mieux gérer les traductions
@@ -109,8 +135,9 @@ const UserProfil = ({user}) => {
 		}
 	};
 
-	// Le crayon doit apparaître que sur notre profil
-	const isOwnProfile = session.isAuthenticated && session.user.user_name === user.user_name;
+	const handleFriend = (currentUser) => {
+        hooksendFriendRequest.mutate(currentUser.user_id);
+    };
 
 	return (
 		<>
@@ -137,23 +164,38 @@ const UserProfil = ({user}) => {
 	
 			<Subtitle text={user.user_name} class_css={"profil-subtitle subtitle m-3"}/>
 
-			{/* Affichage du bouton d'amitié si les conditions sont requises, pour l'instant c'est commenté parceque flemme*/}
-			{/* { print_add_friend && (
-                <div className='flex flex-col items-center'>
-					<LinkButton label={t('profil.addfriend')} class_css="btn btn-yell text-center content-center"/>	
-				</div>
-            )} */}
-
-			{/* Affichage du bouton de BAGAR si les conditions sont requises*/}
-			{ print_add_friend && (
-                <div className='flex flex-col items-center'>
+			{/* Bouron pour ajouter quelqu'un en ami :D */}
+			{ (print_add_friend || canInteract && relation == "INVITE_RECEIVED") && (
+				<div className='flex flex-col items-center'>
 					<LinkButton 
-						label={<><GiSwordsEmblem />{t('profil.challenge')}</>} 
+						label={ print_add_friend ?
+							(<><FaUserPlus />{t('profil.addfriend')}</>) :
+							(<><FaCheck />{t('profil.accept_friend')}</>)
+						}
+						class_css="btn btn-yell text-center content-center"
+						onclick={() => handleFriend(user)}
+					/>
+				</div>	
+			)}
+
+			{/* Text si jamais on a déjà reçu une demande de la part du boug ou si on a envoyé une demande */}
+			{ canInteract && relation == "PENDING" && (
+				<div className='flex flex-col items-center'>
+					<Text text={<><FaCheck/>{t('friends.request_already_send')}</>} class_css="opacity-70 cursor-not-allowed flex items-center justify-center gap-2 font-bold py-1 px-3 rounded bg-yellow-600 text-center"/>
+				</div>
+			)}
+
+			{/* Bouton pour envoyer une demande de BAGAR BOOOM BRRR PEW PEW PEW POOOOW PEW PEW PEW */}
+			{ print_challenge_btn && (
+				<div className='flex flex-col items-center'>
+					
+					<LinkButton
+						label={<><GiSwordsEmblem />{t('profil.challenge')}</>}
 						class_css="btn btn-red text-center content-center"
 						onclick={() => setisChallengeModalOpen(true)}
 					/>
 				</div>
-            )}
+			)}
 
 			<Text text={"Elo: "+ user.user_elo} class_css="text-center mt-5"/>
 			

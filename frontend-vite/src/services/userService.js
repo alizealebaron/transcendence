@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/14 11:27:57 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/09 16:29:00 by alebaron        ###   ########.fr       */
+/* Updated: 2026/12/09 13:08:36 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -24,7 +24,7 @@ const resource = "user";
 
 // Accesseurs
 export const getUsers = (signal) => api.get(`${resource }/list`, { signal });
-export const getUser = (id, signal) => api.get(`${resource}/get/${id}`, { signal });
+export const getUser = (id, signal) => api.get(`${resource}/get/public/${id}`, { signal });
 export const getMe = (signal) => api.get(`${resource}/get`, { signal });
 
 // Modification

@@ -114,9 +114,10 @@ const ChallengeUserModal = ({ mode, onClose, user }) => {
 		dismissChallengeResult();
 		dismissError();
 
-		// Pas de await ni de .then : l'envoi est "fire and forget".
+		// Pas de await ni de .then : l'envoi est "fire and forget". https://www.youtube.com/watch?v=Xmr6iscmd1g
 		// La réponse (CHALLENGE_SENT, ou une erreur) arrivera par le socket et mettra le state à jour,
 		// ce qui re-rendra ce composant tout seul.
+		// console.log(`user: ${user.user_id}, team: ${selectedTeam.team_id}`)
 		sendChallenge(user.user_id, selectedTeam.team_id);
 	};
 

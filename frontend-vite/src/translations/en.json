@@ -79,7 +79,8 @@
 		},
 		"see_profil": "Profile",
 		"search_phrase": "Try typing something to find a user.",
-		"challenge": "Challenge"
+		"challenge": "Challenge",
+		"accept_friend": "Accept friend request"
 	},
 	"friends": {
 		"search_text": "Search for a friend",
@@ -91,7 +92,7 @@
 		"delete": "Delete",
 		"invite_pending": "Pending request...",
 		"already_friend": "Already Friend",
-		"request_already_send": "Request already send",
+		"request_already_send": "Friend request already send",
 		"request_send": "Friend requests send"
 	},
 	"settings": {
@@ -184,6 +185,7 @@
 			"title": "Challenge",
 			"select_team": "Select a team",
 			"no_team": "You must choose a team",
+			"challenge_received": "Challenge received",
 			"challenge": {
 				"waiting": "Waiting for a response",
 				"already_pending": "You already have a challenge in progress"

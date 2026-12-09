@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/12/05 08:52:52 by alebaron        #+#    #+#              */
-/* Updated: 2026/12/07 17:18:57 by alebaron        ###   ########.fr       */
+/* Updated: 2026/12/09 12:43:28 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -27,6 +27,8 @@ import { useGetMyTeam } from '../../../hooks/api/useTeam';
 
 // Icones
 import { IoMdAddCircleOutline } from "react-icons/io";
+import { useBattle } from '../../../hooks/battle/BattleProvider';
+import AcceptChallengeLine from '../battle/AcceptChallengeLine';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
@@ -44,8 +46,12 @@ const BattleModal = ({ mode, onClose }) => {
 	// Récupération de la table de traduction
     const { t } = useTranslation();
 
-	// Initialisation des hooks vers l'API
-	const hookUsers = useGetUsers();
+	const {
+		incomingChallenges,
+		error,
+	} = useBattle();
+
+	// console.log(incomingChallenges);
 
 	// Return si jamais on a aucun mode.
 	// Le return doit se faire après la déclaration des hooks !!!
@@ -55,10 +61,11 @@ const BattleModal = ({ mode, onClose }) => {
     return (
         <Modal isOpen onClose={onClose} title={t('battle.modal.title')} taille="max-w-3xl min-h-[70vh]">
 
-            <h2 className="my-4 text-center text-xl">{t('battle.modal.title')}</h2>
+            <h2 className="my-4 text-center text-xl">{t('battle.modal.challenge_received')}</h2>
 
-            <p className="my-2 text-md opacity-80">{t('battle.modal.select_team')}</p>
-
+			{incomingChallenges.map((challenge) => (
+				<AcceptChallengeLine />
+			))}
 
 
         </Modal>
