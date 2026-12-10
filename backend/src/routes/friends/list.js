@@ -13,6 +13,7 @@
 import { FriendStatut } from "../../../ORM/generated/prisma/index.js"
 import prisma from "../../lib/prisma.js"
 import result from "../../utils/return_result.js"
+import { isOnline } from "../../utils/connections.js"
 
 async function getFriendList(userId) {
     let friendsList
@@ -26,8 +27,14 @@ async function getFriendList(userId) {
         return result(false, 400, "User not found.")
     }
 
+    let friends = []
+    for (const friend of friendsList) {
+        friend.user_1.is_online = isOnline(friend.user_1.user_id)
+        friends.push(friend)
+    }
+
     const response = result(true, 200, "Friend list found.")
-    response.friends = friendsList
+    response.friends = friends
     return response
 }
 
