@@ -35,7 +35,7 @@ const Navigation = () => {
 	const closeSearchModal = useCallback(() => setIsSearchModalOpen(false), []);
 
 	// Changement du style selon si on est connecté ou non
-	let class_css = isAuthenticated ? "md:grid-cols-4" : "md:grid-cols-3";
+	let class_css = isAuthenticated ? "md:grid-cols-3" : "md:grid-cols-3";
 	class_css = "grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 md:gap-6 " + class_css
 
     const { t } = useTranslation();
@@ -44,7 +44,7 @@ const Navigation = () => {
 			<div className={class_css}>
 				<LinkButton label={t('navigation.searchUser')}  class_css="big-btn btn-blue w-full" onclick={() => setIsSearchModalOpen(true)}/>
 				<LinkButton label={t('navigation.teambuilder')} class_css="big-btn btn-blue w-full" onclick={() => window.location.href='/teambuilder'}/>
-				{isAuthenticated && (<LinkButton label={t('navigation.spectate')} class_css="big-btn btn-blue w-full"/>)}
+				{/* {isAuthenticated && (<LinkButton label={t('navigation.spectate')} class_css="big-btn btn-blue w-full"/>)} */}
 				<LinkButton label={t('navigation.leaderboard')} class_css="big-btn btn-blue w-full" onclick={() => window.location.href='/leaderboard'}/>
 			</div>
 			<SearchPlayerModal mode={isSearchModalOpen} onClose={closeSearchModal} />

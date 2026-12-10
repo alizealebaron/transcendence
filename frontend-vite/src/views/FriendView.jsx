@@ -255,7 +255,7 @@ function Friends({ data, isLoading, error, open_modal })
 			<div className="mt-2 grid md:grid-cols-2 gap-4">
 				{users.length > 0 ? (
 					users.map(({ user_1: user }) => (
-						<FriendCard key={user.user_id} user={user}>
+						<FriendCard key={user.user_id} user={user} is_friend={true}>
 							<div className='flex items-center gap-2'>
 								<button className="btn-icone btn-blue flex items-center gap-2 text-xs md:text-sm" onClick={() => window.location.href=`/profile/${user.user_name}`} >
 									<FaEye />

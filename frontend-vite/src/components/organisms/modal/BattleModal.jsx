@@ -29,6 +29,7 @@ import { useGetMyTeam } from '../../../hooks/api/useTeam';
 import { IoMdAddCircleOutline } from "react-icons/io";
 import { useBattle } from '../../../hooks/battle/BattleProvider';
 import AcceptChallengeLine from '../battle/AcceptChallengeLine';
+import Text from '../../atoms/text/Text';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
@@ -64,6 +65,10 @@ const BattleModal = ({ mode, onClose }) => {
         <Modal isOpen onClose={onClose} title={t('battle.modal.title')} taille="max-w-5xl min-h-[70vh]">
 
             <h2 className="my-4 text-center text-xl">{t('battle.modal.challenge_received')}</h2>
+
+			{ incomingChallenges.length < 1 &&
+				(<Text class_css="text-center text-whit1/80 text-xs" text={t('battle.modal.no_challenge_received')}/>)
+			}
 
 			{incomingChallenges.map((challenge) => (
 				<AcceptChallengeLine 
