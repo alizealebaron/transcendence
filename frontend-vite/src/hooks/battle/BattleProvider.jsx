@@ -90,17 +90,18 @@ export function BattleProvider({ children })
 		};
 
 		return {
-			sendChallenge:     (to, teamId)          => run(() => battleService.sendChallenge(to, teamId)),
-			cancelChallenge:   (challengeId)         => run(() => battleService.cancelChallenge(challengeId)),
-			declineChallenge:  (challengeId)         => run(() => battleService.declineChallenge(challengeId)),
-			acceptChallenge:   (challengeId, teamId) => run(() => battleService.acceptChallenge(challengeId, teamId)),
-			sendAttack:        (slot)                => run(() => battleService.sendAttack(slot)),
-			sendSwitch:        (toIndex)             => run(() => battleService.sendSwitch(toIndex)),
-			refreshBattleState: ()                   => run(() => battleService.requestBattleState()),
-			forfeit:           ()                    => run(() => battleService.sendForfeit()),
-			leaveBattle:       ()                    => dispatch({ type: 'LEAVE_BATTLE' }),
-			dismissError:      ()                    => dispatch({ type: 'DISMISS_ERROR' }),
-			dismissChallengeResult: ()               => dispatch({ type: 'DISMISS_CHALLENGE_RESULT' }),
+			sendChallenge:          (to, teamId)          => run(() => battleService.sendChallenge(to, teamId)),
+			cancelChallenge:        (challengeId)         => run(() => battleService.cancelChallenge(challengeId)),
+			declineChallenge:       (challengeId)         => run(() => battleService.declineChallenge(challengeId)),
+			acceptChallenge:        (challengeId, teamId) => run(() => battleService.acceptChallenge(challengeId, teamId)),
+			sendAttack:             (slot)                => run(() => battleService.sendAttack(slot)),
+			sendStruggle:           ()                    => run(() => battleService.sendStruggle()),
+			sendSwitch:             (toIndex)             => run(() => battleService.sendSwitch(toIndex)),
+			refreshBattleState:     ()                    => run(() => battleService.requestBattleState()),
+			forfeit:                ()                    => run(() => battleService.sendForfeit()),
+			leaveBattle:            ()                    => dispatch({ type: 'LEAVE_BATTLE' }),
+			dismissError:           ()                    => dispatch({ type: 'DISMISS_ERROR' }),
+			dismissChallengeResult: ()                    => dispatch({ type: 'DISMISS_CHALLENGE_RESULT' }),
 		};
 	}, []);
 

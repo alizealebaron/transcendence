@@ -92,6 +92,7 @@ export function adaptBattleView(view)
 
 	const isFinished = view.phase === BATTLE_PHASE.FINISHED;
 	const mustSwitch = Boolean(view.you?.mustSwitch);
+	const mustStruggle  = Boolean(view.you?.mustStruggle);
 	const submittedAction = view.you?.action ?? null;
 
 	return {
@@ -99,15 +100,16 @@ export function adaptBattleView(view)
 		turn: view.turn,
 		phase: view.phase,
 		deadline: view.deadline,
-		winner: view.winner,                       // userId du vainqueur, null tant que pas fini (ou si match nul)
+		winner: view.winner,           // userId du vainqueur, null tant que pas fini (ou si match nul)
 		isFinished,
-		mustSwitch,                                // Mon pokémon est KO : je dois en envoyer un autre
-		submittedAction,                           // Mon action pour ce tour, si je l'ai déjà envoyée
-		// J'attends l'adversaire : j'ai déjà joué, ou c'est lui qui doit remplacer un pokemon (KO)
-		isWaiting: !isFinished && (submittedAction !== null || (view.phase === BATTLE_PHASE.FORCED_SWITCH && !mustSwitch)),
+		mustSwitch,                    // Mon pokémon est KO : je dois en envoyer un autre
+		mustStruggle,                  // Mon pokémon n'a plus de pp sur toutes ses attaque je dois struggle
+		submittedAction,               // Mon action pour ce tour, si je l'ai déjà envoyée
+		isWaiting: !isFinished && (submittedAction !== null || (view.phase === BATTLE_PHASE.FORCED_SWITCH && !mustSwitch)), // J'attends l'adversaire : j'ai déjà joué, ou c'est lui qui doit remplacer un pokemon (KO)
 		me: { userId: view.you?.userId, team: myTeam, active: myTeam[myActiveIndex] ?? null },
 		opponent: {
 			userId: view.opponent?.userId,
+			user_name: view.opponent?.username,
 			team: oppTeam,
 			active: oppTeam[oppActiveIndex] ?? null,
 			hasPlayed: Boolean(view.opponent?.hasPlayed),

@@ -26,7 +26,6 @@ import BattleTemplate from '../components/template/BattleTemplate';
 export default function BattleView() {
 	return (
 		<div className="flex flex-col min-h-screen">
-			<Header />
 			<div className="flex-1 flex flex-col min-w-0">
 				<BattleTemplate />
 			</div>

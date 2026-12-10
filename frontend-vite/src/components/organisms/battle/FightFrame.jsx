@@ -33,11 +33,14 @@ import platform_opp from "../../../assets/battle/platform/default_opp.png";
 
 // Petit bloc nom + barre de PV, au-dessus d'un pokémon actif
 const HpBar = ({pkm, class_css}) => {
+
 	if (!pkm) return null;
+
 	const percent = Math.max(0, Math.min(100, pkm.pkm_hp_percent ?? 0));
 	const color = percent > 50 ? "bg-green-500" : percent > 20 ? "bg-yellow-400" : "bg-red-500";
+
 	return (
-		<div className={`absolute bg-blue1/80 text-blue0 rounded px-2 py-1 text-xs w-[40%] ${class_css}`}>
+		<div className={`absolute bg-blue1 text-whit1 rounded px-2 py-1 text-xs w-[40%] ${class_css}`}>
 			<div className="flex justify-between">
 				<span className="capitalize">{pkm.pkm_name}</span>
 				{pkm.pkm_status && <span className="uppercase">{pkm.pkm_status}</span>}
@@ -48,6 +51,7 @@ const HpBar = ({pkm, class_css}) => {
 			<div className="text-right">{Math.round(percent)}%</div>
 		</div>
 	);
+
 };
 
 // user_active / opp_active : les pokémons actuellement sur le terrain (format pkm_*), ou null

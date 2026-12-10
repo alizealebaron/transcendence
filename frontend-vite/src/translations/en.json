@@ -171,6 +171,8 @@
 		}
 	},
 	"battle": {
+		"waiting": "Waiting for the opponent",
+		"opponent_disconnected": "Opponent is offline, awaiting reconnection.",
 		"options": {
 			"attacks": "Choose a move",
 			"team": "Switch with another Pokémon",
@@ -206,7 +208,8 @@
 		},
 		"result": {
 			"win": "You win !",
-			"loose": "You try so hard, but in the end, you lost."
+			"lose": "You try so hard, but in the end, you lost.",
+			"draw": "Draw !"
 		}
 	},
 	"privacy": {

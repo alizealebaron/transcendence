@@ -31,7 +31,7 @@ const SidePlayerInfo = ({user_name, is_user, team}) => {
 	return (
 		<div className="bg-blue1/60 min-h-full w-[18%] flex items-center justify-center">
 			<div className='grid grid-cols-1 gap-5 place-items-center'>
-				<Text text={user_name} class_css={"text-center"}/>
+				<Text text={user_name} class_css={"text-center text-xs md:text-lg"}/>
 				<Image img={is_user ? you_trainer : opp_trainer}/>
 				<div className='grid grid-cols-3'>
 					{team.map((pkm) => (

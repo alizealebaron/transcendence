@@ -35,6 +35,8 @@ const SwitchPokemonButton = ({pkm, onClick, disabled = false}) => {
 	// Récupération de la table de traduction
 	const { t } = useTranslation();
 
+	const item_phrase = pkm.pkm_item ? `${t("battle.pkm_info.ability")}: ${capitalizeWordsAndSpace(pkm.pkm_ability)} / ${t("battle.pkm_info.item")}: ${capitalizeWordsAndSpace(pkm.pkm_item)}` : `${t("battle.pkm_info.ability")}: ${capitalizeWordsAndSpace(pkm.pkm_ability)}`
+
 	return (
 		<>
 			<button
@@ -56,8 +58,8 @@ const SwitchPokemonButton = ({pkm, onClick, disabled = false}) => {
 						))}
 					</span>
 					<hr className='my-1'/>
-					<span>HP: {pkm.pkm_hp}/{pkm.pkm_hp_max}</span>
-					<span>{t("battle.pkm_info.ability")}: {capitalizeWordsAndSpace(pkm.pkm_ability)} / {t("battle.pkm_info.item")}: {capitalizeWordsAndSpace(pkm.pkm_item)}</span>
+					<span>HP: {pkm.pkm_hp}/{pkm.pkm_hp_max} <span className='text-xs font-whit1/80'>({Math.round(pkm.pkm_hp_percent)}%)</span></span>
+					<span>{item_phrase}</span>
 					<hr className='my-1'/>
 					<ul className='list-disc list-inside'>
 						{pkm.pkm_attacks.map((atk) => (

@@ -33,7 +33,8 @@ export const declineChallenge = (challengeId)     => battleSocket.send({ type: C
 export const acceptChallenge  = (challengeId, teamId) => battleSocket.send({ type: C.CHALLENGE_ACCEPT, challengeId, teamId });
 
 // --- Combat ---
-export const sendAttack       = (slot)            => battleSocket.send({ type: C.BATTLE_ACTION, actionType: 'move', slot });
-export const sendSwitch       = (toIndex)         => battleSocket.send({ type: C.BATTLE_ACTION, actionType: 'switch', toIndex });
-export const requestBattleState = ()              => battleSocket.send({ type: C.BATTLE_STATE });
-export const sendForfeit      = ()                => battleSocket.send({ type: C.BATTLE_FORFEIT });
+export const sendAttack         = (slot)            => battleSocket.send({ type: C.BATTLE_ACTION, actionType: 'move', slot });
+export const sendSwitch         = (toIndex)         => battleSocket.send({ type: C.BATTLE_ACTION, actionType: 'switch', toIndex });
+export const sendStruggle       = ()                => battleSocket.send({ type: C.BATTLE_ACTION, actionType: 'struggle'});
+export const requestBattleState = ()                => battleSocket.send({ type: C.BATTLE_STATE });
+export const sendForfeit        = ()                => battleSocket.send({ type: C.BATTLE_FORFEIT });

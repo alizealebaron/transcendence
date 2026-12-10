@@ -41,7 +41,7 @@ const BattleTemplate = () => {
 	const { t } = useTranslation();
 	const navigate = useNavigate();
 	const { user } = useSession();
-	const { connected, error, opponentConnected, sendAttack, sendSwitch, forfeit, refreshBattleState, leaveBattle, dismissError } = useBattle();
+	const { connected, error, opponentConnected, sendAttack, sendStruggle, sendSwitch, forfeit, refreshBattleState, leaveBattle, dismissError } = useBattle();
 	const battle = useBattleView(); // null tant qu'on n'a pas reçu de combat
 
 	// Dès que le socket est ouvert, on redemande l'état du combat (ex: F5 en plein combat)
@@ -55,7 +55,6 @@ const BattleTemplate = () => {
 	}
 
 	// pkm_index = position du pokémon dans le tableau team = le toIndex attendu par le serveur
-	// TODO: À revoir avec le backend : toIndex part-il de 0 (comme activeIndex) ?
 	const handleClickPokemon = (pkm) => {
 		sendSwitch(pkm.pkm_index);
 	}
@@ -93,6 +92,8 @@ const BattleTemplate = () => {
 		draw: t("battle.result.draw"),
 	}[result];
 
+	console.log(battle);
+
 	// === Return du component principal === //
 	return (
 		<div className="flex flex-col grow w-full md:min-h-0 md:grid md:grid-cols-[minmax(0,7fr)_minmax(0,3fr)] md:grid-rows-[minmax(0,1fr)_auto]">
@@ -101,7 +102,7 @@ const BattleTemplate = () => {
 			<div className="flex flex-col bg-red-600/30 min-h-[30vh] md:min-h-0 md:col-start-1 md:row-start-1">
 				<FightFrame
 					user={user?.user_name ?? "You"}
-					opponent={`${t("battle.player")} #${battle.opponent.userId}`}
+					opponent={battle.opponent.user_name}
 					user_team={battle.me.team}
 					opp_team={battle.opponent.team}
 					user_active={battle.me.active}
@@ -118,7 +119,7 @@ const BattleTemplate = () => {
 			<div className="min-h-[36vh] md:min-h-0 md:col-start-1 md:row-start-2 flex flex-col items-center gap-3 pb-3">
 
 				{/* Messages d'état */}
-				{!opponentConnected && <p className="text-center">{t("battle.opponent_disconnected", "Adversaire déconnecté, en attente de son retour...")}</p>}
+				{!opponentConnected && !battle.winner && <p className="text-center my-2">{t("battle.opponent_disconnected")}</p>}
 				{error && (
 					<p className="text-center text-error cursor-pointer" onClick={dismissError}>
 						{error.status}
@@ -127,7 +128,7 @@ const BattleTemplate = () => {
 
 				{battle.isFinished ? (
 					<>
-						<p className="text-xl font-bold">{resultLabel}</p>
+						<p className="text-xl mt-4 font-bold">{resultLabel}</p>
 						<button
 							type="button"
 							onClick={handleLeave}
@@ -138,14 +139,16 @@ const BattleTemplate = () => {
 					</>
 				) : (
 					<>
-						{battle.isWaiting && <p className="text-center">{t("battle.waiting", "En attente de l'adversaire...")}</p>}
+						{battle.isWaiting && <p className="mt-3 italic text-whit1/80 text-center">{t("battle.waiting")}</p>}
 						<BattleOption
 							is_waiting={battle.isWaiting}
 							must_switch={battle.mustSwitch}
+							must_struggle={battle.mustStruggle}
 							lst_attacks={battle.me.active?.pkm_attacks ?? []}
 							lst_pkms={battle.me.team}
 							handleClickAttack={handleClickAttack}
 							handleClickSwitch={handleClickPokemon}
+							handleStruggle={sendStruggle}
 						/>
 						<button
 							type="button"
@@ -153,7 +156,7 @@ const BattleTemplate = () => {
 							className="flex items-center gap-2 px-4 py-2 rounded bg-error text-blue0 border-2 border-error1 hover:brightness-90 hover:cursor-pointer"
 						>
 							<GiCrossMark />
-							<span>{t("battle.options.forfeit")}</span>
+							<span>{t("battle.options.forfeit")}</span> 	
 						</button>
 					</>
 				)}
