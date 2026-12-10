@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/25 10:14:25 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/25 13:22:54 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/09 17:32:00 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -84,6 +84,12 @@ export function removeBattle(battleId) {
         battle.disconnectTimer = null
     }
     battle.disconnectDeadline = null
+
+    if (battle.turnTimer) {
+        clearTimeout(battle.turnTimer)
+        battle.turnTimer = null
+    }
+    battle.deadline = null
 
     battleMap.delete(battleId)
     if (userBattle.get(u1) === battleId) {

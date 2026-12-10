@@ -43,13 +43,15 @@ export function buildPlayerView(battle, userId) {
             activeIndex: player.activeIndex,
             mustSwitch: player.mustSwitch,
             mustStruggle,
-            action: player.action === null ? null : { ...player.action }
+            action: player.action === null ? null : { ...player.action },
+            turnTimeout: player.turnTimeout ?? 0
         },
         opponent: {
             username: opponent.name,
             userId: opponent.userId,
             ...buildOpponentTeam(opponent),
-            hasPlayed: opponent.action !== null
+            hasPlayed: opponent.action !== null,
+            turnTimeout: opponent.turnTimeout ?? 0
         }
     }
 

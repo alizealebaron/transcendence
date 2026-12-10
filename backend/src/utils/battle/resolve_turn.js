@@ -199,8 +199,10 @@ function executeMove(battle, action, rng, events) {
     }
 
     // La Lutte n'a pas de PP a decompter.
+    let isStruggle = true
     if (action.actionType !== ACTIONS.struggle) {
         // Si on attaque bah on perd un pp
+        isStruggle = false
         move.pp -= 1
     }
 
@@ -222,7 +224,7 @@ function executeMove(battle, action, rng, events) {
     const isCrit = rng() < 1 / 24
 
     // On recupere les degats et tout ce qu'il implique
-    const { outcome, amount, effectiveness, isCrit: crit } = calculateDamage(attacker, move, defender, { rng, isCrit })
+    const { outcome, amount, effectiveness, isCrit: crit } = calculateDamage(attacker, move, defender, { rng, isCrit }, isStruggle)
 
     const hpBefore = defender.hp
     if (outcome === "damage") {

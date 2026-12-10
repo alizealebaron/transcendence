@@ -22,7 +22,7 @@ function round(value) {
     return value % 1 > 0.5 ? Math.ceil(value) : Math.floor(value);
 }
 
-export function calculateDamage(attacker, move, defender, options = {}) {
+export function calculateDamage(attacker, move, defender, options = {}, isStruggle = false) {
     const {
         rng = Math.random,
         roll = getRoll(rng),
@@ -44,16 +44,18 @@ export function calculateDamage(attacker, move, defender, options = {}) {
     const atkStat = isPhysical ? attacker.stats.atk : attacker.stats.spatk
 	const defStat = isPhysical ? defender.stats.def : defender.stats.spdef
 
-    const effectiveness = getWeaknessMultiplier(move.type, defender.types)
-    if (effectiveness === 0) {
-        return {outcome: 'immune', amount: 0}
-    }
-
+    let effectiveness
     let stab
-    if (attacker.types.includes(move.type)) {
-        stab = 1.5
-    } else {
+    if (isStruggle === true) {
+        effectiveness = 1
         stab = 1
+    } else {
+        effectiveness = getWeaknessMultiplier(move.type, defender.types)
+        if (effectiveness === 0) {
+            return {outcome: 'immune', amount: 0}
+        }
+
+        stab = attacker.types.includes(move.type) ? 1.5 : 1
     }
 
     const levelFactor = Math.floor((2 * LEVEL) / 5 + 2)
