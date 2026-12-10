@@ -18,7 +18,7 @@ import { errorBattlePacket, sendPacket, sendToUser } from "../../utils/send.js"
 
 // Temps laisse a un joueur deconnecte pour revenir avant de perdre le combat.
 const DISCONNECT_GRACE_MS = 60_000 * 0.5
-const TURN_TIMEOUT_MS = 60_000 * 2.5
+const TURN_TIMEOUT_MS = 60_000 * 0.1
 const MAX_TIMEOUTS = 3
 const K = 20
 
@@ -189,7 +189,7 @@ export async function endBattle(battle, winnerPlayer, reason, events = null) {
                     }
                 })
 
-                // Un des 2 joueurs est introuvables pour une raison obscur.
+                // Un des 2 joueurs est introuvables pour une raison obscure.
                 if (!winner || !loser) {
                     return
                 }
