@@ -6,14 +6,14 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/23 09:53:01 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/25 13:20:15 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/09 16:11:44 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
 import result from "../return_result.js"
 import { TURN_PHASE } from "./constant.js"
 
-export function createBattle(id, user1Id, team1, user2Id, team2, user1Name = null, user2Name = null) {
+export function createBattle(id, user1Id, team1, user2Id, team2, user1Name = null, user2Name = null, isRanked = false) {
     if (user1Id === user2Id) {
         return result(false, 400, "You cannot fight against yourself.")
     }
@@ -37,6 +37,8 @@ export function createBattle(id, user1Id, team1, user2Id, team2, user1Name = nul
         deadline: null,
         disconnectTimer: null,
         disconnectDeadline: null,
+        turnTimer: null,
+        isRanked: isRanked,
         players: [
             {
                 userId: user1Id,
@@ -45,7 +47,8 @@ export function createBattle(id, user1Id, team1, user2Id, team2, user1Name = nul
                 activeIndex: 0,
                 action: null,
                 mustSwitch: false,
-                disconnectedAt: null
+                disconnectedAt: null,
+                turnTimeout: 0
             },
             {
                 userId: user2Id,
@@ -54,7 +57,8 @@ export function createBattle(id, user1Id, team1, user2Id, team2, user1Name = nul
                 activeIndex: 0,
                 action: null,
                 mustSwitch: false,
-                disconnectedAt: null
+                disconnectedAt: null,
+                turnTimeout: 0
             }
         ],
 

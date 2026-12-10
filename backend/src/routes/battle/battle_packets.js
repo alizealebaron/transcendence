@@ -6,18 +6,21 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/26 14:16:52 by rruiz           #+#    #+#              */
-/* Updated: 2026/12/09 13:11:30 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/09 17:40:30 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
-import { getBattleByUser, handleAction, removeBattle, finishBattle } from "../../utils/battle/battle.js"
+import { getBattleByUser, handleAction, removeBattle, finishBattle, getBattle } from "../../utils/battle/battle.js"
+import { ACTIONS, EVENTS, TURN_PHASE } from "../../utils/battle/constant.js"
 import { buildStatePackets, buildUpdatePackets } from "../../utils/battle/packets.js"
 import { isOnline } from "../../utils/connections.js"
 import { errorBattlePacket, sendPacket, sendToUser } from "../../utils/send.js"
 
 // Temps laisse a un joueur deconnecte pour revenir avant de perdre le combat.
-const DISCONNECT_GRACE_MS = 30_000
-
+const DISCONNECT_GRACE_MS = 60_000 * 0.5
+const TURN_TIMEOUT_MS = 60_000 * 0.1
+const MAX_TIMEOUTS = 3
+const K = 20
 
 export async function handleBattleActionPacket(socket, packet) {
     const choice = {
@@ -25,30 +28,42 @@ export async function handleBattleActionPacket(socket, packet) {
         slot: packet.slot ?? null,
         toIndex: packet.toIndex ?? null
     }
-    
+
     const handled = handleAction(socket.user_id, choice)
     if (!handled.ok) {
         sendPacket(socket, errorBattlePacket(handled.code, handled.status))
         return
     }
-    
+
+    // Une vraie action remet le compteur de timeouts a zero.
+    const player = handled.battle.players.find((candidate) => candidate.userId === socket.user_id)
+    if (player !== undefined) {
+        player.turnTimeout = 0
+    }
+
     if (!handled.resolved) {
         sendBattlePackets(buildStatePackets(handled.battle))
         return
     }
 
+    await settleHandledAction(handled)
+}
+
+async function settleHandledAction(handled) {
     if (handled.finished) {
         const winnerPlayer = handled.battle.players.find(
             (player) => player.userId === handled.battle.winner
         ) ?? null
 
         const winEvent = handled.events.find((event) => event.type === "win")
-        const reason = winEvent?.reason ?? "ko"
+        const drawEvent = handled.events.find((event) => event.type === "draw")
+        const reason = winEvent?.reason ?? (drawEvent ? "draw" : "ko")
 
         await endBattle(handled.battle, winnerPlayer, reason, handled.events)
         return
     }
 
+    startTurnTimer(handled.battle)
     sendBattlePackets(buildUpdatePackets(handled.battle, handled.events))
 }
 
@@ -110,24 +125,25 @@ export async function endBattle(battle, winnerPlayer, reason, events = null) {
         return
     }
 
+    clearTurnTimer(battle)
+
     sendBattlePackets(buildUpdatePackets(battle, finalEvents))
 
     // On libere les joueurs avant d'interagir avec la db pour ne pas les bloquer si elle est indisponible.
     removeBattle(battle.id)
 
     const winnerUserId = winnerPlayer?.userId ?? battle.winner
-    if (!Number.isInteger(winnerUserId)) {
-        return
-    }
-
     const loserPlayer = battle.players.find((player) => player.userId !== winnerUserId)
-    if (loserPlayer === undefined) {
+    const isDraw = reason === "draw" || !Number.isInteger(winnerUserId) || loserPlayer === undefined
+
+    if (isDraw) {
+        // Besoin calcul elo quand draw
         return
     }
 
     let prisma
     try {
-        // prisma n'est chargé que quand une bataille doit vraiment etre sauvegardee.
+        // prisma n'est chargé que quand une game doit vraiment etre sauvegardee.
         ({ default: prisma } = await import("../../lib/prisma.js"))
     } catch (e) {
         console.error("Failed to load prisma:", e)
@@ -150,6 +166,57 @@ export async function endBattle(battle, winnerPlayer, reason, events = null) {
                     bat_id: battleRow.bat_id
                 }
             })
+
+            if (battle.isRanked) {
+                const winner = await tx.user_showdown.findUnique({
+                    where: {
+                        user_id: winnerUserId
+                    },
+                    select: {
+                        user_elo: true,
+                        user_win: true,
+                        user_loose: true
+                    }
+                })
+                const loser = await tx.user_showdown.findUnique({
+                    where: {
+                        user_id: loserPlayer.userId
+                    },
+                    select: {
+                        user_elo: true,
+                        user_win: true,
+                        user_loose: true
+                    }
+                })
+
+                // Un des 2 joueurs est introuvables pour une raison obscure.
+                if (!winner || !loser) {
+                    return
+                }
+
+                const eloGain = 1 / (1 + 10 ** ((loser.user_elo - winner.user_elo) / 400))
+                const delta = Math.round(K * (1 - eloGain))
+
+                await tx.user_showdown.update({
+                    where: {
+                        user_id: winnerUserId
+                    },
+                    data: {
+                        user_win: winner.user_win + 1,
+                        user_elo: winner.user_elo + delta
+                    }
+                })
+
+                await tx.user_showdown.update({
+                    where: {
+                        user_id: loserPlayer.userId
+                    },
+                    data: {
+                        user_loose: loser.user_loose + 1,
+                        user_elo: Math.max(0, loser.user_elo - delta)
+                    }
+                })
+            }
         })
     } catch (e) {
         console.error("Failed to persist battle:", battle.id, e)
@@ -274,4 +341,184 @@ function startDisconnectTimer(battle) {
     } catch (e) {
         clearDisconnectTimer(battle)
     }
+}
+
+
+function clearTurnTimer(battle) {
+    if (battle.turnTimer) {
+        clearTimeout(battle.turnTimer)
+        battle.turnTimer = null
+    }
+    battle.deadline = null
+}
+
+export function startTurnTimer(battle) {
+    clearTurnTimer(battle)
+
+    if (battle.phase === TURN_PHASE.finished) {
+        return
+    }
+
+    battle.deadline = Date.now() + TURN_TIMEOUT_MS
+
+    try {
+        battle.turnTimer = setTimeout(async () => {
+            battle.turnTimer = null
+            battle.deadline = null
+
+            try {
+                await handleTurnTimeout(battle)
+            } catch (e) {
+                removeBattle(battle.id)
+            }
+        }, TURN_TIMEOUT_MS)
+        battle.turnTimer.unref?.()
+    } catch (e) {
+        clearTurnTimer(battle)
+    }
+}
+
+async function handleTurnTimeout(battle) {
+    const current = getBattle(battle.id)
+    if (!current.ok || current.battle !== battle) {
+        return
+    }
+
+    if (battle.phase !== TURN_PHASE.waitingActions && battle.phase !== TURN_PHASE.forcedSwitch) {
+        return
+    }
+
+    let missing
+    if (battle.phase === TURN_PHASE.waitingActions) {
+        missing = battle.players.filter((player) => player.action === null)
+    } else {
+        missing = battle.players.filter((player) => player.mustSwitch && player.action === null)
+    }
+
+    if (missing.length === 0) {
+        console.error("Turn timeout without missing actions:", battle.id)
+        return
+    }
+
+    for (const player of missing) {
+        player.turnTimeout = (player.turnTimeout ?? 0) + 1
+    }
+
+    const overLimit = missing.filter((player) => player.turnTimeout >= MAX_TIMEOUTS)
+
+    // Les deux joueurs ont trop timeout en meme temps : no-contest.
+    if (overLimit.length === missing.length && overLimit.length > 1) {
+        await endBattle(battle, null, "draw", buildDrawEvents(battle))
+        return
+    }
+
+    if (overLimit.length > 0) {
+        await forfeitPlayer(battle, overLimit[0])
+        return
+    }
+
+    let lastHandled = null
+
+    for (const player of missing) {
+        const autoAction = buildAutoAction(battle, player)
+        if (autoAction === null) {
+            await forfeitPlayer(battle, player)
+            return
+        }
+
+        const handled = handleAction(player.userId, autoAction)
+        if (!handled.ok) {
+            if (!getBattle(battle.id).ok) {
+                return
+            }
+            await forfeitPlayer(battle, player)
+            return
+        }
+
+        lastHandled = handled
+    }
+
+    if (lastHandled === null) {
+        return
+    }
+
+    if (!lastHandled.resolved) {
+        console.error("Turn timeout could not resolve battle:", battle.id)
+        const stuck = battle.players.find((player) => {
+            if (battle.phase === TURN_PHASE.waitingActions) {
+                return player.action === null
+            }
+            return player.mustSwitch && player.action === null
+        })
+        if (stuck !== undefined) {
+            await forfeitPlayer(battle, stuck)
+        } else {
+            removeBattle(battle.id)
+        }
+        return
+    }
+
+    await settleHandledAction(lastHandled)
+}
+
+export function buildAutoAction(battle, player) {
+    const active = player.team[player.activeIndex]
+
+    if (battle.phase === TURN_PHASE.waitingActions) {
+        if (active === undefined || active.isFainted) {
+            return null
+        }
+
+        const move = active.moves.find(
+            (candidate) => Number.isInteger(candidate.slot) && candidate.pp > 0
+        )
+
+        if (move !== undefined) {
+            return { actionType: ACTIONS.move, slot: move.slot }
+        }
+
+        return { actionType: ACTIONS.struggle }
+    }
+
+    if (battle.phase === TURN_PHASE.forcedSwitch) {
+        const toIndex = player.team.findIndex(
+            (pokemon, index) => index !== player.activeIndex && !pokemon.isFainted
+        )
+
+        if (toIndex === -1) {
+            return null
+        }
+
+        return { actionType: ACTIONS.switch, toIndex }
+    }
+
+    return null
+}
+
+async function forfeitPlayer(battle, loser) {
+    const winner = battle.players.find((player) => player.userId !== loser.userId)
+    if (winner === undefined) {
+        removeBattle(battle.id)
+        return
+    }
+
+    await endBattle(battle, winner, "timeout")
+}
+
+function buildDrawEvents(battle) {
+    battle.phase = TURN_PHASE.finished
+    battle.winner = null
+
+    for (const player of battle.players) {
+        player.action = null
+    }
+
+    const event = {
+        turn: battle.turn,
+        type: EVENTS.draw,
+        isDraw: true,
+        reason: "timeout"
+    }
+    battle.log.push(event)
+    return [event]
 }

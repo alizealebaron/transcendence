@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/28 10:29:39 by rruiz           #+#    #+#              */
-/* Updated: 2026/12/09 13:11:43 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/09 17:42:34 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -22,6 +22,7 @@ import { loadTeam } from "../../utils/battle/loader.js"
 import { createBattle } from "../../utils/battle/create_battle.js"
 import { buildStartPackets } from "../../utils/battle/packets.js"
 import { randomUUID } from "node:crypto"
+import { startTurnTimer } from "./battle_packets.js"
 
 export function buildChallengeReceived(challenge, fromUsername = challenge.fromUsername) {
     return {
@@ -278,6 +279,8 @@ export async function handleChallengeAccept(socket, packet) {
 
     cancelChallengesOf(challenge.fromId, "in_battle")
     cancelChallengesOf(challenge.toId, "in_battle")
+
+    startTurnTimer(created.battle)
 
     for (const entry of buildStartPackets(created.battle)) {
         sendToUser(entry.userId, entry.packet)
