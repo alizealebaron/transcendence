@@ -3,10 +3,10 @@
 /*                                                     :::      ::::::::   */
 /* get_info.js                                       :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: rruiz <rruiz@student.42.fr>               +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/03 12:56:58 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/13 13:55:05 by rruiz           ###   ########.fr       */
+/* Updated: 2026/11/24 16:43:20 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -73,6 +73,7 @@ async function pokemonInfo(pkmId) {
                                 atk_pp: true,
                                 atk_precision: true,
                                 atk_description: true,
+								atk_power: true,
                                 type_id: true,
                                 type: {
                                     select: {

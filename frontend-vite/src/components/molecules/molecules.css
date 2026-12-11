@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/01 11:27:38 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/19 14:30:03 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/27 15:22:09 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -75,3 +75,14 @@
 
 .pokemon_card { @apply relative border-2 border-blue3 bg-blue4 rounded p-2 md:p-3 md:min-h-46}
 .pokemon_card:hover { @apply brightness-80 cursor-pointer}
+
+/* +---------------------------------------------------------------------+ */
+/* |                           Abilites line                             | */
+/* +---------------------------------------------------------------------+ */
+
+.abi_line { @apply flex flex-wrap items-center gap-2 rounded border border-blue3 bg-blue5 px-3 py-2 text-sm}
+.abi_line:hover { @apply brightness-90 cursor-pointer}
+
+.abi_selected { @apply border-yell4 bg-blue2}
+
+.abi_line_darker { @apply border-blue3 bg-blue5 }

@@ -106,7 +106,7 @@ export default function FriendView()
 		<>
 			<Header />
 
-			<div className="min-h-[79vh] md:min-h-[88vh] p-5">
+			<div className="min-h-[80vh] md:min-h-[88vh] p-5">
 				<Subtitle text={t("navigation.friend")} class_css="subtitle mt-1 mb-6" />
 
 				<Text text={t("friends.search_text")} class_css="mb-1 uppercase" />

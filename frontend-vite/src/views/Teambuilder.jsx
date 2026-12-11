@@ -37,7 +37,7 @@ export default function TeambuilderView() {
 	return (
 		<>
 			<Header />
-			<div className="flex flex-col min-h-[79vh] md:min-h-[88vh] p-5 text-center">
+			<div className="flex flex-col min-h-[80vh] md:min-h-[88vh] p-5 text-center">
 
 				<Subtitle text={t("teambuilder.title")} class_css="subtitle mt-1 mb-6" />
 

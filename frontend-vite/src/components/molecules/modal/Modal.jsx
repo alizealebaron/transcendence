@@ -1,12 +1,12 @@
 /* *********************************************************************** */
 /*                                                                         */
 /*                                                     :::      ::::::::   */
-/* Modal.js                                          :+:      :+:    :+:   */
+/* Modal.jsx                                         :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/02 15:32:10 by alebaron        #+#    #+#              */
-/* Updated: 2026/10/02 16:45:47 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/25 11:32:27 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -27,7 +27,7 @@ import LinkButton from '../../atoms/button/LinkButton';
 ** Elle ne connait pas son contenu (children), elle est donc réutilisable
 ** pour n'importe quelle future modal (confirmation, profil, etc.) (aled).
 */
-const Modal = ({ isOpen, onClose, title, children }) => {
+const Modal = ({ isOpen, onClose, title, children, taille = "max-w-md" }) => {
 
     // Fermeture avec Echap + blocage du scroll de la page derrière la modal
     useEffect(() => {
@@ -65,7 +65,7 @@ const Modal = ({ isOpen, onClose, title, children }) => {
                 role="dialog"
                 aria-modal="true"
                 aria-label={title}
-                className="relative w-full max-w-md rounded bg-blue1 p-6 text-whit1 border-2 border-yell3 motion-safe:animate-modal-in"
+                className={"relative w-full rounded bg-blue1 p-6 text-whit1 border-2 border-yell3 motion-safe:animate-modal-in "  + taille}
             >
                 <LinkButton
                     label="✕"

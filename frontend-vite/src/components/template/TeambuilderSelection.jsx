@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/06 14:09:35 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/13 17:44:46 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/20 14:13:52 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -43,12 +43,11 @@ import useDebounce from '../../hooks/utils/useDebounce';
 
 // Fonction pour mettre tout en minuscule pour comparer
 const normalize = (str) => str.toLowerCase();
-// Nombre maximums de résultats affichés
-const MAX_SEARCH_RESULTS = 5;
 
 // Page vue par les visiteurs
 const TeambuilderVisitor = () => {
-
+	
+	// == Hook de traduction == //
 	const { t } = useTranslation();
 
 	return (
@@ -59,6 +58,7 @@ const TeambuilderVisitor = () => {
 			<LinkButton
 				label={<><IoMdAddCircleOutline /> {t("teambuilder.create_team")}</>}
 				class_css="btn btn-yell w-60"
+				onclick={() => window.location.href='/builder/temp'}
 			/>
 		</div>
 	);
@@ -102,17 +102,15 @@ const TeambuilderUser = () => {
 	const teams = data?.teamList ?? [];
 
 	// Filtre puis trie les utilisateurs quand `data` ou la recherche change
-	const results = useMemo(() => {
-		const teams = data?.teamList;
-		if (!query || !Array.isArray(teams)) return teams;
+    const results = useMemo(() => {
+        if (!query) return teams;
 
-		const normalizedQuery = normalize(query);
+        const normalizedQuery = normalize(query);
 
-		return teams
-			.filter((team) => normalize(team.team_name).startsWith(normalizedQuery))
-			.sort((a, b) => a.team_name.localeCompare(b.team_name))
-			.slice(0, MAX_SEARCH_RESULTS);
-	}, [data, query]);
+        return teams
+            .filter((team) => normalize(team.team_name).startsWith(normalizedQuery))
+            .sort((a, b) => a.team_name.localeCompare(b.team_name));
+    }, [teams, query]);
 
 	// === Les return en cas de soucis === //
 

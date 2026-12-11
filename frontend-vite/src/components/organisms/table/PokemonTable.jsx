@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/19 16:44:32 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/20 11:23:30 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/24 16:07:56 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -15,7 +15,7 @@
 /* +---------------------------------------------------------------------+ */
 
 // React
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 
 // Tablo
 import {
@@ -31,13 +31,15 @@ import {
 
 // Composants
 import PokemonName from '../../molecules/pokemon/PokemonName';
+import SearchBar from '../../molecules/search/SearchBar';
 import TypeBadge from '../../atoms/text/TypeBadge';
 
 // Utils
-import { capitalizeFirst } from '../../../utils/utils';
+import { capitalizeAndSpace, capitalizeFirst } from '../../../utils/utils';
 
 // Hooks
 import { useTranslation } from 'react-i18next';
+import useDebounce from '../../../hooks/utils/useDebounce';
 
 /* +---------------------------------------------------------------------+ */
 /* |                    Configuration de la table                        | */
@@ -94,7 +96,7 @@ const getColumns = (t) => [
 		sortFn: 'text',
 		cell: (info) => {
 			const p = info.row.original;
-			return <PokemonName pkm_name={capitalizeFirst(p.pkm_name)} pkm_num={p.pkm_id} class_css="pkm_name" />;
+			return <PokemonName pkm_name={capitalizeAndSpace(p.pkm_name)} pkm_num={p.pkm_id} class_css="pkm_name" />;
 		},
 	},
 	{
@@ -135,14 +137,33 @@ const getColumns = (t) => [
 	statColumn('pkm_bst', 'bst', 'BST'),
 ];
 
+// Fonction pour mettre tout en minuscule pour comparer
+const normalize = (str) => str.toLowerCase();
+
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
 /* +---------------------------------------------------------------------+ */
 
-const PokemonTable = ({ pokemons }) => {
+const PokemonTable = ({ pokemons, handleClick, mode, input, setInput }) => {
 
 	// == Hook de traduction == //
 	const { t } = useTranslation();
+
+	// Déclaration des hooks de recherche
+	const debouncedInput = useDebounce(input, 500);
+	const query = debouncedInput.trim();
+
+	// Filtre puis trie les pokemon quand `data` ou la recherche change
+	const results = useMemo(() => {
+		const lst_pokemon = pokemons;
+		if (!query || !Array.isArray(lst_pokemon)) return lst_pokemon;
+
+		const normalizedQuery = normalize(query);
+
+		return lst_pokemon
+			.filter((pkm) => normalize(pkm.pkm_name).includes(normalizedQuery))
+			.sort((a, b) => a.pkm_name.localeCompare(b.pkm_name));
+	}, [pokemons, query]);
 
 	// Permet d'avoir les colonnes traduites si on change de langue
 	const columns = useMemo(() => getColumns(t), [t]);
@@ -150,7 +171,7 @@ const PokemonTable = ({ pokemons }) => {
 	const table = useTable({
 		features,
 		columns,
-		data: pokemons, // doit avoir une référence stable (ok avec TanStack Query)
+		data: results, // doit avoir une référence stable (ok avec TanStack Query)
 		initialState: { sorting: [{ id: 'name', desc: false }] },
 	});
 
@@ -160,6 +181,11 @@ const PokemonTable = ({ pokemons }) => {
 		pokemons.forEach((p) => p.types.forEach(({ type }) => map.set(type.type_id, type.type_name)));
 		return [...map.entries()].sort((a, b) => a[0] - b[0]).map(([, name]) => name);
 	}, [pokemons]);
+
+	// Return si jamais on a aucun mode.
+	// Le return doit se faire après la déclaration des hooks !!!
+	// https://www.reddit.com/r/reactjs/comments/xnh3t5/how_to_troubleshoot_rendered_more_hooks_than/
+	if (!mode) return null;
 
 	const typesColumn = table.getColumn('types');
 	const selected = typesColumn.getFilterValue() ?? [];
@@ -174,6 +200,14 @@ const PokemonTable = ({ pokemons }) => {
 
 			{ /* Affichage des boutons de types pour faire le tri */ }
 			<div className="grid grid-cols-1 md:flex md:flex-wrap md:items-center md:justify-between gap-2">
+
+				<SearchBar
+					placeholder={t("teambuilder.search_pokemon")}
+					class_css="search-bar search-bar-full search-bar-yell md:w-8/10"
+					setInput={setInput}
+					autofocus={true}
+				/>
+		
 				<div className='grid grid-cols-3 place-items-center md:flex md:items-center gap-3'>
 				{allTypes.map((name) => <button
 						key={name}
@@ -222,7 +256,7 @@ const PokemonTable = ({ pokemons }) => {
 					</thead>
 					<tbody>
 						{table.getRowModel().rows.map((row) => (
-							<tr key={row.id} className="bg-blue4 text-whit1">
+							<tr key={row.id} className="bg-blue4 text-whit1 cursor-pointer" onClick={() => handleClick(row.original)}>
 								{row.getAllCells().map((cell) => (
 									<td
 										key={cell.id}

@@ -34,5 +34,5 @@ export const useGetAPokemon = (id) =>
     useQuery({
         queryKey: pokemonKeys.detail(id),
         queryFn: ({ signal }) => pokemonService.getAPokemon(id, signal),
-        enabled: !!id,
+        enabled: id != null,
 });

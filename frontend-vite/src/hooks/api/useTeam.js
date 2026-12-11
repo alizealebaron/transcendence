@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/10 12:46:06 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/18 14:35:27 by alebaron        ###   ########.fr       */
+/* Updated: 2026/11/27 16:08:20 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -53,6 +53,32 @@ export const useCreateTeam = () => {
 		},
 	});
 
+};
+
+export const useValidateTeam = () => {
+
+	const queryClient = useQueryClient();
+
+	return useMutation({
+		mutationFn: ({ data }) => teamService.validateTeam(data),
+		onSuccess: () => {
+			queryClient.invalidateQueries({ queryKey: teamKeys.all });
+		},
+	});
+};
+
+/* == PUT == */
+
+export const useModifyTeam = () => {
+
+	const queryClient = useQueryClient();
+
+	return useMutation({
+		mutationFn: ({ id, data }) => teamService.modifyTeam(id, data),
+		onSuccess: () => {
+			queryClient.invalidateQueries({ queryKey: teamKeys.all });
+		},
+	});
 };
 
 /* == PATCH == */
