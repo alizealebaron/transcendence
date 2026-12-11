@@ -17,19 +17,20 @@
 import '../organisms.css';
 
 import React, { useEffect, useState } from 'react';
+import { errorMessage } from '../../../services/battleProtocol';
 
 import Modal from '../../molecules/modal/Modal';
 import SelectTeam from '../../molecules/home/SelectTeam';
+import Text from '../../atoms/text/Text';
+import AcceptChallengeLine from '../battle/AcceptChallengeLine';
 
 import { useTranslation } from 'react-i18next';
 import { useGetUsers } from '../../../hooks/api/useUser';
 import { useGetMyTeam } from '../../../hooks/api/useTeam';
+import { useBattle } from '../../../hooks/battle/BattleProvider';
 
 // Icones
 import { IoMdAddCircleOutline } from "react-icons/io";
-import { useBattle } from '../../../hooks/battle/BattleProvider';
-import AcceptChallengeLine from '../battle/AcceptChallengeLine';
-import Text from '../../atoms/text/Text';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
@@ -69,6 +70,8 @@ const BattleModal = ({ mode, onClose }) => {
 			{ incomingChallenges.length < 1 &&
 				(<Text class_css="text-center text-whit1/80 text-xs" text={t('battle.modal.no_challenge_received')}/>)
 			}
+
+			{error && <p className="text-error text-center text-xs">{errorMessage(error)}</p>}
 
 			{incomingChallenges.map((challenge) => (
 				<AcceptChallengeLine 

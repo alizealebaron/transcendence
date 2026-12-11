@@ -63,7 +63,9 @@ const ChallengeUserModal = ({ mode, onClose, user }) => {
 	const { t } = useTranslation();
 	const [formError, setFormError] = useState(null);
 
-	if (mode != null && user == undefined) { user = mode; }
+	// Si on ne passe pas `user`, on utilise `mode` (l'utilisateur à défier)
+	// Pour que les challenges fonctionnent directement depuis la liste d'ami
+	const targetUser = user ?? (mode && typeof mode === 'object' ? mode : null);
 
 	// === Données === //
 	// Même hook que dans SelectTeam
@@ -91,13 +93,13 @@ const ChallengeUserModal = ({ mode, onClose, user }) => {
 	// Team choisie, sinon la première de la liste (undefined tant que ça charge)
 	const selectedTeam = teams.find((team) => team.team_id === selectedTeamId) ?? teams[0];
 
-	// Le défi en cours (s'il y en a un) concerne-t-il CETTE personne ?
-	// String() des deux côtés : un id qui arrive en nombre d'un côté et en texte de l'autre ferait échouer un === en silence
-	const isSameUser = (id) => id != null && String(id) === String(user.user_id);
+	// Le défi en cours (s'il y en a un) concerne-t-il cette personne ?
+	// String() des deux côtés : un id qui arrive en nombre d'un côté et en texte de l'autre ferait échouer
+	const isSameUser = (id) => id != null && targetUser != null && String(id) === String(targetUser.user_id);
 	const isPendingForUser = isSameUser(outgoingChallenge?.toUserId);
 	const isPendingForOther = Boolean(outgoingChallenge) && !isPendingForUser;
 
-	// On vérifie toUserId : lastChallengeResult peut aussi être un défi qu'ELLE nous a envoyé.
+	// On vérifie toUserId : lastChallengeResult peut aussi être un défi qu'elle nous a envoyé.
 	const result = isSameUser(lastChallengeResult?.toUserId) ? lastChallengeResult : null;
 	const resultText = result && REASON_TEXT[result.reason]
 		? t(`battle.challenge.reason.${result.reason}`, REASON_TEXT[result.reason])
@@ -113,7 +115,7 @@ const ChallengeUserModal = ({ mode, onClose, user }) => {
 		if (gotAnswer) { setIsSending(false); return; }
 		const id = setTimeout(() => {
 			setIsSending(false);
-			setFormError(t('battle.challenge.no_answer', "Pas de réponse du serveur."));
+			setFormError(t('battle.challenge.no_answer'));
 		}, SEND_TIMEOUT_MS);
 		return () => clearTimeout(id);
 	}, [isSending, gotAnswer, t]);
@@ -142,7 +144,7 @@ const ChallengeUserModal = ({ mode, onClose, user }) => {
 		// ce qui re-rendra ce composant tout seul.
 		// console.log(`user: ${user.user_id}, team: ${selectedTeam.team_id}`)
 		// sendChallenge renvoie false si l'envoi a échoué (socket coupé) : l'erreur est alors déjà dans `error`
-		if (sendChallenge(user.user_id, selectedTeam.team_id)) setIsSending(true);
+		if (sendChallenge(targetUser.user_id, selectedTeam.team_id)) setIsSending(true);
 	};
 
 	const handleCancel = () => {
@@ -160,7 +162,7 @@ const ChallengeUserModal = ({ mode, onClose, user }) => {
 	return (
 		<Modal isOpen onClose={onClose} title={t('battle.modal.title')} taille="max-w-2xl">
 
-			<h2 className="my-4 text-center text-xl">{t('battle.modal.title')} {user.user_name}</h2>
+			<h2 className="my-4 text-center text-xl">{t('battle.modal.title')} {targetUser.user_name}</h2>
 
             <p className="my-1 text-md text-center opacity-80">{t('battle.modal.select_team')}</p>
 			<SelectTeam

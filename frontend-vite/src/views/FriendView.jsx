@@ -104,8 +104,8 @@ export default function FriendView()
 	}, [filteredSendRequests]);
 
 	// Gestion du de la modal de challenge
-	const [isChallengeModalOpen, setisChallengeModalOpen] = useState(null);
-	const closeChallengeModal = useCallback(() => setisChallengeModalOpen(null), []);
+	const [challengedUser, setChallengedUser] = useState(null);
+	const closeChallengeModal = useCallback(() => setChallengedUser(null), []);
 
 	// Return le composant de page principale
 	return (
@@ -145,7 +145,7 @@ export default function FriendView()
 				{/* Affichage des amis */}
 				<Friends
 					{...lstFriends}
-					open_modal={setisChallengeModalOpen}
+					open_modal={setChallengedUser}
 				/>
 
 				{/* Affichage des demandes en cours */}
@@ -156,7 +156,11 @@ export default function FriendView()
 					/>
 				)}
 			</div>
-			<ChallengeUserModal mode={isChallengeModalOpen} onClose={closeChallengeModal}/>
+			<ChallengeUserModal
+				mode={challengedUser !== null}
+				user={challengedUser}
+				onClose={closeChallengeModal}
+			/>
 
 			<Footer />
 		</div>

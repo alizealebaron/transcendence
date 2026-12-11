@@ -200,6 +200,7 @@
 		"challenge": {
 			"from": "From",
 			"waiting": "Waiting for a response...",
+			"no_answer": "No response from the server.",
 			"reason": {
 				"declined": "Challenge declined.",
 				"cancelled": "Challenge canceled.",
