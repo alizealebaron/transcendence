@@ -160,6 +160,7 @@ export function finishBattle(battle, winnerPlayer, reason) {
         turn: battle.turn,
         type: EVENTS.win,
         victory: winnerPlayer.userId,
+        username: winnerPlayer.name,
         reason: reason
     }]
     battle.log.push(...events)
