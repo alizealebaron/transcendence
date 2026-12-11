@@ -15,9 +15,11 @@ import { ACTIONS, EVENTS, TURN_PHASE } from "../../utils/battle/constant.js"
 import { buildStatePackets, buildUpdatePackets } from "../../utils/battle/packets.js"
 import { isOnline } from "../../utils/connections.js"
 import { errorBattlePacket, sendPacket, sendToUser } from "../../utils/send.js"
+import { applyRankedResult } from "../../utils/battle/matchmaking/elo.js"
 
 // Temps laisse a un joueur deconnecte pour revenir avant de perdre le combat.
 const DISCONNECT_GRACE_MS = 60_000 * 0.5
+// A mettre à 2min30s (* 2.5) mais pour mes (rruiz) test c'est resté sur 6s ce qui est court.
 const TURN_TIMEOUT_MS = 60_000 * 0.1
 const MAX_TIMEOUTS = 3
 const K = 20
@@ -168,54 +170,7 @@ export async function endBattle(battle, winnerPlayer, reason, events = null) {
             })
 
             if (battle.isRanked) {
-                const winner = await tx.user_showdown.findUnique({
-                    where: {
-                        user_id: winnerUserId
-                    },
-                    select: {
-                        user_elo: true,
-                        user_win: true,
-                        user_loose: true
-                    }
-                })
-                const loser = await tx.user_showdown.findUnique({
-                    where: {
-                        user_id: loserPlayer.userId
-                    },
-                    select: {
-                        user_elo: true,
-                        user_win: true,
-                        user_loose: true
-                    }
-                })
-
-                // Un des 2 joueurs est introuvables pour une raison obscure.
-                if (!winner || !loser) {
-                    return
-                }
-
-                const eloGain = 1 / (1 + 10 ** ((loser.user_elo - winner.user_elo) / 400))
-                const delta = Math.round(K * (1 - eloGain))
-
-                await tx.user_showdown.update({
-                    where: {
-                        user_id: winnerUserId
-                    },
-                    data: {
-                        user_win: winner.user_win + 1,
-                        user_elo: winner.user_elo + delta
-                    }
-                })
-
-                await tx.user_showdown.update({
-                    where: {
-                        user_id: loserPlayer.userId
-                    },
-                    data: {
-                        user_loose: loser.user_loose + 1,
-                        user_elo: Math.max(0, loser.user_elo - delta)
-                    }
-                })
+                await applyRankedResult(tx, winnerUserId, loserPlayer.userId)
             }
         })
     } catch (e) {
