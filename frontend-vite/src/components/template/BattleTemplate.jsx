@@ -15,7 +15,7 @@
 /* +---------------------------------------------------------------------+ */
 
 // React
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 // Hook
 import { useNavigate } from 'react-router';
@@ -23,6 +23,7 @@ import { useTranslation } from 'react-i18next';
 import { useBattle } from '../../hooks/battle/BattleProvider';
 import { useBattleView } from '../../hooks/battle/useBattleView';
 import { useSession } from '../../hooks/api/useSession';
+import { errorMessage } from '../../services/battleProtocol';
 import BattleOption from '../organisms/battle/BattleOption';
 
 // Icones
@@ -34,6 +35,9 @@ import FightFrame from '../organisms/battle/FightFrame';
 /* |                             Organisme                               | */
 /* +---------------------------------------------------------------------+ */
 
+// Temps max pour recevoir l'état du combat avant d'arrêter d'afficher "chargement"
+const LOAD_TIMEOUT_MS = 5000;
+
 // Tout comme la BuilderView, cette entité risque d'être intankable, je vais donc essayer de la commenter le plus possible
 const BattleTemplate = () => {
 
@@ -43,6 +47,9 @@ const BattleTemplate = () => {
 	const { user } = useSession();
 	const { connected, error, opponentConnected, sendAttack, sendStruggle, sendSwitch, forfeit, refreshBattleState, leaveBattle, dismissError } = useBattle();
 	const battle = useBattleView(); // null tant qu'on n'a pas reçu de combat
+
+	// Au chargement on efface les vieilles erreurs : sinon une erreur d'avant ferait croire que ce chargement a échoué
+	useEffect(() => { dismissError(); }, [dismissError]);
 
 	// Dès que le socket est ouvert, on redemande l'état du combat (ex: F5 en plein combat)
 	useEffect(() => { if (connected) refreshBattleState(); }, [connected, refreshBattleState]);
@@ -72,16 +79,46 @@ const BattleTemplate = () => {
 
 	// === Cas particuliers === //
 
-	// Le serveur répond 404 : aucun combat en cours pour nous -> inutile de rester ici.
-	// (effet et pas dans le rendu : on ne modifie pas un état pendant un rendu)
-	const noBattle = !battle && error?.code === 404;
+	// Le serveur nous répond par une ERREUR (404 "combat introuvable", 409 "combat terminé", 403...) alors qu'on n'a
+	// pas de combat : il n'y a rien à afficher ici, quel que soit le code. (Avant on ne gérait que le 404,
+	// et tous les autres codes laissaient la page sur "chargement" pour toujours.)
+	// Effet et pas dans le rendu : on ne modifie pas un état pendant un rendu.
+	const serverRefused = !battle && error?.code != null;
 	useEffect(() => {
-		if (!noBattle) return;
+		if (!serverRefused) return;
 		dismissError();
 		navigate('/', { replace: true });
-	}, [noBattle, dismissError, navigate]);
+	}, [serverRefused, dismissError, navigate]);
 
-	if (noBattle) return null;
+	// Filet de sécurité : si le serveur ne répond rien du tout, on ne charge pas à l'infini
+	const [timedOut, setTimedOut] = useState(false);
+	useEffect(() => {
+		if (battle) { setTimedOut(false); return; }
+		const id = setTimeout(() => setTimedOut(true), LOAD_TIMEOUT_MS);
+		return () => clearTimeout(id);
+	}, [battle]);
+
+	// Si on quitte la page alors que le combat est fini (lien du header, retour arrière...), on l'oublie :
+	// sinon l'ancien résultat réapparaîtrait à la prochaine visite de /battle.
+	const isFinishedRef = useRef(false);
+	isFinishedRef.current = Boolean(battle?.isFinished);
+	useEffect(() => () => { if (isFinishedRef.current) leaveBattle(); }, [leaveBattle]);
+
+	if (serverRefused) return null;
+	if (!battle && timedOut) {
+		return (
+			<div className="m-auto flex flex-col items-center gap-3">
+				<p>{error ? errorMessage(error) : t("battle.load_failed", "Impossible de charger le combat.")}</p>
+				<button
+					type="button"
+					onClick={() => navigate('/')}
+					className="px-4 py-2 rounded bg-blue5 text-blue0 border-2 border-blue1 hover:brightness-90 hover:cursor-pointer"
+				>
+					{t("battle.options.leave", "Retour au menu")}
+				</button>
+			</div>
+		);
+	}
 	if (!battle) return <div className="m-auto">{t("common.loading")}</div>;
 
 	// Résultat affiché à la fin : victoire, défaite ou match nul (winner null)
@@ -122,7 +159,7 @@ const BattleTemplate = () => {
 				{!opponentConnected && !battle.winner && <p className="text-center my-2">{t("battle.opponent_disconnected")}</p>}
 				{error && (
 					<p className="text-center text-error cursor-pointer" onClick={dismissError}>
-						{error.status}
+						{errorMessage(error)}
 					</p>
 				)}
 

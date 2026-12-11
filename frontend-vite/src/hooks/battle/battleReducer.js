@@ -29,7 +29,7 @@ export const initialBattleState = {
 	events: [],                  // Tous les events de combat reçus (BATTLE_UPDATE.events), dans l'ordre
 	opponentConnected: true,
 	opponentDeadline: null,      // Limite pour que l'adversaire revienne (quand il est déconnecté)
-	error: null,                 // Dernière erreur { code, status } (serveur) ou { status } (locale)
+	error: null,                 // Dernière erreur BATTLE_ERROR / ERROR { code, status } (serveur) ou { status } (locale)
 };
 
 /* +---------------------------------------------------------------------+ */
@@ -127,8 +127,17 @@ function handlePacket(state, packet)
 		case S.BATTLE_OPPONENT_RECONNECTED:
 			return { ...state, opponentConnected: true, opponentDeadline: null };
 
+		// BATTLE_ERROR : erreur de battle / challenge / matchmaking.
+		// ERROR : erreur imprévue du websocket. On l'affiche aussi, car elle peut tomber pendant un combat.
+		// Les deux ont la même forme { code, status }.
+		case S.BATTLE_ERROR:
 		case S.ERROR:
 			return { ...state, error: packet };
+
+		// CHAT_ERROR : volontairement ignorée ici. Avant, une erreur du chat finissait dans `error` et pouvait
+		// s'afficher dans la modale de défi, voire nous faire quitter /battle.
+		case S.CHAT_ERROR:
+			return state;
 
 		default:
 			return state; // Paquet inconnu : on ignore (ça peut être autre chose, ex. du chat)

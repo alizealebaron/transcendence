@@ -32,6 +32,9 @@ const BattleContext = createContext(null);
 // Chemin de la page de combat (à garder identique à la route dans index.jsx)
 const BATTLE_ROUTE = '/battle';
 
+// Tous les types de paquets que le reducer sait traiter
+const KNOWN_PACKETS = new Set(Object.values(SERVER_PACKET));
+
 /* +---------------------------------------------------------------------+ */
 /* |                              Provider                               | */
 /* +---------------------------------------------------------------------+ */
@@ -67,6 +70,11 @@ export function BattleProvider({ children })
 		});
 
 		const offPackets = battleSocket.subscribe((packet) => {
+			// En dev seulement : un paquet CHALLENGE_* / BATTLE_* que le reducer ne connaît pas serait ignoré
+			// en silence (c'est le piège classique de "je n'ai aucun message d'erreur"). Là, on le voit en console.
+			if (import.meta.env.DEV && /^(CHALLENGE|BATTLE)_/.test(packet.type) && !KNOWN_PACKETS.has(packet.type)) {
+				console.warn('[battle] paquet non géré :', packet);
+			}
 			dispatch({ type: 'PACKET', packet });
 			// Effet de bord "navigation" : ce n'est pas du state, donc ça se fait ici et pas dans le reducer
 			if (packet.type === SERVER_PACKET.BATTLE_START) navigate(BATTLE_ROUTE);

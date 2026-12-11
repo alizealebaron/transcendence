@@ -25,12 +25,16 @@ import LinkButton from '../../atoms/button/LinkButton';
 import { useTranslation } from 'react-i18next';
 import { useGetMyTeam } from '../../../hooks/api/useTeam';
 import { useBattle } from '../../../hooks/battle/BattleProvider';
+import { errorMessage } from '../../../services/battleProtocol';
 
 import { GiSwordsEmblem } from 'react-icons/gi';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Constantes                              | */
 /* +---------------------------------------------------------------------+ */
+
+// Temps d'attente max d'une réponse du serveur après l'envoi du défi
+const SEND_TIMEOUT_MS = 5000;
 
 // Texte affiché selon la `reason` envoyée par le serveur quand le défi se termine mal.
 // (la clé de traduction est battle.challenge.reason.<reason>, le texte ici sert de valeur par défaut)
@@ -86,14 +90,31 @@ const ChallengeUserModal = ({ mode, onClose, user }) => {
 	const selectedTeam = teams.find((team) => team.team_id === selectedTeamId) ?? teams[0];
 
 	// Le défi en cours (s'il y en a un) concerne-t-il CETTE personne ?
-	const isPendingForUser = outgoingChallenge?.toUserId === user.user_id;
+	// String() des deux côtés : un id qui arrive en nombre d'un côté et en texte de l'autre ferait échouer un === en silence
+	const isSameUser = (id) => id != null && String(id) === String(user.user_id);
+	const isPendingForUser = isSameUser(outgoingChallenge?.toUserId);
 	const isPendingForOther = Boolean(outgoingChallenge) && !isPendingForUser;
 
 	// On vérifie toUserId : lastChallengeResult peut aussi être un défi qu'ELLE nous a envoyé.
-	const result = lastChallengeResult?.toUserId === user.user_id ? lastChallengeResult : null;
+	const result = isSameUser(lastChallengeResult?.toUserId) ? lastChallengeResult : null;
 	const resultText = result && REASON_TEXT[result.reason]
 		? t(`battle.challenge.reason.${result.reason}`, REASON_TEXT[result.reason])
 		: null;
+
+	// "En cours d'envoi" : entre le clic et la 1re réponse du serveur.
+	// Sert à bloquer le double clic, et à afficher un message si le serveur ne répond JAMAIS (sinon : silence total).
+	const [isSending, setIsSending] = useState(false);
+	const gotAnswer = Boolean(outgoingChallenge) || Boolean(result) || Boolean(error);
+
+	useEffect(() => {
+		if (!isSending) return;
+		if (gotAnswer) { setIsSending(false); return; }
+		const id = setTimeout(() => {
+			setIsSending(false);
+			setFormError(t('battle.challenge.no_answer', "Pas de réponse du serveur."));
+		}, SEND_TIMEOUT_MS);
+		return () => clearTimeout(id);
+	}, [isSending, gotAnswer, t]);
 
 	// À chaque ouverture de la modal, on efface les anciens messages (sinon on revoit "Défi refusé" d'il y a 10 minutes)
 	useEffect(() => {
@@ -118,7 +139,8 @@ const ChallengeUserModal = ({ mode, onClose, user }) => {
 		// La réponse (CHALLENGE_SENT, ou une erreur) arrivera par le socket et mettra le state à jour,
 		// ce qui re-rendra ce composant tout seul.
 		// console.log(`user: ${user.user_id}, team: ${selectedTeam.team_id}`)
-		sendChallenge(user.user_id, selectedTeam.team_id);
+		// sendChallenge renvoie false si l'envoi a échoué (socket coupé) : l'erreur est alors déjà dans `error`
+		if (sendChallenge(user.user_id, selectedTeam.team_id)) setIsSending(true);
 	};
 
 	const handleCancel = () => {
@@ -131,7 +153,7 @@ const ChallengeUserModal = ({ mode, onClose, user }) => {
 	if (!mode) return null;
 
 	// Un seul défi à la fois : on bloque le bouton tant qu'il y en a un en cours ou que le socket est coupé
-	const cannotSend = !connected || isPendingForUser || isPendingForOther || teams.length === 0;
+	const cannotSend = !connected || isSending || isPendingForUser || isPendingForOther || teams.length === 0;
 
 	return (
 		<Modal isOpen onClose={onClose} title={t('battle.modal.title')} taille="max-w-2xl">
@@ -147,7 +169,7 @@ const ChallengeUserModal = ({ mode, onClose, user }) => {
 			{/* Messages : erreur de formulaire, erreur serveur, ou résultat du dernier défi */}
 			<div className='mt-4 text-center min-h-6'>
 				{formError && <p className="text-error text-xs">{formError}</p>}
-				{error && <p className="text-error text-xs">{error.status}</p>}
+				{error && <p className="text-error text-xs">{errorMessage(error)}</p>}
 				{resultText && <p>{resultText}</p>}
 				{isPendingForUser && <p>{t('battle.challenge.waiting')}</p>}
 				{isPendingForOther && <p>{t('battle.challenge.already_pending')}</p>}

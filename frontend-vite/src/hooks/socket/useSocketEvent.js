@@ -24,7 +24,7 @@ import { useEffect, useRef } from 'react';
 // (snackbar, redirection...). Générique : marche avec battleSocket, un socket de chat, etc.
 //
 //   useSocketEvent(battleSocket, 'CHALLENGE_DECLINED', () => toast('Refusé !'));
-//   useSocketEvent(battleSocket, ['ERROR', 'CHALLENGE_EXPIRED'], (packet) => ...);
+//   useSocketEvent(battleSocket, ['BATTLE_ERROR', 'CHALLENGE_EXPIRED'], (packet) => ...);
 export function useSocketEvent(socket, types, handler)
 {
 	// On garde le dernier handler dans une ref : pas besoin de se ré-abonner à chaque rendu

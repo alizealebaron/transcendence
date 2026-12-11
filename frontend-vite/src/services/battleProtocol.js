@@ -41,7 +41,9 @@ export const SERVER_PACKET = {
 	BATTLE_UPDATE:        'BATTLE_UPDATE',
 	BATTLE_OPPONENT_DISCONNECTED: 'BATTLE_OPPONENT_DISCONNECTED',
 	BATTLE_OPPONENT_RECONNECTED:  'BATTLE_OPPONENT_RECONNECTED',
-	ERROR:                'ERROR',
+	ERROR:                'ERROR',        // Erreur imprévue côté websocket (toutes features confondues)
+	BATTLE_ERROR:         'BATTLE_ERROR', // Erreur battle / challenge / matchmaking
+	CHAT_ERROR:           'CHAT_ERROR',   // Erreur du chat : ne concerne PAS ce module (voir le reducer)
 };
 
 // Identifiant d'un challenge : toujours en champ `challengeId` dans les paquets serveur
@@ -63,4 +65,13 @@ export const BATTLE_PHASE = {
 	WAITING_ACTIONS: 'waiting_actions',
 	FORCED_SWITCH: 'forced_switch',
 	FINISHED: 'finished',
+};
+
+// Texte à afficher pour une erreur du state (paquet ERROR du serveur ou erreur locale).
+// Le serveur met le texte dans `status`, mais on se protège si ce champ manque : mieux vaut un
+// message générique qu'un <p> vide (l'erreur existe mais l'utilisateur ne voit rien).
+export const errorMessage = (error) => {
+	if (typeof error?.status === 'string') return error.status;
+	if (typeof error?.message === 'string') return error.message;
+	return error?.code ? `Erreur ${error.code}` : 'Erreur inconnue';
 };
