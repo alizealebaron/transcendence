@@ -156,7 +156,7 @@ export default function FriendView()
 					/>
 				)}
 			</div>
-			{/* <ChallengeUserModal mode={isChallengeModalOpen} onClose={closeChallengeModal}/> */}
+			<ChallengeUserModal mode={isChallengeModalOpen} onClose={closeChallengeModal}/>
 
 			<Footer />
 		</div>
@@ -260,9 +260,9 @@ function Friends({ data, isLoading, error, open_modal })
 								<button className="btn-icone btn-blue flex items-center gap-2 text-xs md:text-sm" onClick={() => window.location.href=`/profile/${user.user_name}`} >
 									<FaEye />
 								</button>
-								{/* <button className="btn-icone btn-yell flex items-center gap-2 text-xs md:text-sm" onClick={() => open_modal(user)} >
+								<button className="btn-icone btn-yell flex items-center gap-2 text-xs md:text-sm" onClick={() => open_modal(user)} >
 									<RiSwordFill />
-								</button> */}
+								</button>
 								<button className="btn-icone btn-red flex items-center gap-2 text-xs md:text-sm" onClick={() => handleDelete(user)} >
 									<TiUserDelete />
 								</button>

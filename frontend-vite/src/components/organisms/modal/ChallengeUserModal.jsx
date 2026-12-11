@@ -63,6 +63,8 @@ const ChallengeUserModal = ({ mode, onClose, user }) => {
 	const { t } = useTranslation();
 	const [formError, setFormError] = useState(null);
 
+	if (mode != null && user == undefined) { user = mode; }
+
 	// === Données === //
 	// Même hook que dans SelectTeam
 	// Avec TanStack Query la requête est partagée via le cache, il n'y a pas de double appel réseau
