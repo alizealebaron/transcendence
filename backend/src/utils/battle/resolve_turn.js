@@ -152,6 +152,7 @@ function executeSwitch(battle, action, events) {
         turn: battle.turn,
         type: EVENTS.switch,
         userId: player.userId,
+        username: player.name,
         fromIndex,
         toIndex: action.toIndex,
         outgoing: outgoing?.name ?? null,
@@ -180,7 +181,10 @@ function executeMove(battle, action, rng, events) {
             turn: battle.turn,
             type: EVENTS.skipped,
             userId: action.player.userId,
+            username: action.player.name,
             attacker: attacker.name,
+            targetUserId: otherPlayer.userId,
+            targetUsername: otherPlayer.name,
             reason: "fainted"
         })
         return
@@ -192,7 +196,10 @@ function executeMove(battle, action, rng, events) {
             turn: battle.turn,
             type: EVENTS.skipped,
             userId: action.player.userId,
+            username: action.player.name,
             attacker: attacker.name,
+            targetUserId: otherPlayer.userId,
+            targetUsername: otherPlayer.name,
             reason: "target_fainted"
         })
         return
@@ -211,9 +218,11 @@ function executeMove(battle, action, rng, events) {
             turn: battle.turn,
             type: EVENTS.move,
             userId: action.player.userId,
+            username: action.player.name, 
             attacker: attacker.name,
             target: defender.name,
             targetUserId: otherPlayer.userId,
+            targetUsername: otherPlayer.name,
             move: move.name,
             miss: true
         })
@@ -254,9 +263,11 @@ function executeMove(battle, action, rng, events) {
         turn: battle.turn,
         type: EVENTS.move,
         userId: action.player.userId,
+        username: action.player.name,
         attacker: attacker.name,
         target: defender.name,
         targetUserId: otherPlayer.userId,
+        targetUsername: otherPlayer.name, 
         move: move.name,
         outcome,
         amount,
@@ -272,6 +283,7 @@ function executeMove(battle, action, rng, events) {
             turn: battle.turn,
             type: EVENTS.heal,
             userId: action.player.userId,
+            username: action.player.name,
             pokemon: attacker.name,
             targetUserId: action.player.userId,
             amount: heal,
@@ -290,6 +302,7 @@ function executeMove(battle, action, rng, events) {
             turn: battle.turn,
             type: EVENTS.faint,
             userId: action.player.userId,
+            username: action.player.name,
             pokemon: attacker.name
         })
     }
@@ -303,6 +316,7 @@ function executeMove(battle, action, rng, events) {
             turn: battle.turn,
             type: EVENTS.faint,
             userId: otherPlayer.userId,
+            username: otherPlayer.name,
             pokemon: defender.name
         })
     }
@@ -316,6 +330,7 @@ function executeMove(battle, action, rng, events) {
             turn: battle.turn,
             type: EVENTS.recoil,
             userId: action.player.userId,
+            username: action.player.name,
             pokemon: attacker.name,
             targetUserId: action.player.userId,
             amount: recoilHpBefore - attacker.hp,
@@ -333,6 +348,7 @@ function executeMove(battle, action, rng, events) {
                 turn: battle.turn,
                 type: EVENTS.faint,
                 userId: action.player.userId,
+                username: action.player.name,
                 pokemon: attacker.name
             })
         }
@@ -378,6 +394,7 @@ function endOfTurn(battle, events) {
                 turn: battle.turn,
                 type: EVENTS.win,
                 victory: winner.userId,
+                username: winner.name,
                 reason: "ko"
             })
         }
