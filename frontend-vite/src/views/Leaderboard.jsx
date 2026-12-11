@@ -28,9 +28,9 @@ export default function Leaderboard()
 	return (
 		<div className="flex flex-col min-h-screen">
 			<Header />
-			<main className="flex flex-col flex-1">
+			<div className="flex flex-col flex-1">
 				<LeaderboardGrid />
-			</main>
+			</div>
 			<Footer />
 		</div>
 	);
