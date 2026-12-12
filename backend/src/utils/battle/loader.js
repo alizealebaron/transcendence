@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/21 13:39:48 by rruiz           #+#    #+#              */
-/* Updated: 2026/12/08 03:41:57 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/12 13:22:10 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -57,7 +57,8 @@ export async function loadTeam(userId, teamId) {
                         },
                         ability: {
                             select: {
-                                abi_name: true
+                                abi_id: true,
+                                abi_name: true,
                             }
                         },
                         object: {
@@ -102,6 +103,9 @@ export async function loadTeam(userId, teamId) {
                                         atk_description: true,
                                         atk_drain: true,
                                         atk_healing: true,
+                                        atk_ailment: true,
+                                        atk_ailment_chance: true,
+                                        atk_effect_prob: true,
                                         type: {
                                             select: {
                                                 type_name: true

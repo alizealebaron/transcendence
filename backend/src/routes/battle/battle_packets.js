@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/26 14:16:52 by rruiz           #+#    #+#              */
-/* Updated: 2026/12/12 09:32:16 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/12 13:15:14 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -20,7 +20,7 @@ import { applyRankedResult } from "../../utils/battle/matchmaking/elo.js"
 // Temps laisse a un joueur deconnecte pour revenir avant de perdre le combat.
 const DISCONNECT_GRACE_MS = 60_000 * 0.5
 // A mettre à 2min30s (* 2.5) mais pour mes (rruiz) test c'est resté sur 6s ce qui est court.
-const TURN_TIMEOUT_MS = 60_000 * 0.1
+const TURN_TIMEOUT_MS = 60_000 * 0.25
 const MAX_TIMEOUTS = 3
 
 export async function handleBattleActionPacket(socket, packet) {

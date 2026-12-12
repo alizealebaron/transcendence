@@ -200,6 +200,18 @@ curl -k -b cookie.txt -w "\n" -X POST https://ft_showdown.42.localhost/api/teams
 {"type":"BATTLE_FORFEIT"}`
 ```
 
+# MATCHMAKING
+
+### QUEUE
+```
+{ "type": "MATCHMAKING_JOIN", "teamId": <teamId> }
+```
+
+### LEAVE QUEUE
+```
+{ "type": "MATCHMAKING_LEAVE" }
+```
+
 # PACKETS envoyés par le serveur
 
 #### Envoyer un challenge à quelqu'un.
@@ -481,3 +493,19 @@ exemple code:
 - 404 : combat introuvable
 - 409 : action déjà envoyée, combat terminé, mauvaise phase
 - 500 : erreur inattendue
+
+#### Quand on queue
+```
+{
+    "type": "MATCHMAKING_QUEUED",
+    "teamId": <teamId>,
+    "joinedAt": <moment ou le joueur a rejoins la queue en ms>
+}
+```
+
+#### Quand on leave la queue
+```
+{
+    "type": "MATCHMAKING_LEFT",
+    "reason": "<la raison de quitte (ici left)>" }
+```

@@ -6,12 +6,12 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/24 09:56:06 by rruiz           #+#    #+#              */
-/* Updated: 2026/12/09 12:52:38 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/12 13:31:08 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
 import result from "../return_result.js"
-import { ACTIONS, EVENTS, TURN_PHASE } from "./constant.js"
+import { ACTIONS, AILMENT, EVENTS, TURN_PHASE, TYPES } from "./constant.js"
 import { orderActions } from "./order.js"
 import { calculateDamage } from "./damage.js"
 
@@ -321,6 +321,8 @@ function executeMove(battle, action, rng, events) {
         })
     }
 
+    resolveStatus(battle, action, otherPlayer, move, defender, outcome, rng, events)
+
     if (action.actionType === ACTIONS.struggle && !attacker.isFainted) {
         const recoil = Math.max(1, Math.floor(attacker.maxHp / 4))
         const recoilHpBefore = attacker.hp
@@ -368,6 +370,14 @@ function checkAlivePokemon(player) {
 
 // Finir le tour
 function endOfTurn(battle, events) {
+    const somePokemonFainted = battle.players.some((player) => {
+        const active = player.team[player.activeIndex]
+        return active !== undefined && active.isFainted
+    })
+    if (!somePokemonFainted) {
+        applyEndOfTurnStatus(battle, events)
+    }
+
     // Recuperation des 2 joueurs et de leur nombre de pokemon en vie
     const p1 = battle.players[0]
     const p2 = battle.players[1]
@@ -414,4 +424,92 @@ function endOfTurn(battle, events) {
 
     // ...et on met dans les logs ce qui c'est passé
     battle.log.push(...events)
+}
+
+function resolveStatus(battle, action, otherPlayer, move, defender, outcome, rng, events) {
+    if (outcome === "immune") return
+    if (!Object.values(AILMENT).includes(move.ailment)) return
+    if (defender.hp <= 0 || defender.isFainted) return
+    if (defender.status !== null) return
+
+    let status = null
+    switch (move.ailment) {
+        case AILMENT.burn:
+            if (defender.types.includes(TYPES.fire)) return
+            if (["water-veil", "water-bubble", "thermal-exchange"].includes(defender.ability)) return
+            status = AILMENT.burn
+            break
+        default:
+            return
+    }
+
+    const chance = move.ailment_chance || move.effect_prob || 0
+    if (chance <= 0) return
+    if (rng() * 100 >= chance) return
+
+    defender.status = status
+
+    events.push({
+        turn: battle.turn,
+        type: EVENTS.status,
+        userId: action.player.userId,
+        username: action.player.name,
+        attacker: action.pokemon.name,
+        target: defender.name,
+        targetUserId: otherPlayer.userId,
+        targetUsername: otherPlayer.name,
+        status: status
+    })
+}
+
+function applyEndOfTurnStatus(battle, events) {
+    for (const player of battle.players) {
+        const pokemon = player.team[player.activeIndex]
+
+        if (pokemon === undefined || pokemon.isFainted) continue
+
+        const residualDamage = getResidualDamage(pokemon)
+        if (residualDamage <= 0) continue
+
+        const beforeHp = pokemon.hp
+        pokemon.hp = Math.max(0, pokemon.hp - residualDamage)
+
+        events.push({
+            turn: battle.turn,
+            type: EVENTS.statusDamage,
+            userId: player.userId,
+            username: player.name,
+            pokemon: pokemon.name,
+            targetUserId: player.userId,
+            targetUsername: player.name,
+            status: pokemon.status,
+            hpBefore: beforeHp,
+            hpAfter: pokemon.hp,
+            maxHp: pokemon.maxHp,
+            amount: beforeHp - pokemon.hp
+        })
+
+        if (pokemon.hp <= 0 && !pokemon.isFainted) {
+            pokemon.hp = 0
+            pokemon.isFainted = true
+            player.mustSwitch = true
+
+            events.push({
+                turn: battle.turn,
+                type: EVENTS.faint,
+                userId: player.userId,
+                username: player.name,
+                pokemon: pokemon.name
+            })
+        }
+    }
+}
+
+function getResidualDamage(pokemon) {
+    switch (pokemon.status) {
+        case AILMENT.burn:
+            return Math.max(1, Math.floor(pokemon.maxHp / 16))
+        default:
+            return 0
+    }
 }
