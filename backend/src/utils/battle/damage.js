@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/20 16:47:39 by rruiz           #+#    #+#              */
-/* Updated: 2026/12/12 14:01:30 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/12 15:43:27 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -54,7 +54,7 @@ export function calculateDamage(attacker, move, defender, options = {}, isStrugg
     } else {
         effectiveness = getWeaknessMultiplier(move.type, defender.types)
         if (effectiveness === 0) {
-            return {outcome: 'immune', amount: 0}
+            return { outcome: 'immune', amount: 0, effectiveness: 0, reason: 'type' }
         }
 
         stab = attacker.types.includes(move.type) ? 1.5 : 1

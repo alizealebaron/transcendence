@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/24 09:56:06 by rruiz           #+#    #+#              */
-/* Updated: 2026/12/12 13:45:20 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/12 15:48:45 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -233,7 +233,7 @@ function executeMove(battle, action, rng, events) {
     const isCrit = rng() < 1 / 24
 
     // On recupere les degats et tout ce qu'il implique
-    const { outcome, amount, effectiveness, isCrit: crit } = calculateDamage(attacker, move, defender, { rng, isCrit }, isStruggle)
+    const { outcome, amount, effectiveness, isCrit: crit, reason } = calculateDamage(attacker, move, defender, { rng, isCrit }, isStruggle)
 
     const hpBefore = defender.hp
     if (outcome === "damage") {
@@ -275,7 +275,8 @@ function executeMove(battle, action, rng, events) {
         hpAfter: defender.hp,
         maxHp: defender.maxHp,
         effectiveness: effectiveness ?? null,
-        isCrit: crit
+        isCrit: crit,
+        reason: reason ?? null
     })
 
     if (heal > 0) {
@@ -321,7 +322,7 @@ function executeMove(battle, action, rng, events) {
         })
     }
 
-    resolveStatus(battle, action, otherPlayer, move, defender, outcome, rng, events)
+    resolveStatus(battle, action, otherPlayer, move, attacker, defender, outcome, rng, events)
 
     if (action.actionType === ACTIONS.struggle && !attacker.isFainted) {
         const recoil = Math.max(1, Math.floor(attacker.maxHp / 4))
@@ -426,28 +427,44 @@ function endOfTurn(battle, events) {
     battle.log.push(...events)
 }
 
-function resolveStatus(battle, action, otherPlayer, move, defender, outcome, rng, events) {
+function resolveStatus(battle, action, otherPlayer, move, attacker, defender, outcome, rng, events) {
     if (outcome === "immune") return
     if (!Object.values(AILMENT).includes(move.ailment)) return
     if (defender.hp <= 0 || defender.isFainted) return
     if (defender.status !== null) return
 
     let status = null
+    let reason = null
     switch (move.ailment) {
         case AILMENT.burn:
-            if (defender.types.includes(TYPES.fire)) return
-            if (["water-veil", "water-bubble", "thermal-exchange"].includes(defender.ability)) return
-            status = AILMENT.burn
+            if (defender.types.includes(TYPES.fire)) reason = "type"
+            else if ([41, 199, 270, 213, 273].includes(defender.abiId)) reason = "ability"
+            else status = AILMENT.burn
             break
 
         case AILMENT.freeze:
-            if (defender.types.includes(TYPES.ice)) return
-            if ([40].includes(defender.ability)) return
-            status = AILMENT.freeze
+            if (defender.types.includes(TYPES.ice)) reason = "type"
+            else if ([40, 213].includes(defender.abiId)) reason = "ability"
+            else status = AILMENT.freeze
             break
+
+        case AILMENT.poison: {
+            const hasCorrosion = attacker.abiId === 212
+            if (!hasCorrosion && (defender.types.includes(TYPES.poison) || defender.types.includes(TYPES.steel))) reason = "type"
+            else if ([17, 257, 213].includes(defender.abiId)) reason = "ability"
+            else status = AILMENT.poison
+            break
+        }
 
         default:
             return
+    }
+
+    if (reason !== null) {
+        if (move.category === "status") {
+            pushStatusEvent(battle, action, otherPlayer, defender, move.ailment, false, reason, events)
+        }
+        return
     }
 
     const chance = move.ailment_chance || move.effect_prob || 0
@@ -456,6 +473,10 @@ function resolveStatus(battle, action, otherPlayer, move, defender, outcome, rng
 
     defender.status = status
 
+    pushStatusEvent(battle, action, otherPlayer, defender, status, true, null, events)
+}
+
+function pushStatusEvent(battle, action, otherPlayer, defender, ailment, applied, reason, events) {
     events.push({
         turn: battle.turn,
         type: EVENTS.status,
@@ -465,7 +486,9 @@ function resolveStatus(battle, action, otherPlayer, move, defender, outcome, rng
         target: defender.name,
         targetUserId: otherPlayer.userId,
         targetUsername: otherPlayer.name,
-        status: status
+        status: ailment,
+        effectApplied: applied,
+        reason: reason
     })
 }
 
@@ -518,6 +541,8 @@ function getResidualDamage(pokemon) {
             return Math.max(1, Math.floor(pokemon.maxHp / 16))
         case AILMENT.freeze:
             return Math.max(1, Math.floor(pokemon.maxHp / 16))
+        case AILMENT.poison:
+            return Math.max(1, Math.floor(pokemon.maxHp / 8))
         default:
             return 0
     }
