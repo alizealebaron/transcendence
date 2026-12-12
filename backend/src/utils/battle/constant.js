@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/24 09:52:26 by rruiz           #+#    #+#              */
-/* Updated: 2026/12/12 14:03:03 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/12 16:07:21 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -38,7 +38,9 @@ export const EVENTS = {
 export const AILMENT = {
     burn: "burn",
     freeze: "freeze",
-    poison: "poison"
+    poison: "poison",
+    paralysis: "paralysis",
+    sleep: "sleep"
 }
 
 export const TYPES = {

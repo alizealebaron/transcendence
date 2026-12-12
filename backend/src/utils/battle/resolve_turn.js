@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/24 09:56:06 by rruiz           #+#    #+#              */
-/* Updated: 2026/12/12 16:00:33 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/12 16:51:47 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -14,6 +14,7 @@ import result from "../return_result.js"
 import { ACTIONS, AILMENT, EVENTS, TURN_PHASE, TYPES } from "./constant.js"
 import { orderActions } from "./order.js"
 import { calculateDamage } from "./damage.js"
+import { getWeaknessMultiplier } from "./type_charts.js"
 
 const STRUGGLE_MOVE = {
     name: "struggle",
@@ -201,6 +202,22 @@ function executeMove(battle, action, rng, events) {
             targetUserId: otherPlayer.userId,
             targetUsername: otherPlayer.name,
             reason: "target_fainted"
+        })
+        return
+    }
+
+    if (attacker.status === AILMENT.paralysis && rng() < 0.125) {
+        events.push({
+            turn: battle.turn,
+            type: EVENTS.skipped,
+            userId: action.player.userId,
+            username: action.player.name,
+            attacker: attacker.name,
+            target: defender.name,
+            targetUserId: otherPlayer.userId,
+            targetUsername: otherPlayer.name,
+            move: move.name,
+            reason: "paralysis"
         })
         return
     }
@@ -432,6 +449,10 @@ function resolveStatus(battle, action, otherPlayer, move, attacker, defender, ou
     if (!Object.values(AILMENT).includes(move.ailment)) return
     if (defender.hp <= 0 || defender.isFainted) return
     if (defender.status !== null) return
+    if (move.category === "status" && getWeaknessMultiplier(move.type, defender.types) === 0) {
+        pushStatusEvent(battle, action, otherPlayer, defender, move.ailment, false, "type", events)
+        return
+    }
 
     let status = null
     let reason = null
@@ -453,6 +474,12 @@ function resolveStatus(battle, action, otherPlayer, move, attacker, defender, ou
             if (!hasCorrosion && (defender.types.includes(TYPES.poison) || defender.types.includes(TYPES.steel))) reason = "type"
             else if ([17, 257, 213].includes(defender.abiId)) reason = "ability"
             else status = AILMENT.poison
+            break
+
+        case AILMENT.paralysis:
+            if (defender.types.includes(TYPES.electric)) reason = "type"
+            else if ([7, 213].includes(defender.abiId)) reason = "ability"
+            else status = AILMENT.paralysis
             break
 
         default:
