@@ -6,7 +6,7 @@
 #  By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/10/03 17:28:57 by alebaron        #+#    #+#               #
-#  Updated: 2026/12/12 11:07:38 by rruiz           ###   ########.fr        #
+#  Updated: 2026/12/12 13:39:00 by rruiz           ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -54,7 +54,7 @@ LST_ITEMS = [
 ]
 
 MOVE_NO_DESC = {
-    827: "50% chance to sleep, poison, or paralyze target.", # dire-claw
+    827: "30% chance to sleep, poison, or paralyze target.", # dire-claw
     828: "100% chance to raise the user's Defense by 1.", # psyshield-bash
     829: "Switches user's Attack and Defense stats.", # power-shift
     830: "Sets Stealth Rock on the target's side.", # stone-axe
