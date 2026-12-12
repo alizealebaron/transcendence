@@ -23,6 +23,8 @@ export const CLIENT_PACKET = {
 	CHALLENGE_CANCEL:  'CHALLENGE_CANCEL',
 	CHALLENGE_DECLINE: 'CHALLENGE_DECLINE',
 	CHALLENGE_ACCEPT:  'CHALLENGE_ACCEPT',
+	MATCHMAKING_JOIN:  'MATCHMAKING_JOIN',
+	MATCHMAKING_LEAVE: 'MATCHMAKING_LEAVE',
 	BATTLE_ACTION:     'BATTLE_ACTION',
 	BATTLE_STATE:      'BATTLE_STATE',
 	BATTLE_FORFEIT:    'BATTLE_FORFEIT',
@@ -30,20 +32,24 @@ export const CLIENT_PACKET = {
 
 // Paquets envoyés par le serveur
 export const SERVER_PACKET = {
-	CHALLENGE_SENT:       'CHALLENGE_SENT',
-	CHALLENGE_RECEIVED:   'CHALLENGE_RECEIVED',
-	CHALLENGE_ACCEPTED:   'CHALLENGE_ACCEPTED',
-	CHALLENGE_DECLINED:   'CHALLENGE_DECLINED',
-	CHALLENGE_CANCELLED:  'CHALLENGE_CANCELLED',
-	CHALLENGE_EXPIRED:    'CHALLENGE_EXPIRED',
-	BATTLE_START:         'BATTLE_START',
-	BATTLE_STATE:         'BATTLE_STATE',
-	BATTLE_UPDATE:        'BATTLE_UPDATE',
+
+	CHALLENGE_SENT:               'CHALLENGE_SENT',
+	CHALLENGE_RECEIVED:           'CHALLENGE_RECEIVED',
+	CHALLENGE_ACCEPTED:           'CHALLENGE_ACCEPTED',
+	CHALLENGE_DECLINED:           'CHALLENGE_DECLINED',
+	CHALLENGE_CANCELLED:          'CHALLENGE_CANCELLED',
+	CHALLENGE_EXPIRED:            'CHALLENGE_EXPIRED',
+	BATTLE_START:                 'BATTLE_START',
+	BATTLE_STATE:                 'BATTLE_STATE',
+	BATTLE_UPDATE:                'BATTLE_UPDATE',
 	BATTLE_OPPONENT_DISCONNECTED: 'BATTLE_OPPONENT_DISCONNECTED',
 	BATTLE_OPPONENT_RECONNECTED:  'BATTLE_OPPONENT_RECONNECTED',
-	ERROR:                'ERROR',        // Erreur imprévue côté websocket (toutes features confondues)
-	BATTLE_ERROR:         'BATTLE_ERROR', // Erreur battle / challenge / matchmaking
-	CHAT_ERROR:           'CHAT_ERROR',   // Erreur du chat : ne concerne PAS ce module (voir le reducer)
+	MATCHMAKING_QUEUED:           'MATCHMAKING_QUEUED',
+	MATCHMAKING_LEFT:             'MATCHMAKING_LEFT',
+	ERROR:                        'ERROR',        // Erreur imprévue côté websocket (toutes features confondues)
+	BATTLE_ERROR:                 'BATTLE_ERROR', // Erreur battle / challenge / matchmaking
+	CHAT_ERROR:                   'CHAT_ERROR',   // Erreur du chat : ne concerne PAS ce module (voir le reducer)
+
 };
 
 // Identifiant d'un challenge : toujours en champ `challengeId` dans les paquets serveur

@@ -27,7 +27,8 @@
 		"logout": "Log out",
 		"friend": "Friends",
 		"search_player": "Search a player",
-		"find_opp": "Find a match"
+		"find_opp": "Find a match",
+		"cancel_queue": "Cancel queue"
 	},
 	"auth": {
 		"loginTitle": "Log in !",

@@ -102,6 +102,8 @@ export function BattleProvider({ children })
 			cancelChallenge:        (challengeId)         => run(() => battleService.cancelChallenge(challengeId)),
 			declineChallenge:       (challengeId)         => run(() => battleService.declineChallenge(challengeId)),
 			acceptChallenge:        (challengeId, teamId) => run(() => battleService.acceptChallenge(challengeId, teamId)),
+			joinQueue:              (teamId)              => run(() => battleService.startqueue(teamId)),
+			leaveQueue:             ()                    => run(() => battleService.endqueue()),
 			sendAttack:             (slot)                => run(() => battleService.sendAttack(slot)),
 			sendStruggle:           ()                    => run(() => battleService.sendStruggle()),
 			sendSwitch:             (toIndex)             => run(() => battleService.sendSwitch(toIndex)),
