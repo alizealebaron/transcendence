@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/24 09:56:06 by rruiz           #+#    #+#              */
-/* Updated: 2026/12/12 15:48:45 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/12 16:00:33 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -448,13 +448,12 @@ function resolveStatus(battle, action, otherPlayer, move, attacker, defender, ou
             else status = AILMENT.freeze
             break
 
-        case AILMENT.poison: {
+        case AILMENT.poison:
             const hasCorrosion = attacker.abiId === 212
             if (!hasCorrosion && (defender.types.includes(TYPES.poison) || defender.types.includes(TYPES.steel))) reason = "type"
             else if ([17, 257, 213].includes(defender.abiId)) reason = "ability"
             else status = AILMENT.poison
             break
-        }
 
         default:
             return
