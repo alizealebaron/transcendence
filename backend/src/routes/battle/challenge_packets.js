@@ -15,14 +15,12 @@ import { idCheck } from "../../utils/id_check.js"
 import getFriendRelation from "../../utils/get_relation.js"
 import { FriendStatut } from "../../../ORM/generated/prisma/index.js"
 import { isOnline } from "../../utils/connections.js"
-import { isInBattle, registerBattle, removeBattle } from "../../utils/battle/battle.js"
+import { isInBattle, removeBattle } from "../../utils/battle/battle.js"
 import { createChallenge, getChallenge, getIncoming, getOutgoing, isExpired, removeChallenge } from "../../utils/battle/challenge/challenge.js"
 import { teamCheckForChallenge } from "../../utils/battle/challenge/team_check.js"
-import { loadTeam } from "../../utils/battle/loader.js"
-import { createBattle } from "../../utils/battle/create_battle.js"
-import { buildStartPackets } from "../../utils/battle/packets.js"
-import { randomUUID } from "node:crypto"
 import { startTurnTimer } from "./battle_packets.js"
+import { isQueued } from "../../utils/battle/matchmaking/queue.js"
+import { startBattle, sendStartPackets } from "../../utils/battle/matchmaking/start_battle.js"
 
 export function buildChallengeReceived(challenge, fromUsername = challenge.fromUsername) {
     return {
@@ -60,6 +58,14 @@ function checkChallengeState(fromId, toId) {
 
     if (isOnline(toId) === false) {
         return { code: 409, status: "User is offline." }
+    }
+
+    if (isQueued(fromId)) {
+        return { code: 409, status: "You are in the matchmaking queue." }
+    }
+
+    if (isQueued(toId)) {
+        return { code: 409, status: "User is in the matchmaking queue." }
     }
 
     if (isInBattle(fromId) || isInBattle(toId)) {
@@ -225,54 +231,25 @@ export async function handleChallengeAccept(socket, packet) {
         return
     }
 
-    const challengerTeam = await loadTeam(challenge.fromId, challenge.fromTeamId)
-    if (!challengerTeam.ok) {
-        if (challengerTeam.code === 404 || challengerTeam.code === 409) {
+    if (isQueued(challenge.fromId) || isQueued(challenge.toId)) {
+        sendPacket(socket, errorBattlePacket(409, "A player is in the matchmaking queue."))
+        return
+    }
+
+    const started = await startBattle(challenge.fromId, challenge.fromUsername, challenge.fromTeamId, challenge.toId, socket.username, packet.teamId, false)
+    if (!started.ok) {
+        const challengerFailed = started.userIdError === challenge.fromId
+        const teamGone = started.code === 404 || started.code === 409
+        if (challengerFailed && teamGone) {
             endChallenge(challenge.challengeId, "CHALLENGE_CANCELLED", "challenger_team_invalid")
         }
-        sendPacket(socket, errorBattlePacket(challengerTeam.code, challengerTeam.status))
-        return
-    }
-
-    const challengedTeam = await loadTeam(challenge.toId, packet.teamId)
-    if (!challengedTeam.ok) {
-        sendPacket(socket, errorBattlePacket(challengedTeam.code, challengedTeam.status))
-        return
-    }
-
-    if (getChallenge(challenge.challengeId) === undefined) {
-        sendPacket(socket, errorBattlePacket(409, "Challenge no longer available."))
-        return
-    }
-
-    if (isInBattle(challenge.fromId) || isInBattle(challenge.toId)) {
-        sendPacket(socket, errorBattlePacket(409, "A player is already in a battle."))
-        return
-    }
-
-    const created = createBattle(
-        randomUUID(),
-        challenge.fromId,
-        challengerTeam.battleTeam,
-        challenge.toId,
-        challengedTeam.battleTeam,
-        challenge.fromUsername,
-        socket.username
-    )
-    if (!created.ok) {
-        sendPacket(socket, errorBattlePacket(created.code, created.status))
-        return
-    }
-
-    const registered = registerBattle(created.battle)
-    if (!registered.ok) {
-        sendPacket(socket, errorBattlePacket(registered.code, registered.status))
+        sendPacket(socket, errorBattlePacket(started.code, started.status))
         return
     }
 
     const removed = endChallenge(challenge.challengeId, "CHALLENGE_ACCEPTED", "accepted")
     if (removed === undefined) {
-        removeBattle(created.battle.id)
+        removeBattle(started.battle.id)
         sendPacket(socket, errorBattlePacket(409, "Challenge no longer available."))
         return
     }
@@ -280,10 +257,7 @@ export async function handleChallengeAccept(socket, packet) {
     cancelChallengesOf(challenge.fromId, "in_battle")
     cancelChallengesOf(challenge.toId, "in_battle")
 
-    startTurnTimer(created.battle)
-
-    for (const entry of buildStartPackets(created.battle)) {
-        sendToUser(entry.userId, entry.packet)
-    }
+    startTurnTimer(started.battle)
+    sendStartPackets(started.battle)
 }
 

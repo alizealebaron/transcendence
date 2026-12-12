@@ -16,6 +16,8 @@ import { sendPacket, sendToUsers, errorPacket, errorChatPacket } from "../utils/
 import { handleBattleActionPacket, handleBattleStatePacket, sendBattleState, handleBattleForfeit, handleBattleDisconnect, handleBattleReconnect } from "./battle/battle_packets.js"
 import { getIncoming, isExpired } from "../utils/battle/challenge/challenge.js"
 import { handleChallengePackets, cancelChallengesOf, handleChallengeAccept, handleChallengeCancel, handleChallengeDecline, buildChallengeReceived} from "./battle/challenge_packets.js"
+import { handleMatchmakingJoin, handleMatchmakingLeave, startMatchmakingTick } from "./battle/matchmaking_packet.js"
+import { leaveQueue } from "../utils/battle/matchmaking/queue.js"
 
 const HEARTBEAT_INTERVAL = 30000 // 30 s
 
@@ -76,7 +78,9 @@ const packetHandlers = new Map([
 	["CHALLENGE_CANCEL", handleChallengeCancel],
 	["CHALLENGE_DECLINE", handleChallengeDecline],
 	["CHALLENGE_ACCEPT", handleChallengeAccept],
-	["BATTLE_FORFEIT", handleBattleForfeit]
+	["BATTLE_FORFEIT", handleBattleForfeit],
+	["MATCHMAKING_JOIN", handleMatchmakingJoin],
+	["MATCHMAKING_LEAVE", handleMatchmakingLeave],
 ])
 
 // Parse le message reçu, vérifie qu'il soit valide et l'envoie au bon handler.
@@ -125,8 +129,10 @@ function checkConnections(server) {
 async function websocket(server) {
 	// Lance le heartbeat et l'arrete quand le serveur se ferme.
 	const heartbeat = setInterval(() => checkConnections(server), HEARTBEAT_INTERVAL)
+	const matchmakingTimer = startMatchmakingTick()
 	server.addHook('onClose', async () => {
 		clearInterval(heartbeat)
+		clearInterval(matchmakingTimer)
 	})
 
 	server.get('/', {websocket: true}, (socket, req) => {
@@ -188,6 +194,7 @@ async function websocket(server) {
 		socket.on('close', () => {
 			const disconnected = removeSocket(userId, socket)
 			if (disconnected) {
+				leaveQueue(userId)
 				cancelChallengesOf(userId)
 				handleBattleDisconnect(userId)
 
