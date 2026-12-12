@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/24 09:56:06 by rruiz           #+#    #+#              */
-/* Updated: 2026/12/12 13:31:08 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/12 13:45:20 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -439,6 +439,13 @@ function resolveStatus(battle, action, otherPlayer, move, defender, outcome, rng
             if (["water-veil", "water-bubble", "thermal-exchange"].includes(defender.ability)) return
             status = AILMENT.burn
             break
+
+        case AILMENT.freeze:
+            if (defender.types.includes(TYPES.ice)) return
+            if ([40].includes(defender.ability)) return
+            status = AILMENT.freeze
+            break
+
         default:
             return
     }
@@ -508,6 +515,8 @@ function applyEndOfTurnStatus(battle, events) {
 function getResidualDamage(pokemon) {
     switch (pokemon.status) {
         case AILMENT.burn:
+            return Math.max(1, Math.floor(pokemon.maxHp / 16))
+        case AILMENT.freeze:
             return Math.max(1, Math.floor(pokemon.maxHp / 16))
         default:
             return 0
