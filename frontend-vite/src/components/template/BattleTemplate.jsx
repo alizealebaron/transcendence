@@ -17,6 +17,11 @@
 // React
 import React, { useEffect, useRef, useState } from 'react';
 
+// Components
+import FightFrame from '../organisms/battle/FightFrame';
+import BattleChat from '../organisms/battle/BattleChat';
+import BattleOption from '../organisms/battle/BattleOption';
+
 // Hook
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
@@ -24,12 +29,9 @@ import { useBattle } from '../../hooks/battle/BattleProvider';
 import { useBattleView } from '../../hooks/battle/useBattleView';
 import { useSession } from '../../hooks/api/useSession';
 import { errorMessage } from '../../services/battleProtocol';
-import BattleOption from '../organisms/battle/BattleOption';
 
 // Icones
 import { GiCrossMark } from "react-icons/gi";
-
-import FightFrame from '../organisms/battle/FightFrame';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
@@ -45,7 +47,7 @@ const BattleTemplate = () => {
 	const { t } = useTranslation();
 	const navigate = useNavigate();
 	const { user } = useSession();
-	const { connected, error, opponentConnected, sendAttack, sendStruggle, sendSwitch, forfeit, refreshBattleState, leaveBattle, dismissError } = useBattle();
+	const { connected, error, events, opponentConnected, sendAttack, sendStruggle, sendSwitch, forfeit, refreshBattleState, leaveBattle, dismissError } = useBattle();
 	const battle = useBattleView(); // null tant qu'on n'a pas reçu de combat
 
 	// Au chargement on efface les vieilles erreurs : sinon une erreur d'avant ferait croire que ce chargement a échoué
@@ -129,7 +131,7 @@ const BattleTemplate = () => {
 		draw: t("battle.result.draw"),
 	}[result];
 
-	console.log(battle);
+	// console.log(battle);
 
 	// === Return du component principal === //
 	return (
@@ -148,8 +150,8 @@ const BattleTemplate = () => {
 			</div>
 
 			{/* Chat : colonne de droite, sur les 2 lignes */}
-			<div className="bg-pink-600/30 min-h-[21vh] md:min-h-0 md:col-start-2 md:row-start-1 md:row-span-2">
-				Ecran de chat
+			<div className="min-h-[21vh] md:min-h-0 md:col-start-2 md:row-start-1 md:row-span-2 md:border-l md:border-whit1 md:relative md:overflow-hidden">
+				<BattleChat events={events}/>
 			</div>
 
 			{/* Boutons : hauteur automatique selon le contenu */}

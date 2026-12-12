@@ -13,7 +13,8 @@
 		"no_result": "No results",
 		"just_error": "Error",
 		"copied": "Copied",
-		"cancel": "Cancel"
+		"cancel": "Cancel",
+		"saving": "Saving..."
 	},
 	"header": { "login": "Log in", "register": "Sign in" },
 	"navigation": {
@@ -81,7 +82,8 @@
 		"see_profil": "Profile",
 		"search_phrase": "Try typing something to find a user.",
 		"challenge": "Challenge",
-		"accept_friend": "Accept friend request"
+		"accept_friend": "Accept friend request",
+		"change_avatar": "Change avatar"
 	},
 	"friends": {
 		"search_text": "Search for a friend",
@@ -200,6 +202,7 @@
 		"challenge": {
 			"from": "From",
 			"waiting": "Waiting for a response...",
+			"already_pending": "You already have a challenge in progress.",
 			"no_answer": "No response from the server.",
 			"reason": {
 				"declined": "Challenge declined.",
@@ -208,12 +211,40 @@
 				"disconnected": "The player has disconnected.",
 				"in_battle": "This player is already in battle.",
 				"challenger_team_invalid": "Your team is invalid."
-			}
+			},
+			"load_failed": "Unable to load the battle.",
+			"options": { "leave": "Back to menu" }
 		},
 		"result": {
 			"win": "You win !",
 			"lose": "You try so hard, but in the end, you lost.",
 			"draw": "Draw !"
+		},
+		"log": {
+			"empty": "The battle has begun! Choose your move.",
+			"turn": "Turn {{turn}}",
+			"pokemon": {
+				"own": "{{name}}",
+				"opposing": "The opposing {{name}}"
+			},
+			"used": "{{pokemon}} used {{move}}!",
+			"missed": "{{pokemon}}'s attack missed!",
+			"damage": "{{pokemon}} lost {{percent}}% of its health!",
+			"critical_hit": "A critical hit!",
+			"super_effective": "It's super effective!",
+			"not_very_effective": "It's not very effective...",
+			"no_effect": "It doesn't affect {{pokemon}}...",
+			"recoil": "{{pokemon}} was hurt by recoil! ({{percent}}%)",
+			"switch_out": "{{player}} withdrew {{pokemon}}!",
+			"switch_in": "{{player}} sent out {{pokemon}}!",
+			"fainted": "{{pokemon}} fainted!",
+			"skipped": "{{pokemon}} couldn't move!",
+			"draw": "The battle ended in a draw.",
+			"win": {
+				"ko": "{{player}} won the battle!",
+				"forfeit": "{{player}} won the battle by forfeit.",
+				"disconnected": "{{player}} won the battle because the opponent disconnected."
+			}
 		}
 	},
 	"privacy": {

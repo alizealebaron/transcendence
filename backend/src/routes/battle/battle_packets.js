@@ -19,8 +19,7 @@ import { applyRankedResult } from "../../utils/battle/matchmaking/elo.js"
 
 // Temps laisse a un joueur deconnecte pour revenir avant de perdre le combat.
 const DISCONNECT_GRACE_MS = 60_000 * 0.5
-// A mettre à 2min30s (* 2.5) mais pour mes (rruiz) test c'est resté sur 6s ce qui est court.
-const TURN_TIMEOUT_MS = 60_000 * 0.1
+const TURN_TIMEOUT_MS = 60_000 * 2.5
 const MAX_TIMEOUTS = 3
 const K = 20
 
