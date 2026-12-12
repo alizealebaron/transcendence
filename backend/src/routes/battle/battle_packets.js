@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/26 14:16:52 by rruiz           #+#    #+#              */
-/* Updated: 2026/12/09 17:40:30 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/12 09:32:16 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -22,7 +22,6 @@ const DISCONNECT_GRACE_MS = 60_000 * 0.5
 // A mettre à 2min30s (* 2.5) mais pour mes (rruiz) test c'est resté sur 6s ce qui est court.
 const TURN_TIMEOUT_MS = 60_000 * 0.1
 const MAX_TIMEOUTS = 3
-const K = 20
 
 export async function handleBattleActionPacket(socket, packet) {
     const choice = {
