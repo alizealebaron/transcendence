@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/24 09:52:26 by rruiz           #+#    #+#              */
-/* Updated: 2026/12/05 15:57:26 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/12 16:07:21 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -30,5 +30,36 @@ export const EVENTS = {
     recoil: "recoil",
     heal: "heal",
     win: "win",
-    draw: "draw"
+    draw: "draw",
+    status: "status",
+    statusDamage: "status_damage"
+}
+
+export const AILMENT = {
+    burn: "burn",
+    freeze: "freeze",
+    poison: "poison",
+    paralysis: "paralysis",
+    sleep: "sleep"
+}
+
+export const TYPES = {
+	normal: "normal",
+    fire: "fire",
+    water: "water",
+    grass: "grass",
+    electric: "electric",
+    ice: "ice",
+    fighting: "fighting",
+	poison: "poison",
+    ground: "ground",
+    flying: "flying",
+    psychic: "psychic",
+    bug: "bug",
+    rock: "rock",
+    ghost: "ghost",
+	dragon: "dragon",
+    dark: "dark",
+    steel: "steel",
+    fairy: "fairy"
 }

@@ -3,10 +3,10 @@
 /*                                                     :::      ::::::::   */
 /* battle_packets.js                                 :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/26 14:16:52 by rruiz           #+#    #+#              */
-/* Updated: 2026/12/09 17:40:30 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/14 13:13:25 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -21,7 +21,6 @@ import { applyRankedResult } from "../../utils/battle/matchmaking/elo.js"
 const DISCONNECT_GRACE_MS = 60_000 * 0.5
 const TURN_TIMEOUT_MS = 60_000 * 2.5
 const MAX_TIMEOUTS = 3
-const K = 20
 
 export async function handleBattleActionPacket(socket, packet) {
     const choice = {

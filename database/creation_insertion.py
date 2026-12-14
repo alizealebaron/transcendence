@@ -6,7 +6,7 @@
 #  By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/10/03 17:28:57 by alebaron        #+#    #+#               #
-#  Updated: 2026/12/09 12:24:25 by rruiz           ###   ########.fr        #
+#  Updated: 2026/12/12 13:39:00 by rruiz           ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -50,11 +50,11 @@ LST_ITEMS = [
     173, 174, 175, 176, 177, 723, 219, 226, 227, 220, 225, 218, 223, 216,
     217, 228, 210, 222, 215, 2105, 199, 214, 221, 224, 605, 591, 600, 604,
     596, 595, 597, 668, 601, 602, 599, 592, 669, 603, 731, 593, 594, 598,
-    247, 197, 274, 211, 250, 249, 245, 612, 264
+    247, 211, 250, 249, 245, 612
 ]
 
 MOVE_NO_DESC = {
-    827: "50% chance to sleep, poison, or paralyze target.", # dire-claw
+    827: "30% chance to sleep, poison, or paralyze target.", # dire-claw
     828: "100% chance to raise the user's Defense by 1.", # psyshield-bash
     829: "Switches user's Attack and Defense stats.", # power-shift
     830: "Sets Stealth Rock on the target's side.", # stone-axe

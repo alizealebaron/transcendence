@@ -6,9 +6,11 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/21 12:22:31 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/21 12:57:53 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/12 16:24:38 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
+
+import { AILMENT } from "./constant.js"
 
 export function orderActions(actions, rng = Math.random) {
     const keyed = actions.map((action, index) => ({
@@ -30,8 +32,8 @@ export function orderActions(actions, rng = Math.random) {
             return priorityB - priorityA
         }
 
-		const speedA = a.action.pokemon.stats.speed
-		const speedB = b.action.pokemon.stats.speed
+		const speedA = getActiveSpeed(a.action.pokemon)
+		const speedB = getActiveSpeed(b.action.pokemon)
 		if (speedA !== speedB) {
             return speedB - speedA
         }
@@ -44,4 +46,11 @@ export function orderActions(actions, rng = Math.random) {
 	})
 
 	return keyed.map(({ action }) => action)
+}
+
+function getActiveSpeed(pokemon) {
+    if (pokemon.status === AILMENT.paralysis) {
+        return Math.floor(pokemon.stats.speed / 2)
+    }
+    return pokemon.stats.speed
 }

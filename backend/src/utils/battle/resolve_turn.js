@@ -6,14 +6,15 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/24 09:56:06 by rruiz           #+#    #+#              */
-/* Updated: 2026/12/09 12:52:38 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/12 16:51:47 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
 import result from "../return_result.js"
-import { ACTIONS, EVENTS, TURN_PHASE } from "./constant.js"
+import { ACTIONS, AILMENT, EVENTS, TURN_PHASE, TYPES } from "./constant.js"
 import { orderActions } from "./order.js"
 import { calculateDamage } from "./damage.js"
+import { getWeaknessMultiplier } from "./type_charts.js"
 
 const STRUGGLE_MOVE = {
     name: "struggle",
@@ -205,6 +206,79 @@ function executeMove(battle, action, rng, events) {
         return
     }
 
+    if (attacker.status === AILMENT.paralysis && rng() < 0.125) {
+        events.push({
+            turn: battle.turn,
+            type: EVENTS.skipped,
+            userId: action.player.userId,
+            username: action.player.name,
+            attacker: attacker.name,
+            target: defender.name,
+            targetUserId: otherPlayer.userId,
+            targetUsername: otherPlayer.name,
+            move: move.name,
+            reason: "paralysis"
+        })
+        return
+    }
+
+    if (attacker.status === AILMENT.sleep) {
+        const turnsAsleep = attacker.statusTurns ?? 0
+
+        // Tour 1: sommeil obligatoire.
+        if (turnsAsleep === 0) {
+            attacker.statusTurns = 1
+            events.push({
+                turn: battle.turn,
+                type: EVENTS.skipped,
+                userId: action.player.userId,
+                username: action.player.name,
+                attacker: attacker.name,
+                target: defender.name,
+                targetUserId: otherPlayer.userId,
+                targetUsername: otherPlayer.name,
+                move: move.name,
+                reason: "sleep"
+            })
+            return
+        }
+
+        // Tour 2: 1/3 de chance de se réveiller.
+        if (turnsAsleep === 1 && rng() >= 1 / 3) {
+            attacker.statusTurns = 2
+            events.push({
+                turn: battle.turn,
+                type: EVENTS.skipped,
+                userId: action.player.userId,
+                username: action.player.name,
+                attacker: attacker.name,
+                target: defender.name,
+                targetUserId: otherPlayer.userId,
+                targetUsername: otherPlayer.name,
+                move: move.name,
+                reason: "sleep"
+            })
+            return
+        }
+
+        // Tour 2 ou Tour 3: Réveil.
+        attacker.status = null
+        attacker.statusTurns = 0
+        events.push({
+            turn: battle.turn,
+            type: EVENTS.status,
+            userId: action.player.userId,
+            username: action.player.name,
+            pokemon: attacker.name,
+            targetUserId: action.player.userId,
+            targetUsername: action.player.name,
+            status: AILMENT.sleep,
+            effectApplied: false,
+            reason: "wake"
+        })
+        // Pas de return ici, si on se reveille on attaque. (c'est surtout une note pour moi (rruiz) parce que je suis un peu con)
+    }
+
     // La Lutte n'a pas de PP a decompter.
     let isStruggle = true
     if (action.actionType !== ACTIONS.struggle) {
@@ -233,7 +307,7 @@ function executeMove(battle, action, rng, events) {
     const isCrit = rng() < 1 / 24
 
     // On recupere les degats et tout ce qu'il implique
-    const { outcome, amount, effectiveness, isCrit: crit } = calculateDamage(attacker, move, defender, { rng, isCrit }, isStruggle)
+    const { outcome, amount, effectiveness, isCrit: crit, reason } = calculateDamage(attacker, move, defender, { rng, isCrit }, isStruggle)
 
     const hpBefore = defender.hp
     if (outcome === "damage") {
@@ -275,7 +349,8 @@ function executeMove(battle, action, rng, events) {
         hpAfter: defender.hp,
         maxHp: defender.maxHp,
         effectiveness: effectiveness ?? null,
-        isCrit: crit
+        isCrit: crit,
+        reason: reason ?? null
     })
 
     if (heal > 0) {
@@ -320,6 +395,8 @@ function executeMove(battle, action, rng, events) {
             pokemon: defender.name
         })
     }
+
+    resolveStatus(battle, action, otherPlayer, move, attacker, defender, outcome, rng, events)
 
     if (action.actionType === ACTIONS.struggle && !attacker.isFainted) {
         const recoil = Math.max(1, Math.floor(attacker.maxHp / 4))
@@ -368,6 +445,14 @@ function checkAlivePokemon(player) {
 
 // Finir le tour
 function endOfTurn(battle, events) {
+    const somePokemonFainted = battle.players.some((player) => {
+        const active = player.team[player.activeIndex]
+        return active !== undefined && active.isFainted
+    })
+    if (!somePokemonFainted) {
+        applyEndOfTurnStatus(battle, events)
+    }
+
     // Recuperation des 2 joueurs et de leur nombre de pokemon en vie
     const p1 = battle.players[0]
     const p2 = battle.players[1]
@@ -414,4 +499,140 @@ function endOfTurn(battle, events) {
 
     // ...et on met dans les logs ce qui c'est passé
     battle.log.push(...events)
+}
+
+function resolveStatus(battle, action, otherPlayer, move, attacker, defender, outcome, rng, events) {
+    if (outcome === "immune") return
+    if (!Object.values(AILMENT).includes(move.ailment)) return
+    if (defender.hp <= 0 || defender.isFainted) return
+    if (defender.status !== null) return
+    if (move.category === "status" && getWeaknessMultiplier(move.type, defender.types) === 0) {
+        pushStatusEvent(battle, action, otherPlayer, defender, move.ailment, false, "type", events)
+        return
+    }
+
+    let status = null
+    let reason = null
+    switch (move.ailment) {
+        case AILMENT.burn:
+            if (defender.types.includes(TYPES.fire)) reason = "type"
+            else if ([41, 199, 270, 213, 273].includes(defender.abiId)) reason = "ability"
+            else status = AILMENT.burn
+            break
+
+        case AILMENT.freeze:
+            if (defender.types.includes(TYPES.ice)) reason = "type"
+            else if ([40, 213].includes(defender.abiId)) reason = "ability"
+            else status = AILMENT.freeze
+            break
+
+        case AILMENT.poison:
+            const hasCorrosion = attacker.abiId === 212
+            if (!hasCorrosion && (defender.types.includes(TYPES.poison) || defender.types.includes(TYPES.steel))) reason = "type"
+            else if ([17, 257, 213].includes(defender.abiId)) reason = "ability"
+            else status = AILMENT.poison
+            break
+
+        case AILMENT.paralysis:
+            if (defender.types.includes(TYPES.electric)) reason = "type"
+            else if ([7, 213].includes(defender.abiId)) reason = "ability"
+            else status = AILMENT.paralysis
+            break
+
+        case AILMENT.sleep:
+            if ([15, 72, 213].includes(defender.abiId)) reason = "ability"
+            else status = AILMENT.sleep
+            break
+
+        default:
+            return
+    }
+
+    if (reason !== null) {
+        if (move.category === "status") {
+            pushStatusEvent(battle, action, otherPlayer, defender, move.ailment, false, reason, events)
+        }
+        return
+    }
+
+    const chance = move.ailment_chance || move.effect_prob || 0
+    if (chance <= 0) return
+    if (rng() * 100 >= chance) return
+
+    defender.status = status
+    defender.statusTurns = 0
+
+    pushStatusEvent(battle, action, otherPlayer, defender, status, true, null, events)
+}
+
+function pushStatusEvent(battle, action, otherPlayer, defender, ailment, applied, reason, events) {
+    events.push({
+        turn: battle.turn,
+        type: EVENTS.status,
+        userId: action.player.userId,
+        username: action.player.name,
+        attacker: action.pokemon.name,
+        target: defender.name,
+        targetUserId: otherPlayer.userId,
+        targetUsername: otherPlayer.name,
+        status: ailment,
+        effectApplied: applied,
+        reason: reason
+    })
+}
+
+function applyEndOfTurnStatus(battle, events) {
+    for (const player of battle.players) {
+        const pokemon = player.team[player.activeIndex]
+
+        if (pokemon === undefined || pokemon.isFainted) continue
+
+        const residualDamage = getResidualDamage(pokemon)
+        if (residualDamage <= 0) continue
+
+        const beforeHp = pokemon.hp
+        pokemon.hp = Math.max(0, pokemon.hp - residualDamage)
+
+        events.push({
+            turn: battle.turn,
+            type: EVENTS.statusDamage,
+            userId: player.userId,
+            username: player.name,
+            pokemon: pokemon.name,
+            targetUserId: player.userId,
+            targetUsername: player.name,
+            status: pokemon.status,
+            hpBefore: beforeHp,
+            hpAfter: pokemon.hp,
+            maxHp: pokemon.maxHp,
+            amount: beforeHp - pokemon.hp
+        })
+
+        if (pokemon.hp <= 0 && !pokemon.isFainted) {
+            pokemon.hp = 0
+            pokemon.isFainted = true
+            player.mustSwitch = true
+
+            events.push({
+                turn: battle.turn,
+                type: EVENTS.faint,
+                userId: player.userId,
+                username: player.name,
+                pokemon: pokemon.name
+            })
+        }
+    }
+}
+
+function getResidualDamage(pokemon) {
+    switch (pokemon.status) {
+        case AILMENT.burn:
+            return Math.max(1, Math.floor(pokemon.maxHp / 16))
+        case AILMENT.freeze:
+            return Math.max(1, Math.floor(pokemon.maxHp / 16))
+        case AILMENT.poison:
+            return Math.max(1, Math.floor(pokemon.maxHp / 8))
+        default:
+            return 0
+    }
 }

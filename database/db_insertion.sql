@@ -1574,14 +1574,11 @@ INSERT INTO pokemon_object (obj_num, obj_name, obj_description, obj_fling_power,
 (594, 'grass-gem', 'Held: When the holder uses a damaging Grass-type move, the move has 1.5× power and this item is consumed.', NULL, NULL, '[]', 'jewels'),
 (598, 'ground-gem', 'Held: When the holder uses a damaging Ground-type move, the move has 1.5× power and this item is consumed.', NULL, NULL, '[]', 'jewels'),
 (247, 'life-orb', 'Held: Holder’s moves inflict 30% extra damage, but cost 10% max HP.', 30, NULL, '["holdable", "holdable-active"]', 'held-items'),
-(197, 'choice-band', 'Held: Increases Attack by 50%, but restricts the holder to only one move.', 10, NULL, '["holdable", "holdable-active"]', 'choice'),
-(274, 'choice-specs', 'Held: Increases Special Attack by 50%, but restricts the holder to only one move.', 10, NULL, '["holdable", "holdable-active"]', 'choice'),
 (211, 'leftovers', 'Held: Restores 1/16 (6.25%) holder’s max HP at the end of each turn.', 10, NULL, '["holdable", "holdable-active"]', 'held-items'),
 (250, 'flame-orb', 'Held: Inflicts Burn on the holder at the end of the turn. Activates after Burn damage would occur.', 30, 'burn', '["holdable", "holdable-active"]', 'bad-held-items'),
 (249, 'toxic-orb', 'Held: Inflicts Toxic on the holder at the end of the turn. Activates after Poison damage would occur.', 30, 'badly-poison', '["holdable", "holdable-active"]', 'bad-held-items'),
 (245, 'expert-belt', 'Held: Holder’s Super Effective moves do 20% extra damage.', 10, NULL, '["holdable", "holdable-active"]', 'held-items'),
-(612, 'pretty-wing', 'Sell for 100 Pokédollars.', 20, NULL, '[]', 'loot'),
-(264, 'choice-scarf', 'Held: Increases Speed by 50%, but restricts the holder to only one move.', 10, NULL, '["holdable", "holdable-active"]', 'choice');
+(612, 'pretty-wing', 'Sell for 100 Pokédollars.', 20, NULL, '[]', 'loot');
 
 -- === Table des types de pokémons === --
 

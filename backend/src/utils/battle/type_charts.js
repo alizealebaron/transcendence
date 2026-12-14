@@ -6,15 +6,9 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/19 15:55:40 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/21 13:37:49 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/12 09:54:15 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
-
-const types = [
-	'normal', 'fire', 'water', 'grass', 'electric', 'ice', 'fighting',
-	'poison', 'ground', 'flying', 'psychic', 'bug', 'rock', 'ghost',
-	'dragon', 'dark', 'steel', 'fairy'
-]
 
 const type_charts = {
 	'normal': {'rock': 0.5, 'ghost': 0, 'steel': 0.5},
