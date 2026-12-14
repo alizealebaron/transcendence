@@ -6,10 +6,11 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/20 16:47:39 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/21 13:36:47 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/12 15:43:27 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
+import { AILMENT } from "./constant.js";
 import { LEVEL } from "./stats.js"
 import { getWeaknessMultiplier } from "./type_charts.js"
 
@@ -17,7 +18,7 @@ function getRoll(rng) {
     return 85 + Math.floor(rng() * 16)
 }
 
-// Arrondi comme dans les jeux Pokémon (arrondit à l'inférieur sur .5 exactement, sinon au plus proche)
+// Arrondi comme dans les jeux Pokémon (arrondit à l'inférieur sur .5 exactement, sinon au plus proche). (Calcule recuperer de pokemon showdown)
 function round(value) {
     return value % 1 > 0.5 ? Math.ceil(value) : Math.floor(value);
 }
@@ -27,7 +28,8 @@ export function calculateDamage(attacker, move, defender, options = {}, isStrugg
         rng = Math.random,
         roll = getRoll(rng),
         isCrit = false,
-        isBurned = attacker.status === 'burn'
+        isBurned = attacker.status === AILMENT.burn,
+        isFreeze = attacker.status === AILMENT.freeze
     } = options
 
     if (move.category === "status" || !move.power) {
@@ -52,7 +54,7 @@ export function calculateDamage(attacker, move, defender, options = {}, isStrugg
     } else {
         effectiveness = getWeaknessMultiplier(move.type, defender.types)
         if (effectiveness === 0) {
-            return {outcome: 'immune', amount: 0}
+            return { outcome: 'immune', amount: 0, effectiveness: 0, reason: 'type' }
         }
 
         stab = attacker.types.includes(move.type) ? 1.5 : 1
@@ -73,6 +75,10 @@ export function calculateDamage(attacker, move, defender, options = {}, isStrugg
     damage = Math.floor(damage * effectiveness)
 
     if (isPhysical && isBurned) {
+        damage = round(damage * 0.5)
+    }
+
+    if (!isPhysical && isFreeze) {
         damage = round(damage * 0.5)
     }
 

@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/21 13:54:09 by rruiz           #+#    #+#              */
-/* Updated: 2026/12/08 03:42:37 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/12 10:52:44 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -68,7 +68,10 @@ export function buildBattlePokemon(data) {
             maxPp: pp,
             description: attack.atk_description ?? null,
             atk_drain: attack.atk_drain ?? 0,
-            atk_healing: attack.atk_healing ?? 0
+            atk_healing: attack.atk_healing ?? 0,
+            ailment: attack.atk_ailment ?? null,
+            ailment_chance: attack.atk_ailment_chance ?? 0,
+            effect_prob: attack.atk_effect_prob ?? 0
         }
     })
 
@@ -95,10 +98,12 @@ export function buildBattlePokemon(data) {
 
         status: null,
         isFainted: false,
+        statusTurns: 0,
 
         moves: moves,
 
         ability: data.ability?.abi_name ?? null,
+        abiId: data.ability?.abi_id ?? null,
         item: data.object?.obj_name ?? null,
         gender: resolveGender(data.pkm_gender, pkm.pkm_gender)
     }

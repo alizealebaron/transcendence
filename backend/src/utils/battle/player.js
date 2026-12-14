@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/25 13:34:06 by rruiz           #+#    #+#              */
-/* Updated: 2026/12/08 03:44:23 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/12 13:00:17 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -152,7 +152,7 @@ function buildEventView(event, userId) {
     }
 
     // Calcul pv reelement perdus, pas ceux calculé, le total perdu peut etre differents du nombre de degats.
-    const isHpEvent = (event.type === EVENTS.move || event.type === EVENTS.recoil || event.type === EVENTS.heal) && typeof event.hpAfter === "number"
+    const isHpEvent = (event.type === EVENTS.move || event.type === EVENTS.recoil || event.type === EVENTS.heal || event.type === EVENTS.statusDamage) && typeof event.hpAfter === "number"
     if (!isHpEvent) {
         return viewEvent
     }
