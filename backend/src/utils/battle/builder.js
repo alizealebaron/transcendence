@@ -98,6 +98,7 @@ export function buildBattlePokemon(data) {
 
         status: null,
         isFainted: false,
+        statusTurns: 0,
 
         moves: moves,
 

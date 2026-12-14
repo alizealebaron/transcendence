@@ -222,6 +222,63 @@ function executeMove(battle, action, rng, events) {
         return
     }
 
+    if (attacker.status === AILMENT.sleep) {
+        const turnsAsleep = attacker.statusTurns ?? 0
+
+        // Tour 1: sommeil obligatoire.
+        if (turnsAsleep === 0) {
+            attacker.statusTurns = 1
+            events.push({
+                turn: battle.turn,
+                type: EVENTS.skipped,
+                userId: action.player.userId,
+                username: action.player.name,
+                attacker: attacker.name,
+                target: defender.name,
+                targetUserId: otherPlayer.userId,
+                targetUsername: otherPlayer.name,
+                move: move.name,
+                reason: "sleep"
+            })
+            return
+        }
+
+        // Tour 2: 1/3 de chance de se réveiller.
+        if (turnsAsleep === 1 && rng() >= 1 / 3) {
+            attacker.statusTurns = 2
+            events.push({
+                turn: battle.turn,
+                type: EVENTS.skipped,
+                userId: action.player.userId,
+                username: action.player.name,
+                attacker: attacker.name,
+                target: defender.name,
+                targetUserId: otherPlayer.userId,
+                targetUsername: otherPlayer.name,
+                move: move.name,
+                reason: "sleep"
+            })
+            return
+        }
+
+        // Tour 2 ou Tour 3: Réveil.
+        attacker.status = null
+        attacker.statusTurns = 0
+        events.push({
+            turn: battle.turn,
+            type: EVENTS.status,
+            userId: action.player.userId,
+            username: action.player.name,
+            pokemon: attacker.name,
+            targetUserId: action.player.userId,
+            targetUsername: action.player.name,
+            status: AILMENT.sleep,
+            effectApplied: false,
+            reason: "wake"
+        })
+        // Pas de return ici, si on se reveille on attaque. (c'est surtout une note pour moi (rruiz) parce que je suis un peu con)
+    }
+
     // La Lutte n'a pas de PP a decompter.
     let isStruggle = true
     if (action.actionType !== ACTIONS.struggle) {
@@ -482,6 +539,11 @@ function resolveStatus(battle, action, otherPlayer, move, attacker, defender, ou
             else status = AILMENT.paralysis
             break
 
+        case AILMENT.sleep:
+            if ([15, 72, 213].includes(defender.abiId)) reason = "ability"
+            else status = AILMENT.sleep
+            break
+
         default:
             return
     }
@@ -498,6 +560,7 @@ function resolveStatus(battle, action, otherPlayer, move, attacker, defender, ou
     if (rng() * 100 >= chance) return
 
     defender.status = status
+    defender.statusTurns = 0
 
     pushStatusEvent(battle, action, otherPlayer, defender, status, true, null, events)
 }
