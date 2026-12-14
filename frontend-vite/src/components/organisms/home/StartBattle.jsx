@@ -21,6 +21,7 @@ import LinkButton from '../../atoms/button/LinkButton';
 import { useGetMyTeam } from '../../../hooks/api/useTeam';
 import { useBattle } from '../../../hooks/battle/BattleProvider';
 import { errorMessage } from '../../../services/battleProtocol';
+import CircularProgress from '@mui/material/CircularProgress';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
@@ -58,10 +59,10 @@ const StartBattle = () => {
 
 	// === Fonctions autres === //
 
-	// Sédactive le bouton s'il y a eu une erreur
+	// Désactive le bouton s'il y a eu une erreur
 	useEffect(() => {
-		if (error) {
-			console.log("Y'a eu une erreur :", error);
+		if (error) 
+		{
 			setIsSearching(false);
 		}
 	}, [error]);
@@ -69,6 +70,7 @@ const StartBattle = () => {
 	const handleStartSearching = () => {
 		setIsSearching(true);
 		joinQueue(selectedTeam.team_id);
+		dismissError();
 	}
 
 	const handleLeaveSearching = () => {
@@ -87,7 +89,7 @@ const StartBattle = () => {
 				{error && <p className="text-error mt-2 text-center text-xs">{errorMessage(error)}</p>}
 			</div>
 			{	
-				isSearching ? (<LinkButton label={t("navigation.cancel_queue")} class_css="btn btn-yell" onclick={handleLeaveSearching}/>) : 
+				isSearching ? (<LinkButton label={<><CircularProgress color="inherit" size="20px" aria-label="Loading…" />{t("navigation.cancel_queue")}</>} class_css="btn btn-yell" onclick={handleLeaveSearching}/>) : 
 				(<LinkButton label={t("navigation.find_opp")} class_css="btn btn-red" onclick={handleStartSearching} />)
 			}
 			
