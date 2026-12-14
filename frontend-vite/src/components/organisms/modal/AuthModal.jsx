@@ -39,12 +39,13 @@ import { useLogin } from "../../../hooks/api/useLogin";
 const AuthModal = ({ mode, onClose, onSwitch }) => {
 
 	// Récupération de la table de traduction
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
+	const language = i18n.resolvedLanguage.toUpperCase();
 
 	// Initialisation des hooks vers l'API
 	const register = useCreateUser();
 	const login = useLogin();
-	
+
 	const [formError, setFormError] = useState(null);
 
 	// Changement de méthode / textes selon si on se connecte ou s'inscrit
@@ -103,13 +104,13 @@ const AuthModal = ({ mode, onClose, onSwitch }) => {
 				setFormError(t("auth.errors.password.mismatch"));
 				return;
 			}
-
-			register.mutate(
-				{
-					name: form_data.name,
-					email: form_data.email,
-					password: form_data.password,
-				},
+				register.mutate(
+					{
+						name: form_data.name,
+						email: form_data.email,
+						password: form_data.password,
+						language: language
+					},
 				{
 					onSuccess: () => {
 						login.mutate(

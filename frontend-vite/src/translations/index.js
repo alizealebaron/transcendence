@@ -36,7 +36,7 @@ i18n.use(LanguageDetector).use(initReactI18next).init(
       de: { translation: de },
       zu: { translation: zu },
     },
-    fallbackLng: 'fr',  // langue utilisée par défaut
+    fallbackLng: 'en',  // langue utilisée par défaut
     supportedLngs: ['fr', 'en', 'de', 'es', 'zu'],
     interpolation: { escapeValue: false },
 });

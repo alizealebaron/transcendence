@@ -26,7 +26,7 @@ import PokemonImage from '../../atoms/image/PokemonImage';
 /* |                              Molecule                               | */
 /* +---------------------------------------------------------------------+ */
 
-const SelectTeam = ({ selectedTeam, onSelect }) => {
+const SelectTeam = ({ selectedTeam, onSelect, disabled = false }) => {
 
 	const { t } = useTranslation();
 	const { data, isLoading, error } = useGetMyTeam({ enabled: true });
@@ -42,6 +42,7 @@ const SelectTeam = ({ selectedTeam, onSelect }) => {
 					data={data}
 					selectedTeamId={selectedTeam?.team_id}
 					onSelect={onSelect}
+					disabled={disabled}
 				/>
 			)}
 		</div>
@@ -49,7 +50,7 @@ const SelectTeam = ({ selectedTeam, onSelect }) => {
 
 };
 
-const SelectMyTeam = ({ data, selectedTeamId, onSelect }) => {
+const SelectMyTeam = ({ data, selectedTeamId, onSelect, disabled }) => {
 
 	const teams = data?.teamList ?? [];
 	const [open, setOpen] = useState(false);
@@ -93,6 +94,7 @@ const SelectMyTeam = ({ data, selectedTeamId, onSelect }) => {
 				type="button"
 				onClick={() => setOpen((o) => !o)}
 				className="relative flex w-full items-center justify-center px-8"
+				disabled={disabled}
 			>
 				<div className="flex flex-col items-center">
 					<span className="text-xs md:text-base mb-2 font-bold">{selected.team_name}</span>

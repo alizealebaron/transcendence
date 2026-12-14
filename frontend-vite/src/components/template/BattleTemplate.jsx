@@ -173,7 +173,7 @@ const BattleTemplate = () => {
 							onClick={handleLeave}
 							className="px-4 py-2 rounded bg-blue5 text-blue0 border-2 border-blue1 hover:brightness-90 hover:cursor-pointer"
 						>
-							{t("battle.options.leave", "Retour au menu")}
+							{t("battle.options.leave")}
 						</button>
 					</>
 				) : (

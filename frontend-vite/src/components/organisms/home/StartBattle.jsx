@@ -85,6 +85,7 @@ const StartBattle = () => {
 				<SelectTeam
 					selectedTeam={selectedTeam}
 					onSelect={(team) => setSelectedTeamId(team.team_id)}
+					disabled={isSearching}
 				/>
 				{error && <p className="text-error mt-2 text-center text-xs">{errorMessage(error)}</p>}
 			</div>
