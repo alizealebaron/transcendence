@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/12/12 09:47:56 by alebaron        #+#    #+#              */
-/* Updated: 2026/12/12 09:49:39 by alebaron        ###   ########.fr       */
+/* Updated: 2026/12/14 16:32:48 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -73,7 +73,7 @@ const BattleChat = ({ events }) => {
 		<div
 			ref={scrollRef}
 			onScroll={handleScroll}
-			className="bg-blue1/60 min-h-[21vh] max-h-[40vh] md:absolute md:inset-0 md:min-h-0 md:max-h-none overflow-y-auto p-3 text-sm"
+			className="bg-blue1/60 min-h-[20vh] max-h-[20vh] md:absolute md:inset-0 md:min-h-0 md:max-h-none overflow-y-auto p-3 text-sm"
 		>
 			{turns.length === 0 && <p className="italic opacity-75">{t('battle.log.empty')}</p>}
 

@@ -37,7 +37,6 @@
 - [Excalidraw](https://excalidraw.com/)
 - [Github](https://github.com/alizealebaron/transcendence)
 
-
 ### Frontend
 
 #### Documentation
@@ -48,6 +47,7 @@
 - [Documentation de Vite](https://vite.dev/guide/)
 - [Documentation Tanstack](https://tanstack.com/query/latest)
 - [Documentation de React Router](https://reactrouter.com/)
+- [Documentation de Material UI](https://mui.com/material-ui/)
 - [React Icons](https://react-icons.github.io/react-icons/)
 
 #### Blog

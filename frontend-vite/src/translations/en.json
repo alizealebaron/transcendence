@@ -183,7 +183,8 @@
 			"team": "Switch with another Pokémon",
 			"accuracy": "Accuracy",
 			"power": "Base Power",
-			"forfeit": "Forfeit"
+			"forfeit": "Forfeit",
+			"leave": "Leave the match"
 		},
 		"pkm_info": {
 			"ability": "Ability",
