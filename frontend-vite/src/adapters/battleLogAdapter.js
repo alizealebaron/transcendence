@@ -92,6 +92,24 @@ export function eventToLines(event, { t, myUserId })
 		case 'skipped':
 			if (event.reason === 'fainted') return [];
 			return [line('detail', 'battle.log.skipped', { pokemon: pkm(event.attacker, event.userId) })];
+		
+		// "get_status": "The {{pokemon}} was {{status}}!",
+		// "status_hurt": "The {{pokemon}} was hurt by its {{burn}}!",
+
+		case 'status':
+			return [line(
+				'bad',
+				[`battle.log.status.${event.status}.start`, 'battle.log.get_status'],
+				{ pokemon: pkm(event.target, event.targetUserId), status: event.status },
+			)];
+
+		case 'status_damage':
+			return [line(
+				'bad',
+				[`battle.log.status.${event.status}.hurt`, 'battle.log.status_hurt'],
+				{ pokemon: pkm(event.pokemon, event.userId), status: event.status },
+			)];
+
 
 		// reason : ko | forfeit | disconnected  ->  battle.log.win.<reason>
 		case 'win':

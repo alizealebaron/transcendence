@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/09/30 17:34:05 by alebaron        #+#    #+#              */
-/* Updated: 2026/12/09 16:55:09 by alebaron        ###   ########.fr       */
+/* Updated: 2026/12/14 14:33:58 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -161,3 +161,15 @@
 .type_badge { @apply px-1.5 py-0.5 text-[10px] sm:px-3 sm:py-1 sm:text-base rounded text-blue0 font-bold whitespace-nowrap }
 .type_badge_little { @apply px-1 py-0.5 text-[9px] sm:px-2 sm:py-0.5 sm:text-xs rounded text-blue0 font-bold }
 .type_badge_move { @apply inline-block whitespace-nowrap text-center align-middle min-w-[4rem] px-0.5 py-0.5 text-[9px] sm:py-0.5 sm:text-xs rounded text-blue0 font-bold; }
+
+/* +---------------------------------------------------------------------+ */
+/* |                            Status Badge                             | */
+/* +---------------------------------------------------------------------+ */
+
+.bg-status { @apply text-blue1 font-bold uppercase text-[0.60rem] rounded p-0.5}
+
+.bg-psn { @apply bg-poison}
+.bg-slp { @apply bg-normal}
+.bg-par { @apply bg-electric}
+.bg-brn { @apply bg-fire}
+.bg-frz { @apply bg-ice}

@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/25 09:48:33 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/28 12:32:02 by alebaron        ###   ########.fr       */
+/* Updated: 2026/12/14 13:34:19 by alebaron        ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -34,7 +34,7 @@ import SearchBar from '../../molecules/search/SearchBar';
 import TypeBadge from '../../atoms/text/TypeBadge';
 import MoveTypeImage from '../../atoms/image/MoveTypeImage';
 
-import { capitalizeAndSpace, capitalizeFirst, normalize } from '../../../utils/utils';
+import { capitalizeWordsAndSpace, normalize } from '../../../utils/utils';
 
 import { useTranslation } from 'react-i18next';
 import useDebounce from '../../../hooks/utils/useDebounce';
@@ -89,7 +89,7 @@ const columns = columnHelper.columns(
 		cell: (info) => (
 			<div className="min-w-0">
 				<div className="flex items-center gap-2 font-bold text-white">
-					{capitalizeAndSpace(info.getValue())}
+					{capitalizeWordsAndSpace(info.getValue())}
 					<MoveTypeImage category={info.row.original.atk_category} />
 				</div>
 				<p className="text-xs text-gray-400">

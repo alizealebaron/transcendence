@@ -26,6 +26,7 @@ import PokemonImage from '../../atoms/image/PokemonImage';
 import bg from "../../../assets/battle/background/battle-default.png";
 import platform from "../../../assets/battle/platform/default.png";
 import platform_opp from "../../../assets/battle/platform/default_opp.png";
+import StatusBadge from '../../atoms/text/StatusBadge';
 
 /* +---------------------------------------------------------------------+ */
 /* |                              Molecule                               | */
@@ -43,7 +44,7 @@ const HpBar = ({pkm, class_css}) => {
 		<div className={`absolute bg-blue1 text-whit1 rounded px-2 py-1 text-xs w-[40%] ${class_css}`}>
 			<div className="flex justify-between">
 				<span className="capitalize">{pkm.pkm_name}</span>
-				{pkm.pkm_status && <span className="uppercase">{pkm.pkm_status}</span>}
+				{pkm.pkm_status && <StatusBadge status={pkm.pkm_status}/>}
 			</div>
 			<div className="h-2 bg-black/50 rounded overflow-hidden mt-1">
 				<div className={`h-full ${color} transition-all duration-500`} style={{ width: `${percent}%` }}/>

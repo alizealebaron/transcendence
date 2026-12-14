@@ -131,7 +131,7 @@ const BattleTemplate = () => {
 		draw: t("battle.result.draw"),
 	}[result];
 
-	// console.log(battle);
+	console.log(events);
 
 	// === Return du component principal === //
 	return (

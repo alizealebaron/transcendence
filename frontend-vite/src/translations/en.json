@@ -240,11 +240,32 @@
 			"switch_in": "{{player}} sent out {{pokemon}}!",
 			"fainted": "{{pokemon}} fainted!",
 			"skipped": "{{pokemon}} couldn't move!",
+			"get_status": "{{pokemon}} was {{status}}!",
+			"status_hurt": "{{pokemon}} was hurt by its {{status}}!",
 			"draw": "The battle ended in a draw.",
 			"win": {
 				"ko": "{{player}} won the battle!",
 				"forfeit": "{{player}} won the battle by forfeit.",
 				"disconnected": "{{player}} won the battle because the opponent disconnected."
+			},
+			"status": {
+				"poison": {
+					"start": "{{pokemon}} was poisoned!",
+					"hurt": "{{pokemon}} was hurt by poison!"
+				},
+				"burn": {
+					"start": "{{pokemon}} was burned!",
+					"hurt": "{{pokemon}} was hurt by its burn!"
+				},
+				"paralysis": {
+					"start": "{{pokemon}} is paralyzed! It may be unable to move!"
+				},
+				"sleep": {
+					"start": "{{pokemon}} fell asleep!"
+				},
+				"freeze": {
+					"start": "{{pokemon}} was frozen solid!"
+				}
 			}
 		}
 	},
