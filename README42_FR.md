@@ -60,6 +60,76 @@ Pour atteindre les 14 points requis et les 5 points bonus, nous avons retenu les
 
 ## Information de l'équipe
 
+### Rruiz : Product Owner + Développeur
+
+**Responsabilités de Product Owner :**
+- Défini la vision du produit
+- Prioriser les fonctionnalités essentielles
+- Maintient du backlog
+- Valider le travail terminé
+
+**Responsabilités de Développeur :**
+- Développement de la partie backend du site
+- Mise en place des APIs, Websockets et de la connexion avec la base de donnée.
+- Rédaction du README
+
+### Alebaron : Project Manager / Scrum Master + Développeuse
+
+**Responsabilités :**
+- Organiser les réunions 
+- Suivre l'avancement du projet et imposer des deadlines
+- Gestion de la communication au sein du groupe
+
+**Responsabilités de Développeur :**
+- Développement de la partie frontend du site
+- Connexion entre le frontend et le backend via API et websocket
+- Rédaction du README et du Backlog
+- Conception des maquettes du site
+
+### Ancourti : Tech Lead / Architecte + Développeur
+
+**Responsabilités :**
+- Définir l'architecture technique
+- Décision des stacks utilisées dans le projet
+- Relecture des changements critiques
+
+**Responsabilités de Développeur :**
+- Mise en place du Docker et des dockerfile
+- Vérification de la vulnérabilités des dépendences et de la cohérence des versions
+- Mise à jour des technologies utilisées en temps réel
+
+### Tcolson : Développeur
+
+**Responsabilités :**
+- Développement des Websockets dans le backend
+- Développement du leaderboard du frontend
+- Conception de la maquette de la page de combat
+
+## Organisation du projet
+
+### Organisation du travail
+
+- **Répartition des tâches :** Découpage du projet grâce aux grandes catégories du projet et répartition des tâches à l'aide du backlog.
+- **Réunions :** Mise en place de réunion au moment clés du projet.
+- **Suivi de l'avancement :** Suivi de l'avancement quotidiennement à l'aide du backlog.
+- **Gestion du code :** Utilisation de git avec une branche par personne. Mise en place d'une branche dev et main pour sécurisé le projet.
+
+### Outils de gestion de projet
+
+| Outil | Usage |
+|---|---|
+| Google Sheet | Backlog, suivi des tâches, gestion des modules |
+| Github | Branches, Pull requests, Revues de code |
+| Figma / Excalidraw | Maquettes |
+| Looping | Schéma de Base de données |
+
+### Canaux de communication
+
+| Canal | Usage |
+|---|---|
+| Discord | Communication quotidienne, questions rapides, entraide |
+| La vie la vrai | Réunions en groupe, travail et entraide P2P (surtout avec ancourti) |
+
 ## Ressources
 
 ### Outils de gestion de projet
