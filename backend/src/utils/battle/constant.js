@@ -32,7 +32,8 @@ export const EVENTS = {
     win: "win",
     draw: "draw",
     status: "status",
-    statusDamage: "status_damage"
+    statusDamage: "status_damage",
+    item: "item"
 }
 
 export const AILMENT = {

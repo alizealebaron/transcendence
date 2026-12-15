@@ -6,13 +6,14 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/20 16:47:39 by rruiz           #+#    #+#              */
-/* Updated: 2026/12/12 15:43:27 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/14 14:24:19 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
 import { AILMENT } from "./constant.js";
 import { LEVEL } from "./stats.js"
 import { getWeaknessMultiplier } from "./type_charts.js"
+import { getItemDefensiveMult, getItemOffensiveMult } from "./items.js"
 
 function getRoll(rng) {
     return 85 + Math.floor(rng() * 16)
@@ -74,6 +75,22 @@ export function calculateDamage(attacker, move, defender, options = {}, isStrugg
     }
     damage = Math.floor(damage * effectiveness)
 
+    // Items (boost attaquant / réduction défenseur)
+    let itemInfo = { lifeOrb: false, gemConsumed: null, berryConsumed: null }
+    if (isStruggle !== true) {
+        const offensive = getItemOffensiveMult(attacker, move, effectiveness)
+        if (offensive.mult !== 1) {
+            damage = round(damage * offensive.mult)
+        }
+
+        const defensive = getItemDefensiveMult(defender, move, effectiveness)
+        if (defensive.mult !== 1) {
+            damage = round(damage * defensive.mult)
+        }
+
+        itemInfo = { lifeOrb: offensive.lOrb, gemConsumed: offensive.gemConsumed, berryConsumed: defensive.berryConsumed }
+    }
+
     if (isPhysical && isBurned) {
         damage = round(damage * 0.5)
     }
@@ -82,5 +99,5 @@ export function calculateDamage(attacker, move, defender, options = {}, isStrugg
         damage = round(damage * 0.5)
     }
 
-    return {outcome: 'damage', amount: Math.max(1, damage), effectiveness: effectiveness, isCrit: isCrit}
+    return {outcome: 'damage', amount: Math.max(1, damage), effectiveness: effectiveness, isCrit: isCrit, item: itemInfo}
 }

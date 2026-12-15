@@ -75,6 +75,14 @@ export function buildBattlePokemon(data) {
         }
     })
 
+    const item = data.object ? {
+            id: data.object.obj_id,
+            name: data.object.obj_name,
+            category: data.object.obj_category ?? null,
+            attributes: data.object.obj_attributes ?? null,
+            consumed: false
+        } : null
+
     return {
         id: data.pkm_mod_id,
         pkmId: pkm.pkm_id,
@@ -104,7 +112,7 @@ export function buildBattlePokemon(data) {
 
         ability: data.ability?.abi_name ?? null,
         abiId: data.ability?.abi_id ?? null,
-        item: data.object?.obj_name ?? null,
+        item: item,
         gender: resolveGender(data.pkm_gender, pkm.pkm_gender)
     }
 }

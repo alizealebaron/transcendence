@@ -84,7 +84,7 @@ function buildOwnPokemon(pokemon) {
         })),
 
         ability: pokemon.ability ?? null,
-        item: pokemon.item ?? null,
+        item: pokemon.item?.consumed ? null : (pokemon.item?.name ?? null),
         gender: pokemon.gender ?? null
     }
 }
