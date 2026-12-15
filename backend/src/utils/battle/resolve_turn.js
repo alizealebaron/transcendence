@@ -15,7 +15,7 @@ import { ACTIONS, AILMENT, EVENTS, TURN_PHASE, TYPES } from "./constant.js"
 import { orderActions } from "./order.js"
 import { calculateDamage } from "./damage.js"
 import { getWeaknessMultiplier } from "./type_charts.js"
-import { applyEndOfTurnItems, getLifeOrbRecoil, lumBerry, sitrusBerry } from "./items.js"
+import { applyEndOfTurnLeftovers, applyEndOfTurnOrbsAndSitrus, consumeItem, getLifeOrbRecoil, lumBerry, sitrusBerry } from "./items.js"
 
 const STRUGGLE_MOVE = {
     name: "struggle",
@@ -310,6 +310,35 @@ function executeMove(battle, action, rng, events) {
     // On recupere les degats et tout ce qu'il implique
     const { outcome, amount, effectiveness, isCrit: crit, reason, item } = calculateDamage(attacker, move, defender, { rng, isCrit }, isStruggle)
 
+    if (item?.gemConsumed) {
+        consumeItem(attacker)
+        events.push({
+            turn: battle.turn,
+            type: EVENTS.item,
+            userId: action.player.userId,
+            username: action.player.name,
+            pokemon: attacker.name,
+            targetUserId: action.player.userId,
+            targetUsername: action.player.name,
+            item: item.gemConsumed,
+            reason: "gem"
+        })
+    }
+    if (item?.berryConsumed) {
+        consumeItem(defender)
+        events.push({
+            turn: battle.turn,
+            type: EVENTS.item,
+            userId: otherPlayer.userId,
+            username: otherPlayer.name,
+            pokemon: defender.name,
+            targetUserId: otherPlayer.userId,
+            targetUsername: otherPlayer.name,
+            item: item.berryConsumed,
+            reason: "resist-berry"
+        })
+    }
+
     const hpBefore = defender.hp
     if (outcome === "damage") {
         defender.hp = Math.max(0, defender.hp - amount)
@@ -369,8 +398,7 @@ function executeMove(battle, action, rng, events) {
         })
     }
 
-    // Recul Life Orb (seulement si des dégâts ont été infligés)
-    const lifeOrbRecoil = getLifeOrbRecoil(attacker, damageDealt)
+    const lifeOrbRecoil = (item?.lifeOrb && !isStruggle) ? getLifeOrbRecoil(attacker, damageDealt) : 0
     if (lifeOrbRecoil > 0 && !attacker.isFainted) {
         const recoilHpBefore = attacker.hp
         attacker.hp = Math.max(0, attacker.hp - lifeOrbRecoil)
@@ -456,6 +484,8 @@ function executeMove(battle, action, rng, events) {
                 pokemon: attacker.name
             })
         }
+
+        sitrusBerry(attacker, events, battle.turn, action.player.userId, action.player.name)
     }
 }
 
@@ -472,18 +502,18 @@ function checkAlivePokemon(player) {
 
 // Finir le tour
 function endOfTurn(battle, events) {
-    const somePokemonFainted = battle.players.some((player) => {
-        const active = player.team[player.activeIndex]
-        return active !== undefined && active.isFainted
-    })
-    if (!somePokemonFainted) {
-        applyEndOfTurnItems(battle, events)
+    const p1 = battle.players[0]
+    const p2 = battle.players[1]
+
+    // Effets de fin de tour seulement si le combat n'est pas déjà terminé.
+    const battleOver = checkAlivePokemon(p1) === 0 || checkAlivePokemon(p2) === 0
+    if (!battleOver) {
+        applyEndOfTurnLeftovers(battle, events)
         applyEndOfTurnStatus(battle, events)
+        applyEndOfTurnOrbsAndSitrus(battle, events)
     }
 
     // Recuperation des 2 joueurs et de leur nombre de pokemon en vie
-    const p1 = battle.players[0]
-    const p2 = battle.players[1]
     const aliveP1 = checkAlivePokemon(p1)
     const aliveP2 = checkAlivePokemon(p2)
 
@@ -494,11 +524,24 @@ function endOfTurn(battle, events) {
 
         // Est ce que c'est un draw ?
         if (aliveP1 === aliveP2) {
-            events.push({
-                turn: battle.turn,
-                type: EVENTS.draw,
-                isDraw: true
-            })
+            const lifeOrbKo = [...events].reverse().find((e) => e.type === EVENTS.recoil && e.reason === "life-orb")
+            if (lifeOrbKo) {
+                const winner = p1.userId === lifeOrbKo.userId ? p1 : p2
+                battle.winner = winner.userId
+                events.push({
+                    turn: battle.turn,
+                    type: EVENTS.win,
+                    victory: winner.userId,
+                    username: winner.name,
+                    reason: "ko"
+                })
+            } else {
+                events.push({
+                    turn: battle.turn,
+                    type: EVENTS.draw,
+                    isDraw: true
+                })
+            }
         } else {
             // Si c'est pas un draw, c'est que un des 2 loustiques a win, il est tellement Ka-Chow
             const winner = aliveP1 > 0 ? p1 : p2

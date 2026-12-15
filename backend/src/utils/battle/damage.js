@@ -88,8 +88,7 @@ export function calculateDamage(attacker, move, defender, options = {}, isStrugg
             damage = round(damage * defensive.mult)
         }
 
-        // On expose l'info pour resolve_turn (recul Life Orb / conso déjà faite)
-        itemInfo = { lifeOrb: offensive.lOrb, gemConsumed: offensive.consumed, berryConsumed: defensive.consumed }
+        itemInfo = { lifeOrb: offensive.lOrb, gemConsumed: offensive.gemConsumed, berryConsumed: defensive.berryConsumed }
     }
 
     if (isPhysical && isBurned) {

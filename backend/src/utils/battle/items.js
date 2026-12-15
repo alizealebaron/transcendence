@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/12/14 10:41:22 by rruiz           #+#    #+#              */
-/* Updated: 2026/12/14 14:25:13 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/15 10:12:00 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -86,7 +86,7 @@ function hasUsableItem(pokemon, itemName = null) {
     return pokemon.item.name === itemName
 }
 
-function consumeItem(pokemon) {
+export function consumeItem(pokemon) {
     if (!pokemon?.item) return null
     const itemName = pokemon.item.name
     pokemon.item.consumed = true
@@ -96,23 +96,23 @@ function consumeItem(pokemon) {
 export function getItemOffensiveMult(attacker, move, effectiveness) {
     let mult = 1
     let lOrb = false
-    let consumed = null
+    let gemConsumed = null
 
     if (!attacker?.item || attacker.item.consumed) {
-        return {mult, lOrb, consumed}
+        return { mult, lOrb, gemConsumed }
     }
 
     const itemName = attacker.item.name
 
     const boostType = TYPE_BOOST_ITEMS[itemName]
-    if (boostType &&  move?.type === boostType) {
-        mult *=  BOOST_TYPE_MULT
+    if (boostType && move?.type === boostType) {
+        mult *= BOOST_TYPE_MULT
     }
 
     const gemType = GEM_ITEMS[itemName]
     if (gemType && move?.type === gemType) {
         mult *= GEM_MULT
-        consumed = consumeItem(attacker)
+        gemConsumed = itemName
     }
 
     if (itemName === "expert-belt" && effectiveness > 1) {
@@ -124,15 +124,15 @@ export function getItemOffensiveMult(attacker, move, effectiveness) {
         lOrb = true
     }
 
-    return {mult, lOrb, consumed}
+    return { mult, lOrb, gemConsumed }
 }
 
 export function getItemDefensiveMult(defender, move, effectiveness) {
     let mult = 1
-    let consumed = null
+    let berryConsumed = null
 
     if (!defender?.item || defender.item.consumed) {
-        return {mult, consumed}
+        return { mult, berryConsumed }
     }
 
     const itemName = defender.item.name
@@ -142,11 +142,11 @@ export function getItemDefensiveMult(defender, move, effectiveness) {
         const isChilan = itemName === "chilan-berry"
         if ((isChilan && move?.type === TYPES.normal) || (!isChilan && effectiveness > 1)) {
             mult *= 0.5
-            consumed = consumeItem(defender)
+            berryConsumed = itemName
         }
     }
 
-    return {mult, consumed}
+    return { mult, berryConsumed }
 }
 
 export function getLifeOrbRecoil(attacker, damageDealt) {
@@ -188,6 +188,7 @@ export function sitrusBerry(pokemon, events, turn, userId, username) {
 
 export function lumBerry(pokemon, events, turn, userId, username) {
     if (!hasUsableItem(pokemon, "lum-berry")) return false
+    if (pokemon.isFainted || pokemon.hp <= 0) return false
     if (!pokemon.status) return false
 
     const cured = pokemon.status
@@ -213,7 +214,7 @@ export function lumBerry(pokemon, events, turn, userId, username) {
     return true
 }
 
-export function applyEndOfTurnItems(battle, events) {
+export function applyEndOfTurnLeftovers(battle, events) {
     for (const player of battle.players) {
         const pokemon = player.team[player.activeIndex]
         if (!pokemon || pokemon.isFainted || pokemon.hp <= 0) continue
@@ -240,7 +241,18 @@ export function applyEndOfTurnItems(battle, events) {
                 })
             }
         }
+    }
+}
 
+export function applyEndOfTurnOrbsAndSitrus(battle, events) {
+    for (const player of battle.players) {
+        const pokemon = player.team[player.activeIndex]
+        if (!pokemon || pokemon.isFainted || pokemon.hp <= 0) continue
+
+        sitrusBerry(pokemon, events, battle.turn, player.userId, player.name)
+        if (pokemon.isFainted || pokemon.hp <= 0) continue
+
+        // Flame Orb
         if (hasUsableItem(pokemon, "flame-orb") && pokemon.status === null) {
             const canBurn = !pokemon.types.includes(TYPES.fire)
                 && ![41, 199, 270, 213, 273].includes(pokemon.abiId)
@@ -284,8 +296,5 @@ export function applyEndOfTurnItems(battle, events) {
                 lumBerry(pokemon, events, battle.turn, player.userId, player.name)
             }
         }
-
-        // Sitrus (sécurité si PV déjà sous le seuil)
-        sitrusBerry(pokemon, events, battle.turn, player.userId, player.name)
     }
 }

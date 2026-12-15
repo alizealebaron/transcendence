@@ -15,7 +15,6 @@ import { idCheck, teamIdCheck } from "../id_check.js"
 import result from "../return_result.js"
 import { buildBattlePokemon } from "./builder.js"
 import { checkTeamComplete } from "../validate.js"
-import { dmmfToRuntimeDataModel } from "../../../ORM/generated/prisma/runtime/client.js"
 
 export async function loadTeam(userId, teamId) {
     const userIdCheck = await idCheck(userId)
