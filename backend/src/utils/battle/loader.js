@@ -63,7 +63,10 @@ export async function loadTeam(userId, teamId) {
                         },
                         object: {
                             select: {
-                                obj_name: true
+                                obj_id: true,
+                                obj_name: true,
+                                obj_category: true,
+                                obj_attributes: true
                             }
                         },
                         pkm: {
