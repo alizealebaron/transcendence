@@ -29,6 +29,7 @@ services:
     #  - 3000:3000
     environment: 
       - __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=ft_showdown.42.localhost
+      - NODE_ENV=production
     volumes:
       # - ./frontend-vite/src:/app/src
       # - ./frontend-vite/public:/app/public
