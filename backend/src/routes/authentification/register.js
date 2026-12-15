@@ -15,6 +15,7 @@ import bcrypt from "bcryptjs"
 import { Language, Role } from "../../../ORM/generated/prisma/index.js"
 import result from "../../utils/return_result.js"
 import {isFilledString, passwordValidation, emailValidation, nameValidation} from "../../utils/validators.js"
+import { getRandomAvatar } from "../../utils/avatar.js"
 
 // Récupère la liste des langues disponibles depuis Prisma.
 const languages = Object.values(Language)
@@ -57,7 +58,7 @@ async function registerUser(name, email, password, language) {
 
     const userLanguage = languages.includes(String(language).toUpperCase()) ? String(language).toUpperCase() : Language.EN
 
-    const userAvatar = "placeholder.png"
+    const userAvatar = getRandomAvatar()
 
     try {
         // Création de l'utilisateur en base via Prisma.

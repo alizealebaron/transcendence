@@ -14,6 +14,7 @@ import Fastify, { fastify } from 'fastify'
 import fastifyCookie from '@fastify/cookie'
 import fastifyStatic from '@fastify/static'
 import fastifyMultipart from '@fastify/multipart'
+import rateLimit from '@fastify/rate-limit'
 
 import health from './routes/health.js'
 
@@ -61,7 +62,25 @@ import validateDraft from './routes/pokemon/team/validate_draft.js'
 // Création d'une instance de serveur Fastify avec le logger,
 // afin d'afficher en console les requêtes reçues et les erreurs.
 async function buildServer() {
-    const server = Fastify({logger: true})
+    const server = Fastify({
+        logger: true,
+        trustProxy: true
+    })
+
+    await server.register(rateLimit, {
+        global: true,
+        max: 100,
+        timeWindow: '1 minute',
+        hook: 'preHandler',
+        keyGenerator: (request) => {
+            return request.user?.user_id ? `user:${request.user.user_id}` : request.ip
+        },
+        errorResponseBuilder: (request, context) => ({
+            isError: true,
+            code: 429,
+            status: `Too many requests. Retry in ${Math.ceil(context.ttl / 1000)} seconds.`
+        })
+    })
 
     // Enregistrement le plugin @fastify/cookie pour avoir dans le request un .cookies et 
     // permet a reply d'avoir .setCookie() et un .clearCookie().
