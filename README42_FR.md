@@ -4,16 +4,61 @@
 
 ## Description
 
-Ft_showdown est une application web conçue dans le cadre du projet final du tronc commun de l'école 42 (ft_transcendence). L'idée derrière ce proejt était pour nous de redévelopper un site de simulation de combat pokémon en prenant comme objectif le site réalisé par Guangcong Luo et maintenu au fil des années par la communauté : **Pokémon Showdown**.
+**Ft_Showdown** est une application web développée dans le cadre du projet final du tronc commun de l'école 42 (ft_transcendence). Le projet consistait à recréer un site de simulation de combats Pokémon, en s'inspirant de **Pokémon Showdown**, l'outil conçu par Guangcong Luo et amélioré depuis par sa communauté.
+ 
+### Contraintes du sujet
 
-Ft_transcendence est un projet 42 au sujet plutôt libre. Les grandes lignes directrices de ce projet nous demande de réaliser un projet WEB possédant :
-- Un Frontend, backend et une base de données
-- Un framework CSS (Tailwind, Bootstrap, ...)
-- Un site responsive, utilisable sur tous types d'appareils.
-- Une solution de conteneurisation (Docker, ...)
-- Des messages de commits claire et une bonne organisation de groupe.
+L'application doit respecter les exigences suivantes :
 
-Le site web ensuite développé doit ensuite au moins fonctionner sur la **dernière version de Chrome stable**. Il doit pouvoir proposer un moyen de se connecter au utilisateur à l'aide d'un mail et d'un mot de passe validé par le frontend et le backend.
+- Être une application web composée d'un **frontend**, d'un **backend** et d'une **base de données** au schéma clair et aux relations bien définies.
+- Utiliser un **framework ou une solution de styling CSS** (Tailwind CSS, Bootstrap, etc.).
+- Proposer un frontend **clair, responsive et accessible** sur tous types d'appareils.
+- Être déployable avec une **solution de conteneurisation** (Docker, Podman, etc.) via **une seule commande**.
+- Être compatible avec la **dernière version stable de Google Chrome**, sans erreur ni avertissement dans la console du navigateur.
+- Disposer d'un **système d'authentification sécurisé** par email et mot de passe (mots de passe hachés et salés), avec une validation des formulaires côté frontend et côté backend.
+- Supporter **plusieurs utilisateurs simultanément**, sans conflit ni corruption de données.
+- Utiliser **HTTPS** pour toute connexion au backend.
+- Fournir des pages **Politique de confidentialité** et **Conditions d'utilisation** accessibles depuis l'application.
+- Gérer les secrets dans un fichier `.env` ignoré par Git, avec un `.env.example` fourni.
+- Utiliser Git avec des **commits clairs et significatifs** de la part de tous les membres, reflétant une bonne répartition du travail.
+
+### Fonctionnalités principales
+
+| Fonctionnalité | Description |
+|---|---|
+| **Authentification** | Inscription et connexion par email et mot de passe via une modale (modes login / register). Formulaires validés côté frontend et côté backend. |
+| **Session utilisateur** | Cookie de session `httpOnly` posé à la connexion. La session est accessible depuis toutes les pages. |
+| **Profil utilisateur** | Page de profil avec upload d'avatar (png / jpeg / webp, 2 Mo max), aperçu de l'image et recadrage avant envoi. |
+| **Système d'amis** | Liste d'amis de l'utilisateur, utilisée notamment pour les conversations privées et les défis. |
+| **Chat en temps réel** | Chat global et messages privés par WebSocket. Une conversation par ami, triée par message le plus récent. Historique des messages chargé via le même WebSocket. |
+| **Teambuilder** | Création et édition d'équipes de 6 Pokémon maximum. Les Pokémon restent toujours regroupés (pas de trou entre les emplacements). Brouillon local, sauvegardé en base uniquement au clic sur *Save*. |
+| **Sélection d'équipe** | Sélecteur affichant les sprites de l'équipe courante, avec une liste déroulante pour en choisir une autre. |
+| **Défis entre amis** | Modale pour défier un joueur précis avec l'une de ses équipes. |
+| **Combats en temps réel** | Combats 1v1 par WebSocket (défis, actions des joueurs, chat récapitulatif, etc). |
+| **Internationalisation** | Interface traduisible grâce à `react-i18next`. |
+| **Politique de confidentialité** | Page dédiée, accessible depuis l'application. |
+| **Conditions d'utilisation** | Page dédiée, accessible depuis l'application. |
+| **Déploiement conteneurisé** | `docker compose` avec base MariaDB, backend, frontend et reverse proxy Nginx en HTTPS. |
+
+### Modules choisis
+
+Pour atteindre les 14 points requis et les 5 points bonus, nous avons retenu les modules suivants (détaillés dans la section *Modules*) : 
+- Utilisez un framework à la fois pour le front-end et pour le back-end
+- Mettre en œuvre des fonctionnalités en temps réel à l'aide de WebSockets ou d'une technologie similaire.
+- Permettre aux utilisateurs d'interagir entre eux.
+- Une API publique permettant d'interagir avec la base de données grâce à une clé API sécurisée, avec limitation du débit, une documentation et au moins 5 points de terminaison
+- Utilisez un ORM pour la base de données
+- Mettre en place une fonctionnalité de recherche avancée avec des filtres, un tri et une pagination
+- Système de conception sur mesure comprenant des composants réutilisables, notamment une palette de couleurs adaptée, une typographie et des icônes
+- Prise en charge de plusieurs langues (au moins 3 langues)
+- Gestion et authentification standard des utilisateurs
+- Statistiques de jeu et historique des matchs (nécessite un module de jeu)
+- Mettre en place un jeu en ligne complet permettant aux utilisateurs de s'affronter entre eux
+- Joueurs à distance — Permet à deux joueurs, chacun sur un ordinateur différent, de jouer à la même partie en temps réel.
+- Backend sous forme de microservices
+- Fonctionnalité pour créer, modifier et supprimer sa propre équipe de pokémon.
+
+## Information de l'équipe
 
 ## Ressources
 
