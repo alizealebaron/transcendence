@@ -74,6 +74,11 @@ export function eventToLines(event, { t, myUserId })
 			return lines;
 		}
 
+		case "item":
+			return [
+				line('detail', 'battle.log.item', { pokemon: pkm(event.pokemon, event.userId), item: event.item }),
+			];
+
 		// Deux phrases : le dresseur rappelle l'un, puis envoie l'autre
 		case 'switch':
 			return [
@@ -86,22 +91,34 @@ export function eventToLines(event, { t, myUserId })
 
 		// Recul (ex: lutte/struggle) : le pokémon se blesse lui-même
 		case 'recoil':
-			return [line('detail', 'battle.log.recoil', { pokemon: pkm(event.pokemon, event.userId), percent: event.amountPercent })];
+			if (event.reason == "life-orb")
+				return [line('detail', 'battle.log.item_damage', { pokemon: pkm(event.pokemon, event.userId), item: capitalizeWordsAndSpace(event.reason) })];
+			else
+				return [line('detail', 'battle.log.recoil', { pokemon: pkm(event.pokemon, event.userId), percent: event.amountPercent })];
 
 		// "skipped / fainted" = le pokémon KO ne joue pas son attaque
 		case 'skipped':
 			if (event.reason === 'fainted') return [];
 			return [line('detail', 'battle.log.skipped', { pokemon: pkm(event.attacker, event.userId) })];
-		
-		// "get_status": "The {{pokemon}} was {{status}}!",
-		// "status_hurt": "The {{pokemon}} was hurt by its {{burn}}!",
+	
 
 		case 'status':
-			return [line(
-				'bad',
-				[`battle.log.status.${event.status}.start`, 'battle.log.get_status'],
-				{ pokemon: pkm(event.target, event.targetUserId), status: event.status },
-			)];
+			if (event.reason == "lum-berry")
+				return [line('good', 'battle.log.status_cure', { pokemon: pkm(event.pokemon, event.userId), status: event.status, item: capitalizeWordsAndSpace(event.reason) })];
+			else
+				return [line(
+					'bad',
+					[`battle.log.status.${event.status}.start`, 'battle.log.get_status'],
+					{ pokemon: pkm(event.target, event.targetUserId), status: event.status },
+				)];
+
+		case 'heal':
+				// "heal": "{{pokemon}} has regained {{percent}}% of its health!",
+			if (event.reason == "leftovers")
+				return [line('good', 'battle.log.item_heal', { pokemon: pkm(event.pokemon, event.userId), item: capitalizeWordsAndSpace(event.reason) })];
+			else
+				// "item_heal": "{{pokemon}} restored a little HP using its {{item}}!",
+				return [line('good', 'battle.log.heal', { pokemon: pkm(event.pokemon, event.userId), percent: damagePercent(event) })];
 
 		case 'status_damage':
 			return [line(
