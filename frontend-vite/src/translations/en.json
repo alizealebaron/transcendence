@@ -232,6 +232,7 @@
 			"used": "{{pokemon}} used {{move}}!",
 			"missed": "{{pokemon}}'s attack missed!",
 			"damage": "{{pokemon}} lost {{percent}}% of its health!",
+			"heal": "{{pokemon}} has regained {{percent}}% of its health!",
 			"critical_hit": "A critical hit!",
 			"super_effective": "It's super effective!",
 			"not_very_effective": "It's not very effective...",
@@ -242,6 +243,10 @@
 			"fainted": "{{pokemon}} fainted!",
 			"skipped": "{{pokemon}} couldn't move!",
 			"get_status": "{{pokemon}} was {{status}}!",
+			"status_cure": "{{pokemon}} recovered from his {{status}} using his {{item}}.",
+			"item": "{{pokemon}} used is {{item}}!",
+			"item_damage": "{{pokemon}} was hurt by his {{item}}!",
+			"item_heal": "{{pokemon}} restored a little HP using its {{item}}!",
 			"status_hurt": "{{pokemon}} was hurt by its {{status}}!",
 			"draw": "The battle ended in a draw.",
 			"win": {
