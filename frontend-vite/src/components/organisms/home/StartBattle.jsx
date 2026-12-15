@@ -85,13 +85,13 @@ const StartBattle = () => {
 				<SelectTeam
 					selectedTeam={selectedTeam}
 					onSelect={(team) => setSelectedTeamId(team.team_id)}
-					disabled={isSearching}
+					disabled={ isSearching }
 				/>
 				{error && <p className="text-error mt-2 text-center text-xs">{errorMessage(error)}</p>}
 			</div>
 			{	
 				isSearching ? (<LinkButton label={<><CircularProgress color="inherit" size="20px" aria-label="Loading…" />{t("navigation.cancel_queue")}</>} class_css="btn btn-yell" onclick={handleLeaveSearching}/>) : 
-				(<LinkButton label={t("navigation.find_opp")} class_css="btn btn-red" onclick={handleStartSearching} />)
+				(<LinkButton label={t("navigation.find_opp")} disabled={teams.length < 1} class_css="btn btn-red" onclick={handleStartSearching} />)
 			}
 			
 		</div>
