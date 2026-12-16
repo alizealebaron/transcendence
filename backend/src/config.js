@@ -6,17 +6,40 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/03 16:07:04 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/07 07:54:06 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/16 13:34:00 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
 import {join, dirname} from 'node:path'
 import {fileURLToPath} from 'node:url'
+import { createHash } from 'node:crypto'
 
 // DATABASE_URL sert aux migrations Prisma, les autres à l'adaptateur MariaDB
 // pour joindre la base.
 const mandatoryKeys = ["DATABASE_URL", "db_user", "db_password", "db_name"]
 const missingKeys = []
+
+const apiKeyEntries = (process.env.API_KEYS || '')
+    .split(',')
+    .map(entry => entry.trim())
+    .filter(Boolean)
+    .map(entry => {
+        const [key, owner] = entry.split(':')
+        const ownerId = Number(owner)
+        if (!key || !Number.isInteger(ownerId) || ownerId <= 0) {
+            console.error('Invalid API_KEYS entry (expected key:userId): ' + entry)
+            process.exit(1)
+        }
+        const hash = createHash('sha256').update(key).digest('hex')
+        return { id: hash.slice(0, 12), hash, ownerId }
+    })
+
+if (apiKeyEntries.length === 0) {
+    console.error('Missing keys: API_KEYS.')
+    process.exit(1)
+}
+
+const apiKeys = new Map(apiKeyEntries.map(entry => [entry.hash, entry]))
 
 // Vérification des clés obligatoires du .env.
 for (const key of mandatoryKeys) {
@@ -53,7 +76,7 @@ const db = {
 const avatarsDir = join(dirname(fileURLToPath(import.meta.url)), 'public', 'avatars')
 
 // Création d'un objet config.
-const config = {nodeEnv, port, db, avatarsDir}
+const config = {nodeEnv, port, db, avatarsDir, apiKeys}
 
 
 // db est figé à part, car Object.freeze est bizarre.
