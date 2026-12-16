@@ -250,6 +250,16 @@ Cette organisation apporte plusieurs avantages concrets :
 
 ![Simplified infrastructure network diagram](./documentation/Schéma%20Infra.drawio.svg)
 
+### Technical choices
+
+Except for MariaDB, all Docker images are based on Alpine to reduce disk usage and initial build time (less data to download).
+
+Nginx was chosen as our reverse-proxy because of its "out of the box" compatibility with Websockets, used by our project for chat features. It was also choosen because it was the quickest and easiest to configure for our needs, due to prior work experience configuring Nginx reverse-proxies for multiple web-services.
+
+Bind mounts were used for most files/folders to improve our workflow. In most cases, this allowed us to change files on the fly without restarting containers.
+
+A volume for `node_modules` was added to keep NPM dependency cache across builds to limit redownloads. This meant faster rebuilds and also ensured that we would not hit a NPM rate-limit too fast on 42's IP address.
+
 ### Dependencies and requirements
 
 This project was made to run on an x86 Linux machine. It was tested on Ubuntu 26.10 and Archlinux (as of December 2026). It may or may not run on other untested OSes such as MacOS and other CPU architectures such as ARMv8.
