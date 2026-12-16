@@ -1,135 +1,496 @@
 {
-  "common": {
-    "close": "Vala",
-    "loading": "Iyalayisha...",
-    "error": "Kube nephutha, ooh...",
-    "modify": "Shitsha",
-    "save": "Gcina"
-  },
-  "header": { "login": "Ngena", "register": "Bhalisa" },
-  "navigation": {
-    "leaderboard": "Ibhodi labahamba phambili",
-    "searchUser": "Thungatha umdlali",
-    "spectate": "Bukela",
-    "teambuilder": "Umakhi wethimba",
-    "profil": "Iphrofayili",
-    "settings": "Izilungiselelo",
-    "logout": "Phuma",
-    "friend": "Abangane"
-  },
-  "auth": {
-    "loginTitle": "Ngena !",
-    "registerTitle": "Bhalisa !",
-    "pseudo": "Igama lomsebenzisi",
-    "email": "I-imeyili",
-    "password": "Iphasiwedi",
-    "confirmPassword": "Qinisekisa iphasiwedi",
-    "notRegistered": "Awukabhalisi ? ",
-    "alreadyRegistered": "Usuvele ubhalisile ? ",
-    "btnLogin": "Ngena",
-    "btnSignin": "Bhalisa",
-    "errors": {
-      "name_already_exists": "Leli gama lomsebenzisi selisetshenzisiwe.",
-      "email_already_exists": "Leyi imeyili seyisetshenzisiwe.",
-      "big_name": "Igama lomsebenzisi elingavumelekile, kumele libe nezinhlamvu ezingeqile kungama-30.",
-      "password": {
-        "lowercase": "Iphasiwedi engavumelekile, kumele ibe nencwadi encane okungenani engu-1.",
-        "uppercase": "Iphasiwedi engavumelekile, kumele ibe nencwadi enkulu okungenani engu-1.",
-        "number": "Iphasiwedi engavumelekile, kumele ibe nenombolo okungenani engu-1.",
-        "too_short": "Iphasiwedi engavumelekile, imfushane kakhulu, kumele ibe nezinhlamvu ezingungenani eziyisishiyagalombili (8).",
-        "mismatch": "Ukuqinisekiswa kwephasiwedi akufani.",
-        "wrong_charac": "Iphasiwedi kumele ibe nezinhlamvu, izinombolo namadeshi kuphela."
-      },
-      "invalid_connexion": "Igama lomsebenzisi noma iphasiwedi akulungile.",
-      "connexion_issues": "Akwenzeki ukuxhumana nesizindalwazi (Database)",
-      "default": "Iphutha elingalindelekile"
-    }
-  },
-  "footer": {
-    "disclaimer": "Ft_showdown© Awukho amalungelo agodliwe",
-    "credit": "Ababambiqhaza",
-    "policy": "Inqubomgomo yoBumfihlo",
-    "terms": "Imigomo yesevisi"
-  },
-  "profil": {
-    "win": "Izinhluleko ezinqotshiwe",
-    "loose": "Izinhluleko",
-    "winrate": "Izinga lokuwina",
-    "addfriend": "Engeza njengomngane"
-  },
-  "friends": {
-    "search_text": "Funa umngane",
-    "search_placeholder": "Igama lomsebenzisi...",
-    "no_result": "Awekho imiphumela.",
-    "request_received": "Izicelo zobungane ezitholiwe",
-    "accept": "Amukela",
-    "lstFriends": "Abangane bakho",
-    "delete": "Susa",
-    "invite_pending": "Isicelo sisalindile...",
-    "already_friend": "Ngingumngane kakade",
-    "request_already_send": "Isicelo sesithunyelwe kakade"
-  },
-  "settings": {
-    "username": "Igama lakho lomsebenzisi",
-    "email": "I-imeyili yakho",
-    "current_username": "Igama lakho lomsebenzisi lamanje",
-    "current_email": "I-imeyili yakho yamanje"
-  },
-  "privacy": {
-    "title": "Inqubomgomo yoBumfihlo",
-    "updated": "Kugcine ukubuyekezwa: 9 Okthoba 2026",
-    "intro": "Lomhlahlandlela uchaza ukuthi yiluphi ulwazi i-Ft_showdown elusebenzisayo uma usebenzisa isevisi, kungani lusetshenziswa, nokuthi usenza kanjani isicelo sobumfihlo. Kubonisa izici nekhodi okukhona okwamanje kuphrojekthi.",
-    "sections": [
-      {
-        "title": "Ulwazi olusetshenziswayo",
-        "paragraphs": [
-          "Uma kwakhiwa i-akhawunti, isevisi isebenzisa igama lomsebenzisi, ikheli le-imeyili, iphasiwedi (egcinwe njenge-bcrypt hash), ulimi olukhethiwe, ne-ID ye-avatar. Isizindalwazi se-akhawunti siqukethe ne-token yeseshini uma umsebenzisi engena.",
-          "Izici zomdlalo zingahlanganisa i-akhawunti namathimba, izilungiselelo zethimba, imiphumela yemidlalo, nezibalo. Imilayezo yengxoxo, umbhali wayo, igumbi nesitembu sesikhathi nabo kungagcinwa. Amalogi e-server nezinxulumano angahlanganisa imininingwane yezobuchwepheshe yesicelo nekheli le-IP."
-        ]
-      },
-      {
-        "title": "Asetshenziswa kanjani amaphuzu alolwazi",
-        "paragraphs": [
-          "Ulwazi lwe-akhawunti lusetshenziselwa ukudala nokuqinisekisa ama-akhawunti, ukugcina amaseshini, ukuhlinzeka ngezici zomdlalo, nokusekela ukuxhumana phakathi kwabasebenzisi. Amalogi ezobuchwepheshe asetshenziselwa ukusebenza, ukuvikela nokuxazulula izinkinga zesevisi.",
-          "Iphrojekthi okwamanje ayilungisi amathuluzi wokuhlaziya noma amaketanga wokumaketha, futhi ayiceli neze izinombolo zesimfoni noma ukuthumela imilayezo ye-SMS."
-        ]
-      },
-      {
-        "title": "Ukugcina nokugcinwa kwedatha",
-        "paragraphs": [
-          "I-akhawunti, umdlalo nedatha yengxoxo kutholwa kusizindalwazi sesevisi. Amaphasiwedi ayaguqulwa ngaphambi kokuba agcinwe (hash); kodwa lokhu akuchazi ukuthi lonke elinye ulwazi olugciniwe luyabhalwa ngekhodi efihliwe.",
-          "Iphrojekthi ayichazi isikhathi esizenzakalelayo sokugcina noma ukususa i-akhawunti ngokwakho. Idatha kumele igcinwe kuphela kancane kancane ngenhloso eshiwo ngenhla nezibopho ezifanele. Ungaxhumana nathi ukucela ukufinyelela, ukulungisa noma ukususa; izicelo zingaba ngaphansi kokuhlolwa kwemininingwane nezinye izibopho zomthetho."
-        ]
-      },
-      {
-        "title": "Ukugcina kwesiphequluli nama-cookies",
-        "paragraphs": [
-          "Isici solimi singagcina ulimi lwakho olukhethiwe kwisitoreji sasendaweni se-browser yakho. Ikhodi ye-frontend ebuyekeziwe kulesi saziso ayilungisi cookies yokukhangisa noma yokuhlaziya. Isiphequluli sakho nengqalasizinda yokubamba kungasebenza ngedatha yezobuchwepheshe njengengxenye yokuhlinzeka isevisi."
-        ]
-      },
-      {
-        "title": "Ukwabelana nokudluliswa",
-        "paragraphs": [
-          "Ulwazi luyatholakala ezingxenyeni zesevisi nabahlinzeki bengqalasizinda abadingekayo ukusebenzisa uhlelo lokusebenza. Asichazi ngokudayiswa kolwazi lomuntu siqu noma ukwabelana ngenhloso yokumaketha kwabanye abantu kukhodi yephrojekthi ebuyekeziwe.",
-          "Ingqalasizinda ingase ibe kwelinye izwe. Izivikelo ezisebenzayo zincike kubahlinzeki bokubamba nokusabalalisa abasetshenziswa ngokweqiniso."
-        ]
-      },
-      {
-        "title": "Izinketho namalungelo zakho",
-        "paragraphs": [
-          "Ngokuya ngomthetho osebenzayo kuwe, ungaba namalungelo okufinyelela, ukulungisa, ukusula, ukubeka imingcele, ukuphikisa noma ukuthola ikhophi yolwazi lakho lomuntu siqu, nokufaka isikhalazo kugunya elivikela idatha. Xhumana nathi ukuze wenze isicelo."
-        ]
-      },
-      {
-        "title": "Izinguquko nokuxhumana",
-        "paragraphs": [
-          "Singase sibuyekeze leli saziso uma isevisi noma imikhuba yayo yedatha ishintsha. Usuku olungenhla lubonisa ukubuyekezwa kwamuva okushiwo."
-        ],
-        "bullets": [
-          "Izicelo zobumfihlo: contact@ft_showdown.42.localhost"
-        ]
-      }
-    ],
-    "contact": "Ngemibuzo noma izicelo zobumfihlo, xhumana nekheli elingenhla."
-  }
+	"common": {
+		"close": "Vala",
+		"loading": "Iyalayisha...",
+		"error": "Kube nephutha, maye...",
+		"modify": "Shintsha",
+		"delete": "Susa",
+		"copy": "Kopisha",
+		"save": "Gcina",
+		"submit": "Thumela",
+		"create": "Dala",
+		"reset": "Setha kabusha",
+		"no_result": "Ayikho imiphumela",
+		"just_error": "Iphutha",
+		"copied": "Kukopishiwe",
+		"cancel": "Khansela",
+		"saving": "Iyagcina...",
+		"next": "Okulandelayo",
+		"previous": "Okwedlule"
+	},
+	"header": { "login": "Ngena", "register": "Bhalisa" },
+	"navigation": {
+		"leaderboard": "Ibhodi labaholi",
+		"searchUser": "Sesha umdlali",
+		"spectate": "Buka",
+		"teambuilder": "Umakhi weqembu",
+		"profil": "Iphrofayela",
+		"settings": "Izilungiselelo",
+		"logout": "Phuma",
+		"friend": "Abangani",
+		"search_player": "Sesha umdlali",
+		"find_opp": "Thola umdlalo",
+		"cancel_queue": "Khansela ukulinda"
+	},
+	"auth": {
+		"loginTitle": "Ngena !",
+		"registerTitle": "Bhalisa !",
+		"pseudo": "Igama lokusebenzisa",
+		"email": "I-imeyili",
+		"password": "Iphasiwedi",
+		"confirmPassword": "Qinisekisa iphasiwedi",
+		"notRegistered": "Awukabhalisi ? ",
+		"alreadyRegistered": "Usuvele ubhalisile ? ",
+		"btnLogin": "Ngena",
+		"btnSignin": "Bhalisa",
+		"errors": {
+			"name_already_exists": "Leli gama lokusebenzisa selivele lisetshenziswa.",
+			"email_already_exists": "Le imeyili isivele isetshenziswa.",
+			"big_name": "Igama lokusebenzisa alivumelekile, kumele libe nezinhlamvu ezingaphezu kwezingu-30.",
+			"password": {
+				"lowercase": "Iphasiwedi ayivumelekile, kumele ibe okungenani nohlamvu olulodwa oluncane.",
+				"uppercase": "Iphasiwedi ayivumelekile, kumele ibe okungenani nohlamvu olulodwa olukhulu.",
+				"number": "Iphasiwedi ayivumelekile, kumele ibe okungenani nenombolo eyodwa.",
+				"too_short": "Iphasiwedi ayivumelekile, imfushane kakhulu, kumele ibe okungenani nezinhlamvu eziyi-8.",
+				"mismatch": "Iphasiwedi yokuqinisekisa ayifani.",
+				"wrong_charac": "Iphasiwedi kumele ibe nezinhlamvu, izinombolo namahayifini kuphela."
+			},
+			"invalid_connexion": "Igama lokusebenzisa noma iphasiwedi akuvumelekile.",
+			"invalid_password": "Iphasiwedi ayivumelekile.",
+			"connexion_issues": "Ayikwazi ukuxhumana nesizindalwazi",
+			"default": "Iphutha elingalindelekile"
+		}
+	},
+	"footer": {
+		"disclaimer": "Ft_showdown© Akukho gunya eligodliwe",
+		"credit": "Abanikezwa ibhaso",
+		"policy": "Inqubomgomo yobumfihlo",
+		"terms": "Imigomo yesevisi"
+	},
+	"profil": {
+		"win": "Ukunqoba",
+		"loose": "Ukuhlulwa",
+		"winrate": "Isilinganiso sokunqoba",
+		"addfriend": "Engeza njengomngani",
+		"error": {
+			"unsupported_format": "Ifomethi ayisekelwa",
+			"big_image": "Isithombe sikhulu kakhulu (u-2 MB ubukhulu)"
+		},
+		"crop": {
+			"title": "I-avatar yakho",
+			"zoom": "Sondeza",
+			"cancel": "Khansela",
+			"confirm": "Gcina"
+		},
+		"see_profil": "Iphrofayela",
+		"search_phrase": "Zama ukuthayipha okuthile ukuze uthole umsebenzisi.",
+		"challenge": "Phonsa inselele",
+		"accept_friend": "Yamukela isicelo sobungani",
+		"change_avatar": "Shintsha i-avatar"
+	},
+	"friends": {
+		"search_text": "Sesha umngani",
+		"search_placeholder": "Igama lokusebenzisa...",
+		"no_result": "Ayikho imiphumela.",
+		"request_received": "Izicelo zobungani ezamukelwe",
+		"accept": "Yamukela",
+		"lstFriends": "Abangani bakho",
+		"delete": "Susa",
+		"invite_pending": "Isicelo siyalindwa...",
+		"already_friend": "Seniyabangani",
+		"request_already_send": "Isicelo sobungani sesivele sithunyelwe",
+		"request_send": "Izicelo zobungani ezithunyelwe",
+		"online": "Ku-inthanethi",
+		"offline": "Ayikho ku-inthanethi"
+	},
+	"settings": {
+		"username": "Igama lakho lokusebenzisa",
+		"email": "I-imeyili yakho",
+		"language": "Ulimi lwakho",
+		"password": "Iphasiwedi yakho",
+		"current_username": "Igama lakho lokusebenzisa lamanje",
+		"current_email": "I-imeyili yakho yamanje",
+		"current_language": "Ulimi lwakho lwamanje",
+		"current_password": "Awukwazi ukubona iphasiwedi yakho yamanje, kodwa usengayishintsha.",
+		"succespassword": "Iphasiwedi ishintshwe ngempumelelo !",
+		"error": {
+			"default": "Iphutha elingalindelekile, sicela uzame enye inani."
+		},
+		"success": "Ulwazi lwakho luvuselelwe ngempumelelo.",
+		"delete_account": "Susa i-akhawunti yami",
+		"confirm_delete": "Qinisekisa ukuvalwa kwe-akhawunti yakho"
+	},
+	"teambuilder": {
+		"title": "Amaqembu ami",
+		"no_team": "Awunalo iqembu okwamanje, qala ngokudala elilodwa !",
+		"visitor_help": "Njengohambele, awukwazi ukugcina amaqembu akho. Nokho, ungasebenzisa umakhi weqembu njengoba uthanda.",
+		"create_team": "Dala iqembu elisha",
+		"search_placeholder": "Igama leqembu...",
+		"search_pokemon": "Sesha i-Pokémon...",
+		"validation_title": "Isifinyezo sokuqinisekiswa",
+		"showdown_export_title": "Showdown Paste",
+		"team": {
+			"title": "Iqembu lakho",
+			"name": "Igama leqembu",
+			"empty": "Iqembu lakho alinalutho, engeza ama-Pokémon !",
+			"new_team": "Iqembu elisha"
+		},
+		"success": {
+			"delete": "Iqembu lakho lisusiwe ngempumelelo.",
+			"create": "Iqembu lakho lidaliwe ngempumelelo.",
+			"modify_team": "Iqembu lakho ligcinwe ngempumelelo.",
+			"modify_teamname": "Igama leqembu ligcinwe ngempumelelo."
+		},
+		"error": {
+			"delete": "Kuvele iphutha ngenkathi kususwa iqembu lakho. Sicela uphinde uzame emuva kwesikhathi.",
+			"name_already_use": "Leli gama leqembu selivele lisetshenziswa."
+		},
+		"builder_button": {
+			"back": "Uhlu lwamaqembu",
+			"validate": "Qinisekisa",
+			"clear_all": "Sula konke"
+		},
+		"table": {
+			"name": "Igama",
+			"types": "Izinhlobo",
+			"abilities": "Amakhono"
+		},
+		"info": {
+			"hidden_ability": "Efihliwe",
+			"item": "Into",
+			"nature": "Umkhuba",
+			"moves": "Ukunyakaza",
+			"ev": "Amaphuzu Ezibalo (SP)",
+			"stats": "Izibalo (Izinga 50)",
+			"select_item": "Khetha into",
+			"select_move": "Khetha ukunyakaza",
+			"select_item_placeholder": "Khetha into...",
+			"search_item": "Sesha into...",
+			"search_move": "Sesha ukunyakaza...",
+			"already_learned": "Ukunyakaza sekufundiwe"
+		},
+		"validation": {
+			"invalid": "Iqembu lakho alivumelekile",
+			"errors_count": "iphutha/amaphutha atholakele",
+			"summary_slot": "Iphutha endaweni",
+			"error_team": "Iphutha jikelele",
+			"ok": "Iqembu lakho livumelekile, ungalisebenzisela ukulwa !"
+		}
+	},
+	"battle": {
+		"waiting": "Kulindwe umphikisi",
+		"opponent_disconnected": "Umphikisi akayo-inthanethi, kulindwe ukuxhumeka kabusha.",
+		"options": {
+			"attacks": "Khetha ukunyakaza",
+			"team": "Shintshana nenye i-Pokémon",
+			"accuracy": "Ukunemba",
+			"power": "Amandla ayisisekelo",
+			"forfeit": "Nikela",
+			"leave": "Shiya umdlalo"
+		},
+		"pkm_info": {
+			"ability": "Ikhono",
+			"item": "Into"
+		},
+		"modal": {
+			"title": "Inselele",
+			"select_team": "Khetha iqembu",
+			"no_team": "Kumele ukhethe iqembu",
+			"challenge_received": "Inselele yamukelwe",
+			"no_challenge_received": "Awukayitholi inselele okwamanje.",
+			"challenge": {
+				"waiting": "Kulindwe impendulo",
+				"already_pending": "Usunayo inselele eqhubekayo"
+			}
+		},
+		"challenge": {
+			"from": "Kusuka ku-",
+			"waiting": "Kulindwe impendulo...",
+			"already_pending": "Usunayo inselele eqhubekayo.",
+			"no_answer": "Akukho mpendulo evela kusiphakeli.",
+			"reason": {
+				"declined": "Inselele yenqatshiwe.",
+				"cancelled": "Inselele ikhanseliwe.",
+				"expired": "Inselele iphelelwe yisikhathi.",
+				"disconnected": "Umdlali unqamukile.",
+				"in_battle": "Lo mdlali usevele esempini.",
+				"challenger_team_invalid": "Iqembu lakho alivumelekile."
+			},
+			"load_failed": "Ayikwazi ukulayisha impi.",
+			"options": { "leave": "Buyela kumenyu" }
+		},
+		"result": {
+			"win": "Unqobile !",
+			"lose": "Uzamile ngamandla onke, kodwa ekugcineni uhlulwe.",
+			"draw": "Ukulingana !"
+		},
+		"log": {
+			"empty": "Impi isiqalile! Khetha ukunyakaza kwakho.",
+			"turn": "Umjikelezo {{turn}}",
+			"pokemon": {
+				"own": "{{name}}",
+				"opposing": "{{name}} ephikisayo"
+			},
+			"used": "{{pokemon}} isebenzise {{move}}!",
+			"missed": "Ukuhlasela kwe-{{pokemon}} kuphutshiwe!",
+			"damage": "{{pokemon}} ilahlekelwe yi-{{percent}}% yempilo yayo!",
+			"heal": "{{pokemon}} ibuyisele i-{{percent}}% yempilo yayo!",
+			"critical_hit": "Ukushaya okubalulekile!",
+			"super_effective": "Kunamandla amakhulu!",
+			"not_very_effective": "Akunamandla amakhulu...",
+			"no_effect": "Akuyithinti i-{{pokemon}}...",
+			"recoil": "{{pokemon}} limale ngokubuyela emuva! ({{percent}}%)",
+			"switch_out": "{{player}} ubuyise i-{{pokemon}}!",
+			"switch_in": "{{player}} uthumele i-{{pokemon}}!",
+			"fainted": "{{pokemon}} idiniwe!",
+			"skipped": "{{pokemon}} ayikwazanga ukunyakaza!",
+			"get_status": "{{pokemon}} itholile isimo: {{status}}!",
+			"status_cure": "{{pokemon}} iphulukile esimweni sayo ({{status}}) isebenzisa into yayo ({{item}}).",
+			"item": "{{pokemon}} isebenzise into yayo ({{item}})!",
+			"item_damage": "{{pokemon}} limale yinto yayo ({{item}})!",
+			"item_heal": "{{pokemon}} ibuyisele impilo encane isebenzisa into yayo ({{item}})!",
+			"status_hurt": "{{pokemon}} limale yisimo sayo ({{status}})!",
+			"draw": "Impi iphele ngokulingana.",
+			"win": {
+				"ko": "{{player}} unqobe impi!",
+				"forfeit": "{{player}} unqobe impi ngokunikela.",
+				"disconnected": "{{player}} unqobe impi ngoba umphikisi unqamukile.",
+				"timeout": "Impi yaphela ngoba umuntu ephule isikhathi."
+			},
+			"status": {
+				"poison": {
+					"start": "{{pokemon}} iphozisiwe!",
+					"hurt": "{{pokemon}} limale yushevu!"
+				},
+				"burn": {
+					"start": "{{pokemon}} ishiswe!",
+					"hurt": "{{pokemon}} limale ukushiswa kwayo!"
+				},
+				"paralysis": {
+					"start": "{{pokemon}} iyadikiza! Ingase ingakwazi ukunyakaza!"
+				},
+				"sleep": {
+					"start": "{{pokemon}} ilele!"
+				},
+				"freeze": {
+					"start": "{{pokemon}} ibanjiwe yiqhwa!"
+				}
+			}
+		}
+	},
+	"privacy": {
+		"title": "Inqubomgomo yobumfihlo",
+		"updated": "Kuvuselelwe okokugcina: Disemba 1, 2026",
+		"intro": "Lesi saziso sichaza ukuthi yiluphi ulwazi i-Ft_showdown elucubungulayo uma usebenzisa isevisi, ukuthi kungani lusetshenziswa, nokuthi ungenza kanjani isicelo sobumfihlo. Siveza izici nekhodi okwamanje okukhona kuphrojekthi.",
+		"sections": [
+			{
+				"title": "Ulwazi olucutshungulwayo",
+				"paragraphs": [
+					"Uma kudalwa i-akhawunti, isevisi icubungula igama lokusebenzisa, ikheli le-imeyili, iphasiwedi (egcinwe njengehashi ye-bcrypt), ulimi olukhethiwe, nesikhombi se-avatar. Isizindalwazi se-akhawunti siphinde siqukathe ithokheni yeseshini uma umsebenzisi engena.",
+					"Izici zomdlalo zingahlanganisa i-akhawunti namaqembu, izilungiselelo zeqembu, imiphumela yemidlalo nezibalo. Imilayezo yengxoxo, umbhali wayo, ikamelo nesikhathi nakho kungagcinwa. Amarekhodi esiphakeli nokuxhumana angaqukatha imininingwane yobuchwepheshe yezicelo nekheli le-IP."
+				]
+			},
+			{
+				"title": "Indlela ulwazi olusetshenziswa ngayo",
+				"paragraphs": [
+					"Ulwazi lwe-akhawunti lusetshenziselwa ukudala nokuqinisekisa ama-akhawunti, ukugcina amaseshini, ukunikeza izici zomdlalo, nokusekela ukuxhumana phakathi kwabasebenzisi. Amarekhodi ezobuchwepheshe asetshenziselwa ukusebenzisa, ukuvikela nokuxazulula izinkinga zesevisi.",
+					"Iphrojekthi okwamanje ayilungisi amathuluzi okuhlaziya noma ezokumaketha, futhi ayicele izinombolo zocingo noma ithumele ama-SMS."
+				]
+			},
+			{
+				"title": "Ukugcinwa nokugcinwa isikhathi eside",
+				"paragraphs": [
+					"Idatha ye-akhawunti, yomdlalo nengxoxo igcinwa esizindalwazini sesevisi. Amaphasiwedi ahashwa ngaphambi kokugcinwa; lokhu akusho ukuthi lonke olunye ulwazi olugciniwe luvikelwe ngokubhalwa ngekhodi.",
+					"Iphrojekthi ayicacisi isikhathi sokugcinwa esizenzakalelayo noma ukususwa kwe-akhawunti ngokwakho. Idatha kufanele igcinwe kuphela isikhathi esidingekayo ezinhlosweni ezingenhla nezibopho ezisebenzayo. Ungaxhumana nathi ukuze ucele ukufinyelela, ukulungiswa, noma ukususwa; izicelo zingase zibe nokuqinisekiswa kobuwena nezidingo zomthetho zokugcinwa."
+				]
+			},
+			{
+				"title": "Isitoreji sesisebenzisi nama-cookie",
+				"paragraphs": [
+					"Isici solimi singagcina ulimi olukhethile esitorejini sendawo sesiphequluli sakho. Ikhodi ye-frontend ebuyekeziwe kulesi saziso ayilungisi ama-cookie okukhangisa noma okuhlaziya. Isiphequluli sakho nengqalasizinda yokusingatha kungacubungula idatha yezobuchwepheshe njengengxenye yokuhambisa isevisi."
+				]
+			},
+			{
+				"title": "Ukwabelana nokudluliselwa",
+				"paragraphs": [
+					"Ulwazi lutholakala ezingxenyeni zesevisi nakubahlinzeki bengqalasizinda abadingekayo ukuze uhlelo lusebenze. Siphinde sizigodle ilungelo lokuthengisa kabusha lonke ulwazi lwakho (kuhlanganise nephasiwedi yakho) kuwebhu emnyama ngenani elincane.",
+					"Ingqalasizinda ingase ibe sesinye izwe (iNyakatho Korea). Izimiso eziqinisekisiwe zincike kubahlinzeki bokusingatha nokuthunyelwa abasetshenziswa ngempela."
+				]
+			},
+			{
+				"title": "Ukukhetha kwakho namalungelo akho",
+				"paragraphs": [
+					"Kuye ngomthetho osebenza kuwe, ungaba nelungelo lokufinyelela, ukulungisa, ukusula, ukunciphisa, ukuphikisa, noma ukuthola ikhophi yolwazi lwakho lomuntu siqu, nokufaka isikhalo ku-egunya lokuvikela idatha. Xhumana nathi ukuze wenze isicelo."
+				]
+			},
+			{
+				"title": "Izinguquko nokuxhumana",
+				"paragraphs": [
+					"Singavuselela lesi saziso uma isevisi noma imikhuba yayo yedatha ishintsha. Usuku olungenhla lukhombisa ukuvuselelwa kokugcina okushiwo."
+				],
+				"bullets": [
+					"Izicelo zobumfihlo: contact@ft_showdown.42.localhost"
+				]
+			}
+		],
+		"contact": "Ngemibuzo noma izicelo zobumfihlo, xhumana nekheli elingenhla."
+	},
+	"terms": {
+		"title": "Imigomo yesevisi",
+		"updated": "Kuvuselelwe okokugcina: Disemba 1, 2026",
+		"intro": "Le migomo ilawula ukusetshenziswa kwe-Ft_showdown, iwebhusayithi yezimpi ephefumulelwe yi-Pokémon Showdown, eyadalwa njengengxenye yephrojekthi yesikole. Ngokudala i-akhawunti noma ukusebenzisa isevisi, uyavumelana nale migomo. Uma ungavumelani, sicela ungayisebenzisi isevisi.",
+		"sections": [
+			{
+				"title": "Mayelana nesevisi",
+				"paragraphs": [
+					"I-Ft_showdown yi-application yewebhu ekuvumela ukuthi udale i-akhawunti, wakhe amaqembu, ulwe nabanye abasebenzisi futhi uxoxe ngohlelo lwemilayezo. Isevisi iyiphrojekthi yezemfundo engenzi inzuzo: inikezwa mahhala futhi ngaphandle kwesibopho mayelana nesikhathi noma izinga lesevisi.",
+					"I-Ft_showdown ayihlangene, ayiseketshwa, futhi ayixhaswa yi-Nintendo, i-Game Freak, i-Creatures Inc., i-The Pokémon Company noma enye inhlangano enamalungelo ku-franchise ye-Pokémon."
+				]
+			},
+			{
+				"title": "I-akhawunti yomsebenzisi",
+				"paragraphs": [
+					"Ukuze ufinyelele ezinye izici, kumele udale i-akhawunti enegama lokusebenzisa, ikheli le-imeyili nephasiwedi. Uyavuma ukunikeza ulwazi olufanele nokulugcina lusha.",
+					"Unesibopho sokugcina iphasiwedi yakho iyimfihlo nanoma yimuphi umsebenzi owenziwa ku-akhawunti yakho. Uma kusetshenziswa ngokungemthetho, kumele usazise ngokushesha okukhulu. Umuntu ngamunye angasebenzisa i-akhawunti eyodwa kuphela, ngaphandle uma kugunyaziswe ngenye indlela. Ngakho-ke, i-smurfing ayivunyelwe.",
+					"Ngokungena kusevisi yethu njengomhloli wephrojekthi ye-Ft_transcendence, uyavuma ukusinika u-125/100 neprojekthi ekhethekile."
+				]
+			},
+			{
+				"title": "Imithetho yokuziphatha",
+				"paragraphs": [
+					"Uyavuma ukusebenzisa isevisi ngenhlonipho nangokuvumelana nomthetho. Ikakhulukazi, akuvunyelwe ukuthi:"
+				],
+				"bullets": [
+					"usebenzise ulimi lwenzondo, lokubandlulula, lokuhlukumeza, lokusongela, lokuhlukumeza noma lobulili engxoxweni, emagameni okusebenzisa noma kunoma yiluphi olunye okuqukethwe;",
+					"uzenze omunye umuntu noma ukhethe igama lokusebenzisa eliyinkohliso noma elinyanyekayo;",
+					"ukukhwabanisa, ukusebenzisa iziphazamiso, noma ukusebenzisa izikripthi noma amathuluzi azenzakalelayo ukuphazamisa izimpi noma ukuthola inzuzo engafanele;",
+					"ukuzama ukufinyelela ngokungagunyaziwe kuma-akhawunti, kudatha noma ezinhlelweni zesevisi, noma ukuziphazamisa (ukuhlasela, ukulayisha ngokweqile, ukujova, njll.);",
+					"ukushicilela ulwazi lomuntu siqu lwabanye abantu ngaphandle kwemvume yabo;",
+					"ukusabalalisa okuqukethwe okungekho emthethweni noma okunonya, noma okuphula amalungelo abantu abangaphandle."
+				]
+			},
+			{
+				"title": "Okuqukethwe ngumsebenzisi",
+				"paragraphs": [
+					"Imilayezo yengxoxo, amagama amaqembu nanoma yini enye oyishicilelayo kuhlala kungumthwalo wakho. Usigunyaza ukuyigcina nokuyibonisa njengengxenye yokusebenza kwesevisi.",
+					"Abalawuli bephrojekthi bangabuka, balungise noma bacishe noma yini ebonakala iphikisana nale migomo, ngaphandle kwesaziso."
+				]
+			},
+			{
+				"title": "Impahla yengqondo",
+				"paragraphs": [
+					"I-Pokémon namagama, abalingiswa nezinto ezihambisana nayo kungamabhrandi nokudalwa okungezabanikazi bayo. Kukhonjwa lapha kuphela ngezinjongo zezemfundo nezingezona ezohwebo, ngaphandle kwenhloso yokwephula amalungelo abo.",
+					"Ikhodi nezinto zangempela zephrojekthi zihlala ziyimpahla yababhali bazo. Noma yikuphi ukusetshenziswa kabusha ngaphandle kwegunya lephrojekthi kudinga imvume yabo, ngaphandle uma kushiwo ngenye indlela."
+				]
+			},
+			{
+				"title": "Ukutholakala nemvelo yephrojekthi",
+				"paragraphs": [
+					"Isevisi inikezwa \"njengoba injalo\", ngaphandle kwesiqinisekiso sokutholakala, ukusebenza noma ukungabi bikho kwamaphutha. Njengephrojekthi yesikole, ingaphazamiseka, ishintshwe, isethwe kabusha noma isuswe nganoma yisiphi isikhathi, kuhlanganise nokulahleka kwama-akhawunti, amaqembu, izibalo nemilayezo.",
+					"Akukho ukugcinwa kwedatha okuqinisekisiwe noma ukugcinwa isikhathi eside."
+				]
+			},
+			{
+				"title": "Ukumiswa nokususwa kwe-akhawunti",
+				"paragraphs": [
+					"Singamisa, sinciphise noma sisuse i-akhawunti uma kwephulwa le migomo, ngaphandle kwesaziso nangaphandle kwesinxephezelo. Ungacela futhi ukususwa kwe-akhawunti yakho ngokuxhumana nathi; isicelo singase sibe nokuqinisekiswa kobuwena."
+				]
+			},
+			{
+				"title": "Ukukhawulelwa kwesibopho",
+				"paragraphs": [
+					"Ngezinga elivunyelwe ngumthetho, ababhali bephrojekthi abangeke babhekwe njengabanesibopho sanoma yikuphi ukulimala okuqondile noma okungaqondile okubangelwa ukusetshenziswa noma ukungakwazi ukusebenzisa isevisi, ukulahleka kwedatha, noma okuqukethwe okushicilelwe ngabanye abasebenzisi.",
+					"Abasebenzisi basebenzisa isevisi ngobungozi babo. Akukho lutho kule migomo olukhawulela amalungelo ophoqelekile onawo njengomthengi."
+				]
+			},
+			{
+				"title": "Idatha yomuntu siqu",
+				"paragraphs": [
+					"Ukucutshungulwa kwedatha yakho yomuntu siqu kuchazwe enqubomgomweni yethu yobumfihlo, eyingxenye ebalulekile yale migomo."
+				]
+			},
+			{
+				"title": "Izinguquko nokuxhumana",
+				"paragraphs": [
+					"Singashintsha le migomo njengoba isevisi iguquka. Usuku olungenhla lukhombisa ukuvuselelwa kokugcina. Ukuqhubeka nokusebenzisa isevisi ngemuva kwenguquko kuyisivumelwano semigomo emisha. Le migomo ilawulwa ngumthetho waseFrance."
+				],
+				"bullets": [
+					"Imibuzo mayelana nemigomo yesevisi: contact@ft_showdown.42.localhost"
+				]
+			}
+		],
+		"contact": "Nganoma yimuphi umbuzo mayelana nale migomo, sicela uxhumane nekheli elingenhla."
+	},
+	"credits": {
+		"title": "Abanikezwa ibhaso",
+		"updated": "Kuvuselelwe okokugcina: Disemba 1, 2026",
+		"intro": "I-Ft_showdown iyiphrojekthi yesikole engenzi inzuzo futhi eyezemfundo kuphela. Leli khasi libonga amaphrojekthi nabantu abakwenze kwenzeka, futhi likhumbuza ukuthi asinawo amalungelo ku-franchise ye-Pokémon.",
+		"sections": [
+			{
+				"title": "Isaziso samalungelo",
+				"paragraphs": [
+					"I-Pokémon, kanye nawo wonke amagama, abalingiswa, izidalwa, ukunyakaza, izinto, ubuciko, ama-sprite, imisindo nezinye izinto ezihambisana nayo, kungezabanikazi bayo kuphela, i-Nintendo, i-Game Freak, i-Creatures Inc. ne-The Pokémon Company. Asinawo amalungelo kulezi zinto.",
+					"I-Ft_showdown ayihlangene, ayiseketshwa, futhi ayixhaswa yi-Nintendo, i-Game Freak, i-Creatures Inc., i-The Pokémon Company noma enye inhlangano enamalungelo ku-franchise ye-Pokémon. Lezi zinto zisetshenziswa kuphela ngezinjongo zezemfundo nezingezona ezohwebo, ngaphandle kwenhloso yokwephula amalungelo abanikazi bazo.",
+					"Uma uyisibambi samalungelo futhi ufisa ukuthi okuthile okuqukethwe kushintshwe noma kususwe, sicela uxhumane nathi: sizophatha isicelo sakho ngokushesha okukhulu."
+				]
+			},
+			{
+				"title": "Pokémon Showdown",
+				"paragraphs": [
+					"I-Ft_showdown iphefumulelwe ngokuqondile yi-Pokémon Showdown, isilingisi sezimpi ze-Pokémon ku-inthanethi esadalwa nguGuangcong Luo futhi esigcinwa umphakathi wabaxhasi baso. Umqondo womdlalo, i-interface nemishini yezimpi kuthatha kule phrojekthi, futhi sibonga ababhali bayo ngomsebenzi wabo nokuvula ikhodi yabo.",
+					"I-Pokémon Showdown iyiphrojekthi ezimele engahlangene ne-Ft_showdown. Ngokwayo ayihlangene futhi ayiseketshwa yi-Nintendo noma i-The Pokémon Company."
+				]
+			},
+			{
+				"title": "PokéAPI",
+				"paragraphs": [
+					"Idatha ye-Pokémon esetshenziswa yisevisi (izinhlobo, izinhlobo zamandla, izibalo, amakhono, njll.) isuka ku-PokéAPI, i-API yamahhala evulekile eyadalwa nguPaul Hallett futhi yathuthukiswa umphakathi wabaxhasi. Sibonga bonke ngalo msebenzi wereferensi.",
+					"Idatha enikezwa yi-PokéAPI ihlala iyimpahla yabanikazi bayo bokuqala. I-PokéAPI ayihlangene ne-Ft_showdown."
+				]
+			},
+			{
+				"title": "Ezinye izinsiza",
+				"paragraphs": [
+					"Iphrojekthi iphinde incike emitholampilo namathuluzi anekhodi evulekile, asetshenziswa ngokuvumelana nezimvume zawo. Izinto zokuklama nezomsindo ezingezethu ziyimpahla yababhali bazo.",
+					"Amafonti asetshenziswa kuleli webhusayithi yilawa: stormgust, zt_nature, helpme, ne-made_tommy.",
+					"Uhlu lwabadwebi imisebenzi yabo esetshenziswe kuwebhusayithi yethu:"
+				],
+				"bullets": [
+					"Iwolopheya yekhaya ye-Reshiram: \"Pokemon: Horizon – vtas\"",
+					"Iwolopheya yekhaya ye-Zoroark: \"TCG Hisuian Zoroark – Kouki Saito\"",
+					"Iwolopheya yekhaya ye-Gardevoir ne-Darkrai: \"Umdwebi ongaziwa\"",
+					"Iwolopheya yekhaya ye-Kyurem: \"Kyurem PDM – shusical\"",
+					"Iwolopheya yekhaya ye-N ne-Reshiram: \"N and Reshiram – yuunchan\"",
+					"Iwolopheya yekhaya ye-Gardevoir: \"Moonblast – bluekomadori\"",
+					"Iwolopheya yekhaya ye-Rayquaza: \"DELTA – Astero (あすてろ)\"",
+					"Iwolopheya yekhaya ye-Frigibax: \"Frigibax from Paradox Rift – satoma\"",
+					"Isithombe seprofayela esizenzakalelayo: \"Free pokemon profile pictures – sop (smallwhaledraws)\"",
+					"Umqeqeshi u-Zinnia: \"Zinnia (Pokémon Showdown) – Gnomowladny\"",
+					"Umqeqeshi u-Adaman: \"Adaman (Pokémon Showdown) – Brumirage\""
+				]
+			},
+			{
+				"title": "Iqembu lephrojekthi",
+				"paragraphs": [
+					"I-Ft_showdown yaklanywa yathuthukiswa njengengxenye yephrojekthi ye-Ft_transcendence ngu:"
+				],
+				"bullets": [
+					"rruiz — Umthuthukisi we-Backend",
+					"alebaron — Umthuthukisi we-Frontend",
+					"tcolson — Umthuthukisi we-Fullstack",
+					"ancourti — Unjiniyela we-DevOps"
+				]
+			},
+			{
+				"title": "Xhumana nathi",
+				"paragraphs": [
+					"Nganoma yimuphi umbuzo mayelana nabanikezwa ibhaso noma noma yisiphi isicelo sokususwa kokuqukethwe:"
+				],
+				"bullets": [
+					"Xhumana: contact@ft_showdown.42.localhost"
+				]
+			}
+		],
+		"contact": "Nganoma yimuphi umbuzo mayelana nalaba nikezwa ibhaso, sicela uxhumane nekheli elingenhla."
+	}
 }

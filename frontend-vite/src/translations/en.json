@@ -14,7 +14,9 @@
 		"just_error": "Error",
 		"copied": "Copied",
 		"cancel": "Cancel",
-		"saving": "Saving..."
+		"saving": "Saving...",
+		"next": "Next",
+		"previous": "Previous"
 	},
 	"header": { "login": "Log in", "register": "Sign in" },
 	"navigation": {

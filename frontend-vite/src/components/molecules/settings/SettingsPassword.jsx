@@ -73,6 +73,7 @@ const SettingsPassword = ({ text, field, showSnackbar }) => {
 
 	const cancelEditing = () => {
 		setInputValue(value);
+		setSecondValue(value);
 		reset();
 		setIsEditing(false);
 	};
@@ -83,6 +84,7 @@ const SettingsPassword = ({ text, field, showSnackbar }) => {
 		// Rien n'a changé : on quitte simplement le mode édition
 		if (newValue === value) {
 			setIsEditing(false);
+			setSecondValue("");
 			return;
 		}
 
@@ -99,7 +101,8 @@ const SettingsPassword = ({ text, field, showSnackbar }) => {
 				// On ne quitte le mode édition qu'en cas de succès,
 				// sinon l'utilisateur perd sa saisie et ne voit pas l'erreur
 				onSuccess: () => {
-					setIsEditing(false),
+					setIsEditing(false);
+					setSecondValue("");
 					showSnackbar("success", t("settings.success"));
 					setFormError(null);
 				},
