@@ -70,10 +70,17 @@ const NewTeamModal = ({ mode, onClose, showSnackbar }) => {
 		setFormError(null);
 
         const form_data = Object.fromEntries(new FormData(e.currentTarget));
+		const teamName = String(form_data.name ?? "").trim();
+
+		// Vérification simple : pas de nom vide ou trop long
+		if (!teamName || teamName.length > 40) {
+			setFormError(t("common.error"));
+			return;
+		}
 
 		mutate(
 			{
-				team_name: form_data.name
+				team_name: teamName
 			},
 			{ 
 				onSuccess: () => {
@@ -92,7 +99,7 @@ const NewTeamModal = ({ mode, onClose, showSnackbar }) => {
 			{errorMessage && (<p role="alert" className="bg-error p-1 mb-4 text-xs w-60 m-auto rounded text-center">{errorMessage}</p>)}
 
             <form onSubmit={handleSubmit} className="flex flex-col items-center gap-3">
-                <LabelInput name="name" txt_label={t('teambuilder.team.name')} type="text" class_css="lbl-input" css_input="input-yellow" required={true}/>
+                <LabelInput name="name" txt_label={t('teambuilder.team.name')} type="text" class_css="lbl-input" css_input="input-yellow" required={true} maxLength={40}/>
 
                 <LinkButton
                     type="submit"

@@ -14,7 +14,9 @@
 		"just_error": "Error",
 		"copied": "Copied",
 		"cancel": "Cancel",
-		"saving": "Saving..."
+		"saving": "Saving...",
+		"next": "Next",
+		"previous": "Previous"
 	},
 	"header": { "login": "Log in", "register": "Sign in" },
 	"navigation": {
@@ -51,9 +53,10 @@
 				"number": "Invalid password, must contain at least 1 number.",
 				"too_short": "Invalid password, password is too short, must be at least 8 characters.",
 				"mismatch": "Confirmation password doesn't match.",
-				"wrong_charac": "Password must contain only letters, numbers and hyphens."
+				"wrong_charac": "Username must contain only letters, numbers and hyphens."
 			},
-			"invalid_connexion": "Invalid username or password.",
+		"invalid_connexion": "Invalid username or password.",
+		"invalid_email": "Invalid email, must contain a period and an @.",
 		"invalid_password": "Invalid password.",
 			"connexion_issues": "Can't connect to the Database",
 			"default": "Unexepected Error"
@@ -252,7 +255,8 @@
 			"win": {
 				"ko": "{{player}} won the battle!",
 				"forfeit": "{{player}} won the battle by forfeit.",
-				"disconnected": "{{player}} won the battle because the opponent disconnected."
+				"disconnected": "{{player}} won the battle because the opponent disconnected.",
+				"timeout": "The battle ended because someone timeout."
 			},
 			"status": {
 				"poison": {

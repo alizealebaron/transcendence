@@ -557,6 +557,7 @@ const TeamName = ({name, setName, is_visitor}) => {
 					onChange={(e) => setInputValue(e.target.value)}
 					onKeyDown={handleKeyDown}
 					autoFocus
+					maxLength={40}
 					className='input input-blue p-1'
 				/>
 

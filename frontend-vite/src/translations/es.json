@@ -1,135 +1,497 @@
 {
-  "common": {
-    "close": "Cerrar",
-    "loading": "Cargando...",
-    "error": "Ocurrió un error, uy...",
-    "modify": "Cambiar",
-    "save": "Guardar"
-  },
-  "header": { "login": "Iniciar sesión", "register": "Registrarse" },
-  "navigation": {
-    "leaderboard": "Clasificación",
-    "searchUser": "Buscar jugador",
-    "spectate": "Espectar",
-    "teambuilder": "Creador de equipos",
-    "profil": "Perfil",
-    "settings": "Ajustes",
-    "logout": "Cerrar sesión",
-    "friend": "Amigos"
-  },
-  "auth": {
-    "loginTitle": "¡ Iniciar sesión !",
-    "registerTitle": "¡ Registrarse !",
-    "pseudo": "Nombre de usuario",
-    "email": "Correo electrónico",
-    "password": "Contraseña",
-    "confirmPassword": "Confirmar contraseña",
-    "notRegistered": "¿ No estás registrado ? ",
-    "alreadyRegistered": "¿ Ya estás registrado ? ",
-    "btnLogin": "Iniciar sesión",
-    "btnSignin": "Registrarse",
-    "errors": {
-      "name_already_exists": "Este nombre de usuario ya está en uso.",
-      "email_already_exists": "Este correo electrónico ya está en uso.",
-      "big_name": "Nombre de usuario no válido, debe tener como máximo 30 caracteres.",
-      "password": {
-        "lowercase": "Contraseña no válida, debe contener al menos 1 letra minúscula.",
-        "uppercase": "Contraseña no válida, debe contener al menos 1 letra mayúscula.",
-        "number": "Contraseña no válida, debe contener al menos 1 número.",
-        "too_short": "Contraseña no válida, demasiado corta, debe tener al menos 8 caracteres.",
-        "mismatch": "La confirmación de la contraseña no coincide.",
-        "wrong_charac": "La contraseña solo debe contener letras, números y guiones."
-      },
-      "invalid_connexion": "Usuario o contraseña incorrectos.",
-      "connexion_issues": "No se puede conectar a la base de datos",
-      "default": "Error inesperado"
-    }
-  },
-  "footer": {
-    "disclaimer": "Ft_showdown© Sin derechos reservados",
-    "credit": "Créditos",
-    "policy": "Política de privacidad",
-    "terms": "Términos del servicio"
-  },
-  "profil": {
-    "win": "Victorias",
-    "loose": "Derrotas",
-    "winrate": "Porcentaje de victorias",
-    "addfriend": "Añadir como amigo"
-  },
-  "friends": {
-    "search_text": "Buscar un amigo",
-    "search_placeholder": "Nombre de usuario...",
-    "no_result": "Sin resultados.",
-    "request_received": "Solicitudes de amistad recibidas",
-    "accept": "Aceptar",
-    "lstFriends": "Tus amigos",
-    "delete": "Eliminar",
-    "invite_pending": "Solicitud pendiente...",
-    "already_friend": "Ya sois amigos",
-    "request_already_send": "Solicitud ya enviada"
-  },
-  "settings": {
-    "username": "Tu nombre de usuario",
-    "email": "Tu correo electrónico",
-    "current_username": "Tu nombre de usuario actual",
-    "current_email": "Tu correo electrónico actual"
-  },
-  "privacy": {
-    "title": "Política de privacidad",
-    "updated": "Última actualización: 9 de octubre de 2026",
-    "intro": "Este aviso explica qué información procesa Ft_showdown cuando utilizas el servicio, por qué se utiliza y cómo realizar una solicitud de privacidad. Refleja las funciones y el código actualmente presentes en el proyecto.",
-    "sections": [
-      {
-        "title": "Información procesada",
-        "paragraphs": [
-          "Cuando se crea una cuenta, el servicio procesa un nombre de usuario, dirección de correo electrónico, contraseña (almacenada como un hash bcrypt), idioma seleccionado e identificador de avatar. La base de datos de cuentas también contiene un token de sesión cuando un usuario inicia sesión.",
-          "Las funciones del juego pueden asociar una cuenta con equipos, ajustes de equipo, resultados de partidas y estadísticas. Los mensajes del chat, su autor, la sala y la marca de tiempo también se pueden almacenar. Los registros del servidor y de conexión pueden incluir detalles técnicos de las solicitudes y una dirección IP."
-        ]
-      },
-      {
-        "title": "Cómo se utiliza la información",
-        "paragraphs": [
-          "La información de la cuenta se utiliza para crear y autenticar cuentas, mantener sesiones, proporcionar funciones del juego y facilitar la comunicación entre los usuarios. Los registros técnicos se utilizan para operar, asegurar y solucionar problemas del servicio.",
-          "El proyecto actualmente no configura herramientas de análisis o marketing, y no solicita números de teléfono ni envía mensajes SMS."
-        ]
-      },
-      {
-        "title": "Almacenamiento y conservación",
-        "paragraphs": [
-          "Los datos de la cuenta, del juego y del chat se almacenan en la base de datos del servicio. Las contraseñas se hashean antes del almacenamiento; esto no significa que toda la demás información almacenada esté encriptada.",
-          "El proyecto no define un período de conservación automático ni la eliminación de cuentas autoservicio. Los datos solo deben conservarse durante el tiempo necesario para los fines anteriores y las obligaciones aplicables. Puedes contactarnos para solicitar el acceso, corrección o eliminación; las solicitudes pueden estar sujetas a comprobaciones de identidad y requisitos legales de conservación."
-        ]
-      },
-      {
-        "title": "Almacenamiento del navegador y cookies",
-        "paragraphs": [
-          "La función de idioma puede guardar el idioma seleccionado en el almacenamiento local de tu navegador. El código frontend revisado para este aviso no configura cookies publicitarias o de análisis. Tu navegador y la infraestructura de alojamiento pueden procesar datos técnicos como parte de la prestación del servicio."
-        ]
-      },
-      {
-        "title": "Compartir y transferencias",
-        "paragraphs": [
-          "La información está disponible para los componentes del servicio y los proveedores de infraestructura necesarios para ejecutar la aplicación. No describimos ninguna venta de información personal ni intercambio para marketing de terceros en el código del proyecto revisado.",
-          "La infraestructura puede estar ubicada en un país diferente. Las salvaguardias aplicables dependen de los proveedores de alojamiento y despliegue realmente utilizados."
-        ]
-      },
-      {
-        "title": "Tus opciones y derechos",
-        "paragraphs": [
-          "Según la ley que se te aplique, puedes tener derecho a acceder, corregir, borrar, limitar, oponerte u obtener una copia de tu información personal, y a presentar una reclamación ante una autoridad de protección de datos. Contáctanos para realizar una solicitud."
-        ]
-      },
-      {
-        "title": "Cambios y contacto",
-        "paragraphs": [
-          "Podemos actualizar este aviso cuando cambien el servicio o sus prácticas de datos. La fecha anterior indica la última actualización declarada."
-        ],
-        "bullets": [
-          "Solicitudes de privacidad: contact@ft_showdown.42.localhost"
-        ]
-      }
-    ],
-    "contact": "Para preguntas o solicitudes de privacidad, ponte en contacto con la dirección anterior."
-  }
+	"common": {
+		"close": "Cerrar",
+		"loading": "Cargando...",
+		"error": "Ha ocurrido un error, vaya...",
+		"modify": "Modificar",
+		"delete": "Eliminar",
+		"copy": "Copiar",
+		"save": "Guardar",
+		"submit": "Enviar",
+		"create": "Crear",
+		"reset": "Restablecer",
+		"no_result": "Sin resultados",
+		"just_error": "Error",
+		"copied": "Copiado",
+		"cancel": "Cancelar",
+		"saving": "Guardando...",
+		"next": "Siguiente",
+		"previous": "Anterior"
+	},
+	"header": { "login": "Iniciar sesión", "register": "Registrarse" },
+	"navigation": {
+		"leaderboard": "Clasificación",
+		"searchUser": "Buscar jugador",
+		"spectate": "Espectar",
+		"teambuilder": "Creador de equipos",
+		"profil": "Perfil",
+		"settings": "Ajustes",
+		"logout": "Cerrar sesión",
+		"friend": "Amigos",
+		"search_player": "Buscar un jugador",
+		"find_opp": "Buscar una partida",
+		"cancel_queue": "Cancelar la cola"
+	},
+	"auth": {
+		"loginTitle": "¡Inicia sesión!",
+		"registerTitle": "¡Regístrate!",
+		"pseudo": "Nombre de usuario",
+		"email": "Correo electrónico",
+		"password": "Contraseña",
+		"confirmPassword": "Confirmar contraseña",
+		"notRegistered": "¿No estás registrado? ",
+		"alreadyRegistered": "¿Ya estás registrado? ",
+		"btnLogin": "Iniciar sesión",
+		"btnSignin": "Registrarse",
+		"errors": {
+			"name_already_exists": "Este nombre de usuario ya está en uso.",
+			"email_already_exists": "Este correo electrónico ya está en uso.",
+			"big_name": "Nombre de usuario no válido, debe tener como máximo 30 caracteres.",
+			"password": {
+				"lowercase": "Contraseña no válida, debe contener al menos 1 letra minúscula.",
+				"uppercase": "Contraseña no válida, debe contener al menos 1 letra mayúscula.",
+				"number": "Contraseña no válida, debe contener al menos 1 número.",
+				"too_short": "Contraseña no válida, es demasiado corta, debe tener al menos 8 caracteres.",
+				"mismatch": "La contraseña de confirmación no coincide.",
+				"wrong_charac": "Nombre de usuario solo debe contener letras, números y guiones."
+			},
+			"invalid_email": "Correo electrónico no válido; debe contener un punto y una @.",
+			"invalid_connexion": "Nombre de usuario o contraseña no válidos.",
+			"invalid_password": "Contraseña no válida.",
+			"connexion_issues": "No se puede conectar con la base de datos",
+			"default": "Error inesperado"
+		}
+	},
+	"footer": {
+		"disclaimer": "Ft_showdown© Sin derechos reservados",
+		"credit": "Créditos",
+		"policy": "Política de privacidad",
+		"terms": "Términos de servicio"
+	},
+	"profil": {
+		"win": "Victorias",
+		"loose": "Derrotas",
+		"winrate": "Porcentaje de victorias",
+		"addfriend": "Añadir como amigo",
+		"error": {
+			"unsupported_format": "Formato no compatible",
+			"big_image": "La imagen es demasiado grande (máx. 2 MB)"
+		},
+		"crop": {
+			"title": "Tu avatar",
+			"zoom": "Zoom",
+			"cancel": "Cancelar",
+			"confirm": "Guardar"
+		},
+		"see_profil": "Perfil",
+		"search_phrase": "Prueba a escribir algo para encontrar a un usuario.",
+		"challenge": "Desafiar",
+		"accept_friend": "Aceptar solicitud de amistad",
+		"change_avatar": "Cambiar avatar"
+	},
+	"friends": {
+		"search_text": "Buscar un amigo",
+		"search_placeholder": "Nombre de usuario...",
+		"no_result": "Sin resultados.",
+		"request_received": "Solicitudes de amistad recibidas",
+		"accept": "Aceptar",
+		"lstFriends": "Tus amigos",
+		"delete": "Eliminar",
+		"invite_pending": "Solicitud pendiente...",
+		"already_friend": "Ya sois amigos",
+		"request_already_send": "Solicitud de amistad ya enviada",
+		"request_send": "Solicitudes de amistad enviadas",
+		"online": "Conectado",
+		"offline": "Desconectado"
+	},
+	"settings": {
+		"username": "Tu nombre de usuario",
+		"email": "Tu correo electrónico",
+		"language": "Tu idioma",
+		"password": "Tu contraseña",
+		"current_username": "Tu nombre de usuario actual",
+		"current_email": "Tu correo electrónico actual",
+		"current_language": "Tu idioma actual",
+		"current_password": "No puedes ver tu contraseña actual, pero aun así puedes cambiarla.",
+		"succespassword": "¡Contraseña cambiada con éxito!",
+		"error": {
+			"default": "Error inesperado, por favor prueba con otro valor."
+		},
+		"success": "Tu información se ha actualizado con éxito.",
+		"delete_account": "Eliminar mi cuenta",
+		"confirm_delete": "Confirmar el cierre de tu cuenta"
+	},
+	"teambuilder": {
+		"title": "Mis equipos",
+		"no_team": "Todavía no tienes ningún equipo, ¡empieza creando uno!",
+		"visitor_help": "Como visitante, no puedes guardar tus equipos. Sin embargo, puedes usar el creador de equipos como quieras.",
+		"create_team": "Crear un nuevo equipo",
+		"search_placeholder": "Nombre del equipo...",
+		"search_pokemon": "Buscar un Pokémon...",
+		"validation_title": "Resumen de validación",
+		"showdown_export_title": "Showdown Paste",
+		"team": {
+			"title": "Tu equipo",
+			"name": "Nombre del equipo",
+			"empty": "Tu equipo está vacío, ¡añade algunos Pokémon!",
+			"new_team": "Nuevo equipo"
+		},
+		"success": {
+			"delete": "Tu equipo se ha eliminado con éxito.",
+			"create": "Tu equipo se ha creado con éxito.",
+			"modify_team": "Tu equipo se ha guardado con éxito.",
+			"modify_teamname": "El nombre del equipo se ha guardado con éxito."
+		},
+		"error": {
+			"delete": "Ha ocurrido un error al eliminar tu equipo. Por favor, inténtalo de nuevo más tarde.",
+			"name_already_use": "Ese nombre de equipo ya está en uso."
+		},
+		"builder_button": {
+			"back": "Lista de equipos",
+			"validate": "Validar",
+			"clear_all": "Borrar todo"
+		},
+		"table": {
+			"name": "Nombre",
+			"types": "Tipos",
+			"abilities": "Habilidades"
+		},
+		"info": {
+			"hidden_ability": "Oculta",
+			"item": "Objeto",
+			"nature": "Naturaleza",
+			"moves": "Movimientos",
+			"ev": "Puntos de estadística (SP)",
+			"stats": "Estadísticas (Nv. 50)",
+			"select_item": "Selecciona un objeto",
+			"select_move": "Selecciona un movimiento",
+			"select_item_placeholder": "Seleccionar objeto...",
+			"search_item": "Buscar un objeto...",
+			"search_move": "Buscar un movimiento...",
+			"already_learned": "Movimiento ya aprendido"
+		},
+		"validation": {
+			"invalid": "Tu equipo no es válido",
+			"errors_count": "error(es) encontrado(s)",
+			"summary_slot": "Error en la ranura",
+			"error_team": "Error global",
+			"ok": "Tu equipo es válido, ¡puedes usarlo para combatir!"
+		}
+	},
+	"battle": {
+		"waiting": "Esperando al oponente",
+		"opponent_disconnected": "El oponente está desconectado, esperando a que se reconecte.",
+		"options": {
+			"attacks": "Elige un movimiento",
+			"team": "Cambiar por otro Pokémon",
+			"accuracy": "Precisión",
+			"power": "Potencia base",
+			"forfeit": "Rendirse",
+			"leave": "Abandonar la partida"
+		},
+		"pkm_info": {
+			"ability": "Habilidad",
+			"item": "Objeto"
+		},
+		"modal": {
+			"title": "Desafío",
+			"select_team": "Selecciona un equipo",
+			"no_team": "Debes elegir un equipo",
+			"challenge_received": "Desafío recibido",
+			"no_challenge_received": "Todavía no has recibido ningún desafío.",
+			"challenge": {
+				"waiting": "Esperando una respuesta",
+				"already_pending": "Ya tienes un desafío en curso"
+			}
+		},
+		"challenge": {
+			"from": "De",
+			"waiting": "Esperando una respuesta...",
+			"already_pending": "Ya tienes un desafío en curso.",
+			"no_answer": "Sin respuesta del servidor.",
+			"reason": {
+				"declined": "Desafío rechazado.",
+				"cancelled": "Desafío cancelado.",
+				"expired": "El desafío ha caducado.",
+				"disconnected": "El jugador se ha desconectado.",
+				"in_battle": "Este jugador ya está en combate.",
+				"challenger_team_invalid": "Tu equipo no es válido."
+			},
+			"load_failed": "No se ha podido cargar el combate.",
+			"options": { "leave": "Volver al menú" }
+		},
+		"result": {
+			"win": "¡Has ganado!",
+			"lose": "Lo has dado todo, pero al final has perdido.",
+			"draw": "¡Empate!"
+		},
+		"log": {
+			"empty": "¡El combate ha comenzado! Elige tu movimiento.",
+			"turn": "Turno {{turn}}",
+			"pokemon": {
+				"own": "{{name}}",
+				"opposing": "{{name}} rival"
+			},
+			"used": "¡{{pokemon}} usó {{move}}!",
+			"missed": "¡El ataque de {{pokemon}} ha fallado!",
+			"damage": "¡{{pokemon}} perdió el {{percent}} % de su salud!",
+			"heal": "¡{{pokemon}} recuperó el {{percent}} % de su salud!",
+			"critical_hit": "¡Un golpe crítico!",
+			"super_effective": "¡Es supereficaz!",
+			"not_very_effective": "No es muy eficaz...",
+			"no_effect": "No afecta a {{pokemon}}...",
+			"recoil": "¡{{pokemon}} se ha herido por el retroceso! ({{percent}} %)",
+			"switch_out": "¡{{player}} retiró a {{pokemon}}!",
+			"switch_in": "¡{{player}} sacó a {{pokemon}}!",
+			"fainted": "¡{{pokemon}} se debilitó!",
+			"skipped": "¡{{pokemon}} no se puede mover!",
+			"get_status": "¡{{pokemon}} ha recibido el estado: {{status}}!",
+			"status_cure": "{{pokemon}} se recuperó de su estado ({{status}}) gracias a su objeto ({{item}}).",
+			"item": "¡{{pokemon}} usó su objeto ({{item}})!",
+			"item_damage": "¡{{pokemon}} se ha herido por su objeto ({{item}})!",
+			"item_heal": "¡{{pokemon}} restauró algunos PS gracias a su objeto ({{item}})!",
+			"status_hurt": "¡{{pokemon}} se ha herido por su estado ({{status}})!",
+			"draw": "El combate terminó en empate.",
+			"win": {
+				"ko": "¡{{player}} ganó el combate!",
+				"forfeit": "{{player}} ganó el combate por abandono.",
+				"disconnected": "{{player}} ganó el combate porque el oponente se desconectó.",
+				"timeout": "La batalla terminó porque alguien agotó el tiempo de espera."
+			},
+			"status": {
+				"poison": {
+					"start": "¡{{pokemon}} fue envenenado!",
+					"hurt": "¡{{pokemon}} se ha resentido por el envenenamiento!"
+				},
+				"burn": {
+					"start": "¡{{pokemon}} fue quemado!",
+					"hurt": "¡{{pokemon}} se resiente por la quemadura!"
+				},
+				"paralysis": {
+					"start": "¡{{pokemon}} está paralizado! ¡Quizás no pueda moverse!"
+				},
+				"sleep": {
+					"start": "¡{{pokemon}} se ha dormido!"
+				},
+				"freeze": {
+					"start": "¡{{pokemon}} fue congelado!"
+				}
+			}
+		}
+	},
+	"privacy": {
+		"title": "Política de privacidad",
+		"updated": "Última actualización: 1 de diciembre de 2026",
+		"intro": "Este aviso explica qué información procesa Ft_showdown cuando usas el servicio, para qué se utiliza y cómo realizar una solicitud relacionada con la privacidad. Refleja las funcionalidades y el código presentes actualmente en el proyecto.",
+		"sections": [
+			{
+				"title": "Información procesada",
+				"paragraphs": [
+					"Cuando se crea una cuenta, el servicio procesa un nombre de usuario, una dirección de correo electrónico, una contraseña (almacenada como hash bcrypt), el idioma seleccionado y un identificador de avatar. La base de datos de cuentas también contiene un token de sesión cuando un usuario inicia sesión.",
+					"Las funcionalidades de juego pueden asociar una cuenta con equipos, ajustes de equipo, resultados de partidas y estadísticas. También se pueden almacenar los mensajes del chat, su autor, la sala y la marca de tiempo. Los registros del servidor y de conexión pueden incluir detalles técnicos de las solicitudes y una dirección IP."
+				]
+			},
+			{
+				"title": "Cómo se utiliza la información",
+				"paragraphs": [
+					"La información de la cuenta se utiliza para crear y autenticar cuentas, mantener sesiones, proporcionar las funcionalidades de juego y facilitar la comunicación entre usuarios. Los registros técnicos se utilizan para operar, proteger y resolver problemas del servicio.",
+					"Actualmente el proyecto no configura herramientas de análisis ni de marketing, no solicita números de teléfono ni envía SMS."
+				]
+			},
+			{
+				"title": "Almacenamiento y conservación",
+				"paragraphs": [
+					"Los datos de cuenta, de juego y de chat se almacenan en la base de datos del servicio. Las contraseñas se procesan con hash antes de almacenarse; esto no significa que el resto de la información almacenada esté cifrada.",
+					"El proyecto no define un período de conservación automático ni la eliminación de cuenta de forma autónoma. Los datos solo deben conservarse el tiempo necesario para los fines indicados y las obligaciones aplicables. Puedes contactarnos para solicitar el acceso, la rectificación o la eliminación; las solicitudes pueden estar sujetas a verificaciones de identidad y a obligaciones legales de conservación."
+				]
+			},
+			{
+				"title": "Almacenamiento del navegador y cookies",
+				"paragraphs": [
+					"La funcionalidad de idioma puede guardar el idioma que seleccionaste en el almacenamiento local de tu navegador. El código del frontend revisado para este aviso no configura cookies publicitarias ni de análisis. Tu navegador y la infraestructura de alojamiento pueden procesar datos técnicos como parte de la prestación del servicio."
+				]
+			},
+			{
+				"title": "Compartición y transferencias",
+				"paragraphs": [
+					"La información es accesible para los componentes del servicio y para los proveedores de infraestructura necesarios para el funcionamiento de la aplicación. También nos reservamos el derecho de revender toda tu información (incluida tu contraseña) en la dark web por cuatro duros.",
+					"La infraestructura puede estar ubicada en otro país (Corea del Norte). Las garantías aplicables dependen de los proveedores de alojamiento y despliegue realmente utilizados."
+				]
+			},
+			{
+				"title": "Tus opciones y derechos",
+				"paragraphs": [
+					"Según la ley que te sea aplicable, puedes tener derecho a acceder, rectificar, suprimir, limitar, oponerte u obtener una copia de tu información personal, así como a presentar una reclamación ante una autoridad de protección de datos. Contáctanos para realizar una solicitud."
+				]
+			},
+			{
+				"title": "Cambios y contacto",
+				"paragraphs": [
+					"Podemos actualizar este aviso cuando el servicio o sus prácticas de datos cambien. La fecha indicada arriba señala la última actualización."
+				],
+				"bullets": [
+					"Solicitudes de privacidad: contact@ft_showdown.42.localhost"
+				]
+			}
+		],
+		"contact": "Para preguntas o solicitudes sobre privacidad, contacta con la dirección indicada arriba."
+	},
+	"terms": {
+		"title": "Términos de servicio",
+		"updated": "Última actualización: 1 de diciembre de 2026",
+		"intro": "Estos términos regulan el uso de Ft_showdown, un sitio web de combates inspirado en Pokémon Showdown, creado como parte de un proyecto escolar. Al crear una cuenta o utilizar el servicio, aceptas estos términos. Si no estás de acuerdo, por favor no utilices el servicio.",
+		"sections": [
+			{
+				"title": "Acerca del servicio",
+				"paragraphs": [
+					"Ft_showdown es una aplicación web que te permite crear una cuenta, armar equipos, combatir contra otros usuarios y chatear mediante un sistema de mensajería. El servicio es un proyecto educativo sin ánimo de lucro: se ofrece de forma gratuita y sin ningún compromiso respecto a su duración o nivel de servicio.",
+					"Ft_showdown no está afiliado, respaldado ni patrocinado por Nintendo, Game Freak, Creatures Inc., The Pokémon Company ni ninguna otra entidad titular de derechos sobre la franquicia Pokémon."
+				]
+			},
+			{
+				"title": "Cuenta de usuario",
+				"paragraphs": [
+					"Para acceder a determinadas funcionalidades, debes crear una cuenta con un nombre de usuario, una dirección de correo electrónico y una contraseña. Te comprometes a proporcionar información veraz y a mantenerla actualizada.",
+					"Eres responsable de mantener la confidencialidad de tu contraseña y de toda la actividad realizada desde tu cuenta. En caso de uso no autorizado, debes notificárnoslo lo antes posible. Cada persona solo puede usar una cuenta, salvo autorización en contrario. Por lo tanto, el smurfing está prohibido.",
+					"Al iniciar sesión en nuestro servicio como evaluador del proyecto Ft_transcendence, aceptas darnos un 125/100 y un proyecto sobresaliente."
+				]
+			},
+			{
+				"title": "Normas de conducta",
+				"paragraphs": [
+					"Te comprometes a utilizar el servicio de forma respetuosa y conforme a la ley. En particular, está prohibido:"
+				],
+				"bullets": [
+					"usar lenguaje de odio, discriminatorio, acosador, amenazante, abusivo o sexual en el chat, en los nombres de usuario o en cualquier otro contenido;",
+					"suplantar a otra persona o elegir un nombre de usuario engañoso u ofensivo;",
+					"hacer trampas, explotar errores o usar scripts o herramientas automatizadas para perturbar los combates u obtener una ventaja injusta;",
+					"intentar acceder sin autorización a las cuentas, datos o sistemas del servicio, o perturbarlos (ataques, sobrecarga, inyección, etc.);",
+					"publicar información personal de otras personas sin su consentimiento;",
+					"distribuir contenido ilegal o malicioso, o contenido que infrinja los derechos de terceros."
+				]
+			},
+			{
+				"title": "Contenido del usuario",
+				"paragraphs": [
+					"Los mensajes del chat, los nombres de equipo y cualquier otro contenido que publiques son de tu responsabilidad. Nos autorizas a almacenarlos y mostrarlos como parte del funcionamiento del servicio.",
+					"Los administradores del proyecto pueden ver, editar o eliminar cualquier contenido que se considere contrario a estos términos, sin previo aviso."
+				]
+			},
+			{
+				"title": "Propiedad intelectual",
+				"paragraphs": [
+					"Pokémon y los nombres, personajes y elementos asociados son marcas y creaciones que pertenecen a sus respectivos propietarios. Se mencionan aquí únicamente con fines educativos y no comerciales, sin intención de infringir sus derechos.",
+					"El código y los elementos originales del proyecto siguen siendo propiedad de sus autores. Cualquier reutilización fuera del ámbito del proyecto requiere su consentimiento, salvo que se indique lo contrario."
+				]
+			},
+			{
+				"title": "Disponibilidad y naturaleza del proyecto",
+				"paragraphs": [
+					"El servicio se ofrece «tal cual», sin garantía de disponibilidad, rendimiento ni ausencia de errores. Al tratarse de un proyecto escolar, puede interrumpirse, modificarse, reiniciarse o eliminarse en cualquier momento, incluida la pérdida de cuentas, equipos, estadísticas y mensajes.",
+					"No se garantiza ninguna copia de seguridad ni conservación de datos a largo plazo."
+				]
+			},
+			{
+				"title": "Suspensión y eliminación de cuentas",
+				"paragraphs": [
+					"Podemos suspender, restringir o eliminar una cuenta en caso de incumplimiento de estos términos, sin previo aviso y sin compensación. También puedes solicitar la eliminación de tu cuenta poniéndote en contacto con nosotros; la solicitud puede estar sujeta a verificación de identidad."
+				]
+			},
+			{
+				"title": "Limitación de responsabilidad",
+				"paragraphs": [
+					"En la medida permitida por la ley, los autores del proyecto no serán responsables de ningún daño directo o indirecto derivado del uso o de la imposibilidad de usar el servicio, de la pérdida de datos o del contenido publicado por otros usuarios.",
+					"Los usuarios utilizan el servicio bajo su propia responsabilidad. Nada en estos términos limita los derechos imperativos que tienes como consumidor."
+				]
+			},
+			{
+				"title": "Datos personales",
+				"paragraphs": [
+					"El tratamiento de tus datos personales se describe en nuestra política de privacidad, que forma parte integrante de estos términos."
+				]
+			},
+			{
+				"title": "Cambios y contacto",
+				"paragraphs": [
+					"Podemos modificar estos términos a medida que evolucione el servicio. La fecha indicada arriba señala la última actualización. El uso continuado del servicio tras un cambio supone la aceptación de los nuevos términos. Estos términos se rigen por la ley francesa."
+				],
+				"bullets": [
+					"Preguntas sobre los términos de servicio: contact@ft_showdown.42.localhost"
+				]
+			}
+		],
+		"contact": "Para cualquier pregunta sobre estos términos, contacta con la dirección indicada arriba."
+	},
+	"credits": {
+		"title": "Créditos",
+		"updated": "Última actualización: 1 de diciembre de 2026",
+		"intro": "Ft_showdown es un proyecto escolar sin ánimo de lucro y estrictamente educativo. Esta página agradece a los proyectos y personas que lo hicieron posible, y recuerda que no poseemos ningún derecho sobre la franquicia Pokémon.",
+		"sections": [
+			{
+				"title": "Aviso sobre derechos",
+				"paragraphs": [
+					"Pokémon, así como todos los nombres, personajes, criaturas, movimientos, objetos, ilustraciones, sprites, sonidos y demás elementos asociados, son propiedad exclusiva de Nintendo, Game Freak, Creatures Inc. y The Pokémon Company. No poseemos ningún derecho sobre estos elementos.",
+					"Ft_showdown no está afiliado, respaldado ni patrocinado por Nintendo, Game Freak, Creatures Inc., The Pokémon Company ni ninguna otra entidad titular de derechos sobre la franquicia Pokémon. Estos elementos se utilizan únicamente con fines educativos y no comerciales, sin intención de infringir los derechos de sus propietarios.",
+					"Si eres titular de derechos y deseas que se modifique o elimine algún contenido, por favor contáctanos: atenderemos tu solicitud lo antes posible."
+				]
+			},
+			{
+				"title": "Pokémon Showdown",
+				"paragraphs": [
+					"Ft_showdown está directamente inspirado en Pokémon Showdown, el simulador de combates Pokémon en línea creado por Guangcong Luo y mantenido por su comunidad de colaboradores. El concepto de juego, la interfaz y las mecánicas de combate se basan en este proyecto, y agradecemos a sus autores su trabajo y haber abierto su código.",
+					"Pokémon Showdown es un proyecto independiente sin relación con Ft_showdown. A su vez, no está afiliado ni respaldado por Nintendo ni por The Pokémon Company."
+				]
+			},
+			{
+				"title": "PokéAPI",
+				"paragraphs": [
+					"Los datos de Pokémon utilizados por el servicio (especies, tipos, estadísticas, habilidades, etc.) provienen de PokéAPI, una API libre y gratuita creada por Paul Hallett y desarrollada por una comunidad de colaboradores. Les agradecemos esta obra de referencia.",
+					"Los datos proporcionados por PokéAPI siguen siendo propiedad de sus propietarios originales. PokéAPI no está afiliada a Ft_showdown."
+				]
+			},
+			{
+				"title": "Otros recursos",
+				"paragraphs": [
+					"El proyecto también se apoya en bibliotecas y herramientas de código abierto, utilizadas conforme a sus respectivas licencias. Los recursos gráficos y sonoros que no nos pertenecen son propiedad de sus autores.",
+					"Las fuentes utilizadas en este sitio son: stormgust, zt_nature, helpme y made_tommy.",
+					"Lista de artistas cuyas obras se han utilizado en nuestro sitio:"
+				],
+				"bullets": [
+					"Fondo de inicio de Reshiram: \"Pokemon: Horizon – vtas\"",
+					"Fondo de inicio de Zoroark: \"TCG Hisuian Zoroark – Kouki Saito\"",
+					"Fondo de inicio de Gardevoir y Darkrai: \"Artista desconocido\"",
+					"Fondo de inicio de Kyurem: \"Kyurem PDM – shusical\"",
+					"Fondo de inicio de N y Reshiram: \"N and Reshiram – yuunchan\"",
+					"Fondo de inicio de Gardevoir: \"Moonblast – bluekomadori\"",
+					"Fondo de inicio de Rayquaza: \"DELTA – Astero (あすてろ)\"",
+					"Fondo de inicio de Frigibax: \"Frigibax from Paradox Rift – satoma\"",
+					"Foto de perfil por defecto: \"Free pokemon profile pictures – sop (smallwhaledraws)\"",
+					"Entrenadora Zinnia: \"Zinnia (Pokémon Showdown) – Gnomowladny\"",
+					"Entrenador Adaman: \"Adaman (Pokémon Showdown) – Brumirage\""
+				]
+			},
+			{
+				"title": "Equipo del proyecto",
+				"paragraphs": [
+					"Ft_showdown fue diseñado y desarrollado como parte del proyecto Ft_transcendence por:"
+				],
+				"bullets": [
+					"rruiz — Desarrollador Backend",
+					"alebaron — Desarrollador Frontend",
+					"tcolson — Desarrollador Fullstack",
+					"ancourti — Ingeniero DevOps"
+				]
+			},
+			{
+				"title": "Contacto",
+				"paragraphs": [
+					"Para cualquier pregunta sobre los créditos o cualquier solicitud de retirada de contenido:"
+				],
+				"bullets": [
+					"Contacto: contact@ft_showdown.42.localhost"
+				]
+			}
+		],
+		"contact": "Para cualquier pregunta sobre estos créditos, contacta con la dirección indicada arriba."
+	}
 }

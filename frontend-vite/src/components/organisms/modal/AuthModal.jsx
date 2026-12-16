@@ -93,8 +93,20 @@ const AuthModal = ({ mode, onClose, onSwitch }) => {
 
         const form_data = Object.fromEntries(new FormData(e.currentTarget));
 
-		// Debug
-        // console.log(mode, form_data);
+		// Vérifications simples avant l'envoi (le navigateur bloque déjà les champs vides)
+		const name = String(form_data.name ?? "").trim();
+		if (name.length > 30 || !/^[A-Za-z0-9_-]+$/.test(name)) {
+			setFormError(t("auth.errors.password.wrong_charac"));
+			return;
+		}
+		if (String(form_data.password ?? "").length < 8) {
+			setFormError(t("auth.errors.password.too_short"));
+			return;
+		}
+		if (!isLogin && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(form_data.email ?? "").trim())) {
+			setFormError(t("common.error"));
+			return;
+		}
 
         // Appel au service d'authentification de l'API
 		if (!isLogin) 
@@ -155,13 +167,13 @@ const AuthModal = ({ mode, onClose, onSwitch }) => {
 			{errorMessage && (<p role="alert" className="bg-error p-1 mb-4 text-xs w-60 m-auto rounded text-center">{errorMessage}</p>)}
 
             <form onSubmit={handleSubmit} className="flex flex-col items-center gap-3">
-                <LabelInput name="name" txt_label={t('auth.pseudo')} type="text" class_css="lbl-input" css_input="input-yellow"/>
+                <LabelInput name="name" txt_label={t('auth.pseudo')} type="text" class_css="lbl-input" css_input="input-yellow" required={true} maxLength={30} pattern="[A-Za-z0-9_-]+"/>
                 {!isLogin && (
-                    <LabelInput name="email" txt_label={t('auth.email')} type="email" class_css="lbl-input" css_input="input-yellow"/>
+                    <LabelInput name="email" txt_label={t('auth.email')} type="email" class_css="lbl-input" css_input="input-yellow" required={true} maxLength={254}/>
                 )}
-                <LabelInput name="password" txt_label={t('auth.password')} type="password" class_css="lbl-input" css_input="input-yellow"/>
+                <LabelInput name="password" txt_label={t('auth.password')} type="password" class_css="lbl-input" css_input="input-yellow" required={true} minLength={8}/>
                 {!isLogin && (
-                    <LabelInput name="password2" txt_label={t('auth.confirmPassword')} type="password" class_css="lbl-input" css_input="input-yellow"/>
+                    <LabelInput name="password2" txt_label={t('auth.confirmPassword')} type="password" class_css="lbl-input" css_input="input-yellow" required={true} minLength={8}/>
                 )}
 
                 <LinkButton

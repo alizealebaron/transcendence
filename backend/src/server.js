@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/05 09:25:44 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/24 11:04:54 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/16 13:29:35 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -59,6 +59,8 @@ import fastifyWebSocket from "@fastify/websocket"
 import websocket from "./routes/websocket.js"
 import validateDraft from './routes/pokemon/team/validate_draft.js'
 
+import apiKeyHook from './utils/api_keys.js'
+
 // Création d'une instance de serveur Fastify avec le logger,
 // afin d'afficher en console les requêtes reçues et les erreurs.
 async function buildServer() {
@@ -73,6 +75,7 @@ async function buildServer() {
         timeWindow: '1 minute',
         hook: 'preHandler',
         keyGenerator: (request) => {
+            if (request.apiClient) return `apikey:${request.apiClient.id}`
             return request.user?.user_id ? `user:${request.user.user_id}` : request.ip
         },
         errorResponseBuilder: (request, context) => ({
@@ -114,6 +117,23 @@ async function buildServer() {
     server.decorateRequest('user', null)
 
     await server.register(fastifyWebSocket)
+
+    // API publique : même logique métier, mais authentifiée par X-API-Key.
+    server.register(async function publicApi(instance) {
+        instance.addHook('onRequest', apiKeyHook)
+
+        instance.register(health, {prefix: '/health'})
+        instance.register(getAllUsers, {prefix: '/user/list'})
+        instance.register(getPublicProfile, {prefix: '/user/get/public'})
+        instance.register(getPokemonList, {prefix: '/pokemon/list'})
+        instance.register(getPokemonInfo, {prefix: '/pokemon/get'})
+        instance.register(getObjectList, {prefix: '/object/list'})
+        instance.register(getNatureList, {prefix: '/nature/list'})
+
+        instance.register(createTeam, {prefix: '/teams/create'})
+        instance.register(deleteTeam, {prefix: '/teams/delete'})
+        instance.register(renameTeam, {prefix: '/teams/rename'})
+    }, {prefix: '/api/public'})
 
     server.register(protectedRoutes)
 

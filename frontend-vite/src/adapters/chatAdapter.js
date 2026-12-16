@@ -16,6 +16,7 @@
 
 import { createChatSocket } from '../services/chatSocket';
 import { getAvatarUrl } from '../services/avatarService';
+import { sanitizeText } from './api';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Constantes                              | */
@@ -91,16 +92,20 @@ export function createChatAdapter(
 	return {
 		async sendMessage({ conversationId, message }) 
 		{
-			const text = message.parts
+			const text = sanitizeText(message.parts
 				.filter((p) => p.type === 'text')
 				.map((p) => p.text)
-				.join('');
-			socket.send(toPacket(conversationId, text));
+				.join(''));
 
-			onActivity?.({
-				conversationId: conversationId ?? GLOBAL_ID,
-				at: new Date().toISOString(),
-			});
+			// On n'envoie ni message vide, ni message trop long
+			if (text && text.length <= 1000) {
+				socket.send(toPacket(conversationId, text));
+
+				onActivity?.({
+					conversationId: conversationId ?? GLOBAL_ID,
+					at: new Date().toISOString(),
+				});
+			}
 
 			return new ReadableStream({ start: (c) => c.close() });
 		},

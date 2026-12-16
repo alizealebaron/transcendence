@@ -67,12 +67,15 @@ const SettingsPassword = ({ text, field, showSnackbar }) => {
 	// Fonctions de modifications
 	const startEditing = () => {
 		setInputValue(value); // repart de la valeur actuelle
+		setFormError(null);
 		reset();              // efface une éventuelle erreur précédente
 		setIsEditing(true);
 	};
 
 	const cancelEditing = () => {
 		setInputValue(value);
+		setSecondValue(value);
+		setFormError(null);
 		reset();
 		setIsEditing(false);
 	};
@@ -83,8 +86,15 @@ const SettingsPassword = ({ text, field, showSnackbar }) => {
 		// Rien n'a changé : on quitte simplement le mode édition
 		if (newValue === value) {
 			setIsEditing(false);
+			setSecondValue("");
 			return;
 		}
+
+		// Vérifications simples avant l'envoi
+		if (newValue.length < 8) { setFormError(t("auth.errors.password.too_short")); return; }
+		if (!/[a-z]/.test(newValue)) { setFormError(t("auth.errors.password.lowercase")); return; }
+		if (!/[A-Z]/.test(newValue)) { setFormError(t("auth.errors.password.uppercase")); return; }
+		if (!/\d/.test(newValue)) { setFormError(t("auth.errors.password.number")); return; }
 
 		// Les deux mot de passe ne sont pas identiques
 		if (secondValue != inputValue) 
@@ -93,13 +103,15 @@ const SettingsPassword = ({ text, field, showSnackbar }) => {
 			return;
 		}
 
+		setFormError(null);
 		mutate(
 			{ [field]: newValue },
 			{
 				// On ne quitte le mode édition qu'en cas de succès,
 				// sinon l'utilisateur perd sa saisie et ne voit pas l'erreur
 				onSuccess: () => {
-					setIsEditing(false),
+					setIsEditing(false);
+					setSecondValue("");
 					showSnackbar("success", t("settings.success"));
 					setFormError(null);
 				},
@@ -130,6 +142,7 @@ const SettingsPassword = ({ text, field, showSnackbar }) => {
 								onKeyDown={handleKeyDown}
 								disabled={isPending}
 								autoFocus
+								minLength={8}
 								className='input-big input-blue p-1'
 							/>
 						</div>

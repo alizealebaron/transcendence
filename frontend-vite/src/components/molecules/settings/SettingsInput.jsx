@@ -28,11 +28,12 @@ import { useUpdateUser } from '../../../hooks/api/useUser';
 /* |                              Molecule                               | */
 /* +---------------------------------------------------------------------+ */
 
-const SettingsInput = ({ text, value, field, showSnackbar }) => {
+const SettingsInput = ({ text, value, field, showSnackbar, type }) => {
 
 	// Mise en place des variables
 	const [isEditing, setIsEditing] = useState(false);
 	const [inputValue, setInputValue] = useState(value);
+	const [formError, setFormError] = useState(null);
 
 	// Récupération des hooks
 	const { mutate, error, isPending, reset } = useUpdateUser();
@@ -43,18 +44,35 @@ const SettingsInput = ({ text, value, field, showSnackbar }) => {
 	// Fonctions de modifications
 	const startEditing = () => {
 		setInputValue(value); // repart de la valeur actuelle
+		setFormError(null);
 		reset();              // efface une éventuelle erreur précédente
 		setIsEditing(true);
 	};
 
 	const cancelEditing = () => {
 		setInputValue(value);
+		setFormError(null);
 		reset();
 		setIsEditing(false);
 	};
 
 	const save = () => {
 		const newValue = inputValue.trim();
+
+		// Vérifications simples avant l'envoi
+		if (!newValue) {
+			setFormError(t("common.error"));
+			return;
+		}
+		if (field === "user_name" && (newValue.length > 30 || !/^[A-Za-z0-9_-]+$/.test(newValue))) {
+			setFormError(t(newValue.length > 30 ? "auth.errors.big_name" : "auth.errors.password.wrong_charac"));
+			return;
+		}
+		if (field === "user_email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newValue)) {
+			setFormError(t("auth.errors.invalid_email"));
+			return;
+		}
+		setFormError(null);
 
 		// Rien n'a changé : on quitte simplement le mode édition
 		if (newValue === value) {
@@ -99,7 +117,9 @@ const SettingsInput = ({ text, value, field, showSnackbar }) => {
 		}
 	};
 
-	const errorMessage = error ? getApiErrorMessage(error) : null;
+	const errorMessage = formError ?? (error ? getApiErrorMessage(error) : null);
+
+	console.log(type)
 
 	return (
 		<div className='mt-2'>
@@ -107,12 +127,13 @@ const SettingsInput = ({ text, value, field, showSnackbar }) => {
 
 				{isEditing ? (
 					<input
-						type="text"
+						type={type}
 						value={inputValue}
 						onChange={(e) => setInputValue(e.target.value)}
 						onKeyDown={handleKeyDown}
 						disabled={isPending}
 						autoFocus
+						maxLength={field === "user_name" ? 30 : 254}
 						className='input-big input-blue p-1'
 					/>
 				) : (
