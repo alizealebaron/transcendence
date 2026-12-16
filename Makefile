@@ -12,9 +12,6 @@
 
 # A baby baby Makefile.
 
-# More rules will be needed to delete databases properly and init everything
-# the right way.
-
 # +-----------------------------------------------------------------------+ #
 # |                               Variables                               | #
 # +-----------------------------------------------------------------------+ #
@@ -73,4 +70,4 @@ coin: run
 	@printf "$(YELLOW)$(BOLD)                    $(RESET)\n"
 	@printf "$(YELLOW)$(BOLD)    ~Coin coin~     $(RESET)\n"
 
-.PHONY: run re re-back stop clean certs coin
+.PHONY: run re re-back stop clean fclean certs coin

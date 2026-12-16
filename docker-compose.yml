@@ -4,8 +4,8 @@ services:
   db:
     image: mariadb
     restart: always
-    ports:
-      - 3306:3306
+    # ports:
+    #   - 3306:3306
     environment:
       MARIADB_ROOT_PASSWORD: example
     volumes:
@@ -13,14 +13,14 @@ services:
     #- ./config/:/etc/mysql/conf.d
     - ./database:/docker-entrypoint-initdb.d
 
-  phpmyadmin:
-    image: phpmyadmin
-    restart: always
-    ports:
-      - 8080:80
-    environment:
-      - PMA_ARBITRARY=1
-      # PHP My Admin Arbitrary : allow to connect to any other server's DB.
+  # phpmyadmin:
+  #   image: phpmyadmin
+  #   restart: always
+  #   ports:
+  #     - 8080:80
+  #   environment:
+  #     - PMA_ARBITRARY=1
+  #     # PHP My Admin Arbitrary : allow to connect to any other server's DB.
   
   front_vite:
     build: ./frontend-vite
