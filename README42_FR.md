@@ -250,6 +250,99 @@ Cette organisation apporte plusieurs avantages concrets :
 
 **TODO (ancourti)**
 
+## Schéma de la base de données
+
+![Modèle conceptuel de données de la base](documentation/ModeleEA.jpg)
+
+### Conception
+
+Nous avons modélisé la base de données avec **Looping**, un outil de modélisation déjà familier à plusieurs membres du groupe. Il permet de construire un modèle conceptuel de données (MCD) puis de le transformer directement en script SQL de création de la base.
+
+### Conventions de nommage
+
+Les noms des tables et des attributs ont été pensés pour rester cohérents et sans ambiguïté :
+
+- **Préfixe par table :** chaque attribut est préfixé par l'abréviation de sa table (`pkm_` pour `pokemon`, `atk_` pour `pokemon_attack`, `user_` pour `user_showdown`, etc.). Les clés primaires s'appellent donc `pkm_id`, `team_id` ou `atk_id` plutôt que plusieurs colonnes `id` identiques, ce qui évite les ambiguïtés dans les jointures et les requêtes.
+- **Tables d'association :** elles sont toutes nommées `link_<table1>_<table2>` (par exemple `link_pkm_abi` ou `link_user_chat`), ce qui permet de savoir immédiatement quelles tables elles relient.
+
+### Organisation du modèle
+
+Le modèle se divise en trois grands ensembles.
+
+**Données Pokémon (données de référence)**
+
+| Table | Contenu |
+|---|---|
+| `pokemon` | Pokémon avec ses statistiques de base (PV, Atq, Déf, Atq Spé, Déf Spé, Vit), sa taille et son poids |
+| `pokemon_type` | Types élémentaires |
+| `pokemon_attack` | Attaques (catégorie, PP, précision, priorité, effets, etc.) |
+| `pokemon_ability` | Talents |
+| `pokemon_object` | Objets tenus |
+| `pokemon_nature` | Natures (statistique augmentée et diminuée) |
+
+**Équipes et utilisateurs**
+
+| Table | Contenu |
+|---|---|
+| `user_showdown` | Joueurs : nom, email, mot de passe (haché), token de session, rôle, langue, avatar, victoires, défaites et classement ELO |
+| `team` | Équipes d'un joueur (nom et indicateur de validité) |
+| `pokemon_modification` | Pokémon personnalisé au sein d'une équipe : genre, EV, emplacement, talent, nature, objet et attaques choisis |
+
+**Communication et combats**
+
+| Table | Contenu |
+|---|---|
+| `chat_room` | Salons de discussion de type `GLOBAL`, `BATTLE` ou `DIRECT`, avec leur statut (`ACTIVE` ou `ARCHIVED`) |
+| `messages` | Messages (contenu et date de création) |
+| `battle` | Combats (identifiant et date) |
+
+### Relations principales
+
+| Relation | Cardinalités | Description |
+|---|---|---|
+| `link_pkm_type` | Pokémon (1,2) – Type (0,n) | Un Pokémon a un ou deux types |
+| `link_pkm_abi` | Pokémon (1,3) – Talent (0,n) | Un Pokémon a de un à trois talents, dont un éventuellement caché (`is_hidden`) |
+| `link_atk_pkm` | Pokémon (1,n) – Attaque (0,n) | Attaques que chaque Pokémon peut apprendre |
+| `link_atk_type` | Attaque (1,1) – Type (0,n) | Chaque attaque a un type |
+| `link_pkm_team` | Pokémon (0,n) – Modification (1,1) | Une personnalisation concerne un seul Pokémon |
+| `link_mod_team` | Modification (1,1) – Équipe (0,6) | Une équipe contient au plus 6 Pokémon |
+| `link_atk_mod` | Modification (0,4) – Attaque (0,n) | Jusqu'à 4 attaques par Pokémon, avec leur emplacement (`atk_slot`) |
+| `link_mod_abi` | Modification (1,1) – Talent (0,n) | Talent choisi |
+| `link_pkm_nat` | Modification (1,1) – Nature (0,n) | Nature choisie |
+| `link_pkm_objet` | Modification (0,1) – Objet (0,n) | Objet tenu, facultatif |
+| `link_team_user` | Équipe (1,1) – Utilisateur (0,n) | Une équipe appartient à un seul joueur |
+| `link_user_friends` | Utilisateur (0,n) – Utilisateur (0,n) | Amitié entre joueurs, avec un statut (`statut`) |
+| `link_user_msg` | Utilisateur (0,n) – Message (1,1) | Auteur d'un message |
+| `link_chat_msg` | Message (1,1) – Salon (0,n) | Salon auquel appartient un message |
+| `link_user_chat` | Utilisateur (0,n) – Salon (0,n) | Participants d'un salon |
+| `link_user_bat` | Utilisateur (0,n) – Combat (1,2) | Joueurs participant à un combat |
+| `link_bat_chat` | Combat (1,1) – Salon (0,n) | Salon de discussion associé à un combat |
+
+### Choix de conception
+
+- **Séparation données de référence / données joueur :** les tables Pokémon, attaques, talents, objets et natures décrivent le jeu et ne changent pas. `pokemon_modification` sert d'instance personnalisée d'un Pokémon dans une équipe, sans dupliquer les données de référence.
+- **Un seul système de messagerie :** le chat global, les messages privés et le chat de combat reposent sur les mêmes tables (`chat_room` et `messages`), le type de salon les distinguant.
+- **Amitiés :** la relation réflexive `link_user_friends` et son champ `statut` gèrent à la fois les demandes en attente et les amitiés acceptées.
+
+## Liste des fonctionnalités
+
+| Fonctionnalité | Description | Réalisé par |
+|---|---|---|
+| **Inscription et connexion** | Création de compte et connexion par email et mot de passe via une modale unique (modes *login* / *register*). Mots de passe hachés et salés côté backend. | alebaron, rruiz |
+| **Validation des formulaires** | Contrôle des champs (nom, email, mot de passe) côté frontend avec retour visuel à l'utilisateur, doublé d'une validation côté backend. | rruiz |
+| **Gestion de session** | Cookie de session `httpOnly` posé à la connexion et vérifié à chaque requête. L'utilisateur reste connecté et sa session est accessible depuis toutes les pages. | rruiz |
+| **Pokédex** | Tableau de tous les Pokémon avec leurs statistiques. Il se trie sur le nom, les types, les talents, les PV, l'Atq, la Déf, l'Atq Spé, la Déf Spé, la Vit et le BST, et se filtre par type. | alebaron, rruiz |
+| **Leaderboard** | Tableau des scores et du classement des jooueurs du site. | tcolson |
+| **Teambuilder** | Création et édition d'équipes de 6 Pokémon maximum (talent, nature, objet, EV, 4 attaques par Pokémon). Le brouillon est local et n'est enregistré en base qu'au clic sur *Save*. | alebaron, rruiz |
+| **Combat** | Possibilité de bagar entre deux personnes, soit par matchmaking, soit entre amis et sans influence sur le classement. | tcolson, alebaron, rruiz |
+| **Gestion des équipes** | Liste des équipes du joueur, avec un sélecteur affichant les sprites de l'équipe courante et la possibilité d'en choisir une autre. | alebaron, rruiz |
+| **Page d'accueil** | Point d'entrée de l'application, avec accès à l'authentification et aux différentes sections. | alebaron, rruiz |
+| **Politique de confidentialité** | Page dédiée au contenu adapté au projet, accessible depuis l'application. | alebaron |
+| **Conditions d'utilisation** | Page dédiée au contenu adapté au projet, accessible depuis l'application. | alebaron |
+| **Page d'erreur** | Page affichée pour toute URL inconnue, avec un retour vers l'accueil. | alebaron |
+| **Interface responsive** | Affichage adapté à tous les types d'écrans (mobile, tablette, ordinateur), selon une approche *mobile first*. | tcolson, alebaron |
+| **Déploiement conteneurisé** | Lancement de toute l'application en une seule commande avec Docker Compose, en HTTPS derrière un reverse proxy Nginx. | ancourti |
+
 ## Ressources
 
 ### Outils de gestion de projet

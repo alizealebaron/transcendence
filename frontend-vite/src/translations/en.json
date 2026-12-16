@@ -252,7 +252,8 @@
 			"win": {
 				"ko": "{{player}} won the battle!",
 				"forfeit": "{{player}} won the battle by forfeit.",
-				"disconnected": "{{player}} won the battle because the opponent disconnected."
+				"disconnected": "{{player}} won the battle because the opponent disconnected.",
+				"timeout": "The battle ended because someone timeout."
 			},
 			"status": {
 				"poison": {
