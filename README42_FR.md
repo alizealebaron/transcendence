@@ -138,7 +138,33 @@ Pour atteindre les 14 points requis et les 5 points bonus, nous avons retenu les
 - [Excalidraw](https://excalidraw.com/)
 - [Github](https://github.com/alizealebaron/transcendence)
 
+## Pile Technologique
+
 ### Frontend
+
+
+### Backend
+
+#### Technologies et frameworks
+- <u>**Fastify 5**</u>: Framework qui permet de créer le serveur, mettre en place l'API, les routes, de mettre en place une rate limit sur cette même API, de créer les WebSockets et de gérer les cookies.
+- <u>**Prisma 7**</u>: ORM (Object-Relational Mapping) permettant de relier le backend et la base de données.
+- <u>**bcryptjs**</u>: Permet de hacher et de vérifier des mots de passe.
+
+#### Choix techniques
+- <u>**Langage**</u>: Utilisation de JavaScript pour avoir une expérience avec un nouveau langage jamais essayé avant.
+- <u>**Frameworks**</u>: Choix de Prisma par rapport à d'autres ORM pour sa facilité d'utilisation, grâce à son fichier schema.prisma simple à comprendre. Choix de Fastify par rapport à d'autres frameworks pour sa rapidité et sa documentation plutôt complète.
+- <u>**Architecture**</u>: Séparation par route logique et par fonctionnalités.
+
+### Database
+
+#### Technologies et frameworks
+- <u>**MariaDB**</u> : SGBD relationnel utilisé pour stocker les données. Déployé dans un conteneur Docker dédié, avec persistance des données via le volume et initialisation par des scripts.
+- <u>**phpMyAdmin**</u> : Interface web d'administration pour visualiser rapidement les tables et vérifier les données.
+
+#### Choix techniques
+- <u>**Modèle**</u>: Le projet manipule des tables liées. Un SGBD relationnel permet de structurer ces liens clairement et de garantir la cohérence des données.
+- <u>**Bonne intégration avec le backend**</u> : le backend utilise Prisma comme ORM, avec l'adaptateur MariaDB. Ce choix simplifie la connexion à la base et rend les requêtes plus sûres.
+- <u>**Administration pratique en développement**</u> : phpMyAdmin permet de voir le schéma et les données, ce qui est utile pour valider le comportement de l'API sans passer uniquement par des requêtes SQL manuelles.
 
 #### Documentation
 
