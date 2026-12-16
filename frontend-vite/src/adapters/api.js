@@ -33,6 +33,40 @@ export class ApiError extends Error
 }
 
 /* +---------------------------------------------------------------------+ */
+/* |                    Nettoyage minimal avant envoi                    | */
+/* +---------------------------------------------------------------------+ */
+
+// On ne touche jamais aux mots de passe : les modifier changerait le hash enregistré.
+const PASSWORD_FIELDS = new Set(["password", "password2", "user_password"]);
+
+// Neutralise les balises HTML et les apostrophes (injection SQL) en entités.
+// /!\ Simple garde-fou côté client : la vraie protection reste côté serveur
+// (requêtes paramétrées + validation), un client peut contourner ce code.
+export function sanitizeText(value) {
+	if (typeof value !== "string") return value;
+	return value
+		.trim()
+		.replace(/</g, "&lt;")
+		.replace(/>/g, "&gt;")
+		.replace(/"/g, "&quot;")
+		.replace(/'/g, "&#39;")
+		.replace(/`/g, "&#96;");
+}
+
+// Applique sanitizeText à toutes les chaînes du payload, sauf les mots de passe.
+function sanitizeBody(body) {
+	if (Array.isArray(body)) return body.map(sanitizeBody);
+	if (!body || typeof body !== "object" || body instanceof FormData) return body;
+
+	return Object.fromEntries(
+		Object.entries(body).map(([key, value]) => [
+			key,
+			PASSWORD_FIELDS.has(key) ? value : sanitizeBody(value),
+		]),
+	);
+}
+
+/* +---------------------------------------------------------------------+ */
 /* |                      Route par défaut de l'api                      | */
 /* +---------------------------------------------------------------------+ */
 
@@ -42,14 +76,15 @@ async function request(method, endpoint, { body, params, signal } = {})
 
 	// Permet de détecter si fichier il y a a passer
 	const isFormData = body instanceof FormData;
+	const safeBody = sanitizeBody(body);
 
 	const response = await fetch(`${BASE_URL}/${endpoint}${query}`, {
 		method,
 		// FormData : pas de Content-Type, le navigateur ajoute le boundary
-		headers: body !== undefined && !isFormData ? { "Content-Type": "application/json" } : {},
+		headers: safeBody !== undefined && !isFormData ? { "Content-Type": "application/json" } : {},
 		credentials: "include",
 		// Double ternaire pour vérifier ce que j'envoie au serveur entre json à parser ou fichier
-		body: body === undefined ? undefined : isFormData ? body : JSON.stringify(body),
+		body: safeBody === undefined ? undefined : isFormData ? safeBody : JSON.stringify(safeBody),
 		signal,
 	});
 

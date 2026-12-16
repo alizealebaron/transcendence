@@ -67,6 +67,7 @@ const SettingsPassword = ({ text, field, showSnackbar }) => {
 	// Fonctions de modifications
 	const startEditing = () => {
 		setInputValue(value); // repart de la valeur actuelle
+		setFormError(null);
 		reset();              // efface une éventuelle erreur précédente
 		setIsEditing(true);
 	};
@@ -74,6 +75,7 @@ const SettingsPassword = ({ text, field, showSnackbar }) => {
 	const cancelEditing = () => {
 		setInputValue(value);
 		setSecondValue(value);
+		setFormError(null);
 		reset();
 		setIsEditing(false);
 	};
@@ -88,6 +90,12 @@ const SettingsPassword = ({ text, field, showSnackbar }) => {
 			return;
 		}
 
+		// Vérifications simples avant l'envoi
+		if (newValue.length < 8) { setFormError(t("auth.errors.password.too_short")); return; }
+		if (!/[a-z]/.test(newValue)) { setFormError(t("auth.errors.password.lowercase")); return; }
+		if (!/[A-Z]/.test(newValue)) { setFormError(t("auth.errors.password.uppercase")); return; }
+		if (!/\d/.test(newValue)) { setFormError(t("auth.errors.password.number")); return; }
+
 		// Les deux mot de passe ne sont pas identiques
 		if (secondValue != inputValue) 
 		{
@@ -95,6 +103,7 @@ const SettingsPassword = ({ text, field, showSnackbar }) => {
 			return;
 		}
 
+		setFormError(null);
 		mutate(
 			{ [field]: newValue },
 			{
@@ -133,6 +142,7 @@ const SettingsPassword = ({ text, field, showSnackbar }) => {
 								onKeyDown={handleKeyDown}
 								disabled={isPending}
 								autoFocus
+								minLength={8}
 								className='input-big input-blue p-1'
 							/>
 						</div>

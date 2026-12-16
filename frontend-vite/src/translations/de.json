@@ -53,8 +53,9 @@
 				"number": "Ungültiges Passwort, es muss mindestens eine Ziffer enthalten.",
 				"too_short": "Ungültiges Passwort, es ist zu kurz und muss mindestens 8 Zeichen lang sein.",
 				"mismatch": "Das Bestätigungspasswort stimmt nicht überein.",
-				"wrong_charac": "Das Passwort darf nur Buchstaben, Ziffern und Bindestriche enthalten."
+				"wrong_charac": "Benutzername darf nur Buchstaben, Ziffern und Bindestriche enthalten."
 			},
+			"invalid_email": "Ungültige E-Mail-Adresse: sie muss einen Punkt und ein @ enthalten.",
 			"invalid_connexion": "Ungültiger Benutzername oder ungültiges Passwort.",
 			"invalid_password": "Ungültiges Passwort.",
 			"connexion_issues": "Verbindung zur Datenbank nicht möglich",

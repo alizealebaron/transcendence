@@ -53,8 +53,9 @@
 				"number": "Mot de passe invalide, il doit contenir au moins 1 chiffre.",
 				"too_short": "Mot de passe invalide, il est trop court, il doit comporter au moins 8 caractères.",
 				"mismatch": "Le mot de passe de confirmation ne correspond pas.",
-				"wrong_charac": "Le mot de passe ne doit contenir que des lettres, des chiffres et des tirets."
+				"wrong_charac": "Le nom d'utilisateur ne doit contenir que des lettres, des chiffres et des tirets."
 			},
+			"invalid_email": "Adresse e-mail non valide, elle doit contenir un point et un @",
 			"invalid_connexion": "Nom d'utilisateur ou mot de passe invalide.",
 			"invalid_password": "Mot de passe invalide.",
 			"connexion_issues": "Impossible de se connecter à la base de données",

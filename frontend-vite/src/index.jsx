@@ -64,7 +64,7 @@ const router = createBrowserRouter([{
 		{ path: "/termsofservice", element: <TermsOfService /> },
 		{ path: "/credits", element: <CreditsView /> },
 		{ path: "/leaderboard", element: <LeaderboardView /> },
-		{ path: "/debug", element: <DebugView /> },
+		// { path: "/debug", element: <DebugView /> },
 		{ path: "/profile/*", element: <ProfilView /> },
 		{ path: "/teambuilder", element: <TeambuilderView /> },
 		{ path: "/builder/:teamId", element: <BuilderView /> },

@@ -46,6 +46,7 @@ const SearchBar = ({ placeholder, name, class_css, setInput, autofocus = false }
 				value={value}
 				onChange={handleChange}
 				autoFocus={autofocus}
+				maxLength={50}
 			/>
 			{value && (
 				<FaTimes

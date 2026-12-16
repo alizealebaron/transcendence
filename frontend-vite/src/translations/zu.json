@@ -53,8 +53,9 @@
 				"number": "Iphasiwedi ayivumelekile, kumele ibe okungenani nenombolo eyodwa.",
 				"too_short": "Iphasiwedi ayivumelekile, imfushane kakhulu, kumele ibe okungenani nezinhlamvu eziyi-8.",
 				"mismatch": "Iphasiwedi yokuqinisekisa ayifani.",
-				"wrong_charac": "Iphasiwedi kumele ibe nezinhlamvu, izinombolo namahayifini kuphela."
+				"wrong_charac": "Lokusebenzisa kumele ibe nezinhlamvu, izinombolo namahayifini kuphela."
 			},
+			"invalid_email": "I-imeyili ayifanele, kumele ibe nephuzu kanye ne-@.",
 			"invalid_connexion": "Igama lokusebenzisa noma iphasiwedi akuvumelekile.",
 			"invalid_password": "Iphasiwedi ayivumelekile.",
 			"connexion_issues": "Ayikwazi ukuxhumana nesizindalwazi",

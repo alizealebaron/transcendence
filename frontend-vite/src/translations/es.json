@@ -53,8 +53,9 @@
 				"number": "Contraseña no válida, debe contener al menos 1 número.",
 				"too_short": "Contraseña no válida, es demasiado corta, debe tener al menos 8 caracteres.",
 				"mismatch": "La contraseña de confirmación no coincide.",
-				"wrong_charac": "La contraseña solo debe contener letras, números y guiones."
+				"wrong_charac": "Nombre de usuario solo debe contener letras, números y guiones."
 			},
+			"invalid_email": "Correo electrónico no válido; debe contener un punto y una @.",
 			"invalid_connexion": "Nombre de usuario o contraseña no válidos.",
 			"invalid_password": "Contraseña no válida.",
 			"connexion_issues": "No se puede conectar con la base de datos",
