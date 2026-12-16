@@ -3,10 +3,10 @@
 /*                                                     :::      ::::::::   */
 /* PokemonTable.jsx                                  :+:      :+:    :+:   */
 /*                                                 +:+ +:+         +:+     */
-/* By: alebaron, rruiz, tcolson, ancourti        +#+  +:+       +#+        */
+/* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/19 16:44:32 by alebaron        #+#    #+#              */
-/* Updated: 2026/11/24 16:07:56 by alebaron        ###   ########.fr       */
+/* Updated: 2026/12/16 13:57:41 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -27,6 +27,8 @@ import {
 	sortFn_text,
 	tableFeatures,
 	useTable,
+	rowPaginationFeature,
+	createPaginatedRowModel,
 } from '@tanstack/react-table';
 
 // Composants
@@ -57,6 +59,8 @@ const features = tableFeatures({
 	sortedRowModel: createSortedRowModel(),
 	filteredRowModel: createFilteredRowModel(),
 	sortFns: { alphanumeric: sortFn_alphanumeric, text: sortFn_text },
+	rowPaginationFeature,
+	paginatedRowModel: createPaginatedRowModel(),
 });
 
 // Compare deux colonnes dont la valeur est un tableau de chaînes (types, talents)
@@ -172,7 +176,10 @@ const PokemonTable = ({ pokemons, handleClick, mode, input, setInput }) => {
 		features,
 		columns,
 		data: results, // doit avoir une référence stable (ok avec TanStack Query)
-		initialState: { sorting: [{ id: 'name', desc: false }] },
+		initialState: {
+			sorting: [{ id: 'name', desc: false }],
+			pagination: { pageIndex: 0, pageSize: 50 },
+		},
 	});
 
 	// Types réellement présents dans les données, triés par type_id
@@ -194,6 +201,13 @@ const PokemonTable = ({ pokemons, handleClick, mode, input, setInput }) => {
 		const next = selected.includes(name) ? selected.filter((t) => t !== name) : [...selected, name];
 		typesColumn.setFilterValue(next.length ? next : undefined);
 	};
+
+	const pageIndex = table.state.pagination.pageIndex;
+	const currentPage = pageIndex + 1;
+	const pageCount = table.getPageCount();
+	const canGoPrevious = table.getCanPreviousPage();
+	const canGoNext = table.getCanNextPage();
+	const hasSeveralPages = pageCount > 1;
 
 	return (
 		<div className="w-full min-w-0">
@@ -270,6 +284,30 @@ const PokemonTable = ({ pokemons, handleClick, mode, input, setInput }) => {
 					</tbody>
 				</table>
 			</div>
+			{ /* Contrôles de pagination */ }
+			{hasSeveralPages && (
+				<div className="flex items-center justify-center gap-4 my-2 text-xs">
+					<button
+						type="button"
+						onClick={() => table.previousPage()}
+						disabled={!canGoPrevious}
+						className="underline cursor-pointer disabled:opacity-30 disabled:cursor-default"
+					>
+						{t("common.previous")}
+					</button>
+
+					<span className="tabular-nums">{currentPage} / {pageCount}</span>
+
+					<button
+						type="button"
+						onClick={() => table.nextPage()}
+						disabled={!canGoNext}
+						className="underline cursor-pointer disabled:opacity-30 disabled:cursor-default"
+					>
+						{t("common.next")}
+					</button>
+				</div>
+			)}
 		</div>
 	);
 };
