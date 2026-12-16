@@ -58,6 +58,10 @@ Pour atteindre les 14 points requis et les 5 points bonus, nous avons retenu les
 - Backend sous forme de microservices
 - Fonctionnalité pour créer, modifier et supprimer sa propre équipe de pokémon.
 
+## Instructions
+
+**TODO (ancourti)**
+
 ## Information de l'équipe
 
 ### Rruiz : Product Owner + Développeur
@@ -129,6 +133,107 @@ Pour atteindre les 14 points requis et les 5 points bonus, nous avons retenu les
 |---|---|
 | Discord | Communication quotidienne, questions rapides, entraide |
 | La vie la vrai | Réunions en groupe, travail et entraide P2P (surtout avec ancourti) |
+
+## Pile Technologique
+
+### Frontend
+
+#### Frameworks et technologies principales
+
+| Technologie | Rôle |
+|---|---|
+| **React** | Framework frontend, construction de l'interface en composants |
+| **Vite** | Outil de build et serveur de développement |
+| **Tailwind CSS** | Framework CSS (styling utilitaire, responsive) |
+| **React Router** | Routage côté client (`createBrowserRouter`) |
+
+Pour notre projet ft_showdown, nous avons choisi **React** comme framework frontend. La première raison de ce choix est que React est l'un des frameworks web les plus utilisés dans le monde professionnel. Ce critère n'a toutefois pas été déterminant, car nous aurions tout aussi bien pu nous orienter vers Angular. La seconde raison est l'envie de découvrir un nouveau framework étant donné qu'une partie de l'équipe connaissait déjà Angular.
+
+**Vite** est notre outil de build et de développement. Son serveur de développement démarre quasi instantanément et propose le rechargement à chaud, ce qui accélère beaucoup les itérations sur l'interface (chat, teambuilder, tableau des Pokémon). Sa configuration est légère et il s'intègre nativement avec React et Tailwind. Il produit aussi un build de production optimisé (minification, découpage du code). Enfin, c'est l'outil aujourd'hui recommandé pour démarrer un projet React, là où Create React App n'est plus maintenu. De plus, il y avait beaucoup de documentation pour mettre en place un frontend React + vite et tailwind ce qui correspondait aux autres choix de technologies déjà fait.
+
+Pour le styling, nous avons retenu **Tailwind CSS**. Nous voulions prendre en main un framework CSS plus flexible que Bootstrap, qui impose des composants prédéfinis, alors que Tailwind permet de construire une identité visuelle propre directement dans les composants. Sa large adoption en entreprise a aussi pesé dans la balance.
+
+Notre application étant une application monopage (SPA), nous utilisons **React Router** pour gérer la navigation côté client, sans rechargement de la page. Avec `createBrowserRouter`, toutes les routes sont déclarées au même endroit (`/`, `/privacypolice`, `/debug`, `/teambuilder/:teamId`...), ce qui rend la structure de l'application lisible d'un coup d'œil. Les paramètres d'URL, comme l'identifiant d'une équipe dans le teambuilder, sont gérés nativement. Une route générique (`*`) affiche une page d'erreur dédiée pour les URL inconnues. C'est enfin la solution de routage la plus répandue de l'écosystème React, bien documentée et compatible avec TanStack Query, notre librairies de liaison avec l'API.
+
+#### Librairies
+
+| Librairie | Rôle |
+|---|---|
+| **TanStack Query** | Gestion des appels API (cache, états de chargement et d'erreur, invalidation) |
+| **TanStack Table** | Tableau triable et filtrable de la liste des Pokémon |
+| **react-i18next** | Internationalisation de l'interface (`useTranslation`) |
+| **MUI X Chat** (`@mui/x-chat`) | Composant de chat (liste de conversations, zone de messages), avec thème sombre via `ThemeProvider` |
+| **WebSocket natif** | Chat en temps réel et combats, sur une connexion unique |
+
+**TanStack Query** gère l'ensemble de nos appels à l'API. Nous avons d'abord comparé cette librairie à une couche `fetch` écrite à la main, puis nous avons choisi de l'adopter. Elle fournit nativement le cache, les états de chargement et d'erreur, ainsi que l'invalidation des données après une modification (par exemple après l'enregistrement d'une équipe). Nous aurions dû réimplémenter toute cette logique nous-mêmes avec `fetch` seul. Elle s'intègre aussi à notre architecture en couches : chaque requête est encapsulée dans un hook (`useGetMyTeam`, `useGetAllPokemon`, `useFriends`...), ce qui rend l'ajout d'un nouvel appel API simple et uniforme.
+
+**TanStack Table** alimente le tableau des Pokémon et de leurs attaques, inspiré de celui de Showdown. Ce tableau doit pouvoir être trié sur de nombreuses colonnes (nom, types, talents, PV, Atq, Déf, Atq Spé, Déf Spé, Vit, BST) et filtré par type. Plutôt que de coder cette logique à la main, nous avons préféré une librairie dédiée, plus légère et plus maintenable. Elle ne gère que la logique du tableau (tri, filtres) et nous laisse libres du rendu, ce qui nous permet de le styliser entièrement avec Tailwind.
+
+**react-i18next** assure l'internationalisation de l'interface. Elle permet de sortir tous les textes des composants vers des fichiers de traduction, accessibles via le hook `useTranslation`. Nous l'avons choisie parce qu'elle est la solution la plus répandue pour React, bien documentée, et qu'elle s'utilise simplement dans nos composants (par exemple dans la modale d'authentification).
+
+**MUI X Chat** fournit le composant de chat (liste de conversations, zone de messages, saisie). Réaliser une interface de chat complète à la main aurait demandé beaucoup de temps pour un résultat moins abouti. En utilisant un composant prêt à l'emploi, nous avons pu concentrer nos efforts sur la logique métier : la communication par WebSocket, l'historique des messages et les conversations privées triées par message le plus récent.
+
+**WebSocket natif** gère le temps réel de l'application. Nous utilisons une connexion unique, authentifiée par le cookie de session, pour le chat et les combats. Les échanges reposent sur des paquets typés (`MESSAGE`, `HISTORY`, `BATTLE_ACTION`...), ce qui garde le code centralisé et modulaire et permet d'ajouter les combats sans casser le chat existant. Nous avons utilisé l'API WebSocket du navigateur directement, sans librairie supplémentaire, car elle suffisait à nos besoins et nous donnait un contrôle total sur le format des paquets.
+
+#### Architecture du frontend
+
+Le code est organisé en couches, chacune avec une responsabilité unique, pour qu'ajouter une nouvelle requête reste simple :
+
+```
+src/
+├── adapters/     # Transforment les réponses de l'API en objets utilisables par l'interface
+├── services/     # Fonctions d'appel à l'API (une par endpoint)
+├── hooks/        # Hooks React
+├── components/
+│   ├── atomes/       # Éléments de base (boutons, champs...)
+│   ├── molecules/    # Assemblages simples (TeamName, SelectTeam...)
+│   └── organisms/    # Blocs complexes (AuthModal, chat, tableau...)
+└── view/         # Pages de l'application (HomeView, PrivacyView, ErrorView...)
+```
+
+Le flux d'une donnée suit toujours le même chemin :
+
+`View / Component → Hook (TanStack Query) → Service (appel API) → Adapter (mise en forme) → Component`
+
+Ajouter un nouvel appel API revient donc à écrire un service et un hook, sans toucher aux composants existants.
+
+#### Approche de conception WEB
+
+##### Mobile first
+
+Nous avons conçu l'interface selon l'approche **mobile first** : chaque écran est d'abord pensé et construit pour un petit format (téléphone), puis enrichi progressivement pour les écrans plus larges. Ce choix répond directement à l'exigence du sujet d'un frontend « clair, responsive et accessible sur tous types d'appareils ». Partir du mobile nous oblige à hiérarchiser le contenu et à ne garder que l'essentiel dès le départ, ce qui est utile pour des écrans denses comme le teambuilder, le tableau des Pokémon ou le chat.
+
+Tailwind CSS facilite cette démarche, car ses classes utilitaires s'appliquent par défaut à toutes les tailles d'écran, et les préfixes de breakpoints (`sm:`, `md:`, `lg:`) ne servent qu'à adapter la mise en page aux écrans plus grands.
+
+##### Développement par molécules (Atomic Design)
+
+Nos composants suivent la logique de l'**Atomic Design**, organisée en trois niveaux dans `src/components` :
+
+- **Atomes** : les éléments de base indivisibles, sans logique métier (boutons, champs de saisie, icônes, ...).
+- **Molécules** : des assemblages simples d'atomes qui forment une unité fonctionnelle (Par exemple `TeamName` ou `SelectTeam`).
+- **Organismes** : des blocs complexes qui combinent plusieurs molécules et peuvent contenir de la logique (par exemple la modale d'authentification `AuthModal`, `Chat` ou `PokemonTable`).
+- **Templates** : des pages presque complètes. Il ne reste souvent qu'à ajouter le header ou le footer.
+
+Les pages (`src/view`) ne font ensuite qu'assembler les composants.
+
+Cette organisation apporte plusieurs avantages concrets :
+
+- **Réutilisation** : un même atome ou une même molécule sert dans plusieurs pages, ce qui garantit une interface cohérente.
+- **Maintenance** : modifier l'apparence d'un bouton ou d'un champ se fait à un seul endroit.
+- **Travail en équipe** : chacun peut développer un composant de manière isolée, sans entrer en conflit avec les autres sur la même page.
+- **Lisibilité** : la place d'un composant dans l'arborescence indique immédiatement son niveau de complexité.
+
+### Backend 
+
+**TODO (rruiz)**
+
+### Base de données
+
+**TODO (rruiz)**
+
+### Docker
+
+**TODO (ancourti)**
 
 ## Ressources
 
