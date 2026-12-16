@@ -246,9 +246,56 @@ Cette organisation apporte plusieurs avantages concrets :
 - <u>**Bonne intégration avec le backend**</u> : le backend utilise Prisma comme ORM, avec l'adaptateur MariaDB. Ce choix simplifie la connexion à la base et rend les requêtes plus sûres.
 - <u>**Administration pratique en développement**</u> : phpMyAdmin permet de voir le schéma et les données, ce qui est utile pour valider le comportement de l'API sans passer uniquement par des requêtes SQL manuelles.
 
-### Docker
+### Network infrastructure diagram
 
-**TODO (ancourti)**
+![Simplified infrastructure network diagram](./documentation/Schéma%20Infra.drawio.svg)
+
+### Dependencies and requirements
+
+This project was made to run on an x86 Linux machine. It was tested on Ubuntu 26.10 and Archlinux (as of December 2026). It may or may not run on other untested OSes such as MacOS and other CPU architectures such as ARMv8.
+
+You must have Docker and Docker Compose installed on a Linux machine. This project was not tested on Podman. Please refer to the [Docker documentation](https://docs.docker.com/engine/install/), or your distribution's documentation for help on how to install Docker/Compose.
+
+The Makefile uses `/bin/bash`, which comes by default with many Linux distributions, to run a `.sh` script.
+
+This project uses (exposes) ports 80 and 443 of your host machine by default, which may conflict with another service already running on your machine, such as a webserver. You may adjust them if needed.
+
+You need at least 3GB of free disk space and 1GB of RAM to confortably run the project in development mode.
+
+### Quick start - Install and run
+
+You must use the Makefile at the root of the project when running the project for the first time. Failure to do so will result in missing certificates and a non-working frontend. After the first start, it is still recommended to use the Makefile, but you may use typical Docker commands to do more if needed.
+
+> Note : a typical install should take around 60 seconds, depending on your disk speed and Internet connection.
+
+When running in dev mode, you may edit the frontend's and backend's source code without any need to restart the containers, as the contents of the website will refresh dynamically. You may still need to restart the project or parts of it when touching some configuration files.
+
+Quick start :
+
+```
+make run
+```
+
+Restart :
+
+```
+make re
+```
+
+Reset :
+```
+make clean
+```
+
+Reset + clear database :
+```
+make fclean
+```
+
+Regenerate self signed certificate :
+```
+make certs
+```
 
 ## Schéma de la base de données
 
@@ -476,58 +523,6 @@ Le modèle se divise en trois grands ensembles.
 - [Pokechill](https://play-pokechill.github.io/)
 - [Pokedoku](https://pokedoku.com/)
 
-## Instructions (ancourti's guide)
-
-### Network infrastructure diagram
-
-![Simplified infrastructure network diagram](./documentation/Schéma%20Infra.drawio.svg)
-
-### Dependencies and requirements
-
-This project was made to run on an x86 Linux machine. It was tested on Ubuntu 26.10 and Archlinux (as of December 2026). It may or may not run on other untested OSes such as MacOS and other CPU architectures such as ARMv8.
-
-You must have Docker and Docker Compose installed on a Linux machine. This project was not tested on Podman. Please refer to the [Docker documentation](https://docs.docker.com/engine/install/), or your distribution's documentation for help on how to install Docker/Compose.
-
-The Makefile uses `/bin/bash`, which comes by default with many Linux distributions, to run a `.sh` script.
-
-This project uses (exposes) ports 80 and 443 of your host machine by default, which may conflict with another service already running on your machine, such as a webserver. You may adjust them if needed.
-
-You need at least 3GB of free disk space and 1GB of RAM to confortably run the project in development mode.
-
-### Quick start - Install and run
-
-You must use the Makefile at the root of the project when running the project for the first time. Failure to do so will result in missing certificates and a non-working frontend. After the first start, it is still recommended to use the Makefile, but you may use typical Docker commands to do more if needed.
-
-> Note : a typical install should take around 60 seconds, depending on your disk speed and Internet connection.
-
-When running in dev mode, you may edit the frontend's and backend's source code without any need to restart the containers, as the contents of the website will refresh dynamically. You may still need to restart the project or parts of it when touching some configuration files.
-
-Quick start :
-
-```
-make run
-```
-
-Restart :
-
-```
-make re
-```
-
-Reset :
-```
-make clean
-```
-
-Reset + clear database :
-```
-make fclean
-```
-
-Regenerate self signed certificate :
-```
-make certs
-```
 ### Backend
 
 #### Documentation
