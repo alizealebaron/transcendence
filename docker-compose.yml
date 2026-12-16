@@ -28,8 +28,10 @@ services:
     # ports: 
     #  - 3000:3000
     environment: 
+      # https://vite.dev/config/server-options#server-allowedhosts
       - __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=ft_showdown.42.localhost
       - NODE_ENV=production
+      # - VITE_API_URL=ft_showdown.42.local
     volumes:
       # - ./frontend-vite/src:/app/src
       # - ./frontend-vite/public:/app/public

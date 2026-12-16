@@ -31,7 +31,7 @@ RESET   := \033[0m
 # |                                Règles                                 | #
 # +-----------------------------------------------------------------------+ #
 
-run:
+run: certs
 	docker compose stop
 	docker compose up -d
 
@@ -49,7 +49,11 @@ stop:
 
 clean:
 	docker compose down --rmi local -v
+	rm -rf certs/
 	docker system prune
+
+fclean: clean
+	sudo rm -rf data/
 
 # This is the simplest way I found to generate certificates.
 # https://letsencrypt.org/docs/certificates-for-localhost/
