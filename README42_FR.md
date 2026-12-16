@@ -358,9 +358,79 @@ Le modèle se divise en trois grands ensembles.
 | Gestion des utilisateurs | Gestion et authentification standard des utilisateurs. | Inscription/connexion/déconnexion, mots de passe hachés et salés avec bcryptjs, validation côté client et serveur, session httpOnly non lisible par JavaScript. | 2 |
 | Jeu et expérience utilisateur | Développez un jeu complet, accessible via le Web, dans lequel les utilisateurs peuvent s'affronter. | Moteur de combat Pokémon tour par tour côté serveur. | 2 |
 | Jeu et expérience utilisateur | Joueurs à distance — Permet à deux joueurs, sur des ordinateurs distincts, de jouer à la même partie en temps réel. | Les deux clients passent par le WebSocket et l'état du combat reste côté serveur. | 2 |
-| DevOps | Backend sous forme de microservices. | X | 2 |
 | Bonus | Constructeur d'équipe | Module personnalisé : le combat est inutile sans équipe valide. Un set combine espèce, nature, talent, genre, 4 attaques, 6 IV/EV et objet, modélisé via team, pokemon_modification et les tables de liaison link_pkm_abi, link_atk_pkm, link_atk_mod avec clés composites interdisant doublons et emplacements vides. La légalité est vérifiée côté serveur (pokemon_validator.js, validate_draft.js), le brouillon reste local jusqu'à Save et les emplacements restent contigus. Il rend le jeu jouable et persiste les équipes ; il reste un module mineur car il se limite au CRUD + validation, sans nouveau moteur de jeu. | 1 |
-| **Total** | | | **21** |
+| **Total** | | | **19** |
+
+## Contributions individuelles
+
+### Rruiz
+
+#### Fonctionnalités implémentées:
+
+- <u>Authentification</u>: Route d'inscription, de connexion, de déconnexion et gestion de session par cookie httpOnly et hachage des mots de passe.
+- <u>Profil utilisateur</u>: Route pour consulter et modifier un profil, afficher un profil public et gestion de l’avatar.
+- <u>API Pokémon / données</u>: Récupération de la liste des Pokémon, des détails d’un Pokémon, des objets et des natures.
+- <u>Équipes</u>: Route de création, de suppression, de renommage, de liste et de récupération des équipes, d'ajout de Pokémon, de validation d’un brouillon.
+- <u>Amis</u>: Route d'envoi, d'acceptation et de refus des demandes, de consultation de la liste d’amis et de suppression d’un ami.
+- <u>Base de données / ORM</u>: Conception du schéma Prisma, des relations et des requêtes.
+- <u>Temps réel</u>: Participation à la mise en place du WebSocket, du chat et des combats.
+
+#### Difficultés rencontrées et solutions apportées
+
+| Difficulté | Solution |
+|------------|----------|
+| Gérer les déconnexions/reconnexions en combat. | Mise en place d'un heartbeat, d'une reconnexion instantanée et d'un forfait. |
+| Gérer les joueurs en combat de manière synchronisée. | Mise en place d'un état dans le combat et d'échange de paquets d'action et d'état avec le serveur. |
+
+### Alebaron
+
+#### Fonctionnalités implémentées:
+
+- <u>Architecture front</u>: Mise en place de la structure des composants et du routage de l’application.
+- <u>Authentification (UI)</u>: Réalisation de la modale de connexion/inscription et gestion de la session côté client.
+- <u>Teambuilder</u>: Sélection des Pokémon, modifications des attaques, objets, talents et EV, sauvegarde du brouillon et affichage du Pokédex.
+- <u>Chat / interactions</u>: Intégration de l’interface de chat, de l'interface de combat et de la communication temps réel côté client.
+- <u>Profil / paramètres / amis</u>: Réalisation des pages de profil, de paramètres, de gestion d’avatar et de recherche d’utilisateurs.
+- <u>Système de design / responsive</u>: Création de composants réutilisables et adaptation de l’interface aux différents formats possibles.
+- <u>Internationalisation</u>: mise en place des traductions et du sélecteur de langue.
+
+#### Difficultés rencontrées et solutions apportées
+
+| Difficulté | Solution |
+|------------|----------|
+|  Implémenter les WebSockets et l’API de façon modulaire, sans perdre en lisibilité à mesure que le projet grandissait. | Structurer le code par responsabilité et standardiser les échanges WebSocket avec des paquets typés, afin de pouvoir étendre les fonctionnalités facilement. |
+
+### Ancourti
+
+#### Fonctionnalités implémentées:
+
+- <u>Docker</u>: Mise en place des Dockerfiles, du fichier docker-compose.yml et de l’orchestration des services.
+- <u>Reverse proxy / HTTPS</u>: Configuration de Nginx, gestion des certificats et de la communication entre le front et le back.
+- <u>Base de données / déploiement</u>: Mise en place des services de base de données et d’administration, de la persistance et de l'application des scripts d'initialisation.
+- <u>Maintenance technique</u>: Gestion des dépendances et des vulnérabilités.
+- <u>Makefile</u>: Mise en place du Makefile et des règles de base pour faciliter le dérouler du projet.
+
+#### Difficultés rencontrées et solutions apportées
+
+| Difficulté | Solution |
+|------------|----------|
+| Faire fonctionner ensemble le frontend, le backend, la base de données et les WebSockets dans un environnement commun, avec un seul point d’entrée en HTTPS. | Mise en place d’une architecture conteneurisée avec Docker Compose et configuration d’un reverse proxy Nginx pour rediriger les requêtes vers le frontend ou l’API, gérer les certificats HTTPS et prendre en charge les connexions WebSocket. |
+
+
+### Tcolson
+
+#### Fonctionnalités implémentées:
+
+- <u>WebSocket backend</u>: Gestion des paquets, des événements temps réel et de la création des salons de discussion.
+- <u>Classement frontend</u>: Affichage du classement et du podium, avec intégration des données.
+- <u>Interface de combat</u>: Maquette de la page de combat.
+
+#### Difficultés rencontrées et solutions apportées
+
+| Difficulté | Solution |
+|------------|----------|
+| Comprendre github pour un projet en groupe. | Apprentissage en essayant et en se battant contre github. |
+
 
 ## Ressources
 
@@ -405,3 +475,14 @@ Le modèle se divise en trois grands ensembles.
 - [Pokelike](https://pokelike.xyz/)
 - [Pokechill](https://play-pokechill.github.io/)
 - [Pokedoku](https://pokedoku.com/)
+
+### Backend
+
+#### Documentation
+
+- [Reddit](https://www.reddit.com)
+- [Prisma](https://www.prisma.io/docs/v7/getting-started)
+- [What is an ORM](https://www.prisma.io/dataguide/types/relational/what-is-an-orm)
+- [Fastify](fastify.dev)
+- [Create an app with Fastify and Prisma](https://dev.to/micaelmi/setting-up-a-nodejs-api-90j)
+- [Js documentation](https://www.w3schools.com/)
