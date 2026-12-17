@@ -53,6 +53,7 @@ import getObjectList from './routes/obj_list.js'
 import getNatureList from './routes/nat_list.js'
 
 import putPokemons from './routes/pokemon/team/put_pokemon.js'
+import replaceTeamRoute from './routes/pokemon/team/replace.js'
 import validateTeam from './routes/pokemon/team/validate.js'
 
 import fastifyWebSocket from "@fastify/websocket"
@@ -133,6 +134,7 @@ async function buildServer() {
         instance.register(createTeam, {prefix: '/teams/create'})
         instance.register(deleteTeam, {prefix: '/teams/delete'})
         instance.register(renameTeam, {prefix: '/teams/rename'})
+        instance.register(replaceTeamRoute, {prefix: '/teams'})
     }, {prefix: '/api/public'})
 
     server.register(protectedRoutes)

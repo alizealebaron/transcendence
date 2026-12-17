@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/11/18 11:15:12 by rruiz           #+#    #+#              */
-/* Updated: 2026/11/18 16:54:42 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/17 09:54:03 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -16,7 +16,7 @@ import { checkPokemonContent } from "../../../utils/pokemon_validator.js"
 import { checkPokemonsBody, createPokemons, isConflictError } from "../../../utils/teams_helper.js"
 import result from "../../../utils/return_result.js"
 
-async function validateRequest(userId, teamId, pokemons) {
+export async function validateRequest(userId, teamId, pokemons) {
     const teamCheck = await teamIdCheck(userId, teamId)
     if (!teamCheck.ok) {
         return teamCheck
@@ -44,12 +44,20 @@ async function validateRequest(userId, teamId, pokemons) {
     return result(true, 200, "pokemons are valid.")
 }
 
-async function replaceTeam(teamId, pokemons) {
+export async function replaceTeam(teamId, pokemons, client = prisma, teamName) {
     const slots = pokemons.map((pokemon, index) => index + 1)
+
+    const teamData = {
+        team_is_valid: false
+    }
+
+    if (teamName !== undefined) {
+        teamData.team_name = teamName
+    }
 
     let created
     try {
-        created = await prisma.$transaction(async (tx) => {
+        created = await client.$transaction(async (tx) => {
             await tx.pokemon_modification.deleteMany({
                 where: {
                     team_id: teamId
@@ -61,9 +69,7 @@ async function replaceTeam(teamId, pokemons) {
                 where: {
                     team_id: teamId
                 },
-                data: {
-                    team_is_valid: false
-                }
+                data: teamData
             })
 
             return newPokemons
