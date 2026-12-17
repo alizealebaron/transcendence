@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/05 09:25:44 by rruiz           #+#    #+#              */
-/* Updated: 2026/12/16 13:29:35 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/17 10:18:07 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -28,6 +28,7 @@ import getProfile from './routes/profile/get.js'
 import getPublicProfile from './routes/profile/get_public.js'
 import putProfile from './routes/profile/put.js'
 import deleteUser from './routes/profile/delete.js'
+import getMe from './routes/profile/me.js'
 
 import { getPokemonList } from './routes/pokemon/list.js'
 
@@ -113,6 +114,8 @@ async function buildServer() {
     server.register(getObjectList, {prefix: "/api/object/list"})
     // GET /api/nature/list pour recup la liste de toutes les natures dispo.
     server.register(getNatureList, {prefix: "/api/nature/list"})
+    // GET /api/user/me pour recup si je suis auth ou non.
+    server.register(getMe, {prefix: "/api/user/me"})
 
     // Ajoute un champ 'user' à chaque requête, initialisé à null.
     server.decorateRequest('user', null)
