@@ -73,7 +73,7 @@ const TeambuilderUser = () => {
 	const { t } = useTranslation();
 
 	// == Hook d'appel à l'API == //
-	const { data, isLoading, error } = useGetMyTeam({ enabled: true });
+	const { data, isLoading, error } = useGetMyTeam(true);
 
 	// == Gestion de la snackbar == //
 	const [snackbar, setSnackbar] = useState({

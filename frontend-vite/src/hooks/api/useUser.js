@@ -99,6 +99,9 @@ export const useGetMe = () =>
 		queryKey: userKeys.me(),
 		queryFn: async ({ signal }) => {
 			const response = await userService.getMe(signal);
+			// Le back répond 200 sans profil quand il n'y a pas de session :
+			// on renvoie null plutôt que de lever une erreur (et ses retries).
+			if (response?.authentificated !== true || !response.profile) return null;
 			return {
 				user_id: response.profile.user_id,
 				user_name: response.profile.user_name,

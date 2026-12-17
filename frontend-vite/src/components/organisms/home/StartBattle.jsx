@@ -22,6 +22,7 @@ import { useGetMyTeam } from '../../../hooks/api/useTeam';
 import { useBattle } from '../../../hooks/battle/BattleProvider';
 import { errorMessage } from '../../../services/battleProtocol';
 import CircularProgress from '@mui/material/CircularProgress';
+import { useSession } from '../../../hooks/api/useSession';
 
 /* +---------------------------------------------------------------------+ */
 /* |                             Organisme                               | */
@@ -34,7 +35,8 @@ const StartBattle = () => {
 	// === Données === //
 	// Même hook que dans SelectTeam
 	// Avec TanStack Query la requête est partagée via le cache, il n'y a pas de double appel réseau
-	const { data } = useGetMyTeam({ enabled: true });
+	const { isAuthenticated } = useSession();
+	const { data } = useGetMyTeam(!!isAuthenticated);
 	const teams = data?.teamList ?? [];
 
 	// === Combat (websocket) === //

@@ -315,7 +315,7 @@ const PokemonInfo = ({t, index, draft, onClose, updatePokemon}) => {
 	const remainingEvs = MAX_EV_TOTAL - totalEvs;
 
 	// // Debug
-	console.log(pkm_draft);
+	// console.log(pkm_draft);
 	// console.log(pkm_data);
 	// console.log(nature);
 

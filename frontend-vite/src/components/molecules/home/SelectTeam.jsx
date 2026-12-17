@@ -19,6 +19,7 @@ import '../molecules.css';
 import { useState, useRef, useEffect } from 'react';
 import { useGetMyTeam } from '../../../hooks/api/useTeam';
 import { useTranslation } from 'react-i18next';
+import { useSession } from '../../../hooks/api/useSession';
 
 import PokemonImage from '../../atoms/image/PokemonImage';
 
@@ -29,7 +30,8 @@ import PokemonImage from '../../atoms/image/PokemonImage';
 const SelectTeam = ({ selectedTeam, onSelect, disabled = false }) => {
 
 	const { t } = useTranslation();
-	const { data, isLoading, error } = useGetMyTeam({ enabled: true });
+	const { isAuthenticated } = useSession();
+	const { data, isLoading, error } = useGetMyTeam(!!isAuthenticated);
 
 	return (
 		<div className="rounded bg-blue3 border-2 border-yell3 py-1">
