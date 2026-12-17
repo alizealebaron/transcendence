@@ -59,7 +59,7 @@
 		"invalid_email": "Invalid email, must contain a period and an @.",
 		"invalid_password": "Invalid password.",
 			"connexion_issues": "Can't connect to the Database",
-			"default": "Unexepected Error"
+			"default": "Unexpected Error"
 		}
 	},
 	"footer": {
@@ -115,7 +115,7 @@
 		"current_password": "You can't see your current password, but you can still change it.",
 		"succespassword": "Password successfully changed !",
 		"error": {
-			"default": "Unexepected Error, please try an another value."
+			"default": "Unexpected Error, please try an another value."
 		},
 		"success": "Your information has been successfully updated.",
 		"delete_account": "Delete my account",
