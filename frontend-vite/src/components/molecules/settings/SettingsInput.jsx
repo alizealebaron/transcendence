@@ -119,8 +119,6 @@ const SettingsInput = ({ text, value, field, showSnackbar, type }) => {
 
 	const errorMessage = formError ?? (error ? getApiErrorMessage(error) : null);
 
-	console.log(type)
-
 	return (
 		<div className='mt-2'>
 			<div className='flex justify-between items-center gap-5'>
