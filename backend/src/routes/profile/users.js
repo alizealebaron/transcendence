@@ -6,7 +6,7 @@
 /* By: alebaron, rruiz, tcolson, ancourti, ema   +#+  +:+       +#+        */
 /*                                             +#+#+#+#+#+   +#+           */
 /* Created: 2026/10/13 11:07:32 by rruiz           #+#    #+#              */
-/* Updated: 2026/10/13 11:21:29 by rruiz           ###   ########.fr       */
+/* Updated: 2026/12/17 09:41:34 by rruiz           ###   ########.fr       */
 /*                                                                         */
 /* *********************************************************************** */
 
@@ -26,7 +26,7 @@ async function getUsers() {
         }
     })
 
-    const response = result(true, 200, "Voilà les data des users.")
+    const response = result(true, 200, "Users found.")
     response.users = users
     return response
 }
