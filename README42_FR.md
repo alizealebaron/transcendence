@@ -60,7 +60,54 @@ Pour atteindre les 14 points requis et les 5 points bonus, nous avons retenu les
 
 ## Instructions
 
-**TODO (ancourti)**
+### Dépendances et prérequis
+
+Ce projet a été conçu pour tourner sur une machine Linux x86. Il a été testé sur Ubuntu 26.10 et Archlinux (en décembre 2026). Il pourrait fonctionner ou non sur d'autres systèmes d'exploitation non testés comme macOS, ou sur d'autres architectures CPU comme ARMv8.
+
+Docker et Docker Compose doivent être installés sur une machine Linux. Ce projet n'a pas été testé avec Podman. Veuillez vous référer à la [documentation de Docker](https://docs.docker.com/engine/install/) ou à celle de votre distribution pour savoir comment installer Docker/Compose.
+
+Le Makefile utilise `/bin/bash`, installé par défaut sur de nombreuses distributions Linux, pour exécuter un script `.sh`.
+
+Par défaut, ce projet utilise (expose) les ports 80 et 443 de votre machine hôte, ce qui peut entrer en conflit avec un autre service déjà en cours d'exécution sur votre machine, comme un serveur web. Vous pouvez les modifier si nécessaire.
+
+Vous avez besoin d'au moins 3 Go d'espace disque libre et de 1 Go de RAM pour faire tourner le projet confortablement en mode développement.
+
+### Démarrage rapide - Installation et exécution
+
+Vous devez impérativement utiliser le Makefile à la racine du projet lors du premier lancement. Dans le cas contraire, les certificats seront manquants et le frontend ne fonctionnera pas.
+
+Le backend nécessite également un fichier `.env` valide pour démarrer. Un fichier `.env.example` est fourni comme modèle que vous pouvez modifier selon votre configuration. Le frontend n'a pas besoin d'un tel fichier, mais utilise des variables d'environnement définies dans le fichier `docker-compose.yml`.
+
+Après le premier lancement, il reste recommandé d'utiliser le Makefile, mais vous pouvez utiliser les commandes Docker habituelles pour aller plus loin si besoin.
+
+> Note : une installation classique devrait prendre environ 60 secondes, selon la vitesse de votre disque et votre connexion Internet.
+
+En mode dev, vous pouvez modifier le code source du frontend et du backend sans avoir besoin de redémarrer les conteneurs, car le contenu du site se rafraîchira dynamiquement. Il pourra tout de même être nécessaire de redémarrer tout ou partie du projet si vous touchez à certains fichiers de configuration.
+
+Démarrage rapide :
+```
+make run
+```
+
+Redémarrer :
+```
+make re
+```
+
+Réinitialiser :
+```
+make clean
+```
+
+Réinitialiser + vider la base de données :
+```
+make fclean
+```
+
+Régénérer le certificat auto-signé :
+```
+make certs
+```
 
 ## Information de l'équipe
 
@@ -246,74 +293,23 @@ Cette organisation apporte plusieurs avantages concrets :
 - <u>**Bonne intégration avec le backend**</u> : le backend utilise Prisma comme ORM, avec l'adaptateur MariaDB. Ce choix simplifie la connexion à la base et rend les requêtes plus sûres.
 - <u>**Administration pratique en développement**</u> : phpMyAdmin permet de voir le schéma et les données, ce qui est utile pour valider le comportement de l'API sans passer uniquement par des requêtes SQL manuelles.
 
-### Network infrastructure diagram
+### Infrastructure, Réseau & Docker
+
+#### Schéma de l'infrastructure réseau
 
 ![Simplified infrastructure network diagram](./documentation/Schéma%20Infra.drawio.svg)
 
-This diagram was made using [draw.io](https://draw.io).
+Ce schéma a été réalisé avec [draw.io](https://draw.io).
 
-### Technical choices
+#### Choix techniques
 
-Except for MariaDB, all Docker images are based on Alpine to reduce disk usage and initial build time (less data to download).
+À l'exception de MariaDB, toutes les images Docker sont basées sur Alpine afin de réduire l'espace disque utilisé et le temps de build initial (moins de données à télécharger).
 
-Nginx was chosen as our reverse-proxy because of its "out of the box" compatibility with Websockets, used by our project for chat features. It was also choosen because it was the quickest and easiest to configure for our needs, due to prior work experience configuring Nginx reverse-proxies for multiple web-services.
+Nginx a été choisi comme reverse-proxy pour sa compatibilité native (« out of the box ») avec les WebSockets, utilisés par notre projet pour les fonctionnalités de chat. Il a également été retenu car c'était la solution la plus rapide et la plus simple à configurer pour nos besoins, grâce à une expérience préalable dans la configuration de reverse-proxies Nginx pour plusieurs services web.
 
-Bind mounts were used for most files/folders to improve our workflow. In most cases, this allowed us to change files on the fly without restarting containers.
+Des bind mounts ont été utilisés pour la plupart des fichiers et dossiers afin d'améliorer notre workflow. Dans la majorité des cas, cela nous a permis de modifier les fichiers à la volée sans avoir à redémarrer les conteneurs.
 
-A volume for `node_modules` was added to keep NPM dependency cache across builds to limit redownloads. This meant faster rebuilds and also ensured that we would not hit a NPM rate-limit too fast on 42's IP address.
-
-### Dependencies and requirements
-
-This project was made to run on an x86 Linux machine. It was tested on Ubuntu 26.10 and Archlinux (as of December 2026). It may or may not run on other untested OSes such as MacOS and other CPU architectures such as ARMv8.
-
-You must have Docker and Docker Compose installed on a Linux machine. This project was not tested on Podman. Please refer to the [Docker documentation](https://docs.docker.com/engine/install/), or your distribution's documentation for help on how to install Docker/Compose.
-
-The Makefile uses `/bin/bash`, which comes by default with many Linux distributions, to run a `.sh` script.
-
-This project uses (exposes) ports 80 and 443 of your host machine by default, which may conflict with another service already running on your machine, such as a webserver. You may adjust them if needed.
-
-You need at least 3GB of free disk space and 1GB of RAM to confortably run the project in development mode.
-
-### Quick start - Install and run
-
-You must use the Makefile at the root of the project when running the project for the first time. Failure to do so will result in missing certificates and a non-working frontend. 
-
-The backend also needs a valid `.env` file to start. A `.env.example` file is given as a template that you may edit to suit your configuration. The frontend does not need such a file but uses environment variables set inside the `docker-compose.yml` file.
-
-After the first start, it is still recommended to use the Makefile, but you may use typical Docker commands to do more if needed.
-
-> Note : a typical install should take around 60 seconds, depending on your disk speed and Internet connection.
-
-When running in dev mode, you may edit the frontend's and backend's source code without any need to restart the containers, as the contents of the website will refresh dynamically. You may still need to restart the project or parts of it when touching some configuration files.
-
-
-
-Quick start :
-
-```
-make run
-```
-
-Restart :
-
-```
-make re
-```
-
-Reset :
-```
-make clean
-```
-
-Reset + clear database :
-```
-make fclean
-```
-
-Regenerate self signed certificate :
-```
-make certs
-```
+Un volume pour `node_modules` a été ajouté afin de conserver le cache des dépendances NPM entre les builds et limiter les retéléchargements. Cela permettait des rebuilds plus rapides et évitait d'atteindre trop vite la limite de requêtes (rate-limit) de NPM sur l'adresse IP de 42.
 
 ## Schéma de la base de données
 
@@ -551,3 +547,42 @@ Le modèle se divise en trois grands ensembles.
 - [Fastify](fastify.dev)
 - [Create an app with Fastify and Prisma](https://dev.to/micaelmi/setting-up-a-nodejs-api-90j)
 - [Js documentation](https://www.w3schools.com/)
+
+### Utilisation de l'IA
+
+- Aide au débuggage du code
+- Traduction des fichiers de langues du site
+- Aide à la mise en place d'une architecture modulaire côté frontend
+- Aide à la compréhension et l'utilisation des hooks de React
+- Reformulation de phrases et traduction en anglais (README)
+- Vérification de la cohérence du projet vis à vis du sujet.
+
+### Crédits
+
+#### Pokémon Showdown
+
+Ft_showdown est directement inspiré de Pokémon Showdown, le simulateur de combats Pokémon en ligne créé par Guangcong Luo et maintenu par sa communauté de contributeurs. Le concept de jeu, l'interface et les mécaniques de combat s'inspirent de ce projet, et nous remercions ses auteurs pour leur travail et pour avoir ouvert leur code.
+Pokémon Showdown est un projet indépendant sans lien avec Ft_showdown. Il n'est lui-même ni affilié à, ni approuvé par Nintendo ou The Pokémon Company.
+
+#### PokéAPI
+
+Les données Pokémon utilisées par le service (espèces, types, statistiques, talents, etc.) proviennent de PokéAPI, une API libre et gratuite créée par Paul Hallett et développée par une communauté de contributeurs. Nous les remercions pour ce travail de référence.
+Les données fournies par PokéAPI restent la propriété de leurs propriétaires d'origine. PokéAPI n'est pas affilié à Ft_showdown.
+
+#### Images utilisées
+
+- Fond d'écran d'accueil Reshiram : \"Pokemon: Horizon – vtas\",
+- Fond d'écran d'accueil Zoroark : \"TCG Hisuian Zoroark – Kouki Saito\",
+- Fond d'écran d'accueil Gardevoir et Darkrai : \"Artiste inconnu\",
+- Fond d'écran d'accueil Kyurem : \"Kyurem PDM – shusical\",
+- Fond d'écran d'accueil N & Reshiram : \"N and Reshiram – yuunchan\",
+- Fond d'écran d'accueil Gardevoir : \"Moonblast – bluekomadori\",
+- Fond d'écran d'accueil Rayquaza : \"DELTA – Astero (あすてろ)\",
+- Fond d'écran d'accueil Frigibax : \"Frigibax from Paradox Rift – satoma\",
+- Photo de profil par défaut : \"Free pokemon profile pictures – sop (smallwhaledraws)\",
+- Dresseuse Zinnia : \"Zinnia (Pokémon Showdown) – Gnomowladny\",
+- Dresseur Adaman : \"Adaman (Pokémon Showdown) – Brumirage\"
+
+### Disclaimer
+
+Ce jeu est un fangame crée dans le cadre d'un projet scolaire. Pokémon appartient à Nintendo, Game Freak, Creatures et The Pokemon Compagny. Merci de supporter les oeuvres officielles.
