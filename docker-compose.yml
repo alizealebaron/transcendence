@@ -31,7 +31,7 @@ services:
       # https://vite.dev/config/server-options#server-allowedhosts
       - __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS=ft_showdown.42.localhost,ft_showdown.42.local
       - NODE_ENV=production
-      - VITE_API_URL=https://ft_showdown.42.local/api
+      - VITE_API_URL=/api
     volumes:
       # - ./frontend-vite/src:/app/src
       # - ./frontend-vite/public:/app/public

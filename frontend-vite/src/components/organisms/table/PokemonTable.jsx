@@ -222,7 +222,7 @@ const PokemonTable = ({ pokemons, handleClick, mode, input, setInput }) => {
 					autofocus={true}
 				/>
 		
-				<div className='grid grid-cols-3 place-items-center md:flex md:items-center gap-3'>
+				<div className="grid grid-cols-3 place-items-center gap-3 md:flex md:flex-wrap md:items-center md:justify-center md:w-full lg:w-auto">
 				{allTypes.map((name) => <button
 						key={name}
 						type="button"
