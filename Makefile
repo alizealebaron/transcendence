@@ -24,6 +24,9 @@ BOLD    := \033[1m
 YELLOW  := \033[33m
 RESET   := \033[0m
 
+# For ft_transcendance.42.localhost, set "localhost".
+BASE_DOMAIN := local
+
 # +-----------------------------------------------------------------------+ #
 # |                                Règles                                 | #
 # +-----------------------------------------------------------------------+ #
@@ -55,11 +58,12 @@ fclean: clean
 # This is the simplest way I found to generate certificates.
 # https://letsencrypt.org/docs/certificates-for-localhost/
 certs:
+	rm -rf certs/
 	mkdir certs
-	openssl req -x509 -out certs/localhost.crt -keyout certs/localhost.key \
+	openssl req -x509 -out certs/self-signed.crt -keyout certs/self-signed.key \
 	-newkey rsa:2048 -nodes -sha256 \
-	-subj '/CN=localhost' -extensions EXT -config <( \
-	printf "[dn]\nCN=localhost\n[req]\ndistinguished_name = dn\n[EXT]\nsubjectAltName=DNS:localhost\nkeyUsage=digitalSignature\nextendedKeyUsage=serverAuth")
+	-subj '/CN=${BASE_DOMAIN}' -extensions EXT -config <( \
+	printf '[dn]\nCN=${BASE_DOMAIN}\n[req]\ndistinguished_name = dn\n[EXT]\nsubjectAltName=DNS:${BASE_DOMAIN}\nkeyUsage=digitalSignature\nextendedKeyUsage=serverAuth')
 
 coin: run
 	@printf "$(YELLOW)$(BOLD)                    $(RESET)\n"

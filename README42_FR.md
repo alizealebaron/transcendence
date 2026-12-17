@@ -250,6 +250,8 @@ Cette organisation apporte plusieurs avantages concrets :
 
 ![Simplified infrastructure network diagram](./documentation/Schéma%20Infra.drawio.svg)
 
+This diagram was made using [draw.io](https://draw.io).
+
 ### Technical choices
 
 Except for MariaDB, all Docker images are based on Alpine to reduce disk usage and initial build time (less data to download).
@@ -274,11 +276,17 @@ You need at least 3GB of free disk space and 1GB of RAM to confortably run the p
 
 ### Quick start - Install and run
 
-You must use the Makefile at the root of the project when running the project for the first time. Failure to do so will result in missing certificates and a non-working frontend. After the first start, it is still recommended to use the Makefile, but you may use typical Docker commands to do more if needed.
+You must use the Makefile at the root of the project when running the project for the first time. Failure to do so will result in missing certificates and a non-working frontend. 
+
+The backend also needs a valid `.env` file to start. A `.env.example` file is given as a template that you may edit to suit your configuration. The frontend does not need such a file but uses environment variables set inside the `docker-compose.yml` file.
+
+After the first start, it is still recommended to use the Makefile, but you may use typical Docker commands to do more if needed.
 
 > Note : a typical install should take around 60 seconds, depending on your disk speed and Internet connection.
 
 When running in dev mode, you may edit the frontend's and backend's source code without any need to restart the containers, as the contents of the website will refresh dynamically. You may still need to restart the project or parts of it when touching some configuration files.
+
+
 
 Quick start :
 

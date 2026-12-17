@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   Avatar.jsx                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: tcolson <tcolson@student.42.fr>            +#+  +:+       +#+        */
+/*   By: ancourti <ancourti@student.42lehavre.fr    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/20 14:31:04 by tcolson           #+#    #+#             */
-/*   Updated: 2026/10/20 14:59:54 by tcolson          ###   ########.fr       */
+/*   Updated: 2026/12/17 05:58:36 by ancourti         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,9 @@ import Image from './Image';
 /* |                               Atoms                                 | */
 /* +---------------------------------------------------------------------+ */
 
-const url = 'https://ft_showdown.42.localhost/api/user/avatar/';
+// const url = 'https://ft_showdown.42.localhost/api/user/avatar/';
+const url = import.meta.env.VITE_API_URL + '/user/avatar/';
+
 
 // alt est a changer, ajout d'un parametre ?
 const Avatar = ({class_css, user_avatar}) => {
