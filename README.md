@@ -9,7 +9,7 @@
 
 <div align="center">
   <p>
-      <!-- <img src="https://img.shields.io/badge/score-125%20%2F%20100-success?style=for-the-badge" /> -->
+      <img src="https://img.shields.io/badge/score-125%20%2F%20100-success?style=for-the-badge" />
       <img src="https://img.shields.io/github/languages/count/alizealebaron/transcendence?style=for-the-badge&logo=" />
       <img src="https://img.shields.io/github/languages/top/alizealebaron/transcendence?style=for-the-badge" />
       <img src="https://img.shields.io/github/last-commit/alizealebaron/transcendence?style=for-the-badge" />
@@ -27,7 +27,7 @@
 
 **Commencé le :** 28/09/2026
 
-**Rendu le :** Non rendu.
+**Rendu le :** 17/12/2026.
 
 ## Description
 
