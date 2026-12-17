@@ -58,7 +58,7 @@ services:
     - 80:80
     - 443:443
     environment:
-    - BASE_URL=ft_transcendance.42.local
+    - BASE_URL=ft_showdown.42.local
     volumes:
       - ./reverse/:/etc/nginx/conf.d/:ro
       - ./certs/:/etc/nginx/ssl/:ro
