@@ -55,17 +55,17 @@ const LeaderboardGrid = () => {
 			style={{ backgroundImage: `url(${bg})` }}>
 			<div className="flex flex-col justify-center items-center w-full py-2 px-5">
 
-				<Subtitle class_css="font-stormgust bg-blue1 border-2 border-yell3 rounded py-2 px-4 mb-6 text-5xl md:text-6xl text-whit1 block text-center" text={t('navigation.leaderboard')}/>
+				<Subtitle class_css="font-stormgust bg-blue1 border-2 border-yell3 rounded py-2 px-4 mb-6 text-5xl lg:text-6xl text-whit1 block text-center" text={t('navigation.leaderboard')}/>
 
-				<div className="flex flex-col md:flex-row items-center justify-center gap-6 w-full">
+				<div className="flex flex-col lg:flex-row items-center justify-center gap-6 w-full">
 
 					{/* Podium */}
-					<div className="w-full md:w-1/2 flex justify-center">
+					<div className="w-full ld:w-1/2 flex justify-center">
 						<Podium user1={topUsers[0]} user2={topUsers[1]} user3={topUsers[2]}/>
 					</div>
 
 					{/* Classement : hauteur = écran - header - footer - titre - marges */}
-					<ol className="flex flex-col items-center cont-blue gap-3 divide-y divide-yell1 w-full md:w-1/2 max-h-[50dvh] md:max-h-[calc(100dvh-20rem)] overflow-y-auto">
+					<ol className="flex flex-col items-center cont-blue gap-3 divide-y divide-yell1 w-full lg:w-1/2 max-h-[50dvh] lg:max-h-[calc(100dvh-20rem)] overflow-y-auto">
 						{topUsers.length > 0 ? (
 							topUsers.map((user, index) => (
 								<li

@@ -24,17 +24,18 @@ import { teamKeys } from "./queryKeys";
 
 /* === Queries === */
 
-export const useGetMyTeam = () => useQuery(
+export const useGetMyTeam = (enabled = true) => useQuery(
 {
 	queryKey: teamKeys.lists(),
 	queryFn: ({ signal }) => teamService.getMyTeam(signal),
+	enabled
 });
 
 export const useGetATeam = (id) =>
 	useQuery({
 		queryKey: teamKeys.detail(id),
 		queryFn: ({ signal }) => teamService.getATeam(id, signal),
-		enabled: !!id,
+		enabled: !!id && id !== 'temp',
 });
 
 /* === Mutation === */

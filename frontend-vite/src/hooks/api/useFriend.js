@@ -23,16 +23,18 @@ import { friendKeys } from "./queryKeys";
 /* +---------------------------------------------------------------------+ */
 
 // === Queries ===
-export const useFriends = () =>
+export const useFriends = (enabled = true) =>
 	useQuery({
 		queryKey: friendKeys.lists(),
 		queryFn: ({ signal }) => friendService.getFriends(signal),
+		enabled,
 	});
 
-export const useFriendRequests = () =>
+export const useFriendRequests = (enabled = true) =>
 	useQuery({
 		queryKey: friendKeys.requests(),
 		queryFn: ({ signal }) => friendService.getRequests(signal),
+		enabled,
 	});
 
 // === Mutations ===

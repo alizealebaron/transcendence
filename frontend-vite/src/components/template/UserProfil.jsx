@@ -46,8 +46,8 @@ const UserProfil = ({user}) => {
 	const session  = useSession();
 
 	// Ne peux être appelé que si utilisateur connecté ou raise une error
-	const hookuseGetFriend = useFriends();
-	const hookuseFriendRequest = useFriendRequests();
+	const hookuseGetFriend = useFriends(session.isAuthenticated);
+	const hookuseFriendRequest = useFriendRequests(session.isAuthenticated);
 	const hooksendFriendRequest = useSendFriendRequest();
 
 	const winrate = user.user_win + user.user_loose == 0 ? 0 : Math.round((user.user_win / (user.user_loose + user.user_win)) * 100);
@@ -204,7 +204,7 @@ const UserProfil = ({user}) => {
 				<StatBox stat={user.user_loose} text={t('profil.loose')} stat_css="atoms-text-red"/>
 			</div>
 			<StatBox stat={winrate + "%"} text={t('profil.winrate')} class_css="mx-3" stat_css="atoms-text-blue"/>
-			<ChallengeUserModal mode={isChallengeModalOpen} onClose={closeChallengeModal} user={user}/>
+			<ChallengeUserModal mode={isChallengeModalOpen} onClose={closeChallengeModal} user={user} isAuthenticated={session.isAuthenticated}/>
 		</>
 	);
 };

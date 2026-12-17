@@ -57,7 +57,7 @@ const REASON_TEXT = {
 ** onClose  : ferme la modal
 ** user     : le joueur qu'on défie (user_id, user_name...)
 */
-const ChallengeUserModal = ({ mode, onClose, user }) => {
+const ChallengeUserModal = ({ mode, onClose, user, isAuthenticated }) => {
 
 	// Récupération de la table de traduction
 	const { t } = useTranslation();
@@ -70,7 +70,7 @@ const ChallengeUserModal = ({ mode, onClose, user }) => {
 	// === Données === //
 	// Même hook que dans SelectTeam
 	// Avec TanStack Query la requête est partagée via le cache, il n'y a pas de double appel réseau
-	const { data } = useGetMyTeam({ enabled: true });
+	const { data } = useGetMyTeam( isAuthenticated );
 	const teams = data?.teamList ?? [];
 
 	// === Combat (websocket) === //

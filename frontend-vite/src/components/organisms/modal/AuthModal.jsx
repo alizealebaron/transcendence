@@ -167,7 +167,16 @@ const AuthModal = ({ mode, onClose, onSwitch }) => {
 			{errorMessage && (<p role="alert" className="bg-error p-1 mb-4 text-xs w-60 m-auto rounded text-center">{errorMessage}</p>)}
 
             <form onSubmit={handleSubmit} className="flex flex-col items-center gap-3">
-                <LabelInput name="name" txt_label={t('auth.pseudo')} type="text" class_css="lbl-input" css_input="input-yellow" required={true} maxLength={30} pattern="[A-Za-z0-9_-]+"/>
+                <LabelInput
+					name="name"
+					txt_label={t('auth.pseudo')}
+					type="text"
+					class_css="lbl-input"
+					css_input="input-yellow"
+					required={true}
+					maxLength={30}
+					pattern="[A-Za-z0-9_\-]+"
+				/>
                 {!isLogin && (
                     <LabelInput name="email" txt_label={t('auth.email')} type="email" class_css="lbl-input" css_input="input-yellow" required={true} maxLength={254}/>
                 )}

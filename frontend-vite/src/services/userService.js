@@ -25,7 +25,7 @@ const resource = "user";
 // Accesseurs
 export const getUsers = (signal) => api.get(`${resource }/list`, { signal });
 export const getUser = (id, signal) => api.get(`${resource}/get/public/${id}`, { signal });
-export const getMe = (signal) => api.get(`${resource}/get`, { signal });
+export const getMe = (signal) => api.get(`${resource}/me`, { signal });
 
 // Modification
 export const createUser = (data) => api.post(`${resource}/create`, data);
