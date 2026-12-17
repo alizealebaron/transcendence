@@ -55,7 +55,6 @@ Pour atteindre les 14 points requis et les 5 points bonus, nous avons retenu les
 - Statistiques de jeu et historique des matchs (nécessite un module de jeu)
 - Mettre en place un jeu en ligne complet permettant aux utilisateurs de s'affronter entre eux
 - Joueurs à distance — Permet à deux joueurs, chacun sur un ordinateur différent, de jouer à la même partie en temps réel.
-- Backend sous forme de microservices
 - Fonctionnalité pour créer, modifier et supprimer sa propre équipe de pokémon.
 
 ## Instructions
@@ -555,7 +554,10 @@ Le modèle se divise en trois grands ensembles.
 - Aide à la mise en place d'une architecture modulaire côté frontend
 - Aide à la compréhension et l'utilisation des hooks de React
 - Reformulation de phrases et traduction en anglais (README)
-- Vérification de la cohérence du projet vis à vis du sujet.
+- Vérification de la cohérence du projet vis à vis du sujet
+- Aide à la conception du moteur de combat
+- Aide avec le fonctionnement et la mise en place des websockets
+- Aide pour comprendre et mettre en place les API keys
 
 ### Crédits
 
