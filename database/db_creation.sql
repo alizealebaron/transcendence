@@ -133,7 +133,7 @@ CREATE TABLE team(
    user_id INT NOT NULL,
    UNIQUE(user_id, team_name),
    PRIMARY KEY(team_id),
-   FOREIGN KEY(user_id) REFERENCES user_showdown(user_id)
+   FOREIGN KEY(user_id) REFERENCES user_showdown(user_id) ON DELETE CASCADE
 );
 
 CREATE TABLE pokemon_object(
@@ -182,7 +182,7 @@ CREATE TABLE pokemon_modification(
    UNIQUE(team_id, pkm_id),
    UNIQUE(team_id, pkm_slot),
    UNIQUE(pkm_mod_id, pkm_id),
-   FOREIGN KEY(team_id) REFERENCES team(team_id),
+   FOREIGN KEY(team_id) REFERENCES team(team_id) ON DELETE CASCADE,
    FOREIGN KEY(nat_id) REFERENCES pokemon_nature(nat_id),
    FOREIGN KEY(obj_id) REFERENCES pokemon_object(obj_id),
    FOREIGN KEY(abi_id) REFERENCES pokemon_ability(abi_id),
@@ -211,8 +211,8 @@ CREATE TABLE link_user_friends(
    user_id_1 INT,
    statut VARCHAR(50) ,
    PRIMARY KEY(user_id, user_id_1),
-   FOREIGN KEY(user_id) REFERENCES user_showdown(user_id),
-   FOREIGN KEY(user_id_1) REFERENCES user_showdown(user_id)
+   FOREIGN KEY(user_id) REFERENCES user_showdown(user_id) ON DELETE CASCADE,
+   FOREIGN KEY(user_id_1) REFERENCES user_showdown(user_id) ON DELETE CASCADE
 );
 
 CREATE TABLE link_atk_pkm(
